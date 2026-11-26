@@ -86,6 +86,7 @@
   "avisos": [],
   "mensagem": "reduzir seção para L87/50x40",
   "secao_original": "L97/60x40",
+  "secao_tipo": "fixa",
   "secoes_testadas": [
    "L77/40x40",
    "L87/50x40"
@@ -287,6 +288,7 @@
   "avisos": [],
   "mensagem": "reduzir seção para L77/40x40",
   "secao_original": "L97/60x40",
+  "secao_tipo": "fixa",
   "secoes_testadas": [
    "L77/40x40"
   ],
@@ -487,6 +489,7 @@
   "avisos": [],
   "mensagem": "reduzir seção para L70/50x40",
   "secao_original": "L80/60x40",
+  "secao_tipo": "fixa",
   "secoes_testadas": [
    "L60/40x40",
    "L70/50x40"
@@ -688,6 +691,7 @@
   "avisos": [],
   "mensagem": "reduzir seção para L65/40x40",
   "secao_original": "L85/60x40",
+  "secao_tipo": "fixa",
   "secoes_testadas": [
    "L65/40x40"
   ],
@@ -888,6 +892,7 @@
   "avisos": [],
   "mensagem": "reduzir seção para L60/40x40",
   "secao_original": "L70/50x40",
+  "secao_tipo": "fixa",
   "secoes_testadas": [
    "L60/40x40"
   ],
@@ -1088,6 +1093,7 @@
   "avisos": [],
   "mensagem": "reduzir seção para L70/50x40",
   "secao_original": "L80/60x40",
+  "secao_tipo": "fixa",
   "secoes_testadas": [
    "L60/40x40",
    "L70/50x40"
@@ -1289,6 +1295,7 @@
   "avisos": [],
   "mensagem": "",
   "secao_original": "L72/40x40",
+  "secao_tipo": "fixa",
   "secoes_testadas": [
    "L72/40x40"
   ],
@@ -1489,6 +1496,7 @@
   "avisos": [],
   "mensagem": "reduzir seção para L60/40x40",
   "secao_original": "L70/50x40",
+  "secao_tipo": "fixa",
   "secoes_testadas": [
    "L60/40x40"
   ],
@@ -1689,6 +1697,7 @@
   "avisos": [],
   "mensagem": "",
   "secao_original": "L65/40x40",
+  "secao_tipo": "fixa",
   "secoes_testadas": [
    "L65/40x40"
   ],
@@ -1889,6 +1898,7 @@
   "avisos": [],
   "mensagem": "",
   "secao_original": "L72/40x40",
+  "secao_tipo": "fixa",
   "secoes_testadas": [
    "L72/40x40"
   ],
@@ -2089,6 +2099,7 @@
   "avisos": [],
   "mensagem": "reduzir seção para L75/50x40",
   "secao_original": "L85/60x40",
+  "secao_tipo": "fixa",
   "secoes_testadas": [
    "L65/40x40",
    "L75/50x40"
@@ -2290,6 +2301,7 @@
   "avisos": [],
   "mensagem": "reduzir seção para L65/40x40",
   "secao_original": "L75/50x40",
+  "secao_tipo": "fixa",
   "secoes_testadas": [
    "L65/40x40"
   ],
@@ -2490,6 +2502,7 @@
   "avisos": [],
   "mensagem": "",
   "secao_original": "L87/50x40",
+  "secao_tipo": "fixa",
   "secoes_testadas": [
    "L77/40x40",
    "L87/50x40"
@@ -2691,6 +2704,7 @@
   "avisos": [],
   "mensagem": "",
   "secao_original": "L65/40x40",
+  "secao_tipo": "fixa",
   "secoes_testadas": [
    "L65/40x40"
   ],
@@ -2891,6 +2905,7 @@
   "avisos": [],
   "mensagem": "reduzir seção para L77/40x40",
   "secao_original": "L87/50x40",
+  "secao_tipo": "fixa",
   "secoes_testadas": [
    "L77/40x40"
   ],
@@ -3086,40 +3101,44 @@
    },
    "frete": 0
   },
-  "passou": false,
+  "passou": true,
   "modo": "CP",
   "avisos": [
-   "Nenhuma seção cadastrada passou com taxa CA <= 200 e taxa CP <= 40, MRU/Msd >= 1.1 e H140 - 10 <= C143 <= H140 + 10."
+   "L107/75x40 é uma L estendida acima do catálogo (altura de 5 em 5 cm) — conferir a forma"
   ],
-  "mensagem": "Nenhuma seção cadastrada passou com taxa CA <= 200 e taxa CP <= 40, MRU/Msd >= 1.1 e H140 - 10 <= C143 <= H140 + 10.",
+  "mensagem": "aumentar seção para L107/75x40",
   "secao_original": "L72/40x40",
+  "secao_tipo": "estendida",
   "secoes_testadas": [
    "L72/40x40",
    "L82/50x40",
-   "L92/60x40"
+   "L92/60x40",
+   "L97/65x40",
+   "L102/70x40",
+   "L107/75x40"
   ],
   "secao": {
-   "nome": "L92/60x40",
+   "nome": "L107/75x40",
    "bw": 40,
    "bf": 20,
-   "h": 92,
-   "tipo": "fixa"
+   "h": 107.0,
+   "tipo": "estendida"
   },
   "layout": {
    "cord": [
     2,
-    3,
-    0
+    7,
+    6
    ],
    "barras": [
     6,
-    6,
-    8
+    2,
+    0
    ],
    "phi_barras": [
     25.0,
-    25.0,
-    25.0
+    12.5,
+    10.0
    ]
   },
   "solucao": {
@@ -3134,7 +3153,7 @@
    "bw": 40,
    "bf": 20,
    "b_capa": 0,
-   "h": 92,
+   "h": 107.0,
    "capa": 5,
    "hs": 0,
    "laje": "LP26,5",
@@ -3163,11 +3182,11 @@
      "phi": 12.7
     },
     {
-     "n": 3,
+     "n": 7,
      "phi": 12.7
     },
     {
-     "n": 0,
+     "n": 6,
      "phi": 12.7
     }
    ],
@@ -3187,13 +3206,13 @@
     },
     {
      "ys": 12.0,
-     "n": 6,
-     "phi": 25.0
+     "n": 2,
+     "phi": 12.5
     },
     {
      "ys": 18.0,
-     "n": 8,
-     "phi": 25.0
+     "n": 0,
+     "phi": 10.0
     }
    ],
    "barra_sup": {
@@ -3203,10 +3222,10 @@
    },
    "frete": 0
   },
-  "C143": -177.78542549348504,
+  "C143": -50.813439124991476,
   "H140": -42.752077461369765,
-  "TX_passiva": 354.0482252140516,
-  "TX_prot": 15.588552631578949
+  "TX_passiva": 149.7162177591243,
+  "TX_prot": 34.2876923076923
  },
  {
   "entrada": {
@@ -3295,6 +3314,7 @@
   "avisos": [],
   "mensagem": "",
   "secao_original": "L67/40x40",
+  "secao_tipo": "fixa",
   "secoes_testadas": [
    "L67/40x40"
   ],
@@ -3497,6 +3517,7 @@
   ],
   "mensagem": "reduzir seção para L65/40x40",
   "secao_original": "L70/45x40",
+  "secao_tipo": "fixa",
   "secoes_testadas": [
    "L65/40x40"
   ],
@@ -3697,6 +3718,7 @@
   "avisos": [],
   "mensagem": "aumentar seção para L84/50x40",
   "secao_original": "L74/40x40",
+  "secao_tipo": "fixa",
   "secoes_testadas": [
    "L74/40x40",
    "L84/50x40"

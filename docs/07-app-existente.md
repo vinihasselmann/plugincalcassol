@@ -515,3 +515,11 @@ o plugin não reproduz a planilha nos pontos F1–F13.
   - Nos outros 18 casos a escolha continua igual à do app.
 - **P15:** em caso de empate na moda dos comprimentos, usar o maior.
 - 54 testes passando.
+
+### 8.7 Decisão P13 (2026-11-26)
+- **Só para a viga L:** além do catálogo, a seção pode crescer em altura de 5 em 5 cm.
+- No otimizador, depois da maior L do catálogo para a laje vêm L estendidas com hinf 65, 70 e assim
+  por diante, até `l_h_max` (120 cm, provisório, P16).
+- Se a escolha cair numa L estendida, o plugin mostra o aviso "conferir a forma".
+- O caso 15 do golden (vão 14 m, LP26,5, laje de 10 m, acidental de 500) não passava em nenhuma
+  seção. Agora passa em L107/75x40, que também é uma divergência esperada em relação ao app.

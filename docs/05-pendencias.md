@@ -24,12 +24,14 @@ Atualize este arquivo quando a engenharia responder. Marque com ✅ e a data.
 | — | Marca de tipo vazia | ✅ 2026-11-26 — aviso na janela do plugin |
 | P14 | Capa ≠ 5 cm | ✅ 2026-11-26 — usar a capa do modelo: formas do catálogo (bw, bf, hinf) + h = hinf + laje + capa (LP26,5 capa 7 → L74/L84/L94) |
 | P15 | Empate na moda dos comprimentos | ✅ 2026-11-26 — usar o maior |
+| P13 | Viga que não passa em nenhuma L do catálogo | ✅ 2026-11-26 — **só VP-L**: acima da maior L do catálogo, aumentar a altura de 5 em 5 cm (hinf +5…), com aviso "L estendida — conferir a forma"; não passa até `l_h_max` → avisa |
 
 ## Em aberto
 | # | Pergunta | Valor provisório no código |
 |---|---|---|
 | P12 | PDF/DWG: "I5-135x60" tem base cotada 40 — rótulo correto? | mantido como no desenho |
-| P13 | Viga que não passa em nenhuma L (ex.: vão 12 m, laje 10 m, 500 kgf/m²): o plugin deve sugerir T/I ou só avisar? | só avisa + melhor solução estrutural |
+| P16 | Altura máxima da L estendida (P13)? | `l_h_max = 120` cm (provisório) |
+| P17 | "Só vai até L85": o limite do catálogo é por laje (LP15 → L80, LP20 → L85, LP26,5 → L92, LP32 → L97) ou L85 para todas? | por laje (estende acima da maior L da laje) |
 
 ## Fórmulas da planilha que parecem inconsistentes (o motor reproduz como está)
 | Célula | Observação |

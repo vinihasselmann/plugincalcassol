@@ -8,7 +8,9 @@
   ys 5/12/18, Ø por camada, cordoalha Ø12,7, 2 Ø10 sup., MRU/Msd ≥ 1,10, tetos 200/160/40,
   escolha lexicográfica). Paridade com o otimizador do app: 18/18 (tests/comparar_otimizador_app.py).
 - Capa do modelo define a altura das seções do catálogo (h = hinf + laje + capa); empate na moda
-  do comprimento → o maior. Golden do otimizador regenerado (19 casos); 54 testes. PROMPTS: etapas 0, 3–7 ajustadas.
+  do comprimento → o maior. Golden do otimizador regenerado (19 casos).
+- P13: L estendida acima do catálogo (altura de 5 em 5 cm, até 120 cm provisório), só VP-L; 55 testes.
+- Etapa 0: git (main), .venv (Python 3.14), .NET 8 SDK 8.0.428 instalado. PROMPTS: etapas 0, 3–7 ajustadas.
 
 ## 2026-11-26
 - Revit alvo definido: **2025** (.NET 8) — PROMPTS/CLAUDE/arquitetura atualizados.

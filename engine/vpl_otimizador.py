@@ -8,7 +8,8 @@ Ver docs/03-regras-de-dimensionamento.md.
 
   R1  Seções candidatas: a modelada (mesmo fora do catálogo) + todas as L do catálogo da mesma
       laje, com h = hinf + laje + capa DO MODELO, da menor para a maior (h·bw). (O app exige capa 5
-      para casar com o catálogo; aqui a capa do modelo é usada — decisão 2026-11-26.) A primeira seção com solução aprovada vence
+      para casar com o catálogo; aqui a capa do modelo é usada — decisão 2026-11-26.)
+      Acima da maior L do catálogo: L "estendidas" com hinf +5, +10… até l_h_max (P13, só VP-L). A primeira seção com solução aprovada vence
       → pode REDUZIR a seção modelada.
   R2  Faixa: C143 dentro de H140 ± 10 kgf/cm², com ou sem protensão (E143/J143 da planilha não são
       exigidas). Sem cordoalhas usa 0,0001 na camada 1 (exigência da planilha).
@@ -57,6 +58,8 @@ class Config:
     taxa_passiva_max_sem_protensao: float = 160.0
     taxa_protendida_max: float = 40.0
     capas_permitidas: Tuple[float, ...] = (5, 7, 10)
+    l_passo_extra: float = 5.0                   # P13: L acima do catálogo, de 5 em 5 cm (0 = desliga)
+    l_h_max: float = 120.0                       # P13: altura máxima da L estendida (PROVISÓRIO)
 
 
 @dataclass
@@ -65,7 +68,7 @@ class Secao:
     bw: float
     bf: float
     h: float
-    tipo: str = "fixa"          # "fixa" (catálogo) | "modelada" (fora do catálogo)
+    tipo: str = "fixa"          # "fixa" (catálogo) | "modelada" (fora do catálogo) | "estendida" (P13)
 
 
 @dataclass
@@ -118,22 +121,36 @@ def rotulo(h, hinf, bw) -> str:
     return f"L{h:g}/{hinf:g}x{bw:g}"
 
 
-def sequencia_secoes(base: EntradaVPL, catalogo=None) -> Tuple[List[Secao], List[str]]:
+def sequencia_secoes(base: EntradaVPL, catalogo=None,
+                     cfg: Optional[Config] = None) -> Tuple[List[Secao], List[str]]:
     """Modelada + catálogo L da mesma laje, ordenadas por (h·bw, h, bw) — como o app.
     Capa (decisão 2026-11-26): o catálogo é desenhado com capa 5 (hsup = laje + 5); as formas
     definem bw, bf e hinf, e a altura usa a capa do MODELO: h = hinf + laje + capa.
     Ex.: LP26,5 (27 na planilha) com capa 7 → L74/40x40, L84/50x40, L94/60x40.
-    Se a modelada coincide (h, bw) com uma do catálogo, vale a do catálogo."""
+    Se a modelada coincide (h, bw) com uma do catálogo, vale a do catálogo.
+    P13 (decisão 2026-11-26, SÓ VIGA L): acima da maior L do catálogo a altura pode crescer de
+    cfg.l_passo_extra em cfg.l_passo_extra cm (hinf +5, +10…) até cfg.l_h_max → tipo "estendida"."""
+    cfg = cfg or Config()
     catalogo = catalogo or carregar_catalogo()
     _, lp = LAJES[base.laje]
     hsup = _hsup(base)
     cands = {(float(base.h), float(base.bw)): Secao(rotulo(base.h, base.h - hsup, base.bw),
                                                     base.bw, base.bf, base.h, "modelada")}
+    topo = None
     for s in catalogo["L_fixa"]:
         if abs(s["hsup"] - (lp + CAPA_CATALOGO)) < 1e-6 and abs(s["bw"] - base.bw) < 1e-6:
             h = s["hinf"] + hsup
             nome = s["nome"] if abs(base.capa - CAPA_CATALOGO) < 1e-9 else rotulo(h, s["hinf"], s["bw"])
             cands[(float(h), float(s["bw"]))] = Secao(nome, s["bw"], s["bf"], h)
+            if topo is None or s["hinf"] > topo["hinf"]:
+                topo = s
+    if topo is not None and cfg.l_passo_extra > 0:
+        hinf = topo["hinf"] + cfg.l_passo_extra
+        while hinf + hsup <= cfg.l_h_max + 1e-9:
+            h = hinf + hsup
+            cands.setdefault((float(h), float(topo["bw"])),
+                             Secao(rotulo(h, hinf, topo["bw"]), topo["bw"], topo["bf"], h, "estendida"))
+            hinf += cfg.l_passo_extra
     avisos = []
     if cands[(float(base.h), float(base.bw))].tipo == "modelada":
         avisos.append(f"Seção modelada {cands[(float(base.h), float(base.bw))].nome} não existe no "
@@ -284,7 +301,7 @@ def dimensionar(base: EntradaVPL, cfg: Optional[Config] = None, catalogo=None) -
         res.avisos.append(res.mensagem)
         return res
 
-    seq, avisos = sequencia_secoes(base, catalogo)
+    seq, avisos = sequencia_secoes(base, catalogo, cfg)
     res.avisos += avisos
     original = next(s for s in seq if (s.h, s.bw) == (base.h, base.bw))
     res.secao_original = original.nome
@@ -316,6 +333,9 @@ def dimensionar(base: EntradaVPL, cfg: Optional[Config] = None, catalogo=None) -
             res.passou, res.modo = True, ("CP" if L.n_cord > 0 else "CA")
             res.secao, res.entrada, res.calc, res.layout = sec_ok, e, r, L
             res.mensagem = _mensagem_troca(original, sec_ok)
+            if sec_ok.tipo == "estendida":
+                res.avisos.append(f"{sec_ok.nome} é uma L estendida acima do catálogo (altura de "
+                                  f"{cfg.l_passo_extra:g} em {cfg.l_passo_extra:g} cm) — conferir a forma")
             return res
 
     if melhor_estr:

@@ -87,22 +87,33 @@ def test_otimizador_respeita_regras(vao, laje, h):
 def test_sequencia_da_menor_para_maior():
     e = EntradaVPL(vao=14, laje="LP26,5", bw=40, bf=20, h=92)
     seq, avisos = sequencia_secoes(e)
-    assert [s.nome for s in seq] == ["L72/40x40", "L82/50x40", "L92/60x40"] and not avisos
+    assert [s.nome for s in seq if s.tipo != "estendida"] == ["L72/40x40", "L82/50x40", "L92/60x40"] and not avisos
 
 
 def test_secao_modelada_fora_do_catalogo_entra_na_sequencia():
     e = EntradaVPL(vao=9.61, laje="LP20", bw=40, bf=20, h=70)
     seq, avisos = sequencia_secoes(e)
-    assert [s.nome for s in seq] == ["L65/40x40", "L70/45x40", "L75/50x40", "L85/60x40"] and avisos
+    assert [s.nome for s in seq if s.tipo != "estendida"] == ["L65/40x40", "L70/45x40", "L75/50x40", "L85/60x40"] and avisos
     assert seq[1].tipo == "modelada"
 
 
 def test_capa_do_modelo_define_a_altura():
     """Decisão 2026-11-26: formas do catálogo (bw, bf, hinf) + laje + capa do modelo."""
     seq, avisos = sequencia_secoes(EntradaVPL(laje="LP26,5", capa=7, bw=40, bf=20, h=74))
-    assert [s.nome for s in seq] == ["L74/40x40", "L84/50x40", "L94/60x40"] and not avisos
+    assert [s.nome for s in seq][:4] == ["L74/40x40", "L84/50x40", "L94/60x40", "L99/65x40"] and not avisos
     seq, _ = sequencia_secoes(EntradaVPL(laje="LP26,5", capa=5, bw=40, bf=20, h=72))
-    assert [s.nome for s in seq] == ["L72/40x40", "L82/50x40", "L92/60x40"]
+    assert [s.nome for s in seq if s.tipo != "estendida"] == ["L72/40x40", "L82/50x40", "L92/60x40"]
+
+
+def test_l_estendida_acima_do_catalogo():
+    """P13 (2026-11-26): só VP-L — acima da maior L do catálogo, hinf +5 em 5 até l_h_max."""
+    cfg = Config()
+    seq, _ = sequencia_secoes(EntradaVPL(laje="LP20", bw=40, bf=20, h=65), cfg=cfg)
+    assert [s.nome for s in seq][:4] == ["L65/40x40", "L75/50x40", "L85/60x40", "L90/65x40"]
+    assert seq[3].tipo == "estendida" and seq[-1].h <= cfg.l_h_max
+    assert all(b.h - a.h == 5 for a, b in zip(seq[2:], seq[3:]))
+    seq, _ = sequencia_secoes(EntradaVPL(laje="LP20", bw=40, bf=20, h=65), cfg=Config(l_passo_extra=0))
+    assert [s.nome for s in seq] == ["L65/40x40", "L75/50x40", "L85/60x40"]
 
 
 def test_pode_reduzir_secao():

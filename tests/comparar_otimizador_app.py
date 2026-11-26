@@ -104,7 +104,8 @@ def main(n_casos=None):
             ok = a == n
             # divergência esperada: com capa do modelo ≠ 5 o plugin usa h = hinf + laje + capa
             # (decisão 2026-11-26); o app só casa o catálogo com capa 5 e testa apenas a modelada.
-            esperado = not ok and base.capa != 5
+            # e acima do catálogo o plugin usa L estendidas de 5 em 5 cm (P13); o app para no catálogo.
+            esperado = not ok and (base.capa != 5 or (rn.passou and rn.secao.tipo == "estendida"))
             iguais += ok or esperado
             tag = "IGUAL " if ok else ("ESPER." if esperado else "DIFERE")
             print(f"{i:2d} {tag} app={a}  nosso={n}  ({ta:.1f}s / {tn:.1f}s)")

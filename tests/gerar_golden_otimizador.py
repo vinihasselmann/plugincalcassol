@@ -16,7 +16,7 @@ for i in range(15):
     entradas.append(EntradaVPL(vao=round(random.uniform(5, 13), 2), laje=laje, acd=random.choice([300, 500]),
                                vao_laje=round(random.uniform(5, 10), 1), bw=40, bf=20, h=hinf + lp + 5,
                                caa=random.choice(["II", "III"]), uso=random.choice(["residencial", "comercial"])))
-# casos fixos: não passa em nenhuma seção | capa 7 (LP20) | seção modelada fora do catálogo
+# casos fixos: só passa em L estendida (P13) | capa 7 (LP20) | seção modelada fora do catálogo
 entradas.append(EntradaVPL(vao=14, laje="LP26,5", acd=500, vao_laje=10, bw=40, bf=20, h=72))
 entradas.append(EntradaVPL(vao=9, laje="LP20", capa=7, acd=300, vao_laje=7, bw=40, bf=20, h=67))
 entradas.append(EntradaVPL(vao=9.61, laje="LP20", acd=300, vao_laje=7.5, bw=40, bf=20, h=70))
@@ -30,7 +30,7 @@ for i, e in enumerate(entradas):
     casos.append({
         "entrada": dataclasses.asdict(e),
         "passou": res.passou, "modo": res.modo, "avisos": res.avisos, "mensagem": res.mensagem,
-        "secao_original": res.secao_original,
+        "secao_original": res.secao_original, "secao_tipo": res.secao.tipo if res.secao else None,
         "secoes_testadas": res.secoes_testadas,
         "secao": dataclasses.asdict(res.secao) if res.secao else None,
         "layout": dataclasses.asdict(L) if L else None,

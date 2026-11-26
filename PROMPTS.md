@@ -23,7 +23,7 @@ Leia CLAUDE.md e todos os arquivos em docs/. Depois:
    bloqueiam as próximas etapas.
 Não escreva código de produção ainda. Faça o commit inicial.
 ```
-✅ Aceite: 54 testes passando, commit inicial feito.
+✅ Aceite: 55 testes passando, commit inicial feito.
 
 ---
 

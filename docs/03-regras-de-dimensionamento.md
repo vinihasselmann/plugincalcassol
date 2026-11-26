@@ -27,6 +27,7 @@ escolha por custo) foram substituídas. O histórico está em docs/07 §5 (D1–
 | R9 | **Aprovação:** verificações da planilha (abaixo) + **MRU/Msd ≥ 1,10** + R2 + taxa passiva ≤ **200** kg/m³ (≤ **160** sem protensão) + taxa protendida ≤ **40** kg/m³. | `aprovado()` |
 | R10 | **Escolha dentro da seção:** menor tupla, em ordem lexicográfica (abaixo), igual à do app. | `pontuacao()` |
 | R11 | Capa só **5, 7 ou 10** cm. | `capas_permitidas` |
+| R12 | **L estendida (P13, só VP-L):** acima da maior L do catálogo para a laje, a altura cresce de **5 em 5 cm** (hinf 65, 70…), mesma bw/bf, até `l_h_max` (120 cm, provisório). Só é alcançada quando nenhuma seção do catálogo passa; vem com aviso "conferir a forma". O app não tinha essa regra. | `l_passo_extra`, `l_h_max` |
 
 "Camada superior" = linhas `BARRA SUP.` (D153) e `CABO EQ.` superior (D101).
 
@@ -48,6 +49,7 @@ dois lados.
   sem protensão primeiro"; o resultado sem protensão aparece quando é o melhor pela ordem acima.
 
 ## Quando nada passa
+Só depois de esgotar também as L estendidas (R12).
 O resultado é "NÃO PASSA", acompanhado da melhor solução que passou só nas verificações da planilha
 (ou, na falta dela, da de maior MRU/Msd). A mensagem lista os critérios que faltaram.
 

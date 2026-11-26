@@ -26,7 +26,7 @@ aprovação do projetista) o novo tipo → relatório/memorial.
 - `engine/vpl_otimizador.py` — busca de armadura + troca de seção com as regras do app existente
   (opção B), sobre o nosso motor. Paridade com o otimizador do app (`tests/comparar_otimizador_app.py`).
 - `engine/catalogo_secoes.json` — catálogo de seções (DWG + PDF da prancha S01-B), áreas conferidas.
-- `tests/` — `pytest` (54 testes passando). `tests/golden/vpl_casos.json` = verdade do Excel;
+- `tests/` — `pytest` (55 testes passando). `tests/golden/vpl_casos.json` = verdade do Excel;
   `tests/golden/otimizador_casos.json` = saída de referência do otimizador (19 casos).
 - Ainda **não existe** código Revit.
 
@@ -42,7 +42,7 @@ aprovação do projetista) o novo tipo → relatório/memorial.
 ## Regras de dimensionamento (VP-L) — ver docs/03
 Decisão 2026-11-26 ("opção B"): **cálculo = engine/vpl_engine.py** (réplica da planilha);
 **regras de detalhamento/troca de seção = app existente** (`calcvigas-main`, somente leitura).
-Paridade das regras: `tests/comparar_otimizador_app.py` (18/18 + 1 divergência esperada de capa).
+Paridade das regras: `tests/comparar_otimizador_app.py` (17/17 + 2 divergências esperadas: capa ≠ 5 e L estendida).
 - R1 Candidatas: seção modelada + L do catálogo da mesma laje, com h = hinf + laje + **capa do modelo**,
   da menor para a maior; a 1ª que passa vence (pode **reduzir**).
 - R2 Faixa `H140 − 10 ≤ C143 ≤ H140 + 10`, com e sem protensão (sem cordoalha: 0,0001 na cam 1).
@@ -56,6 +56,7 @@ Paridade das regras: `tests/comparar_otimizador_app.py` (18/18 + 1 divergência 
 - R8 Aprovação: checks da planilha + MRU/Msd ≥ 1,10 + R2 + taxa passiva ≤ 200 (≤ 160 sem
   protensão) + taxa protendida ≤ 40 kg/m³.
 - R9 Escolha: ordem lexicográfica do app (docs/03 §Ordem de escolha). Capa só 5/7/10.
+- R10 Só VP-L: acima da maior L do catálogo, altura de 5 em 5 cm até 120 cm (provisório), com aviso.
 - Revit: agrupa por **Marca de tipo** (aviso se vazia); vão = **moda de PEÇA-Comprimento** (empate → o maior); capa = a do piso no modelo;
   laje = Piso apoiado (detecção geométrica); dados faltantes na janela de entradas (docs/07 §8).
 
