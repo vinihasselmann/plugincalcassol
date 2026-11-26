@@ -17,7 +17,7 @@ src/
     Escrita/GravadorResultados.cs  (taxas, troca de tipo — em Transaction)
     UI/JanelaEntradas.xaml, UI/JanelaDimensionamento.xaml  (WPF)
     Relatorio/MemorialVPL.cs  (preenche o template .xlsx da planilha como memorial)
-  Cassol.Dimensionamento.addin   (manifesto; DLLs em Addins5\Cassol.Dimensionamento\)
+  Cassol.Dimensionamento.addin   (manifesto; DLLs em Addins\2025\Cassol.Dimensionamento\)
 build.ps1                        (build + testes + instalação no Revit 2025)
 config/
   mapeamento_parametros.json
@@ -40,7 +40,7 @@ config/
 7. Gera o memorial (template Excel preenchido) por marca + log CSV.
 
 Estado: etapa 1 concluída (solução, aba "Cassol" com o botão "Dimensionar vigas" mostrando
-"Olá", build.ps1 instalando em `%AppData%\Autodesk\Revit\Addins5`).
+"Olá", build.ps1 instalando em `%AppData%\Autodesk\Revit\Addins\2025`).
 
 ## Princípios
 - Núcleo 100% testável sem Revit; porte C# validado contra `tests/golden/*.json` (rel. 1e-9).
