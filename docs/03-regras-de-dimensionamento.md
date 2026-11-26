@@ -29,6 +29,7 @@ escolha por custo) foram substituídas. O histórico está em docs/07 §5 (D1–
 | R11 | Capa só **5, 7 ou 10** cm. | `capas_permitidas` |
 | R12 | **L estendida (P13/P17, só VP-L):** o catálogo L vale só até **L85** (`l_h_catalogo_max`). Acima da maior L ≤ 85 da laje, a altura cresce de **5 em 5 cm** (hinf +5…), mesma bw/bf, até `l_h_max` = **120 cm**. Ex.: LP32 → L77 (catálogo), L82/45, L87/50, L92/55… (estendidas). Só é alcançada quando nenhuma seção do catálogo passa; vem com aviso "conferir a forma". O app não tinha essa regra. | `l_passo_extra`, `l_h_max` |
 | R13 | **Lajes diferentes na mesma marca (P18):** cada laje LP distinta apoiada pelas peças da marca é um cenário (mesma seção, vão = moda do grupo); dimensiona pelo **pior caso** (não passa > maior h > maior bw > maior taxa CP > maior taxa CA) e confere a solução nos outros cenários. | `DimensionadorGrupo` |
+| R15 | **Vão da marca (P15/P21):** moda de PEÇA-Comprimento por faixas de 10 cm (o maior da faixa vencedora). **Laje que não cabe no assento (P22):** cenário incompatível, fora do pior caso, com aviso. | `AgrupadorVigas.Moda` |
 | R14 | **Lado da laje (P20):** vale o piso com Modelo LPxx; piso não LP do outro lado só gera aviso. **P19:** ASSENTO-Altura ≠ espessura da laje + capa → aviso "conferir a forma". | `AgrupadorVigas` |
 
 "Camada superior" = linhas `BARRA SUP.` (D153) e `CABO EQ.` superior (D101).

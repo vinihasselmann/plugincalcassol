@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-11-26 (etapa 5, ajustes após a obra real)
+- Diagnóstico na obra real: V05/V06/V07 lidas (40 vigas VP-L, 206 de outras famílias ignoradas).
+- V05 conferida contra a planilha preenchida à mão (planilha_mao/): motor idêntico (Msd, C143, H140,
+  MRU, taxas 124,2/17,8, custo 763,0). Otimizador propõe L75/50x40 para a LA02 (custo 619).
+- P21: moda do vão por faixas de 10 cm (V07 passava de 307,4 para 953,1 cm).
+- P22: laje mais alta que o assento → cenário incompatível, fora do pior caso, com aviso. 157 testes.
+
 ## 2026-11-26 (etapa 5)
 - Etapa 4 fechada com o CSV de obra real (V05/V06/V07 L90): mapeamento sem RASCUNHO; P10 decidida.
 - Core/Vigas/Leitura (sem Revit): VigaLida/LajeLida, PadroesProjeto (config/padroes_projeto.json),

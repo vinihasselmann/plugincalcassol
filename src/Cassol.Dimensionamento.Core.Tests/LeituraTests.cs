@@ -75,22 +75,65 @@ public class LeituraTests
     }
 
     [Fact]
-    public void P18_marca_com_lajes_diferentes_vira_dois_cenarios()
+    public void P18_marca_com_lajes_compativeis_diferentes_vira_dois_cenarios()
     {
-        var vigas = Enumerable.Range(0, 10).Select(_ => V("V05", 947.46, dir: LA02))
-                              .Concat(new[] { V("V05", 312.46, dir: LA01), V("V05", 307.4, dir: LA01), V("V05", 647.27, InLoco, LA01) });
+        var la03 = LA02 with { Marca = "LA03", SobrecargaTotal = 500, Id = 3 };
+        var vigas = Enumerable.Range(0, 4).Select(_ => V("V07", 952.8, dir: la03))
+                              .Concat(new[] { V("V07", 947.46, dir: LA02), V("V07", 647.27, InLoco, LA02) });
+        var g = Assert.Single(AgrupadorVigas.Agrupar(vigas, Padroes()));
+        Assert.Equal(952.8, g.VaoCm);        // faixa 947,5…952,8 → o maior
+        Assert.Equal(new[] { "LA03", "LA02" }, g.Cenarios.Select(c => c.Laje.Rotulo));
+        Assert.Equal(new[] { 4, 2 }, g.Cenarios.Select(c => c.NPecas));
+        Assert.All(g.Cenarios, c => Assert.False(c.Incompativel));
+        Assert.Equal(9.528, g.Cenarios[0].Entrada.Vao, 9);
+        Assert.Equal((300.0, 800.0), (g.Cenarios[0].Entrada.Acd, g.Cenarios[1].Entrada.Acd));
+        Assert.Contains(g.Avisos, a => a.Contains("pior caso"));
+        Assert.Contains(g.Avisos, a => a.Contains("ignorado"));   // P20: piso in loco do outro lado
+    }
+
+    [Fact]
+    public void V05_real_laje_mais_alta_que_o_assento_fica_incompativel_e_fora_do_pior_caso()
+    {
+        // obra real: V05 (assento 25) com 10 peças em LA02 (LP20) e 3 em LA01 (LP26,5 não cabe)
+        var vigas = Enumerable.Range(0, 8).Select(_ => V("V05", 947.46, dir: LA02))
+            .Concat(new[] { V("V05", 582.46, dir: LA02), V("V05", 312.46, dir: LA02),
+                            V("V05", 312.46, dir: LA01), V("V05", 307.4, dir: LA01), V("V05", 647.27, InLoco, LA01) });
         var g = Assert.Single(AgrupadorVigas.Agrupar(vigas, Padroes()));
         Assert.Equal(947.5, g.VaoCm);
-        Assert.Equal(new[] { "LA02", "LA01" }, g.Cenarios.Select(c => c.Laje.Rotulo));
-        Assert.Equal(new[] { 10, 3 }, g.Cenarios.Select(c => c.NPecas));
-        var la01 = g.Cenarios[1].Entrada;
-        Assert.Equal(9.475, la01.Vao, 9);    // mesmo vão do grupo
-        Assert.Equal(("LP26,5", 7.0, 1800.0), (la01.Laje, la01.Capa, la01.Acd));
-        Assert.Contains(g.Avisos, a => a.Contains("pior caso"));
-        // P19: hsup 25 ≠ LP26,5 + 7
-        Assert.Contains(g.Cenarios[1].Avisos, a => a.Contains("ASSENTO-Altura 25") && a.Contains("33,5"));
-        // P20: piso in loco do outro lado ignorado
-        Assert.Contains(g.Avisos, a => a.Contains("ignorado"));
+        Assert.Equal(new[] { (false, 10), (true, 3) }, g.Cenarios.Select(c => (c.Incompativel, c.NPecas)));
+        Assert.True(g.Pronto);
+        Assert.Contains(g.Avisos, a => a.StartsWith("PEÇAS INCOMPATÍVEIS: 3 peça(s) apoiam LA01"));
+        Assert.DoesNotContain(g.Avisos, a => a.Contains("dimensiona pelo pior caso"));
+        Assert.DoesNotContain(g.Cenarios[1].Avisos, a => a.Contains("ASSENTO-Altura"));   // não repete o P19
+        Assert.Equal(new[] { "LA02" }, AvaliacoesSemOtimizar(g));
+        // só incompatível → não fica pronto
+        var so = Assert.Single(AgrupadorVigas.Agrupar(new[] { V("V09", 500, dir: LA01) }, Padroes()));
+        Assert.False(so.Pronto);
+    }
+
+    private static IEnumerable<string> AvaliacoesSemOtimizar(GrupoViga g) =>
+        g.Cenarios.Where(c => !c.Incompativel).Select(c => c.Laje.Rotulo);
+
+    [Fact]
+    public void P19_assento_diferente_de_laje_mais_capa_gera_aviso()
+    {
+        // obra real: V06 assento 31,5 com LP26,5 + capa 7 = 33,5 (cabe, mas não bate)
+        var g = Assert.Single(AgrupadorVigas.Agrupar(new[] { V("V06", 849.9, dir: LA01, tipo: "L90-40x58.5cm-V06", hsup: 31.5) }, Padroes()));
+        var c = Assert.Single(g.Cenarios);
+        Assert.False(c.Incompativel);
+        Assert.Contains(c.Avisos, a => a.Contains("ASSENTO-Altura 31,5") && a.Contains("33,5"));
+    }
+
+    [Fact]
+    public void Moda_por_faixas_de_10cm_V07_da_obra_real()
+    {
+        var v07 = new[] { 218.271, 218.271, 223.271, 307.399, 307.399, 307.404, 312.459, 434.334, 642.216, 647.271,
+                          654.675, 656.889, 657.747, 763.73, 763.73, 783.61, 788.666, 891.99, 947.46, 947.46,
+                          952.55, 952.63, 952.799, 953.098 };
+        Assert.Equal(953.1, AgrupadorVigas.Moda(v07, out var hist, out var faixas));
+        Assert.Equal((953.1, 6), faixas.Last());
+        Assert.Equal((312.5, 4), faixas.Single(f => f.Cm < 400 && f.Cm > 300));
+        Assert.Equal(19, hist.Count);        // histograma bruto mantido para o relatório
     }
 
     [Fact]

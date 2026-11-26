@@ -34,7 +34,8 @@ aprovação do projetista) o novo tipo → relatório/memorial.
   paridade 20/20 com o golden, pior caso 0,47 s. **137 testes xUnit**.
   `tests/golden/vpl_motor_completo.json` = todas as 62 saídas do motor Python (59 casos) para o porte.
 - Etapa 4 fechada (mapeamento conferido em obra real). Etapa 5: `Core/Vigas/Leitura` (agrupamento por marca,
-  moda do vão, cenários de laje, pior caso) + `Revit/Leitura/LeitorVigas.cs` + botão "Diagnóstico leitura". 154 testes xUnit.
+  moda do vão, cenários de laje, pior caso) + `Revit/Leitura/LeitorVigas.cs` + botão "Diagnóstico leitura". 157 testes xUnit.
+  V05 conferida contra planilha à mão (planilha_mao/): motor idêntico.
 
 ## Decisões de arquitetura
 - **Núcleo de cálculo separado do Revit** (biblioteca pura, testável sem Revit).
@@ -64,9 +65,9 @@ Paridade das regras: `tests/comparar_otimizador_app.py` (15/15 + 4 divergências
 - R9 Escolha: ordem lexicográfica do app (docs/03 §Ordem de escolha). Capa só 5/7/10.
 - R10 Só VP-L: catálogo L só até **L85**; acima, altura de 5 em 5 cm até 120 cm ("L estendida", com aviso).
   Não confundir **L** (viga) com **LP** (laje protendida).
-- Revit: agrupa por **Marca de tipo** (aviso se vazia); vão = **moda de PEÇA-Comprimento** (empate → o maior); capa = a do piso no modelo;
+- Revit: agrupa por **Marca de tipo** (aviso se vazia); vão = **moda de PEÇA-Comprimento** por faixas de 10 cm (maior da faixa; empate → a maior — P21); capa = a do piso no modelo;
   laje = Piso apoiado (detecção geométrica; vale o lado LPxx — P20); lajes diferentes na marca → pior caso (P18);
-  ASSENTO-Altura ≠ laje + capa → aviso (P19); dados faltantes na janela de entradas (docs/07 §8).
+  ASSENTO-Altura ≠ laje + capa → aviso (P19); laje mais alta que o assento → cenário incompatível (P22); dados faltantes na janela de entradas (docs/07 §8).
 
 ## Convenções
 - Idioma do código: nomes de domínio em português (como na planilha); comentários em português.

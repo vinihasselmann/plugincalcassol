@@ -49,7 +49,7 @@ public class DiagnosticoLeituraCmd : IExternalCommand
         {
             string vao = g.VaoCm is double v ? $"{F(v)} cm" : "?";
             string lajes = g.Cenarios.Count == 0 ? "sem laje LP"
-                : string.Join(", ", g.Cenarios.Select(c => $"{c.Laje.Rotulo} ×{c.NPecas}"));
+                : string.Join(", ", g.Cenarios.Select(c => $"{c.Laje.Rotulo} ×{c.NPecas}{(c.Incompativel ? " (INCOMPATÍVEL)" : "")}"));
             int nAv = g.Avisos.Count + g.Cenarios.Sum(c => c.Avisos.Count);
             resumo.AppendLine($"{(g.Pronto ? "✓" : "✗")} {g.Rotulo}: {g.Instancias.Count} peça(s), {g.Secao?.NomeTipo}, " +
                               $"vão {vao}, {lajes}{(nAv > 0 ? $" — {nAv} aviso(s)" : "")}");
@@ -61,7 +61,7 @@ public class DiagnosticoLeituraCmd : IExternalCommand
             foreach (var c in g.Cenarios)
             {
                 var e = c.Entrada;
-                detalhe.AppendLine($"   laje {c.Laje.Rotulo} ×{c.NPecas}: {e.Laje}, capa {F(e.Capa)} cm, vão laje {F(e.VaoLaje * 100)} cm, " +
+                detalhe.AppendLine($"   laje {c.Laje.Rotulo} ×{c.NPecas}{(c.Incompativel ? " — INCOMPATÍVEL, fora do pior caso" : "")}: {e.Laje}, capa {F(e.Capa)} cm, vão laje {F(e.VaoLaje * 100)} cm, " +
                                    $"rev {F(e.Rev)} + acd {F(e.Acd)} kgf/m²");
                 foreach (var a in c.Avisos) detalhe.AppendLine($"     ! {a}");
             }

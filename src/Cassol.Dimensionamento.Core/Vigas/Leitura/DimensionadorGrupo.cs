@@ -13,7 +13,8 @@ public sealed record ResultadoGrupo(IReadOnlyList<AvaliacaoCenario> Avaliacoes, 
 /// <summary>
 /// Dimensiona uma marca pelo pior caso entre os cenários de laje (P18, opção a — 2026-11-26):
 /// roda o otimizador para cada laje distinta com o vão de cálculo do grupo e fica com o cenário que
-/// mais exige; depois confere se a solução escolhida atende os outros cenários.
+/// mais exige; depois confere se a solução escolhida atende os outros cenários. Cenários incompatíveis
+/// (laje mais alta que o assento) ficam fora.
 /// </summary>
 public static class DimensionadorGrupo
 {
@@ -37,8 +38,8 @@ public static class DimensionadorGrupo
     public static ResultadoGrupo Dimensionar(GrupoViga grupo, ConfigOtimizador? cfg = null, CatalogoSecoes? catalogo = null)
     {
         cfg ??= new ConfigOtimizador();
-        var avals = grupo.Cenarios.Select(c => new AvaliacaoCenario(c, OtimizadorVPL.Dimensionar(c.Entrada, cfg, catalogo))).ToList();
-        if (avals.Count == 0) return new ResultadoGrupo(avals, null, new[] { "sem cenário de laje para dimensionar" });
+        var avals = grupo.Cenarios.Where(c => !c.Incompativel).Select(c => new AvaliacaoCenario(c, OtimizadorVPL.Dimensionar(c.Entrada, cfg, catalogo))).ToList();
+        if (avals.Count == 0) return new ResultadoGrupo(avals, null, new[] { "sem cenário de laje compatível para dimensionar" });
 
         // ordenação estável: empate → cenário com mais peças (ordem dos cenários)
         var escolhido = avals.Select((a, i) => (a, i))

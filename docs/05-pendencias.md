@@ -30,6 +30,8 @@ Atualize este arquivo quando a engenharia responder. Marque com ✅ e a data.
 | P18 | Mesma marca apoiando lajes diferentes (obra real V05: LA02 ×10, LA01 ×3) | ✅ 2026-11-26 — opção (a) **pior caso**: cada laje distinta vira um cenário com o vão de cálculo do grupo; vale o cenário mais exigente (não passa > maior h > maior bw > maior taxa CP > maior taxa CA) e a solução é conferida nos outros cenários (Core/Vigas/Leitura/DimensionadorGrupo) |
 | P19 | ASSENTO-Altura ≠ laje + capa do piso (V06: 31,5 × 26,5 + 7) | ✅ 2026-11-26 — aviso "conferir a forma"; as candidatas seguem R1 com a capa do modelo. Espessura física = camada estrutural do piso (ou o nome LPxx), não a tabela da planilha (LP26,5 = 27 no cálculo) |
 | P20 | VP-L com piso dos dois lados | ✅ 2026-11-26 — vale o lado cujo piso tem Modelo LPxx; o outro só gera aviso; dois LPs diferentes → os dois entram como cenário |
+| P21 | Moda do vão com ruído de modelagem (obra real V07: 6 peças entre 947,5 e 953,1 cm perdiam para 3× 307,4) | ✅ 2026-11-26 — comprimentos que diferem até **10 cm** formam uma faixa; vale a faixa com mais peças e, dela, o **maior** comprimento (empate → a faixa maior). V07 → 953,1 cm |
+| P22 | Laje mais alta que o assento da peça (V05 assento 25 sob LP26,5) | ✅ 2026-11-26 — cenário **incompatível**: fora do pior caso, aviso "PEÇAS INCOMPATÍVEIS — separar a marca ou corrigir o modelo"; marca só com cenários incompatíveis não fica pronta |
 
 ## Em aberto
 | # | Pergunta | Valor provisório no código |

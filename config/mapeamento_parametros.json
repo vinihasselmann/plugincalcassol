@@ -78,7 +78,7 @@
         "nivel": "instancia",
         "unidade_revit": "cm",
         "conversao": "cm -> m",
-        "regra_grupo": "moda dos PEÇA-Comprimento das instâncias da Marca de tipo; empate → o maior (decisão 2026-11-26)",
+        "regra_grupo": "moda dos PEÇA-Comprimento das instâncias da Marca de tipo, por faixas de 10 cm (vale o maior da faixa); empate → a faixa maior (decisões 2026-11-26, P15/P21)",
         "obs": "Exemplo V01 (L60): 452,46 (2×) e 622,46 (4×) → 6,2246 m. 'Comprimento' (eixo) e 'Comprimento do corte' não são usados.",
         "storage": "Double, comprimento, compartilhado, somente leitura (calculado pela família)"
       },
