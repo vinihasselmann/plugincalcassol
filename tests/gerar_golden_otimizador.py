@@ -43,3 +43,8 @@ for i, e in enumerate(entradas):
     print(i, res.passou, res.modo, res.secao.nome if res.secao else "-", res.mensagem)
 json.dump(casos, open(os.path.join(AQUI, "golden", "otimizador_casos.json"), "w", encoding="utf-8"),
           ensure_ascii=False, indent=1)
+
+# o golden completo do motor inclui as soluções do otimizador → regenerar junto
+sys.path.insert(0, AQUI)
+import gerar_golden_motor  # noqa: E402
+gerar_golden_motor.main()

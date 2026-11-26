@@ -28,7 +28,9 @@ aprovação do projetista) o novo tipo → relatório/memorial.
 - `engine/catalogo_secoes.json` — catálogo de seções (DWG + PDF da prancha S01-B), áreas conferidas.
 - `tests/` — `pytest` (55 testes passando). `tests/golden/vpl_casos.json` = verdade do Excel;
   `tests/golden/otimizador_casos.json` = saída de referência do otimizador (19 casos).
-- Ainda **não existe** código Revit.
+- `src/` — solução C# (etapas 1–2): add-in Revit 2025 com a aba "Cassol" (botão ainda só "Olá");
+  `Core/Vigas/VPL/MotorVPL.cs` = porte do motor, **105 testes xUnit**; erro máx. 1e-15 × Python, 5e-15 × Excel.
+  `tests/golden/vpl_motor_completo.json` = todas as 62 saídas do motor Python (59 casos) para o porte.
 
 ## Decisões de arquitetura
 - **Núcleo de cálculo separado do Revit** (biblioteca pura, testável sem Revit).
@@ -66,7 +68,9 @@ Paridade das regras: `tests/comparar_otimizador_app.py` (15/15 + 4 divergências
 - Unidades internas = unidades da planilha (cm, kgf, kgf/cm², tf, tfm, MPa). Converter na borda (Revit usa pés).
 - Não "corrigir" fórmulas da planilha por conta própria: divergências suspeitas ficam listadas em
   `docs/05-pendencias.md` até a engenharia decidir.
-- Toda mudança no motor roda `python -m pytest tests -q` (e os testes C# quando existirem).
+- Toda mudança no motor roda `.venv\Scripts\python -m pytest tests -q` **e** `dotnet test src -c Release`
+  (ou `.uild.ps1 -SemInstalar`). Mudou regra/motor Python → `python tests/gerar_golden_otimizador.py`
+  (regenera também o golden completo do motor).
 
 ## Mapa de documentos
 - `docs/01-contexto-e-fluxo.md` — contexto de negócio

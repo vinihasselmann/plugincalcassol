@@ -10,5 +10,5 @@ public static class InfoNucleo
         typeof(InfoNucleo).Assembly.GetName().Version?.ToString(3) ?? "0.0.0";
 
     /// <summary>Tipologias já implementadas no núcleo.</summary>
-    public static IReadOnlyList<string> Tipologias { get; } = Array.Empty<string>();
+    public static IReadOnlyList<string> Tipologias { get; } = new[] { "VP-L" };
 }

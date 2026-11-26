@@ -39,7 +39,7 @@ config/
    tipo se não existir) — **somente após aprovação**.
 7. Gera o memorial (template Excel preenchido) por marca + log CSV.
 
-Estado: etapa 1 concluída (solução, aba "Cassol" com o botão "Dimensionar vigas" mostrando
+Estado: etapas 1–2 concluídas (MotorVPL portado e validado; aba "Cassol" com o botão "Dimensionar vigas" mostrando
 "Olá", build.ps1 instalando em `%AppData%\Autodesk\Revit\Addins\2025`).
 
 ## Princípios

@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-11-26 (etapa 2)
+- MotorVPL em C# (Core/Vigas/VPL: TabelasVPL, EntradaVPL, ResultadoVPL, MotorVPL), tradução fiel
+  com a célula de origem em cada variável; divisão por zero lança exceção como no Python.
+- Golden novo tests/golden/vpl_motor_completo.json (59 casos × 62 grandezas + checks/domínio/custo).
+- 105 testes xUnit: 40/40 casos do Excel e 59/59 do Python; erro máx. 5e-15 (Excel) e 1e-15 (Python).
+
 ## 2026-11-26 (etapa 1)
 - Solução C# em src/: Core (net8.0), Core.Tests (xUnit, 2 testes), Revit (net8.0-windows, WPF,
   Nice3point RevitAPI 2025.4.60 só para compilar). Aba "Cassol" > painel "Vigas" > "Dimensionar vigas" (TaskDialog "Olá").
