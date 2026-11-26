@@ -65,9 +65,10 @@ public class ConferirParametrosCmd : IExternalCommand
             var valores = new Dictionary<string, InfoParametro>();
             foreach (var item in mapa.DoGrupo("viga"))
             {
-                var info = Ler(viga, item.Parametro, item.BuiltIn);
+                var info = Ler(viga, item.Parametro, item.BuiltIn, item.Nivel);
                 valores[item.Campo + "|" + item.Parametro] = info;
                 linhasParams.Add(LinhaParametro(viga, "viga", item, info));
+                if (!ehVPL) continue;   // T/I/R/…: só conferência, parâmetros próprios de cada família
                 if (!info.Existe) avisos.Add($"{item.Parametro} ausente");
                 else if (item.Nivel.Length > 0 && item.Nivel != info.EncontradoEm)
                     avisos.Add($"{item.Parametro} é de {info.EncontradoEm} (esperado {item.Nivel})");
@@ -76,6 +77,8 @@ public class ConferirParametrosCmd : IExternalCommand
 
             string marca = Valor(valores, "marca_tipo")?.Texto.Trim() ?? "";
             if (marca.Length == 0 || marca == "0") avisos.Add("Marca de tipo vazia ou \"0\"");
+            if (ehVPL && !string.Equals(Valor(valores, "modelo")?.Texto.Trim(), "L", StringComparison.OrdinalIgnoreCase))
+                avisos.Add($"Modelo do tipo = \"{Valor(valores, "modelo")?.Texto}\" (esperado \"L\")");
 
             double? h = Valor(valores, "h")?.Convertido;
             double? bw = Valor(valores, "bw")?.Convertido;
@@ -121,7 +124,7 @@ public class ConferirParametrosCmd : IExternalCommand
         foreach (var p in pisosUsados.Values)
         {
             foreach (var item in mapa.DoGrupo("laje"))
-                linhasParams.Add(LinhaParametro(p.Piso, "laje", item, Ler(p.Piso, item.Parametro, item.BuiltIn)));
+                linhasParams.Add(LinhaParametro(p.Piso, "laje", item, Ler(p.Piso, item.Parametro, item.BuiltIn, item.Nivel)));
             linhasParams.Add(LinhaCalculada(p.Piso, "laje", "capa", "(camada Capeamento/Substrato)", p.CapaCm));
             linhasParams.Add(LinhaCalculada(p.Piso, "laje", "espessura_laje", "(camada Estrutura)", p.EstruturaCm));
             ExtrasPorNome(p.Piso, mapa, linhasParams);

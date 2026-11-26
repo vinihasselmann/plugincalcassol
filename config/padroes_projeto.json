@@ -1,0 +1,108 @@
+{
+  "_descricao": "Valores padrão das entradas da VP-L que não vêm do modelo Revit (etapa 4). A janela de entradas (etapa 6) abre com estes valores para a obra e permite sobrescrever por Marca de tipo. Unidades da planilha. Origem: padrões da planilha / CassolPreCalc (docs/07).",
+  "viga": {
+    "caa": {
+      "valor": "II",
+      "celula": "C2",
+      "opcoes": [
+        "I",
+        "II",
+        "III",
+        "IV"
+      ]
+    },
+    "fck": {
+      "valor": 50,
+      "celula": "C4",
+      "unidade": "MPa"
+    },
+    "fckj": {
+      "valor": 35,
+      "celula": "C5",
+      "unidade": "MPa"
+    },
+    "fck_cp": {
+      "valor": 40,
+      "celula": "C6",
+      "unidade": "MPa"
+    },
+    "cob": {
+      "valor": 2.5,
+      "celula": "C7",
+      "unidade": "cm"
+    },
+    "es": {
+      "valor": 210000,
+      "celula": "C10",
+      "unidade": "MPa"
+    },
+    "alfa_t": {
+      "valor": 1.5,
+      "celula": "C15"
+    },
+    "b_capa": {
+      "valor": 0,
+      "celula": "C31",
+      "unidade": "cm"
+    },
+    "hs": {
+      "valor": 0,
+      "celula": "C34",
+      "unidade": "cm"
+    },
+    "fat_pi": {
+      "valor": 0.95,
+      "celula": "C103"
+    },
+    "dpi": {
+      "valor": 0.2,
+      "celula": "C109"
+    },
+    "dps": {
+      "valor": 0.1,
+      "celula": "C112"
+    },
+    "fck_mt": {
+      "valor": 35,
+      "celula": "H128",
+      "unidade": "MPa"
+    },
+    "frete": {
+      "valor": 0,
+      "celula": "C243"
+    },
+    "h_par": {
+      "valor": 0,
+      "celula": "C47",
+      "unidade": "m"
+    },
+    "pontuais": {
+      "valor": [],
+      "celula": "C44:F45",
+      "obs": "até 2 cargas (x m, G1/G2/Q tf) por Marca de tipo"
+    }
+  },
+  "laje": {
+    "rev": {
+      "valor": 200,
+      "celula": "F39",
+      "unidade": "kgf/m²",
+      "obs": "acd = LAJE-Sobrecarga − rev"
+    },
+    "uso": {
+      "valor": "comercial",
+      "celula": "B81",
+      "opcoes": [
+        "residencial",
+        "comercial",
+        "garagem"
+      ]
+    },
+    "capa_se_ausente": {
+      "valor": 5,
+      "celula": "C33",
+      "unidade": "cm",
+      "obs": "só se o piso não tiver camada de capeamento"
+    }
+  }
+}

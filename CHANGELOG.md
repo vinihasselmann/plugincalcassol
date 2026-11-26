@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-11-26 (etapa 4, parte 2)
+- Rodado no rvt-exemplo: todos os parâmetros do mapeamento encontrados; detecção de pisos correta
+  (V01 em x=0 → LA01 à direita; V01 em x=73,5 ft → LA00 à esquerda; 5/5 amostras).
+- Correções: leitura procura primeiro no nível esperado (Modelo/Nome do tipo existem vazios na
+  instância); LAJE-Sobrecarga (força/área) convertida para kgf/m²; Ø dos cabos em mm; vigas não VP-L
+  sem avisos de parâmetros da L.
+- config/mapeamento_parametros.json rev. 4 (storage/unidades conferidos); config/padroes_projeto.json
+  criado; docs/02 com a coluna "Origem no Revit" conferida.
+
 ## 2026-11-26 (etapa 4, parte 1)
 - Comando "Conferir parâmetros" (aba Cassol > Vigas), só leitura: confere cada parâmetro de
   mapeamento_parametros.json nas vigas Cassol (seleção → vista ativa → modelo) e nos pisos apoiados

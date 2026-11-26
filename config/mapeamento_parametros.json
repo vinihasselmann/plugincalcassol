@@ -1,5 +1,5 @@
 {
-  "_status": "RASCUNHO 2026-11-26 rev. 3 — nomes conferidos no rvt-exemplo (leitura via Revit) e decisões do usuário aplicadas (vão, bf, sobrecarga, aviso de Marca de tipo). Falta conferir num modelo de obra real (etapa 4).",
+  "_status": "RASCUNHO 2026-11-26 rev. 4 — conferido no rvt-exemplo com o comando 'Conferir parâmetros' (todos os parâmetros encontrados no nível esperado; unidades confirmadas). Falta conferir num modelo de obra real.",
   "_convencao": "Cada campo: parametro (nome exato no Revit), nivel ('instancia' | 'tipo'), unidade_revit (como o Revit mostra), conversao (para as unidades internas = unidades da planilha). 'origem_janela' = valor inicial vem do modelo, mas o projetista confirma/edita na janela de entradas. Campos sem origem no modelo ficam em config/padroes_projeto.json e na janela de entradas.",
   "vigas": {
     "_descricao": "Categoria Quadro estrutural (OST_StructuralFraming). VP-L = família CASSOL-PREO-Viga-L (parâmetro de tipo Modelo = 'L').",
@@ -24,7 +24,8 @@
         "parametro": "Nome do tipo",
         "nivel": "tipo",
         "exemplo": "L60-40x40cm",
-        "obs": "Padrão Revit 'L{h}-{bw}x{hinf}cm' (L75-40x50cm: h 75, bw 40, hinf 50). O catálogo usa 'L{h}/{hinf}x{bw}' — converter ao casar tipo ↔ catálogo."
+        "obs": "Padrão Revit 'L{h}-{bw}x{hinf}cm' (L75-40x50cm: h 75, bw 40, hinf 50). O catálogo usa 'L{h}/{hinf}x{bw}' — converter ao casar tipo ↔ catálogo.",
+        "builtin": "SYMBOL_NAME_PARAM"
       }
     },
     "entradas": {
@@ -35,7 +36,8 @@
         "nivel": "tipo",
         "unidade_revit": "cm",
         "conversao": "comprimento: pés -> cm",
-        "alternativa": "PEÇA-Altura Preo (instância, mesmo valor no exemplo)"
+        "alternativa": "PEÇA-Altura Preo (instância, mesmo valor no exemplo)",
+        "storage": "Double, comprimento, não compartilhado"
       },
       "bw": {
         "campo": "EntradaVPL.bw",
@@ -44,7 +46,8 @@
         "nivel": "tipo",
         "unidade_revit": "cm",
         "conversao": "comprimento: pés -> cm",
-        "alternativa": "PEÇA-Largura Preo (instância)"
+        "alternativa": "PEÇA-Largura Preo (instância)",
+        "storage": "Double, comprimento, não compartilhado"
       },
       "hsup": {
         "campo": "(derivado: hsup)",
@@ -52,7 +55,8 @@
         "nivel": "tipo",
         "unidade_revit": "cm",
         "conversao": "pés -> cm",
-        "obs": "L60 → 20, L75 → 25: bate com hsup do catálogo (h − hinf)."
+        "obs": "L60 → 20, L75 → 25: bate com hsup do catálogo (h − hinf).",
+        "storage": "Double, comprimento, não compartilhado"
       },
       "bf": {
         "campo": "EntradaVPL.bf",
@@ -75,7 +79,8 @@
         "unidade_revit": "cm",
         "conversao": "cm -> m",
         "regra_grupo": "moda dos PEÇA-Comprimento das instâncias da Marca de tipo; empate → o maior (decisão 2026-11-26)",
-        "obs": "Exemplo V01 (L60): 452,46 (2×) e 622,46 (4×) → 6,2246 m. 'Comprimento' (eixo) e 'Comprimento do corte' não são usados."
+        "obs": "Exemplo V01 (L60): 452,46 (2×) e 622,46 (4×) → 6,2246 m. 'Comprimento' (eixo) e 'Comprimento do corte' não são usados.",
+        "storage": "Double, comprimento, compartilhado, somente leitura (calculado pela família)"
       },
       "fck_material": {
         "campo": "(informativo)",
@@ -91,7 +96,7 @@
         "celula": "C233",
         "parametro": "TAXA-CA",
         "nivel": "tipo",
-        "storage": "Double, Densidade de massa (exibe 'kg/m³')",
+        "storage": "Double, Densidade de massa, compartilhado, gravável",
         "conversao": "kg/m³ -> unidade interna (UnitUtils, UnitTypeId.KilogramsPerCubicMeter)",
         "arredondamento": "múltiplo de 5, meio para cima (CassolPreCalc)"
       },
@@ -100,7 +105,7 @@
         "celula": "C235",
         "parametro": "TAXA-CP",
         "nivel": "tipo",
-        "storage": "idem",
+        "storage": "Double, Densidade de massa, compartilhado, gravável",
         "conversao": "idem",
         "arredondamento": "inteiro, meio para cima (CassolPreCalc)"
       }
@@ -161,7 +166,8 @@
         "unidade_revit": "cm",
         "conversao": "cm -> m",
         "exemplo": "720",
-        "origem_janela": true
+        "origem_janela": true,
+        "storage": "Double, comprimento, compartilhado"
       },
       "sobrecarga_total": {
         "campo": "EntradaVPL.rev + EntradaVPL.acd",
@@ -171,7 +177,9 @@
         "unidade_revit": "kgf/m²",
         "exemplo": "800 (LP26,5), 400 (LP20)",
         "origem_janela": true,
-        "obs": "Confirmado 2026-11-26: LAJE-Sobrecarga = revestimento + acidental. Janela pré-preenche rev = 200 e acd = total − 200 (editáveis)."
+        "obs": "Confirmado 2026-11-26: LAJE-Sobrecarga = revestimento + acidental. Janela pré-preenche rev = 200 e acd = total − 200 (editáveis).",
+        "storage": "Double, força por área (autodesk.spec.aec.structural:areaForce), compartilhado",
+        "conversao": "interno -> kgf/m² (UnitTypeId.KilogramsForcePerSquareMeter)"
       },
       "uso": {
         "campo": "EntradaVPL.uso",

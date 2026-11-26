@@ -29,10 +29,15 @@ public static class RevitParametros
 
     public static double CmParaPes(double cm) => UnitUtils.ConvertToInternalUnits(cm, UnitTypeId.Centimeters);
 
-    /// <summary>Procura o parâmetro na instância e, se não houver, no tipo.</summary>
-    public static (Parameter? P, string Onde) Localizar(Element elemento, string nome, string? builtIn = null)
+    /// <summary>
+    /// Procura o parâmetro primeiro no nível esperado ("tipo" → tipo, senão instância) e depois no outro.
+    /// Motivo (CSV do rvt-exemplo, 2026-11-26): o Revit expõe "Modelo" e "Nome do tipo" também na
+    /// instância, vazios — procurar na instância primeiro devolvia o parâmetro errado.
+    /// Um parâmetro vazio no primeiro nível só é aceito se o outro nível não tiver o parâmetro com valor.
+    /// </summary>
+    public static (Parameter? P, string Onde) Localizar(Element elemento, string nome, string? builtIn = null,
+                                                        string nivelEsperado = "")
     {
-        var tipo = elemento.Document.GetElement(elemento.GetTypeId());
         Parameter? Buscar(Element? el)
         {
             if (el is null) return null;
@@ -43,16 +48,26 @@ public static class RevitParametros
             }
             return el.LookupParameter(nome);
         }
-        if (elemento is ElementType) return (Buscar(elemento), "tipo");
-        var p = Buscar(elemento);
-        if (p is not null) return (p, "instancia");
-        p = Buscar(tipo);
-        return p is not null ? (p, "tipo") : (null, "ausente");
+        if (elemento is ElementType) return (Buscar(elemento), Buscar(elemento) is null ? "ausente" : "tipo");
+        var tipo = elemento.Document.GetElement(elemento.GetTypeId());
+        var ordem = nivelEsperado == "tipo"
+            ? new (Element? E, string Onde)[] { (tipo, "tipo"), (elemento, "instancia") }
+            : new (Element? E, string Onde)[] { (elemento, "instancia"), (tipo, "tipo") };
+        (Parameter? P, string Onde)? vazio = null;
+        foreach (var (el, onde) in ordem)
+        {
+            var p = Buscar(el);
+            if (p is null) continue;
+            if (p.HasValue && !(p.StorageType == StorageType.String && string.IsNullOrEmpty(p.AsString())))
+                return (p, onde);
+            vazio ??= (p, onde);
+        }
+        return vazio ?? (null, "ausente");
     }
 
-    public static InfoParametro Ler(Element elemento, string nome, string? builtIn = null)
+    public static InfoParametro Ler(Element elemento, string nome, string? builtIn = null, string nivelEsperado = "")
     {
-        var (p, onde) = Localizar(elemento, nome, builtIn);
+        var (p, onde) = Localizar(elemento, nome, builtIn, nivelEsperado);
         if (p is null)
             return new InfoParametro(nome, "ausente", "", "", false, false, "", null, null, "");
 
@@ -86,6 +101,16 @@ public static class RevitParametros
                 convertido = UnitUtils.ConvertFromInternalUnits(p.AsDouble(), UnitTypeId.KilogramsPerCubicMeter);
                 unidade = "kg/m³";
             }
+            else if (spec == SpecTypeId.AreaForce)          // LAJE-Sobrecarga
+            {
+                convertido = UnitUtils.ConvertFromInternalUnits(p.AsDouble(), UnitTypeId.KilogramsForcePerSquareMeter);
+                unidade = "kgf/m²";
+            }
+            else if (spec == SpecTypeId.BarDiameter)        // LAJE-Diâmetro dos Cabos
+            {
+                convertido = UnitUtils.ConvertFromInternalUnits(p.AsDouble(), UnitTypeId.Millimeters);
+                unidade = "mm";
+            }
             else
             {
                 convertido = p.AsDouble();
@@ -102,15 +127,16 @@ public static class RevitParametros
     }
 
     /// <summary>Valor numérico em cm (comprimento) ou o número puro; null se ausente/não numérico.</summary>
-    public static double? Numero(Element elemento, string nome, string? builtIn = null)
+    public static double? Numero(Element elemento, string nome, string? builtIn = null, string nivelEsperado = "")
     {
-        var info = Ler(elemento, nome, builtIn);
+        var info = Ler(elemento, nome, builtIn, nivelEsperado);
         if (!info.Existe) return null;
         if (info.Convertido is double c) return c;
         return double.TryParse(info.Texto.Replace(',', '.'), NumberStyles.Float, CultureInfo.InvariantCulture, out var v) ? v : null;
     }
 
-    public static string Texto(Element elemento, string nome, string? builtIn = null) => Ler(elemento, nome, builtIn).Texto;
+    public static string Texto(Element elemento, string nome, string? builtIn = null, string nivelEsperado = "") =>
+        Ler(elemento, nome, builtIn, nivelEsperado).Texto;
 
     private static ForgeTypeId? SafeSpec(Parameter p)
     {

@@ -39,10 +39,10 @@ public static class LeitorPisos
             saida.Add(new PisoInfo
             {
                 Piso = piso,
-                Marca = marca is null ? "" : RevitParametros.Texto(piso, marca.Parametro, marca.BuiltIn).Trim(),
-                Modelo = modelo is null ? "" : RevitParametros.Texto(piso, modelo.Parametro, modelo.BuiltIn).Trim(),
-                VaoLajeCm = vao is null ? null : RevitParametros.Numero(piso, vao.Parametro, vao.BuiltIn),
-                SobrecargaTotal = sobrecarga is null ? null : RevitParametros.Numero(piso, sobrecarga.Parametro, sobrecarga.BuiltIn),
+                Marca = marca is null ? "" : RevitParametros.Texto(piso, marca.Parametro, marca.BuiltIn, marca.Nivel).Trim(),
+                Modelo = modelo is null ? "" : RevitParametros.Texto(piso, modelo.Parametro, modelo.BuiltIn, modelo.Nivel).Trim(),
+                VaoLajeCm = vao is null ? null : RevitParametros.Numero(piso, vao.Parametro, vao.BuiltIn, vao.Nivel),
+                SobrecargaTotal = sobrecarga is null ? null : RevitParametros.Numero(piso, sobrecarga.Parametro, sobrecarga.BuiltIn, sobrecarga.Nivel),
                 CapaCm = capa,
                 EstruturaCm = estrutura,
                 Caixa = caixa,
