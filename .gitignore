@@ -1,0 +1,29 @@
+# --- Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+
+# --- .NET / Visual Studio
+bin/
+obj/
+.vs/
+*.user
+*.suo
+TestResults/
+
+# --- Revit (backups e arquivos de trabalho)
+*.0???.rvt
+*.0???.rfa
+*.rvt.lock
+*_backup/
+
+# --- Referência somente leitura (não versionar)
+CassolPreCalc/
+calcvigas-main/
+# modelo de exemplo (46 MB, binário) — fica só local
+rvt-exemplo/
+
+# --- Local
+.claude/settings.local.json
+*.log

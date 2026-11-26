@@ -1,0 +1,209 @@
+{
+  "_status": "RASCUNHO 2026-11-26 rev. 3 — nomes conferidos no rvt-exemplo (leitura via Revit) e decisões do usuário aplicadas (vão, bf, sobrecarga, aviso de Marca de tipo). Falta conferir num modelo de obra real (etapa 4).",
+  "_convencao": "Cada campo: parametro (nome exato no Revit), nivel ('instancia' | 'tipo'), unidade_revit (como o Revit mostra), conversao (para as unidades internas = unidades da planilha). 'origem_janela' = valor inicial vem do modelo, mas o projetista confirma/edita na janela de entradas. Campos sem origem no modelo ficam em config/padroes_projeto.json e na janela de entradas.",
+  "vigas": {
+    "_descricao": "Categoria Quadro estrutural (OST_StructuralFraming). VP-L = família CASSOL-PREO-Viga-L (parâmetro de tipo Modelo = 'L').",
+    "filtro": {
+      "categoria": "OST_StructuralFraming",
+      "familia": "CASSOL-PREO-Viga-L",
+      "modelo": {
+        "parametro": "Modelo",
+        "nivel": "tipo",
+        "builtin": "ALL_MODEL_MODEL",
+        "valor": "L"
+      }
+    },
+    "identificacao": {
+      "marca_tipo": {
+        "parametro": "Marca de tipo",
+        "nivel": "tipo",
+        "builtin": "ALL_MODEL_TYPE_MARK",
+        "obs": "Chave de agrupamento. Vazia ou '0' → AVISO na janela do plugin (decisão 2026-11-26). No rvt-exemplo só o tipo usado (L60-40x40cm) tem marca: V01."
+      },
+      "nome_tipo": {
+        "parametro": "Nome do tipo",
+        "nivel": "tipo",
+        "exemplo": "L60-40x40cm",
+        "obs": "Padrão Revit 'L{h}-{bw}x{hinf}cm' (L75-40x50cm: h 75, bw 40, hinf 50). O catálogo usa 'L{h}/{hinf}x{bw}' — converter ao casar tipo ↔ catálogo."
+      }
+    },
+    "entradas": {
+      "h": {
+        "campo": "EntradaVPL.h",
+        "celula": "C32",
+        "parametro": "SEÇÃO-Altura",
+        "nivel": "tipo",
+        "unidade_revit": "cm",
+        "conversao": "comprimento: pés -> cm",
+        "alternativa": "PEÇA-Altura Preo (instância, mesmo valor no exemplo)"
+      },
+      "bw": {
+        "campo": "EntradaVPL.bw",
+        "celula": "C29",
+        "parametro": "SEÇÃO-Largura",
+        "nivel": "tipo",
+        "unidade_revit": "cm",
+        "conversao": "comprimento: pés -> cm",
+        "alternativa": "PEÇA-Largura Preo (instância)"
+      },
+      "hsup": {
+        "campo": "(derivado: hsup)",
+        "parametro": "ASSENTO-Altura",
+        "nivel": "tipo",
+        "unidade_revit": "cm",
+        "conversao": "pés -> cm",
+        "obs": "L60 → 20, L75 → 25: bate com hsup do catálogo (h − hinf)."
+      },
+      "bf": {
+        "campo": "EntradaVPL.bf",
+        "celula": "C30",
+        "regra": "bf = SEÇÃO-Largura − ASSENTO-Largura",
+        "parametros": [
+          "SEÇÃO-Largura",
+          "ASSENTO-Largura"
+        ],
+        "nivel": "tipo",
+        "unidade_revit": "cm",
+        "conversao": "pés -> cm",
+        "obs": "Decisão 2026-11-26: ASSENTO-Largura é o dente (bw − bf). L40 do exemplo: 40 − 20 = 20."
+      },
+      "vao": {
+        "campo": "EntradaVPL.vao",
+        "celula": "C3",
+        "parametro": "PEÇA-Comprimento",
+        "nivel": "instancia",
+        "unidade_revit": "cm",
+        "conversao": "cm -> m",
+        "regra_grupo": "moda dos PEÇA-Comprimento das instâncias da Marca de tipo; empate → o maior (decisão 2026-11-26)",
+        "obs": "Exemplo V01 (L60): 452,46 (2×) e 622,46 (4×) → 6,2246 m. 'Comprimento' (eixo) e 'Comprimento do corte' não são usados."
+      },
+      "fck_material": {
+        "campo": "(informativo)",
+        "parametro": "Material estrutural",
+        "nivel": "tipo",
+        "exemplo": "Concreto, Pré-moldado - 40MPa",
+        "obs": "Não usado no cálculo; fck vem da janela de entradas (padrão 50). Mostrar aviso se divergir."
+      }
+    },
+    "saidas": {
+      "taxa_passiva": {
+        "campo": "ResultadoVPL.TX_passiva",
+        "celula": "C233",
+        "parametro": "TAXA-CA",
+        "nivel": "tipo",
+        "storage": "Double, Densidade de massa (exibe 'kg/m³')",
+        "conversao": "kg/m³ -> unidade interna (UnitUtils, UnitTypeId.KilogramsPerCubicMeter)",
+        "arredondamento": "múltiplo de 5, meio para cima (CassolPreCalc)"
+      },
+      "taxa_protendida": {
+        "campo": "ResultadoVPL.TX_prot",
+        "celula": "C235",
+        "parametro": "TAXA-CP",
+        "nivel": "tipo",
+        "storage": "idem",
+        "conversao": "idem",
+        "arredondamento": "inteiro, meio para cima (CassolPreCalc)"
+      }
+    },
+    "nao_encontrados_no_exemplo": [
+      "ID_ELEMENTO",
+      "VAO_VIGA_CM",
+      "LAJE_Marca_E",
+      "LAJE_Marca_D",
+      "NOME_TIPO"
+    ],
+    "_obs_nao_encontrados": "Eram colunas da tabela do CassolPreCalc (criadas por parâmetro de projeto/Dynamo). O plugin não precisa delas: Marca de tipo substitui ID_ELEMENTO, PEÇA-Comprimento substitui VAO_VIGA_CM e a detecção geométrica de pisos substitui LAJE_Marca_E/D."
+  },
+  "lajes": {
+    "_descricao": "Categoria Pisos (OST_Floors), família de sistema 'Piso', tipos '*Laje NN-LPxx'. Ligação piso → viga por geometria (lado esquerdo/direito), não por parâmetro. Tudo é valor inicial da janela de entradas.",
+    "chave": {
+      "parametro": "Marca de tipo",
+      "nivel": "tipo",
+      "builtin": "ALL_MODEL_TYPE_MARK",
+      "exemplo": "LA01"
+    },
+    "entradas": {
+      "laje": {
+        "campo": "EntradaVPL.laje",
+        "celula": "C39",
+        "parametro": "Modelo",
+        "nivel": "tipo",
+        "builtin": "ALL_MODEL_MODEL",
+        "valores": [
+          "LP15",
+          "LP20",
+          "LP26,5",
+          "LP32",
+          "LP40",
+          "LP50"
+        ],
+        "exemplo": "LP26,5"
+      },
+      "capa": {
+        "campo": "EntradaVPL.capa",
+        "celula": "C33",
+        "origem": "camada do FloorType com material 'Concreto, Capeamento*' (função Substrate)",
+        "conversao": "pés -> cm",
+        "exemplo": "LP26,5 → 7 cm; LP20 → 5 cm",
+        "obs": "Decisão 2026-11-26: usar a capa do modelo no cálculo e na altura das seções do catálogo (h = hinf + laje + capa). Editável na janela."
+      },
+      "espessura_laje": {
+        "campo": "(conferência)",
+        "origem": "camada Structure do FloorType",
+        "exemplo": "26,5 cm",
+        "obs": "Avisar se não bater com o LPxx."
+      },
+      "vao_laje": {
+        "campo": "EntradaVPL.vao_laje",
+        "celula": "H39",
+        "parametro": "LAJE-Vão",
+        "nivel": "tipo",
+        "unidade_revit": "cm",
+        "conversao": "cm -> m",
+        "exemplo": "720",
+        "origem_janela": true
+      },
+      "sobrecarga_total": {
+        "campo": "EntradaVPL.rev + EntradaVPL.acd",
+        "celulas": "F39 + G39",
+        "parametro": "LAJE-Sobrecarga",
+        "nivel": "tipo",
+        "unidade_revit": "kgf/m²",
+        "exemplo": "800 (LP26,5), 400 (LP20)",
+        "origem_janela": true,
+        "obs": "Confirmado 2026-11-26: LAJE-Sobrecarga = revestimento + acidental. Janela pré-preenche rev = 200 e acd = total − 200 (editáveis)."
+      },
+      "uso": {
+        "campo": "EntradaVPL.uso",
+        "celula": "B81",
+        "origem_janela": true,
+        "obs": "LAJE_Psi não existe nos pisos do exemplo → escolhido na janela (residencial/comercial/garagem)."
+      }
+    },
+    "informativos": [
+      "LAJE-Número de Cabos",
+      "LAJE-Diâmetro dos Cabos",
+      "TAXA-CA (tipo, número sem unidade nos pisos)"
+    ]
+  },
+  "sem_origem_no_modelo": {
+    "_obs": "Entram pela janela de entradas (padrão da obra em config/padroes_projeto.json + sobrescrita por marca). Valores do CassolPreCalc entre parênteses.",
+    "campos": [
+      "caa (II)",
+      "fck (50)",
+      "fckj (35)",
+      "fck_cp (40)",
+      "cob (2,5)",
+      "b_capa (0)",
+      "hs (0)",
+      "pontuais (janela)",
+      "h_par (janela)",
+      "uso (janela)",
+      "fat_pi (0,95)",
+      "dpi (0,20)",
+      "dps (0,10)",
+      "fck_mt (35)",
+      "frete (0)"
+    ]
+  }
+}

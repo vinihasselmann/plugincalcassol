@@ -1,0 +1,25 @@
+# Changelog
+
+## 2026-11-26 (tarde)
+- Análise do app anterior (CassolPreCalc + fonte calcvigas-main) em docs/07; mapeamento de
+  parâmetros conferido no rvt-exemplo (config/mapeamento_parametros.json).
+- **Opção B**: cálculo continua em engine/vpl_engine.py; regras do otimizador passam a ser as do app
+  existente (seções da menor para a maior, faixa H140 ± 10, camadas compartilhadas, barras pares
+  ys 5/12/18, Ø por camada, cordoalha Ø12,7, 2 Ø10 sup., MRU/Msd ≥ 1,10, tetos 200/160/40,
+  escolha lexicográfica). Paridade com o otimizador do app: 18/18 (tests/comparar_otimizador_app.py).
+- Capa do modelo define a altura das seções do catálogo (h = hinf + laje + capa); empate na moda
+  do comprimento → o maior. Golden do otimizador regenerado (19 casos); 54 testes. PROMPTS: etapas 0, 3–7 ajustadas.
+
+## 2026-11-26
+- Revit alvo definido: **2025** (.NET 8) — PROMPTS/CLAUDE/arquitetura atualizados.
+- Tetos de taxa: passiva ≤ 200 kg/m³, protendida ≤ 60 kg/m³.
+- Catálogo conferido com o PDF da prancha S01-B: +3 seções T (T55/25x30, T50/25x30, T45/25x30);
+  geometria das T conferida pela área. Seções "adequáveis" desativadas (`usar: false`).
+- Otimizador: só formas do catálogo; seção modelada fora do catálogo → vai para o catálogo;
+  barras passivas só nas camadas 1 (y=8) e 2 (y=13), conforme a planilha; diagnóstico quando
+  nenhuma seção passa.
+- Golden do otimizador regenerado; 46 testes.
+
+## 2026-11-19
+- Motor VP-L replicado e validado contra o Excel (40 casos, erro máx. 5e-15).
+- Otimizador inicial, catálogo do DWG, documentação e roteiro de prompts.

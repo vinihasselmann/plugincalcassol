@@ -1,0 +1,67 @@
+# 02 — Planilha VP-L (aba `VP-L`) — mapeamento
+
+Fonte: `referencias/VIGA_00 - VPL_00X00.xlsx`. Motor: `engine/vpl_engine.py` (`EntradaVPL`, `calcular`).
+
+## Entradas (células amarelas "PREENCHER")
+| Célula | Campo `EntradaVPL` | Descrição | Unid. | Origem no Revit (proposta) |
+|---|---|---|---|---|
+| C2 | caa | Classe de agressividade (I–IV) | — | configuração do projeto |
+| C3 | vao | Vão | m | comprimento de cálculo entre apoios |
+| C4 | fck | fck da viga | MPa | parâmetro/padrão |
+| C5 | fckj | fck na protensão | MPa | padrão |
+| C6 | fck_cp | fck da capa | MPa | padrão |
+| C7 | cob | Cobrimento | cm | padrão |
+| C29 | bw | Largura inferior | cm | **catálogo** (tipo da família) |
+| C30 | bf | Largura da alma superior | cm | **catálogo** (L: 20) |
+| C31 | b_capa | Largura de capa colaborante | cm | — |
+| C32 | h | Altura total | cm | **catálogo** |
+| C33 | capa | Espessura da capa | cm | projeto |
+| C34 | hs | — (altura adicional sobre a seção) | cm | 0 |
+| C39 | laje | Tipo de laje apoiada (LP15…LP50) | — | laje alveolar adjacente |
+| F39 | rev | Revestimento | kgf/m² | projeto |
+| G39 | acd | Sobrecarga acidental | kgf/m² | projeto |
+| H39 | vao_laje | Vão da laje apoiada | m | laje adjacente |
+| C44:F45 | pontuais | 2 cargas pontuais (x, G1, G2, Q) | m, tf | manual |
+| C47 | h_par | Altura de parede sobre a viga | m | manual |
+| B81 | uso | Tipo de uso (ψ0, ψ1, ψ2) | — | projeto |
+| D96:E98 | cord | Cordoalhas inferiores: nº e Ø por camada | — | **otimizador** |
+| D101:E101 | cord_sup | Cordoalhas superiores (`CABO EQ.`) | — | **otimizador** |
+| C103 | fat_pi | Fator de protensão inicial | — | 0,95 |
+| C109/C112 | dpi/dps | Perdas estimadas inf./sup. | — | 0,20/0,10 |
+| H128 | fck_mt | fck para montagem | MPa | 35 |
+| C148:E150 | barras | Barras passivas: ys, nº, Ø por camada | cm | **otimizador**; ys = 8 / 13 conforme a planilha; cam 3 não usada |
+| D153:E153 | barra_sup | Barras superiores (`BARRA SUP.`) | — | **otimizador** |
+| C243 | frete | Frete | — | 0 |
+
+Tabelas internas: lajes O37:Q43, cordoalhas M96:N98, barras O148:P154, custo R$/m³ × taxa Q234:R261,
+ψ por uso O65:O67.
+
+## Geometria
+`hinf = h − capa − lp` (C51), `hsup = h − hinf − hs` (C50) → com hs = 0, **hsup = lp + capa**.
+Área `ac = bw·hinf + bf·hsup`. Ix homogeneiza a armadura passiva com `Es/Eci` (C64).
+
+## Verificações (flags "Tensão ok/Excede" e textos)
+| Chave | Célula | Condição |
+|---|---|---|
+| ato_sup | J112 | H112 ≥ H109 (−12·fctmj) |
+| ato_inf | J113 | H113 ≤ H110 (7·fckj) |
+| montagem_sup | E131 | C131 ≤ C128 |
+| montagem_inf | E132 | C132 ≥ C129 |
+| elsd_sup | E142 | C142 ≤ 5·fck |
+| elsd_inf | E143 | C143 ≥ 0 — **substituída pela regra R1/R2** |
+| elsf_sup | J142 | H142 ≤ 5·fck |
+| elsf_inf | J143 | H143 ≥ H140 — **substituída pela regra R1/R2** |
+| elu_flexao | B203 | MRU (C201) > Msd (C159) |
+| elu_biela | B212 | VRd2 (C210) > Vsd (C206) |
+| dominio | B195 | domínio 2 ou 3 (não "ERRO de domínio") |
+
+`C143` = σinf ELS-D (CQP p/ CAA I–II, frequente p/ III–IV). `H140 = −fctf·10` (limite de formação de fissura).
+
+## Resultados
+- `C233` Taxa passiva = C155 (longitudinal) + C228 (estribos) — kg/m³
+- `C235` Taxa protendida = C104 — kg/m³
+- `C241` Custo aproximado por metro
+
+## Validação
+`tests/validar_excel.py` gera N casos aleatórios, grava cópias da planilha, recalcula no LibreOffice
+e compara 18 grandezas com o motor. Resultado em 2026-11-19: 40 casos, 0 diferenças, erro máx. 5e-15.

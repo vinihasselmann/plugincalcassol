@@ -1,0 +1,78 @@
+# Plugin de Dimensionamento de Pré-Moldados — Cassol (Revit)
+
+Leia este arquivo inteiro antes de qualquer tarefa. Ele é o contexto permanente do projeto.
+
+## Objetivo
+Add-in para Revit que dimensiona os elementos pré-moldados Cassol direto do modelo, substituindo as
+planilhas Excel usadas hoje. Ordem de implementação: **1) vigas** → 2) lajes → 3) pilares.
+A primeira tipologia é a **viga protendida L (VP-L)**.
+
+## Fluxo atual (manual) que o plugin substitui
+1. Cliente envia DWG; projetista modela o esqueleto no Revit com as famílias Cassol.
+2. Para cada **Marca de Tipo** (ex.: `V01-L 40x65`, `V02-T 40x45`, `V05-R 30x60`) o projetista copia
+   os dados para a planilha Excel e testa por tentativa e erro combinações de cordoalhas e barras
+   passivas até passar.
+3. Grava **taxa de armadura protendida** e **taxa de armadura passiva** em parâmetros do elemento.
+
+## Fluxo do plugin
+Ler vigas do modelo → agrupar por Marca de Tipo → pior caso por marca → otimizar armadura na seção
+atual → se não passar, trocar para a próxima seção **do catálogo Cassol** → gravar taxas e (com
+aprovação do projetista) o novo tipo → relatório/memorial.
+
+## Estado atual (2026-11-26)
+- `engine/vpl_engine.py` — motor Python que replica **célula a célula** a planilha
+  `referencias/VIGA_00 - VPL_00X00.xlsx` (aba VP-L). Cada variável traz a célula de origem.
+  **Validado**: 40 casos recalculados no próprio Excel (LibreOffice) → erro máx. 5e-15.
+- `engine/vpl_otimizador.py` — busca de armadura + troca de seção com as regras do app existente
+  (opção B), sobre o nosso motor. Paridade com o otimizador do app (`tests/comparar_otimizador_app.py`).
+- `engine/catalogo_secoes.json` — catálogo de seções (DWG + PDF da prancha S01-B), áreas conferidas.
+- `tests/` — `pytest` (54 testes passando). `tests/golden/vpl_casos.json` = verdade do Excel;
+  `tests/golden/otimizador_casos.json` = saída de referência do otimizador (19 casos).
+- Ainda **não existe** código Revit.
+
+## Decisões de arquitetura
+- **Núcleo de cálculo separado do Revit** (biblioteca pura, testável sem Revit).
+- O motor Python em `engine/` é a **implementação de referência (oráculo)**. Qualquer porte (C#)
+  precisa reproduzir `tests/golden/*.json` com tolerância relativa 1e-9.
+- Plugin final: **C# add-in para Revit 2025 (.NET 8, `net8.0-windows`)**, solução em `src/`.
+  Núcleo `Cassol.Dimensionamento.Core` sem dependência do Revit.
+- Planilha nova (lajes, pilares, outras vigas) = mesmo processo: replicar em Python → validar contra
+  o Excel via LibreOffice → gerar golden → portar para C#.
+
+## Regras de dimensionamento (VP-L) — ver docs/03
+Decisão 2026-11-26 ("opção B"): **cálculo = engine/vpl_engine.py** (réplica da planilha);
+**regras de detalhamento/troca de seção = app existente** (`calcvigas-main`, somente leitura).
+Paridade das regras: `tests/comparar_otimizador_app.py` (18/18 + 1 divergência esperada de capa).
+- R1 Candidatas: seção modelada + L do catálogo da mesma laje, com h = hinf + laje + **capa do modelo**,
+  da menor para a maior; a 1ª que passa vence (pode **reduzir**).
+- R2 Faixa `H140 − 10 ≤ C143 ≤ H140 + 10`, com e sem protensão (sem cordoalha: 0,0001 na cam 1).
+  E143/J143 não exigidas.
+- R3 Limite por camada **compartilhado** (cordoalhas + barras): bw 25 → 4/5/4; 30 → 6/7/6;
+  40 → 8/9/8; 50 → 10/11/10. Próxima camada só com a anterior completa.
+- R4 Nunca 1 cordoalha nem 1 barra numa camada; barras pares; cam 1 com ≥ 2 barras.
+- R5 Cordoalha só Ø12,7; barras Ø por camada ∈ {10, 12,5, 16, 20, 25}.
+- R6 Superior: 2 Ø9,5 (CABO EQ.) com protensão; sempre 2 Ø10 (BARRA SUP.).
+- R7 Barras em ys 5/12/18; cordoalhas pela fórmula C96:C98 da planilha.
+- R8 Aprovação: checks da planilha + MRU/Msd ≥ 1,10 + R2 + taxa passiva ≤ 200 (≤ 160 sem
+  protensão) + taxa protendida ≤ 40 kg/m³.
+- R9 Escolha: ordem lexicográfica do app (docs/03 §Ordem de escolha). Capa só 5/7/10.
+- Revit: agrupa por **Marca de tipo** (aviso se vazia); vão = **moda de PEÇA-Comprimento** (empate → o maior); capa = a do piso no modelo;
+  laje = Piso apoiado (detecção geométrica); dados faltantes na janela de entradas (docs/07 §8).
+
+## Convenções
+- Idioma do código: nomes de domínio em português (como na planilha); comentários em português.
+- Unidades internas = unidades da planilha (cm, kgf, kgf/cm², tf, tfm, MPa). Converter na borda (Revit usa pés).
+- Não "corrigir" fórmulas da planilha por conta própria: divergências suspeitas ficam listadas em
+  `docs/05-pendencias.md` até a engenharia decidir.
+- Toda mudança no motor roda `python -m pytest tests -q` (e os testes C# quando existirem).
+
+## Mapa de documentos
+- `docs/01-contexto-e-fluxo.md` — contexto de negócio
+- `docs/02-planilha-VPL.md` — mapeamento célula → variável, entradas, verificações
+- `docs/03-regras-de-dimensionamento.md` — regras + como o otimizador as aplica
+- `docs/04-catalogo-secoes.md` — catálogo e lógica de troca de seção
+- `docs/05-pendencias.md` — perguntas em aberto e fórmulas suspeitas
+- `docs/06-arquitetura-revit.md` — desenho do add-in
+- `docs/07-app-existente.md` — análise do app anterior (CassolPreCalc / calcvigas-main), respostas e decisões
+- `config/mapeamento_parametros.json` — parâmetros Revit ↔ EntradaVPL (conferidos no rvt-exemplo)
+- `PROMPTS.md` — roteiro de implementação passo a passo
