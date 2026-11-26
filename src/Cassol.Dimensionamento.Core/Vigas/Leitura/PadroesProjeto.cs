@@ -17,6 +17,21 @@ public sealed record PadroesProjeto
     public double Rev { get; init; } = 200;
     /// <summary>Capa usada quando o piso não tem camada de capeamento (com aviso).</summary>
     public double CapaSeAusente { get; init; } = 5;
+    /// <summary>Tetos de taxa por tipologia ("L", "T", "I", "R"); já mesclados com o arquivo do usuário.</summary>
+    public IReadOnlyDictionary<string, LimitesTaxa> LimitesTaxas { get; init; } =
+        new Dictionary<string, LimitesTaxa>(StringComparer.OrdinalIgnoreCase);
+    /// <summary>Tetos da obra antes do arquivo do usuário (para "restaurar padrão").</summary>
+    public IReadOnlyDictionary<string, LimitesTaxa> LimitesTaxasObra { get; init; } =
+        new Dictionary<string, LimitesTaxa>(StringComparer.OrdinalIgnoreCase);
+
+    /// <summary>Tetos da tipologia (sem entrada → padrão do otimizador).</summary>
+    public LimitesTaxa Limites(string tipologia) =>
+        LimitesTaxas.TryGetValue(tipologia, out var l) ? l : LimitesTaxa.Padrao;
+
+    /// <summary>Aplica o arquivo de limites do usuário (JSON; null/vazio = nada muda).</summary>
+    public PadroesProjeto ComLimitesUsuario(string? json) =>
+        string.IsNullOrWhiteSpace(json) ? this
+        : this with { LimitesTaxas = Core.Vigas.Leitura.LimitesTaxas.Mesclar(LimitesTaxasObra, Core.Vigas.Leitura.LimitesTaxas.LerTexto(json)) };
 
     public static PadroesProjeto CarregarArquivo(string caminho) => Carregar(File.ReadAllText(caminho));
 
@@ -57,6 +72,11 @@ public sealed record PadroesProjeto
             Rev = rev,
             Pontuais = new[] { new CargaPontual(), new CargaPontual() },
         };
-        return new PadroesProjeto { Base = baseE, Rev = rev, CapaSeAusente = N(l, "capa_se_ausente", 5) };
+        var lim = raiz.TryGetProperty("limites_taxas", out var lt) ? Core.Vigas.Leitura.LimitesTaxas.Ler(lt)
+                  : new Dictionary<string, LimitesTaxa>(StringComparer.OrdinalIgnoreCase);
+        return new PadroesProjeto
+        {
+            Base = baseE, Rev = rev, CapaSeAusente = N(l, "capa_se_ausente", 5), LimitesTaxas = lim, LimitesTaxasObra = lim,
+        };
     }
 }

@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-11-26 (etapa 6, tetos de taxa por tipologia)
+- Pedido do usuário: taxas máximas (passiva, passiva sem protensão, protendida) definidas à mão por
+  tipologia de viga (L, T, I, R) em vez de fixas.
+- Core: `LimitesTaxas`/`LimitesTaxa` — padrão em config/padroes_projeto.json (`limites_taxas`, 200/160/40
+  para todas), sobrescrito pelo arquivo do usuário %AppData%\Cassol\Dimensionamento\limites_taxas.json
+  (sobrevive à reinstalação). Tipologia sem entrada → padrão do otimizador. 168 testes.
+- Janela de dimensionamento: tabela de tetos por tipologia no painel de configuração, com "Salvar como
+  padrão" e "Restaurar padrão da obra"; a VP-L usa a linha L (T/I/R ficam guardadas para as próximas
+  tipologias). Mudar a configuração avisa que é preciso recalcular.
+
 ## 2026-11-26 (etapa 6)
 - Core (sem WPF): EditorEntradas/EntradasMarca (valores iniciais do modelo + padrões da obra,
   sobrescrita por marca, validação, aplicação em todos os cenários de laje; laje manual sem modelo

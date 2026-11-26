@@ -108,18 +108,92 @@ public sealed class VmLinha : Observavel
     public event EventHandler? Mudou;
 }
 
-/// <summary>Parâmetros do otimizador editáveis (painel de configuração).</summary>
+/// <summary>Tetos de taxa de uma tipologia de viga, editáveis.</summary>
+public sealed class VmLimite : Observavel
+{
+    private string _pas = "", _pasCa = "", _prot = "";
+    public string Codigo { get; init; } = "";
+    public string Nome { get; init; } = "";
+    /// <summary>Tipologia que o plugin já dimensiona (hoje só a L).</summary>
+    public bool EmUso { get; init; }
+    public string Uso => EmUso ? "em uso" : "reservado (tipologia ainda não implementada)";
+    public string PassivaMax { get => _pas; set => Definir(ref _pas, value); }
+    public string PassivaMaxSemProtensao { get => _pasCa; set => Definir(ref _pasCa, value); }
+    public string ProtendidaMax { get => _prot; set => Definir(ref _prot, value); }
+
+    public void Carregar(LimitesTaxa l)
+    {
+        PassivaMax = Num.Txt(l.PassivaMax); PassivaMaxSemProtensao = Num.Txt(l.PassivaMaxSemProtensao); ProtendidaMax = Num.Txt(l.ProtendidaMax);
+    }
+
+    public (LimitesTaxa? L, string Erro) Ler()
+    {
+        var l = new LimitesTaxa { PassivaMax = Num.Ler(PassivaMax), PassivaMaxSemProtensao = Num.Ler(PassivaMaxSemProtensao), ProtendidaMax = Num.Ler(ProtendidaMax) };
+        return l.Erro() is { } e ? (null, $"{Nome}: {e}") : (l, "");
+    }
+}
+
+/// <summary>Parâmetros do otimizador editáveis (painel de configuração), com tetos de taxa por tipologia.</summary>
 public sealed class VmConfig : Observavel
 {
     private static readonly ConfigOtimizador Padrao = new();
-    private string _tol = Num.Txt(Padrao.TolC143), _txPas = Num.Txt(Padrao.TaxaPassivaMax),
-                   _txPasCa = Num.Txt(Padrao.TaxaPassivaMaxSemProtensao), _txProt = Num.Txt(Padrao.TaxaProtendidaMax),
-                   _mru = Num.Txt(Padrao.MruMsdMin), _hMax = Num.Txt(Padrao.LHMax);
+    private readonly PadroesProjeto _padroes;
+    private string _tol = Num.Txt(Padrao.TolC143), _mru = Num.Txt(Padrao.MruMsdMin), _hMax = Num.Txt(Padrao.LHMax);
+    private string _mensagem = "";
+
+    public VmConfig(PadroesProjeto padroes)
+    {
+        _padroes = padroes;
+        foreach (var (cod, nome) in LimitesTaxas.Tipologias)
+        {
+            var v = new VmLimite { Codigo = cod, Nome = nome, EmUso = cod == "L" };
+            v.Carregar(padroes.Limites(cod));
+            v.PropertyChanged += (_, _) => Alterada?.Invoke(this, EventArgs.Empty);
+            Limites.Add(v);
+        }
+        PropertyChanged += (_, e) => { if (e.PropertyName != nameof(Mensagem)) Alterada?.Invoke(this, EventArgs.Empty); };
+        SalvarCmd = new Comando(Salvar);
+        RestaurarCmd = new Comando(Restaurar);
+    }
+
+    /// <summary>Qualquer parâmetro mudou (os resultados na tabela ficam desatualizados).</summary>
+    public event EventHandler? Alterada;
+
+    public ObservableCollection<VmLimite> Limites { get; } = new();
+    public Comando SalvarCmd { get; }
+    public Comando RestaurarCmd { get; }
+    public string Mensagem { get => _mensagem; private set => Definir(ref _mensagem, value); }
+
+    /// <summary>Grava os tetos como padrão do usuário (próximas aberturas, qualquer obra).</summary>
+    private void Salvar()
+    {
+        var d = new Dictionary<string, LimitesTaxa>();
+        foreach (var v in Limites)
+        {
+            var (l, erro) = v.Ler();
+            if (l is null) { Mensagem = erro; return; }
+            d[v.Codigo] = l;
+        }
+        try
+        {
+            Leitura.LeitorVigas.SalvarLimitesUsuario(d);
+            Mensagem = $"salvo em {Leitura.LeitorVigas.ArquivoLimitesUsuario}";
+        }
+        catch (Exception ex) when (ex is System.IO.IOException or UnauthorizedAccessException)
+        {
+            Mensagem = $"não foi possível salvar: {ex.Message}";
+        }
+    }
+
+    /// <summary>Volta aos tetos de padroes_projeto.json (o arquivo do usuário só muda ao salvar).</summary>
+    private void Restaurar()
+    {
+        foreach (var v in Limites)
+            v.Carregar(_padroes.LimitesTaxasObra.TryGetValue(v.Codigo, out var l) ? l : LimitesTaxa.Padrao);
+        Mensagem = "padrão da obra restaurado (clique Salvar para mantê-lo nas próximas vezes)";
+    }
 
     public string TolC143 { get => _tol; set => Definir(ref _tol, value); }
-    public string TaxaPassivaMax { get => _txPas; set => Definir(ref _txPas, value); }
-    public string TaxaPassivaMaxSemProtensao { get => _txPasCa; set => Definir(ref _txPasCa, value); }
-    public string TaxaProtendidaMax { get => _txProt; set => Definir(ref _txProt, value); }
     public string MruMsdMin { get => _mru; set => Definir(ref _mru, value); }
     public string LHMax { get => _hMax; set => Definir(ref _hMax, value); }
 
@@ -136,18 +210,18 @@ public sealed class VmConfig : Observavel
     /// <summary>Config pronta ou o erro de digitação.</summary>
     public (ConfigOtimizador? Cfg, string Erro) Montar()
     {
-        var campos = new[] { ("tolerância C143", TolC143), ("taxa CA máx.", TaxaPassivaMax), ("taxa CA máx. sem protensão", TaxaPassivaMaxSemProtensao),
-                             ("taxa CP máx.", TaxaProtendidaMax), ("MRU/Msd mín.", MruMsdMin), ("h máx. L estendida", LHMax) };
+        var campos = new[] { ("tolerância C143", TolC143), ("MRU/Msd mín.", MruMsdMin), ("h máx. L estendida", LHMax) };
         var ruim = campos.FirstOrDefault(c => !Num.TryLer(c.Item2, out var v) || v <= 0);
         if (ruim.Item1 is not null) return (null, $"Configuração: {ruim.Item1} inválido");
         var phis = Phis.Where(p => p.Selecionado).Select(p => p.Phi).ToArray();
         if (phis.Length == 0) return (null, "Configuração: escolha ao menos um Ø de barra");
-        return (Padrao with
+        // só a VP-L é dimensionada hoje → tetos da tipologia "L"
+        var (lim, erroLim) = Limites.First(v => v.Codigo == "L").Ler();
+        if (lim is null) return (null, $"Configuração: {erroLim}");
+        return (lim.Aplicar(Padrao with
         {
-            TolC143 = Num.Ler(TolC143), TaxaPassivaMax = Num.Ler(TaxaPassivaMax),
-            TaxaPassivaMaxSemProtensao = Num.Ler(TaxaPassivaMaxSemProtensao), TaxaProtendidaMax = Num.Ler(TaxaProtendidaMax),
-            MruMsdMin = Num.Ler(MruMsdMin), LHMax = Num.Ler(LHMax), PhiBarraInf = phis,
-        }, "");
+            TolC143 = Num.Ler(TolC143), MruMsdMin = Num.Ler(MruMsdMin), LHMax = Num.Ler(LHMax), PhiBarraInf = phis,
+        }), "");
     }
 }
 
@@ -162,7 +236,7 @@ public sealed class VmDimensionamento : Observavel
     private CancellationTokenSource? _cts;
 
     public VmEntradas Entradas { get; }
-    public VmConfig Config { get; } = new();
+    public VmConfig Config { get; }
     public ObservableCollection<VmLinha> Linhas { get; } = new();
     public ICollectionView Vista { get; }
     public string Origem { get; }
@@ -171,6 +245,12 @@ public sealed class VmDimensionamento : Observavel
     {
         Entradas = entradas;
         Origem = origem;
+        Config = new VmConfig(entradas.Padroes);
+        Config.Alterada += (_, _) =>
+        {
+            if (!Ocupado && Linhas.Any(l => l.Resultado is not null))
+                ProgressoTexto = "configuração alterada — clique Dimensionar para recalcular";
+        };
         foreach (var m in entradas.Marcas)
         {
             var l = new VmLinha(m);

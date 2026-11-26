@@ -62,15 +62,46 @@
 
         <!-- configuração do otimizador -->
         <Expander DockPanel.Dock="Top" Header="Configuração do otimizador" Margin="0,0,0,8" DataContext="{Binding Config}">
-            <WrapPanel Margin="8,6" Orientation="Horizontal">
+            <StackPanel Margin="8,6">
+            <DockPanel Margin="0,0,0,8">
+                <StackPanel DockPanel.Dock="Right" VerticalAlignment="Top" Margin="12,0,0,0">
+                    <Button Style="{StaticResource Botao}" Content="Salvar como padrão" Margin="0,0,0,6" Command="{Binding SalvarCmd}"
+                            ToolTip="Grava estes tetos no seu usuário (%AppData%\Cassol\Dimensionamento\limites_taxas.json): valem nas próximas aberturas, em qualquer obra, e sobrevivem à reinstalação."/>
+                    <Button Style="{StaticResource Botao}" Content="Restaurar padrão da obra" Command="{Binding RestaurarCmd}"
+                            ToolTip="Volta aos tetos de config/padroes_projeto.json."/>
+                </StackPanel>
+                <StackPanel>
+                    <TextBlock Text="Taxas máximas por tipologia de viga (kg/m³) — critério de aprovação" FontWeight="SemiBold" Foreground="#1F4E99" Margin="0,0,0,4"/>
+                    <DataGrid ItemsSource="{Binding Limites}" AutoGenerateColumns="False" CanUserAddRows="False" CanUserDeleteRows="False"
+                              CanUserSortColumns="False" HeadersVisibility="Column" GridLinesVisibility="Horizontal"
+                              HorizontalGridLinesBrush="#E3E6EA" RowHeight="24" BorderBrush="#D0D4DA" Background="White"
+                              HorizontalAlignment="Left">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Tipologia" Binding="{Binding Nome, Mode=OneWay}" IsReadOnly="True" Width="150"/>
+                            <DataGridTemplateColumn Header="Passiva máx." Width="90">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate><TextBox Text="{Binding PassivaMax, UpdateSourceTrigger=PropertyChanged}" HorizontalContentAlignment="Right"/></DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                            <DataGridTemplateColumn Header="Passiva máx. sem protensão" Width="160">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate><TextBox Text="{Binding PassivaMaxSemProtensao, UpdateSourceTrigger=PropertyChanged}" HorizontalContentAlignment="Right"/></DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                            <DataGridTemplateColumn Header="Protendida máx." Width="100">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate><TextBox Text="{Binding ProtendidaMax, UpdateSourceTrigger=PropertyChanged}" HorizontalContentAlignment="Right"/></DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                            <DataGridTextColumn Header="" Binding="{Binding Uso, Mode=OneWay}" IsReadOnly="True" Width="250" Foreground="#777"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                    <TextBlock Text="{Binding Mensagem}" Foreground="#555" Margin="0,4,0,0" TextWrapping="Wrap"/>
+                </StackPanel>
+            </DockPanel>
+            <WrapPanel Orientation="Horizontal">
                 <TextBlock Style="{StaticResource Rot}" Text="Faixa C143: H140 ±"/>
                 <TextBox Style="{StaticResource Num}" Text="{Binding TolC143, UpdateSourceTrigger=PropertyChanged}"/>
-                <TextBlock Style="{StaticResource Rot}" Text="Taxa CA máx. (kg/m³)"/>
-                <TextBox Style="{StaticResource Num}" Text="{Binding TaxaPassivaMax, UpdateSourceTrigger=PropertyChanged}"/>
-                <TextBlock Style="{StaticResource Rot}" Text="sem protensão"/>
-                <TextBox Style="{StaticResource Num}" Text="{Binding TaxaPassivaMaxSemProtensao, UpdateSourceTrigger=PropertyChanged}"/>
-                <TextBlock Style="{StaticResource Rot}" Text="Taxa CP máx. (kg/m³)"/>
-                <TextBox Style="{StaticResource Num}" Text="{Binding TaxaProtendidaMax, UpdateSourceTrigger=PropertyChanged}"/>
                 <TextBlock Style="{StaticResource Rot}" Text="MRU/Msd mín."/>
                 <TextBox Style="{StaticResource Num}" Text="{Binding MruMsdMin, UpdateSourceTrigger=PropertyChanged}"/>
                 <TextBlock Style="{StaticResource Rot}" Text="h máx. L estendida (cm)"/>
@@ -85,6 +116,7 @@
                     </ItemsControl.ItemTemplate>
                 </ItemsControl>
             </WrapPanel>
+            </StackPanel>
         </Expander>
 
         <!-- rodapé -->

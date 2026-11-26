@@ -20,9 +20,25 @@ public static class LeitorVigas
 {
     public static string PastaAddin => Path.GetDirectoryName(typeof(App).Assembly.Location)!;
 
-    public static (MapeamentoParametros Mapa, PadroesProjeto Padroes) CarregarConfig() =>
-        (MapeamentoParametros.CarregarArquivo(Path.Combine(PastaAddin, MapeamentoParametros.NomeArquivo)),
-         PadroesProjeto.CarregarArquivo(Path.Combine(PastaAddin, PadroesProjeto.NomeArquivo)));
+    /// <summary>Tetos de taxa salvos pelo projetista (vence padroes_projeto.json; sobrevive à reinstalação).</summary>
+    public static string ArquivoLimitesUsuario => Path.Combine(
+        Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "Cassol", "Dimensionamento", LimitesTaxas.NomeArquivoUsuario);
+
+    public static (MapeamentoParametros Mapa, PadroesProjeto Padroes) CarregarConfig()
+    {
+        var mapa = MapeamentoParametros.CarregarArquivo(Path.Combine(PastaAddin, MapeamentoParametros.NomeArquivo));
+        var padroes = PadroesProjeto.CarregarArquivo(Path.Combine(PastaAddin, PadroesProjeto.NomeArquivo));
+        if (File.Exists(ArquivoLimitesUsuario))
+            padroes = padroes.ComLimitesUsuario(File.ReadAllText(ArquivoLimitesUsuario));
+        return (mapa, padroes);
+    }
+
+    /// <summary>Grava os tetos de taxa do usuário.</summary>
+    public static void SalvarLimitesUsuario(IReadOnlyDictionary<string, LimitesTaxa> limites)
+    {
+        Directory.CreateDirectory(Path.GetDirectoryName(ArquivoLimitesUsuario)!);
+        File.WriteAllText(ArquivoLimitesUsuario, LimitesTaxas.Gravar(limites));
+    }
 
     public static ResultadoLeitura Ler(UIDocument uidoc, MapeamentoParametros mapa, PadroesProjeto padroes)
     {

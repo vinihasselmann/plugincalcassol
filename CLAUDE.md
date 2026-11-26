@@ -38,7 +38,7 @@ aprovação do projetista) o novo tipo → relatório/memorial.
   V05 conferida contra planilha à mão (planilha_mao/): motor idêntico.
 - Etapa 6: `Core/Vigas/Leitura/EntradasMarca.cs` (EditorEntradas) + `ResumoResultado.cs`; `Revit/UI/`
   (JanelaEntradas com desenhos, JanelaDimensionamento, MVVM simples). "Dimensionar vigas" abre as
-  janelas; Aplicar/Memorial desabilitados (etapas 7/8). 164 testes xUnit.
+  janelas; Aplicar/Memorial desabilitados (etapas 7/8). Tetos de taxa por tipologia (`LimitesTaxas.cs`). 168 testes xUnit.
 
 ## Decisões de arquitetura
 - **Núcleo de cálculo separado do Revit** (biblioteca pura, testável sem Revit).
@@ -64,7 +64,8 @@ Paridade das regras: `tests/comparar_otimizador_app.py` (15/15 + 4 divergências
 - R6 Superior: 2 Ø9,5 (CABO EQ.) com protensão; sempre 2 Ø10 (BARRA SUP.).
 - R7 Barras em ys 5/12/18; cordoalhas pela fórmula C96:C98 da planilha.
 - R8 Aprovação: checks da planilha + MRU/Msd ≥ 1,10 + R2 + taxa passiva ≤ 200 (≤ 160 sem
-  protensão) + taxa protendida ≤ 40 kg/m³.
+  protensão) + taxa protendida ≤ 40 kg/m³ — tetos **configuráveis por tipologia** (L/T/I/R) em
+  padroes_projeto.json `limites_taxas` + arquivo do usuário (%AppData%\Cassol\Dimensionamento\limites_taxas.json).
 - R9 Escolha: ordem lexicográfica do app (docs/03 §Ordem de escolha). Capa só 5/7/10.
 - R10 Só VP-L: catálogo L só até **L85**; acima, altura de 5 em 5 cm até 120 cm ("L estendida", com aviso).
   Não confundir **L** (viga) com **LP** (laje protendida).

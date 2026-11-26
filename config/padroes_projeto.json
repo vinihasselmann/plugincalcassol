@@ -104,5 +104,28 @@
       "unidade": "cm",
       "obs": "só se o piso não tiver camada de capeamento"
     }
+  },
+  "limites_taxas": {
+    "_descricao": "Tetos de taxa de armadura (kg/m³) por tipologia de viga — critério de aprovação do otimizador (docs/03 R8). Padrão da obra; o projetista pode mudar na janela de dimensionamento e salvar (arquivo do usuário em %AppData%\\Cassol\\Dimensionamento\\limites_taxas.json, que vence este). Só a L é dimensionada hoje.",
+    "L": {
+      "passiva_max": 200,
+      "passiva_max_sem_protensao": 160,
+      "protendida_max": 40
+    },
+    "T": {
+      "passiva_max": 200,
+      "passiva_max_sem_protensao": 160,
+      "protendida_max": 40
+    },
+    "I": {
+      "passiva_max": 200,
+      "passiva_max_sem_protensao": 160,
+      "protendida_max": 40
+    },
+    "R": {
+      "passiva_max": 200,
+      "passiva_max_sem_protensao": 160,
+      "protendida_max": 40
+    }
   }
 }
