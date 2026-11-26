@@ -35,6 +35,8 @@ public sealed record ResumoResultado
     public double? Custo { get; init; }
     /// <summary>"aumentar/reduzir seção para …", motivo de não passar ou erro.</summary>
     public string Mensagem { get; init; } = "";
+    /// <summary>Não passou: por que a tentativa exibida reprova (e a melhor com protensão, se for outra).</summary>
+    public IReadOnlyList<string> Motivos { get; init; } = Array.Empty<string>();
     /// <summary>Avisos que pedem atenção (sem os informativos).</summary>
     public IReadOnlyList<string> Avisos { get; init; } = Array.Empty<string>();
     /// <summary>Todos os avisos, inclusive os informativos (histograma de comprimentos, piso in loco ignorado).</summary>
@@ -64,8 +66,9 @@ public sealed record ResumoResultado
         Montar(StatusLinha.Erro, erro, AvisosGrupo(g));
 
     /// <summary>Linha a partir do resultado do DimensionadorGrupo.</summary>
-    public static ResumoResultado De(GrupoViga g, ResultadoGrupo rg)
+    public static ResumoResultado De(GrupoViga g, ResultadoGrupo rg, ConfigOtimizador? cfg = null)
     {
+        cfg ??= new ConfigOtimizador();
         var todos = AvisosGrupo(g).Concat(rg.Avisos).ToList();
         if (rg.Escolhido is not { } esc)
             return Montar(StatusLinha.Erro, rg.Avisos.FirstOrDefault() ?? "sem resultado", todos);
@@ -75,8 +78,21 @@ public sealed record ResumoResultado
         var status = r.Passou ? StatusLinha.Passa : StatusLinha.NaoPassa;
         bool trocou = r.Secao is not null && r.SecaoOriginal.Length > 0 && r.Secao.Nome != r.SecaoOriginal;
         var linha = Montar(status, r.Mensagem, todos, trocou);
+        var motivos = new List<string>();
+        if (!r.Passou && r.Calc is { } rc && r.Layout is { } rl)
+        {
+            motivos.Add($"tentativa exibida {r.Secao?.Nome} {(rl.NCord > 0 ? "COM" : "SEM")} protensão " +
+                        $"(cord {string.Join("/", rl.Cord)}, barras {TextoBarras(rl)}): " +
+                        string.Join("; ", OtimizadorVPL.MotivosReprovacao(rc, rl, cfg)));
+            if (rl.NCord == 0 && r.MelhorComProtensao is { } mp)
+                motivos.Add($"melhor tentativa COM protensão {mp.Secao.Nome} (cord {string.Join("/", mp.Layout.Cord)}, " +
+                            $"barras {TextoBarras(mp.Layout)}): " + string.Join("; ", OtimizadorVPL.MotivosReprovacao(mp.Calc, mp.Layout, cfg)));
+            else if (rl.NCord == 0)
+                motivos.Add("nenhuma combinação com cordoalhas pôde ser calculada");
+        }
         return linha with
         {
+            Motivos = motivos,
             LajeEscolhida = esc.Cenario.Laje.Rotulo,
             SecaoFinal = r.Secao?.Nome ?? "",
             Protensao = r.Modo switch { "CP" => "COM protensão", "CA" => "SEM protensão", _ => "" },

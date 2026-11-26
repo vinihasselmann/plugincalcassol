@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-11-26 (etapa 6, retorno do primeiro uso no Revit)
+- Taxas máximas por tipologia também na janela de entradas (mesma configuração da janela de
+  dimensionamento; editar numa reflete na outra).
+- "NÃO PASSA" agora explica: motivos de reprovação da tentativa exibida (verificações da planilha com a
+  célula, taxas acima do teto, MRU/Msd, faixa C143) e, quando a tentativa exibida é sem protensão, a
+  melhor tentativa COM protensão e por que ela também reprova (`OtimizadorVPL.MotivosReprovacao`,
+  `ResultadoOtimizacao.MelhorComProtensao` — só relatório, a escolha não muda; golden 20/20).
+- Painel de detalhe mostra as entradas usadas no cálculo de cada cenário. 169 testes.
+
 ## 2026-11-26 (etapa 6, tetos de taxa por tipologia)
 - Pedido do usuário: taxas máximas (passiva, passiva sem protensão, protendida) definidas à mão por
   tipologia de viga (L, T, I, R) em vez de fixas.

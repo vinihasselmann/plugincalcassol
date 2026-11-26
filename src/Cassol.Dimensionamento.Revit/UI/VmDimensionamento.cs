@@ -53,7 +53,8 @@ public sealed class VmLinha : Observavel
     public string ProtensaoCurta => _r.Protensao.Split(' ')[0];
     public bool Aplicar { get => _aplicar; set => Definir(ref _aplicar, value && PodeAplicar); }
     public bool PodeAplicar => _r.Status == StatusLinha.Passa;
-    public string AvisoCurto => _r.Status is StatusLinha.Erro or StatusLinha.NaoPassa ? _r.Mensagem
+    public string AvisoCurto => _r.Status is StatusLinha.NaoPassa && _r.Motivos.Count > 0 ? _r.Motivos[0]
+        : _r.Status is StatusLinha.Erro or StatusLinha.NaoPassa ? _r.Mensagem
         : _r.Mensagem.Length > 0 ? _r.Mensagem + (_r.Avisos.Count > 0 ? $" · {_r.Avisos.Count} aviso(s)" : "")
         : _r.Avisos.Count > 0 ? $"{_r.Avisos.Count} aviso(s): {_r.Avisos[0]}" : "";
     public string Detalhe
@@ -62,6 +63,7 @@ public sealed class VmLinha : Observavel
         {
             var sb = new System.Text.StringBuilder();
             sb.AppendLine($"{Rotulo} — {_r.StatusTexto}{(_r.Mensagem.Length > 0 ? ": " + _r.Mensagem : "")}");
+            foreach (var m in _r.Motivos) sb.AppendLine($"  ✗ {m}");
             if (_resultado is { } rg)
             {
                 foreach (var a in rg.Avaliacoes)
@@ -71,6 +73,7 @@ public sealed class VmLinha : Observavel
                                   $"{(r.Passou ? "passa" : "não passa")} em {r.Secao?.Nome ?? "—"}" +
                                   (r.Layout is { } L ? $", cord {string.Join("/", L.Cord)}, barras {ResumoResultado.TextoBarras(L)}" : "") +
                                   (ReferenceEquals(a, rg.Escolhido) ? "  ← pior caso" : ""));
+                    sb.AppendLine("    entradas: " + TextoEntrada(a.Cenario.Entrada));
                     if (ReferenceEquals(a, rg.Escolhido) && r.SecoesTestadas.Count > 0)
                         sb.AppendLine($"    seções testadas: {string.Join(", ", r.SecoesTestadas)}");
                 }
@@ -78,6 +81,17 @@ public sealed class VmLinha : Observavel
             foreach (var a in _r.TodosAvisos) sb.AppendLine($"  ! {a}");
             return sb.ToString();
         }
+    }
+
+    /// <summary>Entradas usadas no cálculo (para conferir com a planilha).</summary>
+    public static string TextoEntrada(EntradaVPL e)
+    {
+        string T(double v) => Num.Txt(v);
+        var pts = e.Pontuais.Where(p => p.G1 != 0 || p.G2 != 0 || p.Q != 0)
+                   .Select(p => $"P(x {T(p.X)} m: G1 {T(p.G1)} G2 {T(p.G2)} Q {T(p.Q)} tf)");
+        return $"vão {T(e.Vao)} m · h {T(e.H)} bw {T(e.Bw)} bf {T(e.Bf)} capa {T(e.Capa)} cm · {e.Laje} vão {T(e.VaoLaje)} m · " +
+               $"rev {T(e.Rev)} acd {T(e.Acd)} kgf/m² · {e.Uso} · CAA {e.Caa} fck {T(e.Fck)} fckj {T(e.Fckj)} fck capa {T(e.FckCp)} · " +
+               $"parede {T(e.HPar)} m" + string.Concat(pts.Select(p => " · " + p));
     }
 
     private ResumoResultado Inicial() =>
@@ -91,10 +105,10 @@ public sealed class VmLinha : Observavel
         Definir(Inicial());
     }
 
-    public void Definir(ResultadoGrupo rg)
+    public void Definir(ResultadoGrupo rg, ConfigOtimizador cfg)
     {
         _resultado = rg;
-        Definir(ResumoResultado.De(_grupo, rg));
+        Definir(ResumoResultado.De(_grupo, rg, cfg));
     }
 
     public void Definir(ResumoResultado r)
@@ -245,7 +259,7 @@ public sealed class VmDimensionamento : Observavel
     {
         Entradas = entradas;
         Origem = origem;
-        Config = new VmConfig(entradas.Padroes);
+        Config = entradas.Config;
         Config.Alterada += (_, _) =>
         {
             if (!Ocupado && Linhas.Any(l => l.Resultado is not null))
@@ -318,7 +332,7 @@ public sealed class VmDimensionamento : Observavel
                 try
                 {
                     var rg = await Task.Run(() => DimensionadorGrupo.Dimensionar(g, cfg), tok);
-                    l.Definir(rg);
+                    l.Definir(rg, cfg);
                 }
                 catch (OperationCanceledException) { ProgressoTexto = $"cancelado ({i}/{fila.Count})"; return; }
                 catch (Exception ex) { l.Definir(ResumoResultado.DeErro(g, $"falha no cálculo: {ex.Message}")); }

@@ -53,6 +53,48 @@
             </StackPanel>
         </GroupBox>
 
+        <!-- tetos de taxa por tipologia (mesma configuração da janela de dimensionamento) -->
+        <Expander DockPanel.Dock="Top" Margin="0,0,0,8" IsExpanded="True" DataContext="{Binding Config}">
+            <Expander.Header>
+                <TextBlock Text="Taxas máximas por tipologia de viga (kg/m³) — critério de aprovação" FontWeight="SemiBold" Foreground="#1F4E99"/>
+            </Expander.Header>
+            <DockPanel Margin="8,4,0,0">
+                <StackPanel DockPanel.Dock="Right" VerticalAlignment="Top" Margin="12,0,0,0">
+                    <Button Content="Salvar como padrão" Height="26" Padding="10,0" Margin="0,0,0,6" Command="{Binding SalvarCmd}"
+                            ToolTip="Grava estes tetos no seu usuário (%AppData%\Cassol\Dimensionamento\limites_taxas.json): valem nas próximas aberturas, em qualquer obra, e sobrevivem à reinstalação."/>
+                    <Button Content="Restaurar padrão da obra" Height="26" Padding="10,0" Command="{Binding RestaurarCmd}"
+                            ToolTip="Volta aos tetos de config/padroes_projeto.json."/>
+                </StackPanel>
+                <StackPanel>
+                    <DataGrid ItemsSource="{Binding Limites}" AutoGenerateColumns="False" CanUserAddRows="False" CanUserDeleteRows="False"
+                              CanUserSortColumns="False" HeadersVisibility="Column" GridLinesVisibility="Horizontal"
+                              HorizontalGridLinesBrush="#E3E6EA" RowHeight="24" BorderBrush="#D0D4DA" Background="White"
+                              HorizontalAlignment="Left">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Tipologia" Binding="{Binding Nome, Mode=OneWay}" IsReadOnly="True" Width="150"/>
+                            <DataGridTemplateColumn Header="Passiva máx." Width="90">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate><TextBox Text="{Binding PassivaMax, UpdateSourceTrigger=PropertyChanged}" HorizontalContentAlignment="Right"/></DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                            <DataGridTemplateColumn Header="Passiva máx. sem protensão" Width="160">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate><TextBox Text="{Binding PassivaMaxSemProtensao, UpdateSourceTrigger=PropertyChanged}" HorizontalContentAlignment="Right"/></DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                            <DataGridTemplateColumn Header="Protendida máx." Width="100">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate><TextBox Text="{Binding ProtendidaMax, UpdateSourceTrigger=PropertyChanged}" HorizontalContentAlignment="Right"/></DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                            <DataGridTextColumn Header="" Binding="{Binding Uso, Mode=OneWay}" IsReadOnly="True" Width="250" Foreground="#777"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                    <TextBlock Text="{Binding Mensagem}" Foreground="#555" Margin="0,4,0,0" TextWrapping="Wrap"/>
+                </StackPanel>
+            </DockPanel>
+        </Expander>
+
         <!-- rodapé -->
         <DockPanel DockPanel.Dock="Bottom" Margin="0,8,0,0">
             <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">

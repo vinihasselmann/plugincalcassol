@@ -31,6 +31,9 @@ public sealed class ResultadoOtimizacao
     public string Mensagem { get; internal set; } = "";
     public List<string> SecoesTestadas { get; } = new();
     public List<string> Avisos { get; } = new();
+    /// <summary>Só quando não passa: a melhor tentativa COM cordoalhas (verificações da planilha ok
+    /// primeiro, depois maior MRU/Msd), para mostrar por que a protensão também não resolveu.</summary>
+    public (SecaoL Secao, LayoutVPL Layout, ResultadoVPL Calc)? MelhorComProtensao { get; internal set; }
 }
 
 /// <summary>
@@ -209,6 +212,37 @@ public static class OtimizadorVPL
         && r.MRU / r.Msd >= cfg.MruMsdMin
         && DistanciaFaixa(r, cfg) == 0;
 
+    /// <summary>Célula da planilha de cada verificação (para mensagens).</summary>
+    public static readonly IReadOnlyDictionary<string, string> CelulaCheck = new Dictionary<string, string>
+    {
+        ["ato_sup"] = "ato, fibra sup. (J112)", ["ato_inf"] = "ato, fibra inf. (J113)",
+        ["montagem_sup"] = "montagem sup. (E131)", ["montagem_inf"] = "montagem inf. (E132)",
+        ["elsd_sup"] = "ELS-D sup. (E142)", ["elsd_inf"] = "ELS-D inf. (E143)",
+        ["elsf_sup"] = "ELS-F sup. (J142)", ["elsf_inf"] = "ELS-F inf. (J143)",
+        ["elu_flexao"] = "ELU flexão (B203)", ["elu_biela"] = "ELU biela (B212)", ["dominio"] = "domínio (B195)",
+    };
+
+    /// <summary>
+    /// Por que uma combinação não é aprovada (lista vazia = aprovada) — mesmos critérios de
+    /// <see cref="Aprovado"/>, em texto. Só para relatório; não interfere na escolha.
+    /// </summary>
+    public static List<string> MotivosReprovacao(ResultadoVPL r, LayoutVPL L, ConfigOtimizador cfg)
+    {
+        var m = new List<string>();
+        foreach (var k in cfg.Checks)
+            if (!r.Check(k)) m.Add($"não verifica {(CelulaCheck.TryGetValue(k, out var c) ? c : k)}");
+        if (r.TxPassiva > cfg.TaxaPassivaMax) m.Add($"taxa CA {G1(r.TxPassiva)} > {G(cfg.TaxaPassivaMax)}");
+        if (L.NCord == 0 && r.TxPassiva > cfg.TaxaPassivaMaxSemProtensao)
+            m.Add($"taxa CA {G1(r.TxPassiva)} > {G(cfg.TaxaPassivaMaxSemProtensao)} (sem protensão)");
+        if (r.TxProt > cfg.TaxaProtendidaMax) m.Add($"taxa CP {G1(r.TxProt)} > {G(cfg.TaxaProtendidaMax)}");
+        if (r.MRU / r.Msd < cfg.MruMsdMin) m.Add($"MRU/Msd {(r.MRU / r.Msd).ToString("0.00", CultureInfo.InvariantCulture)} < {G(cfg.MruMsdMin)}");
+        if (DistanciaFaixa(r, cfg) > 0)
+            m.Add($"C143 {G1(r.C143)} fora da faixa H140 {G1(r.H140)} ± {G(cfg.TolC143)}");
+        return m;
+    }
+
+    private static string G1(double v) => v.ToString("0.0", CultureInfo.InvariantCulture);
+
     /// <summary>Tupla de pontuação (menor = melhor), comparada lexicograficamente como no Python.</summary>
     public static double[] Pontuacao(ResultadoVPL r, LayoutVPL L, ConfigOtimizador cfg)
     {
@@ -303,6 +337,7 @@ public static class OtimizadorVPL
         // A entrada (EntradaVPL) não é guardada: Montar é determinístico e é refeito só para a escolhida.
         (SecaoL Sec, ResultadoVPL? R, LayoutVPL L, (double A, double B) P)? reserva = null;
         (double[] P, SecaoL Sec, ResultadoVPL R, LayoutVPL L)? melhorEstr = null;
+        (SecaoL Sec, ResultadoVPL R, LayoutVPL L, (double A, double B) P)? melhorCp = null;   // só relatório
         var calcs = new ResultadoVPL?[todos.Count];
 
         foreach (var sec in seq)
@@ -325,6 +360,8 @@ public static class OtimizadorVPL
                 if (reserva is null || Menor(pr, reserva.Value.P))
                     reserva = (sec, r, L, pr);
                 if (r is null) continue;
+                if (L.NCord > 0 && (melhorCp is null || Menor(pr, melhorCp.Value.P)))
+                    melhorCp = (sec, r, L, pr);
                 if (EstruturalOk(r, cfg))
                 {
                     var p = Pontuacao(r, L, cfg);
@@ -352,6 +389,7 @@ public static class OtimizadorVPL
         else if (reserva is { } rs)
             (res.Secao, res.Entrada, res.Calc, res.Layout) = (rs.Sec, Montar(b, rs.Sec, rs.L, cfg), rs.R, rs.L);
         res.Modo = res.Layout is null ? "" : res.Layout.NCord > 0 ? "CP" : "CA";
+        if (melhorCp is { } mc) res.MelhorComProtensao = (mc.Sec, mc.L, mc.R);
         res.Mensagem = $"Nenhuma seção cadastrada passou com taxa CA <= {G(cfg.TaxaPassivaMax)} e taxa CP " +
                        $"<= {G(cfg.TaxaProtendidaMax)}, MRU/Msd >= {G(cfg.MruMsdMin)} e " +
                        $"H140 - {G(cfg.TolC143)} <= C143 <= H140 + {G(cfg.TolC143)}.";

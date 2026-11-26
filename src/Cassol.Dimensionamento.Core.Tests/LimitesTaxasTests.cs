@@ -47,6 +47,37 @@ public class LimitesTaxasTests
     }
 
     [Fact]
+    public void Nao_passa_explica_os_motivos_e_guarda_a_melhor_tentativa_com_protensao()
+    {
+        var e = new EntradaVPL
+        {
+            Vao = 9.531, H = 90, Bw = 40, Bf = 20, Capa = 5, Laje = "LP20", Rev = 200, Acd = 6000, VaoLaje = 7.8,
+        };
+        var cfg = new ConfigOtimizador();
+        var r = OtimizadorVPL.Dimensionar(e, cfg);
+        Assert.False(r.Passou);
+        Assert.NotEmpty(OtimizadorVPL.MotivosReprovacao(r.Calc!, r.Layout!, cfg));
+        Assert.NotNull(r.MelhorComProtensao);
+        Assert.True(r.MelhorComProtensao!.Value.Layout.NCord > 0);
+
+        var g = new GrupoViga
+        {
+            Marca = "VX", Instancias = Array.Empty<VigaLida>(), Histograma = Array.Empty<(double, int)>(), Avisos = Array.Empty<string>(),
+            Cenarios = new[] { new CenarioLaje(new LajeLida { Marca = "LA", Modelo = "LP20" }, 1, e, Array.Empty<string>()) },
+            EntradaBase = e,
+        };
+        var linha = ResumoResultado.De(g, DimensionadorGrupo.Dimensionar(g, cfg), cfg);
+        Assert.Equal(StatusLinha.NaoPassa, linha.Status);
+        Assert.StartsWith("tentativa exibida", linha.Motivos[0]);
+
+        // solução aprovada → sem motivos
+        var ok = OtimizadorVPL.Dimensionar(e with { Acd = 800 }, cfg);
+        Assert.True(ok.Passou);
+        Assert.Empty(OtimizadorVPL.MotivosReprovacao(ok.Calc!, ok.Layout!, cfg));
+        Assert.Null(ok.MelhorComProtensao);
+    }
+
+    [Fact]
     public void Teto_menor_muda_a_solucao_do_otimizador()
     {
         // V05 / LA02: com os tetos padrão sai L75/50x40 com CP 28,2 kg/m³

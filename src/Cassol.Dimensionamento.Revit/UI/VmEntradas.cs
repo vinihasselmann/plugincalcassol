@@ -221,6 +221,8 @@ public sealed class VmEntradas : Observavel
     private VmMarca? _selecionada;
 
     public PadroesProjeto Padroes { get; }
+    /// <summary>Configuração do otimizador (inclui os tetos de taxa por tipologia) — a mesma da janela de dimensionamento.</summary>
+    public VmConfig Config { get; }
     public ObservableCollection<VmMarca> Marcas { get; } = new();
     public IReadOnlyList<string> Caas => EditorEntradas.Caas;
     public IReadOnlyList<string> Usos => EditorEntradas.Usos;
@@ -231,6 +233,7 @@ public sealed class VmEntradas : Observavel
     {
         Padroes = padroes;
         Origem = origem;
+        Config = new VmConfig(padroes);
         var o = EntradasObra.De(padroes.Base);
         _caa = o.Caa; _fck = Num.Txt(o.Fck); _fckj = Num.Txt(o.Fckj); _fckCp = Num.Txt(o.FckCp);
         foreach (var g in grupos) Marcas.Add(new VmMarca(this, g));
