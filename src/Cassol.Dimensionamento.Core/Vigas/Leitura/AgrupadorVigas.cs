@@ -26,12 +26,13 @@ public sealed class GrupoViga
     public double? VaoCm { get; init; }
     /// <summary>Tipo (seção) usado no grupo — o mais frequente.</summary>
     public VigaLida? Secao { get; init; }
-    /// <summary>Entrada com seção + vão + padrões, sem laje (base da janela de entradas).</summary>
+    /// <summary>Entrada com seção + vão + padrões, sem laje (base da janela de entradas). Vao = 0 se o
+    /// modelo não tem PEÇA-Comprimento (informar na janela); null se a seção está incompleta.</summary>
     public EntradaVPL? EntradaBase { get; init; }
     public required IReadOnlyList<CenarioLaje> Cenarios { get; init; }
     public required IReadOnlyList<string> Avisos { get; init; }
     /// <summary>Dá para dimensionar (seção completa, vão e ao menos uma laje LP).</summary>
-    public bool Pronto => EntradaBase is not null && Cenarios.Any(c => !c.Incompativel);
+    public bool Pronto => EntradaBase is { Vao: > 0 } && Cenarios.Any(c => !c.Incompativel);
 }
 
 /// <summary>
@@ -145,10 +146,10 @@ public static class AgrupadorVigas
             avisos.Add($"comprimentos diferentes: {string.Join("; ", faixas.Select(t => $"{t.N}× até {F(t.Cm)}"))} cm (faixas de {F(ToleranciaVaoCm)} cm) → vão de cálculo {F(vao!.Value)} cm (moda)");
 
         EntradaVPL? baseE = null;
-        if (faltando.Count == 0 && vao is double vc)
+        if (faltando.Count == 0)
             baseE = padroes.Base with
             {
-                Vao = vc / 100.0, H = secao.H!.Value, Bw = secao.Bw!.Value, Bf = secao.Bf!.Value,
+                Vao = (vao ?? 0) / 100.0, H = secao.H!.Value, Bw = secao.Bw!.Value, Bf = secao.Bf!.Value,
             };
 
         // --- cenários de laje (P18)
@@ -173,7 +174,7 @@ public static class AgrupadorVigas
         };
     }
 
-    private static CenarioLaje Cenario(LajeLida laje, int n, EntradaVPL baseE, VigaLida secao, PadroesProjeto padroes)
+    internal static CenarioLaje Cenario(LajeLida laje, int n, EntradaVPL baseE, VigaLida secao, PadroesProjeto padroes)
     {
         var av = new List<string>();
         string r = laje.Rotulo;

@@ -1,5 +1,18 @@
 # Changelog
 
+## 2026-11-26 (etapa 6)
+- Core (sem WPF): EditorEntradas/EntradasMarca (valores iniciais do modelo + padrões da obra,
+  sobrescrita por marca, validação, aplicação em todos os cenários de laje; laje manual sem modelo
+  quando a marca não tem laje LP; vão a informar quando falta PEÇA-Comprimento) e ResumoResultado
+  (linha da tabela: status PASSA/NÃO PASSA/ERRO, destaque vermelho/laranja, seção, cordoalhas,
+  barras, C143×H140, taxas, MRU/Msd, custo, avisos — informativos não pintam a linha). 164 testes.
+- Revit/UI (WPF, MVVM sem framework): JanelaEntradas (padrões da obra, lista de marcas, desenho da
+  seção L cotada e da elevação com lajes, cargas pontuais e parede; lajes e cargas editáveis) e
+  JanelaDimensionamento (contadores, filtros por status/laje, painel do ConfigOtimizador, otimizador
+  em background com progresso e cancelamento, vão/parede editáveis na linha, detalhe dos cenários).
+  "Aplicar" e "Exportar memorial" ficam desabilitados até as etapas 7 e 8.
+- Comando "Dimensionar vigas" agora lê o modelo e abre as duas janelas (não grava nada ainda).
+
 ## 2026-11-26 (etapa 5, ajustes após a obra real)
 - Diagnóstico na obra real: V05/V06/V07 lidas (40 vigas VP-L, 206 de outras famílias ignoradas).
 - V05 conferida contra a planilha preenchida à mão (planilha_mao/): motor idêntico (Msd, C143, H140,

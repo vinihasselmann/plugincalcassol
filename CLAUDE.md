@@ -36,6 +36,9 @@ aprovação do projetista) o novo tipo → relatório/memorial.
 - Etapa 4 fechada (mapeamento conferido em obra real). Etapa 5: `Core/Vigas/Leitura` (agrupamento por marca,
   moda do vão, cenários de laje, pior caso) + `Revit/Leitura/LeitorVigas.cs` + botão "Diagnóstico leitura". 157 testes xUnit.
   V05 conferida contra planilha à mão (planilha_mao/): motor idêntico.
+- Etapa 6: `Core/Vigas/Leitura/EntradasMarca.cs` (EditorEntradas) + `ResumoResultado.cs`; `Revit/UI/`
+  (JanelaEntradas com desenhos, JanelaDimensionamento, MVVM simples). "Dimensionar vigas" abre as
+  janelas; Aplicar/Memorial desabilitados (etapas 7/8). 164 testes xUnit.
 
 ## Decisões de arquitetura
 - **Núcleo de cálculo separado do Revit** (biblioteca pura, testável sem Revit).
