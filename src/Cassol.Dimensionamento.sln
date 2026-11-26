@@ -1,0 +1,34 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Cassol.Dimensionamento.Core", "Cassol.Dimensionamento.Core\Cassol.Dimensionamento.Core.csproj", "{C408F306-146F-4445-A972-294786D5589E}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Cassol.Dimensionamento.Core.Tests", "Cassol.Dimensionamento.Core.Tests\Cassol.Dimensionamento.Core.Tests.csproj", "{142403B6-C17C-40D7-A8C2-D4F0733C2862}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Cassol.Dimensionamento.Revit", "Cassol.Dimensionamento.Revit\Cassol.Dimensionamento.Revit.csproj", "{FD2E6359-3941-4CF2-B7F7-60507CF98FD0}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{C408F306-146F-4445-A972-294786D5589E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C408F306-146F-4445-A972-294786D5589E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C408F306-146F-4445-A972-294786D5589E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C408F306-146F-4445-A972-294786D5589E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{142403B6-C17C-40D7-A8C2-D4F0733C2862}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{142403B6-C17C-40D7-A8C2-D4F0733C2862}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{142403B6-C17C-40D7-A8C2-D4F0733C2862}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{142403B6-C17C-40D7-A8C2-D4F0733C2862}.Release|Any CPU.Build.0 = Release|Any CPU
+		{FD2E6359-3941-4CF2-B7F7-60507CF98FD0}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{FD2E6359-3941-4CF2-B7F7-60507CF98FD0}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{FD2E6359-3941-4CF2-B7F7-60507CF98FD0}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{FD2E6359-3941-4CF2-B7F7-60507CF98FD0}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal

@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-11-26 (etapa 1)
+- Solução C# em src/: Core (net8.0), Core.Tests (xUnit, 2 testes), Revit (net8.0-windows, WPF,
+  Nice3point RevitAPI 2025.4.60 só para compilar). Aba "Cassol" > painel "Vigas" > "Dimensionar vigas" (TaskDialog "Olá").
+- build.ps1: build + testes + instalação em %AppData%\Autodesk\Revit\Addins5. Build sem avisos.
+
 ## 2026-11-26 (tarde)
 - Análise do app anterior (CassolPreCalc + fonte calcvigas-main) em docs/07; mapeamento de
   parâmetros conferido no rvt-exemplo (config/mapeamento_parametros.json).

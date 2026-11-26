@@ -1,0 +1,28 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Add-in para Revit 2025 (.NET 8, WPF). -->
+  <PropertyGroup>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <PlatformTarget>x64</PlatformTarget>
+    <RootNamespace>Cassol.Dimensionamento.Revit</RootNamespace>
+    <!-- copia as dependências (Core etc.) para a saída; o Revit carrega tudo da pasta do add-in -->
+    <EnableDynamicLoading>true</EnableDynamicLoading>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- APIs do Revit só para compilar: o Revit fornece as DLLs em tempo de execução -->
+    <PackageReference Include="Nice3point.Revit.Api.RevitAPI" Version="2025.*" PrivateAssets="all" ExcludeAssets="runtime" />
+    <PackageReference Include="Nice3point.Revit.Api.RevitAPIUI" Version="2025.*" PrivateAssets="all" ExcludeAssets="runtime" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Cassol.Dimensionamento.Core\Cassol.Dimensionamento.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="..\Cassol.Dimensionamento.addin" Link="Cassol.Dimensionamento.addin" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

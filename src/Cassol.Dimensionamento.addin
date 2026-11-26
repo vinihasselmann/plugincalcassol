@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Manifesto do add-in Cassol Dimensionamento (Revit 2025).
+     Instalação (build.ps1): este arquivo em %AppData%\Autodesk\Revit\Addins\2025\
+     e as DLLs em %AppData%\Autodesk\Revit\Addins\2025\Cassol.Dimensionamento\ -->
+<RevitAddIns>
+  <AddIn Type="Application">
+    <Name>Cassol Dimensionamento</Name>
+    <Assembly>Cassol.Dimensionamento\Cassol.Dimensionamento.Revit.dll</Assembly>
+    <AddInId>af4e4fad-158d-41ae-a456-c0a812bcf1ae</AddInId>
+    <FullClassName>Cassol.Dimensionamento.Revit.App</FullClassName>
+    <VendorId>CASSOL</VendorId>
+    <VendorDescription>Cassol Pré-Fabricados</VendorDescription>
+  </AddIn>
+</RevitAddIns>

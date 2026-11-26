@@ -11,27 +11,36 @@ src/
   Cassol.Dimensionamento.Core.Tests/  xUnit — golden JSON de tests/golden/
   Cassol.Dimensionamento.Revit/       add-in Revit 2025 (net8.0-windows, WPF)
     App.cs (Ribbon "Cassol" > "Dimensionar vigas")
-    Comandos/DimensionarVigasCmd.cs, ExportarParametrosCmd.cs
-    Leitura/LeitorVigas.cs  (coleta, agrupamento por Marca de Tipo, pior caso)
+    Comandos/DimensionarVigasCmd.cs, ConferirParametrosCmd.cs
+    Leitura/LeitorVigas.cs  (coleta, pisos apoiados, agrupamento por Marca de tipo, moda do vão)
     Leitura/MapeamentoParametros.cs  (config/mapeamento_parametros.json)
     Escrita/GravadorResultados.cs  (taxas, troca de tipo — em Transaction)
-    UI/JanelaDimensionamento.xaml  (WPF)
+    UI/JanelaEntradas.xaml, UI/JanelaDimensionamento.xaml  (WPF)
     Relatorio/MemorialVPL.cs  (preenche o template .xlsx da planilha como memorial)
-  Cassol.Dimensionamento.addin
+  Cassol.Dimensionamento.addin   (manifesto; DLLs em Addins5\Cassol.Dimensionamento\)
+build.ps1                        (build + testes + instalação no Revit 2025)
 config/
   mapeamento_parametros.json
   padroes_projeto.json   (fck, CAA, capa, cobrimento, uso, revestimento, acidental…)
 ```
 
 ## Fluxo do comando "Dimensionar vigas"
-1. Coleta `FamilyInstance` de vigas estruturais das famílias VP-L (seleção ou vista/modelo inteiro).
-2. Agrupa por **Marca de Tipo**. Para cada grupo, extrai dados de cada instância e escolhe o
-   **pior caso** (maior Msd de cálculo — rodar o motor em todas e pegar o maior Msd).
-3. Mostra janela: uma linha por marca com entradas lidas (editáveis: cargas, laje, CAA, uso),
-   resultado (seção, armadura, taxas, C143 vs H140, avisos) e checkbox "aplicar".
-4. "Aplicar": grava taxas nos parâmetros; se houve troca de seção, troca o tipo (cria o tipo no
-   catálogo se não existir) — **somente após aprovação**.
-5. Gera memorial (template Excel preenchido) por marca + log CSV.
+1. Coleta as vigas VP-L (`CASSOL-PREO-Viga-L`, Quadro estrutural) da seleção ou da vista/modelo.
+2. Detecta, por geometria, os **Pisos** apoiados em cada lado da viga e lê do FloorType:
+   Modelo (LPxx), Marca de tipo, LAJE-Vão, LAJE-Sobrecarga e a capa (camada de capeamento).
+3. Agrupa por **Marca de tipo** (aviso se vazia ou "0"). O vão do grupo é a **moda de
+   PEÇA-Comprimento** (empate → o maior). bf = SEÇÃO-Largura − ASSENTO-Largura.
+4. **Janela de entradas** (com desenhos da seção e da viga): confirma e edita vão da laje,
+   revestimento, acidental, uso, CAA, fck, cargas pontuais e parede. Valores do modelo vêm pré-preenchidos.
+5. Otimiza cada marca (regras de docs/03, cálculo do MotorVPL) e mostra a **janela de
+   dimensionamento**: seção (reduzir/aumentar/L estendida), armadura, taxas, C143 × H140, avisos e
+   checkbox "aplicar".
+6. "Aplicar": grava `TAXA-CA` e `TAXA-CP` no tipo; se houve troca de seção, troca o tipo (cria o
+   tipo se não existir) — **somente após aprovação**.
+7. Gera o memorial (template Excel preenchido) por marca + log CSV.
+
+Estado: etapa 1 concluída (solução, aba "Cassol" com o botão "Dimensionar vigas" mostrando
+"Olá", build.ps1 instalando em `%AppData%\Autodesk\Revit\Addins5`).
 
 ## Princípios
 - Núcleo 100% testável sem Revit; porte C# validado contra `tests/golden/*.json` (rel. 1e-9).

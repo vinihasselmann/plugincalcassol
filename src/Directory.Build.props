@@ -1,0 +1,13 @@
+<Project>
+  <!-- Propriedades comuns a todos os projetos da solução -->
+  <PropertyGroup>
+    <Version>0.1.0</Version>
+    <Company>Cassol Pré-Fabricados</Company>
+    <Product>Cassol Dimensionamento</Product>
+    <Copyright>Cassol</Copyright>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+</Project>

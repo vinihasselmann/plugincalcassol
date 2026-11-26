@@ -1,0 +1,9 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Núcleo de cálculo: SEM referência ao Revit (testável isoladamente). -->
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <RootNamespace>Cassol.Dimensionamento.Core</RootNamespace>
+  </PropertyGroup>
+
+</Project>
