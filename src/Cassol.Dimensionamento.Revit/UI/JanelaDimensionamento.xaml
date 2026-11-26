@@ -126,8 +126,10 @@
                         ToolTip="Reabre a janela de entradas na marca selecionada (vão, lajes, cargas, padrões)."/>
                 <Button Style="{StaticResource Botao}" Content="Dimensionar" FontWeight="SemiBold" Command="{Binding DimensionarCmd}"/>
                 <Button Style="{StaticResource Botao}" Content="Cancelar cálculo" Command="{Binding CancelarCmd}"/>
-                <Button Style="{StaticResource Botao}" Content="Aplicar" IsEnabled="False"
-                        ToolTip="Gravar taxas e troca de seção no modelo — etapa 7 (ainda não implementada)."/>
+                <Button Style="{StaticResource Botao}" IsEnabled="{Binding PodeGravar}" Click="Aplicar_Click" FontWeight="SemiBold"
+                        ToolTip="Grava no modelo as linhas marcadas: TAXA-CA/TAXA-CP no tipo e, se a seção mudou, o tipo novo L{h}-{bw}x{hinf}cm-{marca} em todas as peças da marca. Ctrl+Z desfaz tudo.">
+                    <TextBlock><Run Text="Aplicar ("/><Run Text="{Binding NAplicar, Mode=OneWay}"/><Run Text=")"/></TextBlock>
+                </Button>
                 <Button Style="{StaticResource Botao}" Content="Exportar memorial" IsEnabled="False"
                         ToolTip="Memorial = planilha VP-L preenchida por marca — etapa 8 (ainda não implementada)."/>
                 <Button Style="{StaticResource Botao}" Content="Fechar" IsCancel="True"/>

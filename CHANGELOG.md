@@ -1,5 +1,20 @@
 # Changelog
 
+## 2026-11-26 (etapa 7 — gravação no modelo)
+- Decisões do usuário: tipo novo "L{h}-{bw}x{hinf}cm-{marca}" (ex.: L75-40x50cm-V05) com a mesma Marca
+  de tipo; tipo antigo fica no modelo; todas as peças da marca são trocadas, inclusive as incompatíveis
+  (P22), com aviso e ids no log.
+- Core/Vigas/Escrita/PlanoGravacao: arredondamento CA múltiplo de 5 / CP inteiro (meio para cima), nome
+  do tipo, ASSENTO-Altura = h − hinf (hinf da planilha, C51: LP26,5 conta 27 → L84 com assento 34),
+  ASSENTO-Largura = bw − bf, peças incompatíveis, log CSV. 182 testes.
+- Revit/Escrita/GravadorResultados: TransactionGroup "Cassol - Dimensionamento de vigas" (Ctrl+Z desfaz
+  tudo; qualquer erro desfaz tudo), uma Transaction por marca; reaproveita o tipo se já existe, senão
+  duplica o atual; grava SEÇÃO-Altura/Largura, ASSENTO-Altura/Largura, Marca de tipo, TAXA-CA/CP;
+  avisa peças do mesmo tipo fora da seleção/vista; avisos do Revit vão para o log.
+  Log "<modelo> - Cassol dimensionamento.csv" ao lado do .rvt (antes/depois, acumulativo).
+- Janela: botão "Aplicar (n)" com confirmação detalhada; só linhas PASSA marcadas; linhas gravadas
+  ficam "✓ gravado no modelo" e saem do dimensionamento até reabrir o comando.
+
 ## 2026-11-26 (etapa 6, conferência da V05 L75 contra planilha à mão)
 - planilha_mao/VIGA 05 - VPL 40X75.xlsx: com as MESMAS entradas o motor reproduz a planilha (Msd 96,08,
   MRU 189,66 tf·m, TX CA 221,6, TX CP 28,2, C143 −32,3). A diferença para a sugestão do plugin

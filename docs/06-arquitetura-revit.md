@@ -39,7 +39,10 @@ config/
    tipo se não existir) — **somente após aprovação**.
 7. Gera o memorial (template Excel preenchido) por marca + log CSV.
 
-Estado (etapa 6): "Dimensionar vigas" lê o modelo, abre a janela de entradas (desenhos da seção L e
+Estado (etapa 7): "Aplicar" grava as linhas marcadas numa TransactionGroup "Cassol - Dimensionamento
+de vigas": taxas no tipo; troca de seção → tipo "L{h}-{bw}x{hinf}cm-{marca}" (reaproveitado ou duplicado
+do atual, com SEÇÃO-/ASSENTO- ajustados e a mesma Marca de tipo), todas as peças da marca trocadas, tipo
+antigo mantido; log CSV "<modelo> - Cassol dimensionamento.csv" ao lado do .rvt. Etapa 6: "Dimensionar vigas" lê o modelo, abre a janela de entradas (desenhos da seção L e
 da elevação; padrões da obra + sobrescrita por marca; lajes, cargas pontuais e parede) e a janela de
 dimensionamento (otimizador em background, contadores/filtros, configuração). Aplicar (etapa 7) e
 memorial (etapa 8) ainda desabilitados. Histórico: etapa 4 em andamento (comando "Conferir parâmetros" pronto; aguardando CSV do modelo). Etapas 1–3 concluídas (MotorVPL e OtimizadorVPL portados e validados — paridade com os golden; aba "Cassol" com o botão "Dimensionar vigas" mostrando

@@ -9,7 +9,7 @@ namespace Cassol.Dimensionamento.Revit.Comandos;
 
 /// <summary>
 /// Comando "Dimensionar vigas" (etapa 6): lê as vigas VP-L (seleção ou vista ativa), abre a janela de
-/// entradas e depois a janela de dimensionamento. Ainda não grava nada no modelo (etapa 7).
+/// entradas e depois a janela de dimensionamento; "Aplicar" grava as linhas marcadas (GravadorResultados).
 /// </summary>
 [Transaction(TransactionMode.Manual)]
 public class DimensionarVigasCmd : IExternalCommand
@@ -24,10 +24,10 @@ public class DimensionarVigasCmd : IExternalCommand
 
         ResultadoLeitura r;
         Core.Vigas.Leitura.PadroesProjeto padroes;
+        Core.Mapeamento.MapeamentoParametros mapa;
         try
         {
-            var (mapa, p) = LeitorVigas.CarregarConfig();
-            padroes = p;
+            (mapa, padroes) = LeitorVigas.CarregarConfig();
             r = LeitorVigas.Ler(uidoc, mapa, padroes);
         }
         catch (Exception ex)
@@ -49,7 +49,10 @@ public class DimensionarVigasCmd : IExternalCommand
         new WindowInteropHelper(jE).Owner = dono;
         if (jE.ShowDialog() != true) return Result.Cancelled;
 
-        var vmD = new VmDimensionamento(vmE, origem);
+        var vmD = new VmDimensionamento(vmE, origem)
+        {
+            Gravador = alteracoes => Escrita.GravadorResultados.Gravar(uidoc.Document, mapa, alteracoes),
+        };
         var jD = new JanelaDimensionamento(vmD);
         new WindowInteropHelper(jD).Owner = dono;
         jD.Loaded += async (_, _) => await vmD.Dimensionar();   // já abre dimensionando

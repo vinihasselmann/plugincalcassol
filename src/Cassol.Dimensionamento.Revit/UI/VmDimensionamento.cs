@@ -1,7 +1,9 @@
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Windows.Data;
+using Cassol.Dimensionamento.Core.Vigas.Escrita;
 using Cassol.Dimensionamento.Core.Vigas.Leitura;
+using Cassol.Dimensionamento.Revit.Escrita;
 using Cassol.Dimensionamento.Core.Vigas.VPL;
 
 namespace Cassol.Dimensionamento.Revit.UI;
@@ -27,7 +29,17 @@ public sealed class VmLinha : Observavel
     public GrupoViga Grupo => _grupo;
     public ResultadoGrupo? Resultado => _resultado;
     public ResumoResultado R => _r;
-    public bool Dimensionavel => !Marca.TemErros && _grupo.Pronto;
+    public bool Dimensionavel => !Marca.TemErros && _grupo.Pronto && !Gravada;
+    /// <summary>Já gravada no modelo nesta sessão (o modelo mudou: reabrir o comando para redimensionar).</summary>
+    public bool Gravada { get; private set; }
+
+    public void MarcarGravada()
+    {
+        Gravada = true;
+        _aplicar = false;
+        Avisar(string.Empty);
+        Mudou?.Invoke(this, EventArgs.Empty);
+    }
 
     // --- colunas de entrada ---
     public string Rotulo => Marca.Rotulo;
@@ -51,9 +63,10 @@ public sealed class VmLinha : Observavel
 
     // --- resultado ---
     public string ProtensaoCurta => _r.Protensao.Split(' ')[0];
-    public bool Aplicar { get => _aplicar; set => Definir(ref _aplicar, value && PodeAplicar); }
-    public bool PodeAplicar => _r.Status == StatusLinha.Passa;
-    public string AvisoCurto => _r.Status is StatusLinha.NaoPassa && _r.Motivos.Count > 0 ? _r.Motivos[0]
+    public bool Aplicar { get => _aplicar; set { if (Definir(ref _aplicar, value && PodeAplicar)) Mudou?.Invoke(this, EventArgs.Empty); } }
+    public bool PodeAplicar => _r.Status == StatusLinha.Passa && !Gravada;
+    public string AvisoCurto => (Gravada ? "✓ gravado no modelo · " : "") + AvisoBase;
+    private string AvisoBase => _r.Status is StatusLinha.NaoPassa && _r.Motivos.Count > 0 ? _r.Motivos[0]
         : _r.Status is StatusLinha.Erro or StatusLinha.NaoPassa ? _r.Mensagem
         : _r.Mensagem.Length > 0 ? _r.Mensagem + (_r.Avisos.Count > 0 ? $" · {_r.Avisos.Count} aviso(s)" : "")
         : _r.Avisos.Count > 0 ? $"{_r.Avisos.Count} aviso(s): {_r.Avisos[0]}" : "";
@@ -286,6 +299,29 @@ public sealed class VmDimensionamento : Observavel
     }
 
     public Comando DimensionarCmd { get; }
+
+    /// <summary>Grava no modelo (fornecido pelo comando do Revit; null fora do Revit).</summary>
+    public Func<IReadOnlyList<AlteracaoMarca>, ResultadoGravacao>? Gravador { get; set; }
+
+    /// <summary>Linhas marcadas "aplicar" com o plano de gravação de cada uma.</summary>
+    public List<(VmLinha Linha, AlteracaoMarca Alteracao)> PlanoAplicar() =>
+        Linhas.Where(l => l.Aplicar && l.Resultado is not null)
+              .Select(l => (l, PlanoGravacao.Montar(l.Grupo, l.Resultado!)))
+              .Where(t => t.Item2 is not null).Select(t => (t.l, t.Item2!)).ToList();
+
+    public bool PodeGravar => Gravador is not null && !Ocupado && NAplicar > 0;
+
+    public ResultadoGravacao Gravar(List<(VmLinha Linha, AlteracaoMarca Alteracao)> plano)
+    {
+        var r = Gravador!(plano.Select(p => p.Alteracao).ToList());
+        if (r.Ok)
+        {
+            foreach (var (l, _) in plano) l.MarcarGravada();
+            ProgressoTexto = $"{r.Marcas} marca(s) gravada(s) no modelo" + (r.Log.Length > 0 ? $" · log: {r.Log}" : "");
+        }
+        Contar();
+        return r;
+    }
     public Comando CancelarCmd { get; }
 
     public IEnumerable<string> OpcoesStatus => new[] { Todos, "PASSA", "NÃO PASSA", "ERRO", "—" };
@@ -306,11 +342,11 @@ public sealed class VmDimensionamento : Observavel
     private void Contar()
     {
         Avisar(nameof(NPassa)); Avisar(nameof(NNaoPassa)); Avisar(nameof(NErro)); Avisar(nameof(NPendente));
-        Avisar(nameof(NAplicar)); Avisar(nameof(OpcoesLaje));
+        Avisar(nameof(NAplicar)); Avisar(nameof(OpcoesLaje)); Avisar(nameof(PodeGravar));
     }
 
     public VmLinha? Selecionada { get => _selecionada; set => Definir(ref _selecionada, value); }
-    public bool Ocupado { get => _ocupado; private set => Definir(ref _ocupado, value); }
+    public bool Ocupado { get => _ocupado; private set { if (Definir(ref _ocupado, value)) Avisar(nameof(PodeGravar)); } }
     public double Progresso { get => _progresso; private set => Definir(ref _progresso, value); }
     public string ProgressoTexto { get => _progressoTexto; private set => Definir(ref _progressoTexto, value); }
 

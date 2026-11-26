@@ -38,7 +38,10 @@ aprovação do projetista) o novo tipo → relatório/memorial.
   V05 conferida contra planilha à mão (planilha_mao/): motor idêntico.
 - Etapa 6: `Core/Vigas/Leitura/EntradasMarca.cs` (EditorEntradas) + `ResumoResultado.cs`; `Revit/UI/`
   (JanelaEntradas com desenhos, JanelaDimensionamento, MVVM simples). "Dimensionar vigas" abre as
-  janelas; Aplicar/Memorial desabilitados (etapas 7/8). Tetos de taxa por tipologia (`LimitesTaxas.cs`). 169 testes xUnit.
+  janelas; Memorial desabilitado (etapa 8). Tetos de taxa por tipologia (`LimitesTaxas.cs`).
+- Etapa 7: `Core/Vigas/Escrita/PlanoGravacao.cs` + `Revit/Escrita/GravadorResultados.cs` ("Aplicar"):
+  tipo novo L{h}-{bw}x{hinf}cm-{marca}, mesma marca, tipo antigo mantido, todas as peças trocadas;
+  log CSV ao lado do .rvt. 182 testes xUnit.
 
 ## Decisões de arquitetura
 - **Núcleo de cálculo separado do Revit** (biblioteca pura, testável sem Revit).
