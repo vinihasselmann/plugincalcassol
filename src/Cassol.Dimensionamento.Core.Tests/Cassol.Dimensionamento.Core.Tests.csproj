@@ -24,6 +24,7 @@
   <!-- Golden do motor Python (verdade do Excel) — usado a partir da etapa 2. -->
   <ItemGroup>
     <None Include="..\..\tests\golden\*.json" Link="golden\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\config\*.json" Link="config\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
 </Project>

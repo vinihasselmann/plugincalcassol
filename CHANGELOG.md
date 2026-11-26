@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-11-26 (etapa 4, parte 1)
+- Comando "Conferir parâmetros" (aba Cassol > Vigas), só leitura: confere cada parâmetro de
+  mapeamento_parametros.json nas vigas Cassol (seleção → vista ativa → modelo) e nos pisos apoiados
+  (existe? instância/tipo? storage, spec, somente leitura, compartilhado, valor texto/interno/convertido),
+  lista parâmetros não mapeados com LAJE/PEÇA/VÃO/TAXA/SEÇÃO/ASSENTO no nome, detecta os pisos por
+  geometria (lógica do Dynamo do app anterior, sobre Pisos) e lê capa/estrutura das camadas do piso.
+  Gera %TEMP%\Cassol_ConferirParametros_<data>_vigas.csv e _parametros.csv (';', UTF-8 BOM).
+- Core: MapeamentoParametros (leitura do JSON) e Votacao (maioria; empate = AMBÍGUO); 142 testes.
+
 ## 2026-11-26 (etapa 3)
 - OtimizadorVPL + ConfigOtimizador + CatalogoSecoes em C# (catálogo = engine/catalogo_secoes.json embutido).
   Mesma ordem de geração (18 750 layouts) e mesma pontuação lexicográfica do Python; o cálculo de cada seção

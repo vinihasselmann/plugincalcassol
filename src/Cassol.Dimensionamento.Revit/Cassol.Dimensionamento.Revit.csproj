@@ -23,6 +23,8 @@
 
   <ItemGroup>
     <None Include="..\Cassol.Dimensionamento.addin" Link="Cassol.Dimensionamento.addin" CopyToOutputDirectory="PreserveNewest" />
+    <!-- mapeamento de parâmetros (lido em tempo de execução, ao lado da DLL) -->
+    <None Include="..\..\config\mapeamento_parametros.json" Link="mapeamento_parametros.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
 </Project>

@@ -38,6 +38,21 @@ public class App : IExternalApplication
             Image = Icones.Botao(16, "V"),
         };
         painel.AddItem(dados);
+
+        var conferir = new PushButtonData(
+            "Cassol.ConferirParametros",
+            "Conferir\nparâmetros",
+            typeof(App).Assembly.Location,
+            typeof(ConferirParametrosCmd).FullName)
+        {
+            ToolTip = "Confere os parâmetros do mapeamento nas vigas selecionadas (ou da vista ativa) e nos pisos apoiados nelas. Só leitura: gera CSVs em %TEMP%.",
+            LongDescription = "Verifica se cada parâmetro de mapeamento_parametros.json existe, se é de instância ou de tipo, " +
+                              "o tipo de armazenamento, a unidade e o valor convertido; detecta os pisos apoiados em cada lado da viga " +
+                              "e lê a capa das camadas do piso.",
+            LargeImage = Icones.Botao(32, "?"),
+            Image = Icones.Botao(16, "?"),
+        };
+        painel.AddItem(conferir);
         return Result.Succeeded;
     }
 
