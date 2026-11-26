@@ -32,6 +32,14 @@ public sealed record ResumoResultado
     public double? TaxaCA { get; init; }
     public double? TaxaCP { get; init; }
     public double? MruMsd { get; init; }
+    /// <summary>Momento resistente MRU (tf·m, C201) — o "MRU" da planilha.</summary>
+    public double? Mru { get; init; }
+    /// <summary>Momento solicitante Msd (tf·m, C159).</summary>
+    public double? Msd { get; init; }
+    /// <summary>Barras por camada, no formato das cordoalhas: "2Ø25 / — / —".</summary>
+    public string BarrasCamadas { get; init; } = "";
+    /// <summary>Células de entrada da planilha VP-L com a solução (para conferir à mão), uma por linha.</summary>
+    public IReadOnlyList<string> CelulasPlanilha { get; init; } = Array.Empty<string>();
     public double? Custo { get; init; }
     /// <summary>"aumentar/reduzir seção para …", motivo de não passar ou erro.</summary>
     public string Mensagem { get; init; } = "";
@@ -101,6 +109,9 @@ public sealed record ResumoResultado
             C143 = r.Calc?.C143, H140 = r.Calc?.H140,
             TaxaCA = r.Calc?.TxPassiva, TaxaCP = r.Calc?.TxProt,
             MruMsd = r.Calc is { Msd: > 0 } c ? c.MRU / c.Msd : null,
+            Mru = r.Calc?.MRU, Msd = r.Calc?.Msd,
+            BarrasCamadas = r.Layout is { } L3 ? TextoBarrasCamadas(L3) : "",
+            CelulasPlanilha = r.Entrada is { } en ? Celulas(en) : Array.Empty<string>(),
             Custo = r.Calc?.Custo,
         };
     }
@@ -108,6 +119,28 @@ public sealed record ResumoResultado
     public static string TextoBarras(LayoutVPL L) =>
         string.Join(" + ", L.Barras.Select((n, i) => (n, i)).Where(t => t.n > 0)
                              .Select(t => $"{t.n}Ø{L.PhiBarras[t.i].ToString("0.#", Br)}"));
+
+    /// <summary>"2Ø25 / — / —" (camadas 1/2/3).</summary>
+    public static string TextoBarrasCamadas(LayoutVPL L) =>
+        string.Join(" / ", L.Barras.Select((n, i) => n > 0 ? $"{n}Ø{L.PhiBarras[i].ToString("0.#", Br)}" : "—"));
+
+    /// <summary>Entradas da solução nas células da aba VP-L (docs/02).</summary>
+    public static List<string> Celulas(EntradaVPL e)
+    {
+        string T(double v) => v.ToString("0.###", Br);
+        var l = new List<string>
+        {
+            $"C32 h = {T(e.H)}   C29 bw = {T(e.Bw)}   C30 bf = {T(e.Bf)}   C33 capa = {T(e.Capa)}   C3 vão = {T(e.Vao)} m",
+        };
+        for (int i = 0; i < 3; i++)
+            l.Add($"D{96 + i}:E{96 + i} cordoalhas camada {i + 1} = {T(e.Cord[i].N)} Ø{T(e.Cord[i].Phi)}");
+        l.Add($"D101:E101 cordoalha sup. (CABO EQ.) = {T(e.CordSup.N)} Ø{T(e.CordSup.Phi)}");
+        for (int i = 0; i < 3; i++)
+            l.Add($"C{148 + i}:E{148 + i} barras camada {i + 1} = ys {T(e.Barras[i].Ys)} cm, {T(e.Barras[i].N)} Ø{T(e.Barras[i].Phi)}" +
+                  (e.Barras[i].N == 0 ? "   (zerar a camada)" : ""));
+        l.Add($"D153:E153 barra sup. (BARRA SUP.) = {T(e.BarraSup.N)} Ø{T(e.BarraSup.Phi)}");
+        return l;
+    }
 
     private static List<string> AvisosGrupo(GrupoViga g) =>
         g.Avisos.Concat(g.Cenarios.Where(c => !c.Incompativel).SelectMany(c => c.Avisos)).ToList();

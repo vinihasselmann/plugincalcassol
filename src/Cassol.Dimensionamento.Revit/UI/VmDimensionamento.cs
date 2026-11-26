@@ -78,6 +78,13 @@ public sealed class VmLinha : Observavel
                         sb.AppendLine($"    seções testadas: {string.Join(", ", r.SecoesTestadas)}");
                 }
             }
+            if (_r.CelulasPlanilha.Count > 0)
+            {
+                sb.AppendLine($"  Solução na planilha VP-L ({_r.SecaoFinal}, pior caso {_r.LajeEscolhida}) — " +
+                              $"Msd {Num.Txt(_r.Msd, "0.00")} · MRU {Num.Txt(_r.Mru, "0.00")} tf·m (MRU/Msd {Num.Txt(_r.MruMsd, "0.00")}) · " +
+                              $"C143 {Num.Txt(_r.C143, "0.0")} × H140 {Num.Txt(_r.H140, "0.0")} · TX CA {Num.Txt(_r.TaxaCA, "0.0")} · TX CP {Num.Txt(_r.TaxaCP, "0.0")}:");
+                foreach (var c in _r.CelulasPlanilha) sb.AppendLine($"    {c}");
+            }
             foreach (var a in _r.TodosAvisos) sb.AppendLine($"  ! {a}");
             return sb.ToString();
         }

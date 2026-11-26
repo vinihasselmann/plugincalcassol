@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-11-26 (etapa 6, conferência da V05 L75 contra planilha à mão)
+- planilha_mao/VIGA 05 - VPL 40X75.xlsx: com as MESMAS entradas o motor reproduz a planilha (Msd 96,08,
+  MRU 189,66 tf·m, TX CA 221,6, TX CP 28,2, C143 −32,3). A diferença para a sugestão do plugin
+  (TX CA 120,4, MRU 113,64 → MRU/Msd 1,18) era só das barras digitadas na planilha (2Ø25 ys 8 +
+  4Ø25 ys 13 + 4Ø20 ys 0, contra 2Ø25 ys 5 sugeridos).
+- Janela de dimensionamento: barras por camada ("2Ø25 / — / —", ys 5/12/18), colunas Msd e MRU em tf·m
+  além da razão, e no detalhe a solução célula a célula da aba VP-L (D96:E98, D101, C148:E150, D153)
+  para conferência manual. 169 testes.
+
 ## 2026-11-26 (etapa 6, retorno do primeiro uso no Revit)
 - Taxas máximas por tipologia também na janela de entradas (mesma configuração da janela de
   dimensionamento; editar numa reflete na outra).

@@ -150,6 +150,14 @@ public class EntradasTests
         Assert.Equal("COM protensão", r.Protensao);
         Assert.Equal("6 / 2 / 0", r.Cordoalhas);
         Assert.Equal("2Ø25", r.Barras);
+        Assert.Equal("2Ø25 / — / —", r.BarrasCamadas);
+        // mesma conta da planilha_mao/VIGA 05 - VPL 40X75.xlsx com as barras da sugestão (MRU em tf·m, não a razão)
+        Assert.InRange(r.Msd!.Value, 96.07, 96.09);
+        Assert.InRange(r.Mru!.Value, 113.6, 113.7);
+        Assert.Contains("D96:E96 cordoalhas camada 1 = 6 Ø12,7", r.CelulasPlanilha);
+        Assert.Contains("D97:E97 cordoalhas camada 2 = 2 Ø12,7", r.CelulasPlanilha);
+        Assert.Contains(r.CelulasPlanilha, c => c.StartsWith("C148:E148 barras camada 1 = ys 5 cm, 2 Ø25"));
+        Assert.Contains(r.CelulasPlanilha, c => c.StartsWith("C149:E149") && c.EndsWith("(zerar a camada)"));
         Assert.Equal(DestaqueLinha.Laranja, r.Destaque);
         Assert.InRange(r.Custo!.Value, 619.4, 619.6);
         Assert.True(r.MruMsd >= 1.10);

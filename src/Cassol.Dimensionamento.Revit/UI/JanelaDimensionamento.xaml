@@ -199,12 +199,14 @@
                     <DataGridTextColumn Header="Status" Binding="{Binding R.StatusTexto, Mode=OneWay}" IsReadOnly="True" Width="74" FontWeight="SemiBold"/>
                     <DataGridTextColumn Header="Seção final" Binding="{Binding R.SecaoFinal, Mode=OneWay}" IsReadOnly="True" Width="84"/>
                     <DataGridTextColumn Header="Protensão" Binding="{Binding ProtensaoCurta, Mode=OneWay}" IsReadOnly="True" Width="64"/>
-                    <DataGridTextColumn Header="Cord. Ø12,7" Binding="{Binding R.Cordoalhas, Mode=OneWay}" IsReadOnly="True" Width="74"/>
-                    <DataGridTextColumn Header="Barras" Binding="{Binding R.Barras, Mode=OneWay}" IsReadOnly="True" Width="130"/>
+                    <DataGridTextColumn Header="Cord. Ø12,7 c1/c2/c3" Binding="{Binding R.Cordoalhas, Mode=OneWay}" IsReadOnly="True" Width="74"/>
+                    <DataGridTextColumn Header="Barras c1/c2/c3 (ys 5/12/18)" Binding="{Binding R.BarrasCamadas, Mode=OneWay}" IsReadOnly="True" Width="150"/>
                     <DataGridTextColumn Header="C143" Binding="{Binding R.C143, Mode=OneWay, StringFormat=0.0}" IsReadOnly="True" Width="54" ElementStyle="{StaticResource Dir}"/>
                     <DataGridTextColumn Header="H140" Binding="{Binding R.H140, Mode=OneWay, StringFormat=0.0}" IsReadOnly="True" Width="54" ElementStyle="{StaticResource Dir}"/>
                     <DataGridTextColumn Header="TX CA" Binding="{Binding R.TaxaCA, Mode=OneWay, StringFormat=0.0}" IsReadOnly="True" Width="52" ElementStyle="{StaticResource Dir}"/>
                     <DataGridTextColumn Header="TX CP" Binding="{Binding R.TaxaCP, Mode=OneWay, StringFormat=0.0}" IsReadOnly="True" Width="52" ElementStyle="{StaticResource Dir}"/>
+                    <DataGridTextColumn Header="Msd (tf·m)" Binding="{Binding R.Msd, Mode=OneWay, StringFormat=0.00}" IsReadOnly="True" Width="66" ElementStyle="{StaticResource Dir}"/>
+                    <DataGridTextColumn Header="MRU (tf·m)" Binding="{Binding R.Mru, Mode=OneWay, StringFormat=0.00}" IsReadOnly="True" Width="66" ElementStyle="{StaticResource Dir}"/>
                     <DataGridTextColumn Header="MRU/Msd" Binding="{Binding R.MruMsd, Mode=OneWay, StringFormat=0.00}" IsReadOnly="True" Width="62" ElementStyle="{StaticResource Dir}"/>
                     <DataGridTextColumn Header="Custo R$/m" Binding="{Binding R.Custo, Mode=OneWay, StringFormat=N2}" IsReadOnly="True" Width="76" ElementStyle="{StaticResource Dir}"/>
                     <DataGridTextColumn Header="Mensagem / avisos" Binding="{Binding AvisoCurto, Mode=OneWay}" IsReadOnly="True" Width="*" MinWidth="200"/>
