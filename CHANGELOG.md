@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-11-26 (etapa 5)
+- Etapa 4 fechada com o CSV de obra real (V05/V06/V07 L90): mapeamento sem RASCUNHO; P10 decidida.
+- Core/Vigas/Leitura (sem Revit): VigaLida/LajeLida, PadroesProjeto (config/padroes_projeto.json),
+  AgrupadorVigas (marca → moda do vão com empate no maior, histograma a 0,1 cm, bf = bw − assento,
+  capa do piso, acd = LAJE-Sobrecarga − rev 200, cenários de laje P18, lado LP P20, aviso P19,
+  marca vazia/"0", tipos diferentes na marca) e DimensionadorGrupo (pior caso entre cenários +
+  conferência cruzada). 154 testes.
+- Revit: Leitura/LeitorVigas (seleção → vista ativa; só VP-L) e botão "Diagnóstico leitura"
+  (TaskDialog por marca + .txt em %TEMP%); padroes_projeto.json copiado junto da DLL.
+
 ## 2026-11-26 (etapa 4, parte 2)
 - Rodado no rvt-exemplo: todos os parâmetros do mapeamento encontrados; detecção de pisos correta
   (V01 em x=0 → LA01 à direita; V01 em x=73,5 ft → LA00 à esquerda; 5/5 amostras).

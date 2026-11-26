@@ -33,6 +33,8 @@ aprovação do projetista) o novo tipo → relatório/memorial.
   `OtimizadorVPL.cs` + `Catalogo/CatalogoSecoes.cs` (catálogo embutido de engine/) = porte do otimizador,
   paridade 20/20 com o golden, pior caso 0,47 s. **137 testes xUnit**.
   `tests/golden/vpl_motor_completo.json` = todas as 62 saídas do motor Python (59 casos) para o porte.
+- Etapa 4 fechada (mapeamento conferido em obra real). Etapa 5: `Core/Vigas/Leitura` (agrupamento por marca,
+  moda do vão, cenários de laje, pior caso) + `Revit/Leitura/LeitorVigas.cs` + botão "Diagnóstico leitura". 154 testes xUnit.
 
 ## Decisões de arquitetura
 - **Núcleo de cálculo separado do Revit** (biblioteca pura, testável sem Revit).
@@ -63,7 +65,8 @@ Paridade das regras: `tests/comparar_otimizador_app.py` (15/15 + 4 divergências
 - R10 Só VP-L: catálogo L só até **L85**; acima, altura de 5 em 5 cm até 120 cm ("L estendida", com aviso).
   Não confundir **L** (viga) com **LP** (laje protendida).
 - Revit: agrupa por **Marca de tipo** (aviso se vazia); vão = **moda de PEÇA-Comprimento** (empate → o maior); capa = a do piso no modelo;
-  laje = Piso apoiado (detecção geométrica); dados faltantes na janela de entradas (docs/07 §8).
+  laje = Piso apoiado (detecção geométrica; vale o lado LPxx — P20); lajes diferentes na marca → pior caso (P18);
+  ASSENTO-Altura ≠ laje + capa → aviso (P19); dados faltantes na janela de entradas (docs/07 §8).
 
 ## Convenções
 - Idioma do código: nomes de domínio em português (como na planilha); comentários em português.

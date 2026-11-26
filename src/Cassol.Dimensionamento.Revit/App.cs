@@ -53,6 +53,18 @@ public class App : IExternalApplication
             Image = Icones.Botao(16, "?"),
         };
         painel.AddItem(conferir);
+
+        var leitura = new PushButtonData(
+            "Cassol.DiagnosticoLeitura",
+            "Diagnóstico\nleitura",
+            typeof(App).Assembly.Location,
+            typeof(DiagnosticoLeituraCmd).FullName)
+        {
+            ToolTip = "Lê as vigas VP-L (seleção ou vista ativa), agrupa por Marca de tipo e mostra seção, vão de cálculo, lajes e avisos. Só leitura.",
+            LargeImage = Icones.Botao(32, "L"),
+            Image = Icones.Botao(16, "L"),
+        };
+        painel.AddItem(leitura);
         return Result.Succeeded;
     }
 

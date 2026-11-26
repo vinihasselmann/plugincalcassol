@@ -1,5 +1,5 @@
 {
-  "_status": "RASCUNHO 2026-11-26 rev. 4 — conferido no rvt-exemplo com o comando 'Conferir parâmetros' (todos os parâmetros encontrados no nível esperado; unidades confirmadas). Falta conferir num modelo de obra real.",
+  "_status": "rev. 4 — conferido no rvt-exemplo e em obra real (2026-11-26, comando 'Conferir parâmetros'): todos os parâmetros VP-L encontrados no nível esperado, unidades confirmadas.",
   "_convencao": "Cada campo: parametro (nome exato no Revit), nivel ('instancia' | 'tipo'), unidade_revit (como o Revit mostra), conversao (para as unidades internas = unidades da planilha). 'origem_janela' = valor inicial vem do modelo, mas o projetista confirma/edita na janela de entradas. Campos sem origem no modelo ficam em config/padroes_projeto.json e na janela de entradas.",
   "vigas": {
     "_descricao": "Categoria Quadro estrutural (OST_StructuralFraming). VP-L = família CASSOL-PREO-Viga-L (parâmetro de tipo Modelo = 'L').",

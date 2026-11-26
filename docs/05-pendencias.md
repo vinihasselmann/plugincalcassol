@@ -14,7 +14,7 @@ Atualize este arquivo quando a engenharia responder. Marque com ✅ e a data.
 | P7 | Protensão mínima já acima da faixa | ✅ 2026-11-26 — não aceita (faixa ±10 obrigatória); relata NÃO PASSA com a melhor solução estrutural |
 | P8 | Cordoalhas superiores | ✅ 2026-11-26 — sempre 2 Ø9,5 com protensão; barra sup. 2 Ø10 |
 | P9 | bf da planilha (15) × catálogo (20) | ✅ 2026-11-26 — catálogo; no Revit bf = SEÇÃO-Largura − ASSENTO-Largura |
-| P10 | Origem dos dados no Revit | ✅ 2026-11-26 (parcial) — config/mapeamento_parametros.json rev. 3; falta conferir em obra real (etapa 4) |
+| P10 | Origem dos dados no Revit | ✅ 2026-11-26 — config/mapeamento_parametros.json rev. 4, conferido no rvt-exemplo **e em obra real** (V05/V06/V07 L90; todos os parâmetros VP-L encontrados no tipo; TAXA-CA/CP graváveis; LAJE-Sobrecarga 500/1000/2000 kgf/m² e capa 5/7 lidos certo) |
 | P11 | Versão do Revit | ✅ 2026-11-26 — **Revit 2025** (.NET 8) |
 | — | Faixa C143 × H140, E143/J143 | ✅ 2026-11-26 (rev.) — H140 ± 10 com e sem protensão; E143/J143 fora |
 | — | Camada superior | ✅ 2026-11-19 — `BARRA SUP.` e `CABO EQ.` |
@@ -27,6 +27,9 @@ Atualize este arquivo quando a engenharia responder. Marque com ✅ e a data.
 | P13 | Viga que não passa em nenhuma L do catálogo | ✅ 2026-11-26 — **só VP-L**: acima da maior L do catálogo, aumentar a altura de 5 em 5 cm (hinf +5…), com aviso "L estendida — conferir a forma"; não passa até `l_h_max` → avisa |
 | P16 | Altura máxima da L estendida | ✅ 2026-11-26 — 120 cm |
 | P17 | Limite do catálogo L | ✅ 2026-11-26 — **viga L até L85** (h ≤ 85). L87/L92/L97 do DWG não são catálogo: entram como L estendida (de 5 em 5 cm a partir da maior L ≤ 85 da laje) |
+| P18 | Mesma marca apoiando lajes diferentes (obra real V05: LA02 ×10, LA01 ×3) | ✅ 2026-11-26 — opção (a) **pior caso**: cada laje distinta vira um cenário com o vão de cálculo do grupo; vale o cenário mais exigente (não passa > maior h > maior bw > maior taxa CP > maior taxa CA) e a solução é conferida nos outros cenários (Core/Vigas/Leitura/DimensionadorGrupo) |
+| P19 | ASSENTO-Altura ≠ laje + capa do piso (V06: 31,5 × 26,5 + 7) | ✅ 2026-11-26 — aviso "conferir a forma"; as candidatas seguem R1 com a capa do modelo. Espessura física = camada estrutural do piso (ou o nome LPxx), não a tabela da planilha (LP26,5 = 27 no cálculo) |
+| P20 | VP-L com piso dos dois lados | ✅ 2026-11-26 — vale o lado cujo piso tem Modelo LPxx; o outro só gera aviso; dois LPs diferentes → os dois entram como cenário |
 
 ## Em aberto
 | # | Pergunta | Valor provisório no código |
