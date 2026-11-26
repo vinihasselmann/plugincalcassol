@@ -85,9 +85,10 @@ def test_otimizador_respeita_regras(vao, laje, h):
 
 
 def test_sequencia_da_menor_para_maior():
-    e = EntradaVPL(vao=14, laje="LP26,5", bw=40, bf=20, h=92)
+    e = EntradaVPL(vao=14, laje="LP26,5", bw=40, bf=20, h=72)
     seq, avisos = sequencia_secoes(e)
-    assert [s.nome for s in seq if s.tipo != "estendida"] == ["L72/40x40", "L82/50x40", "L92/60x40"] and not avisos
+    assert [s.nome for s in seq if s.tipo != "estendida"] == ["L72/40x40", "L82/50x40"]   # P17: até L85
+    assert [s.nome for s in seq][2:4] == ["L87/55x40", "L92/60x40"] and seq[3].tipo == "estendida"
 
 
 def test_secao_modelada_fora_do_catalogo_entra_na_sequencia():
@@ -100,9 +101,9 @@ def test_secao_modelada_fora_do_catalogo_entra_na_sequencia():
 def test_capa_do_modelo_define_a_altura():
     """Decisão 2026-11-26: formas do catálogo (bw, bf, hinf) + laje + capa do modelo."""
     seq, avisos = sequencia_secoes(EntradaVPL(laje="LP26,5", capa=7, bw=40, bf=20, h=74))
-    assert [s.nome for s in seq][:4] == ["L74/40x40", "L84/50x40", "L94/60x40", "L99/65x40"] and not avisos
+    assert [s.nome for s in seq][:4] == ["L74/40x40", "L84/50x40", "L89/55x40", "L94/60x40"] and not avisos
     seq, _ = sequencia_secoes(EntradaVPL(laje="LP26,5", capa=5, bw=40, bf=20, h=72))
-    assert [s.nome for s in seq if s.tipo != "estendida"] == ["L72/40x40", "L82/50x40", "L92/60x40"]
+    assert [s.nome for s in seq if s.tipo != "estendida"] == ["L72/40x40", "L82/50x40"]
 
 
 def test_l_estendida_acima_do_catalogo():

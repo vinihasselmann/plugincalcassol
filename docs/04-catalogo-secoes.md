@@ -21,8 +21,9 @@ Conferências feitas:
 | 60 | L80/60x40 · 0,280 | L85/60x40 · 0,290 | L92/60x40 · 0,304 | L97/60x40 · 0,314 |
 
 hsup = espessura da laje + capa 5 cm (com outra capa no modelo, h = hinf + laje + capa do modelo — decisão 2026-11-26, docs/03 R1) → a laje apoiada define a coluna; a troca de seção sobe
-hinf (40 → 50 → 60) mantendo a coluna. **Lajes LP40 e LP50 não têm seção L** (aviso). Acima da maior L de cada laje o plugin pode usar
-L "estendidas" de 5 em 5 cm (P13, docs/03 R12).
+hinf (40 → 50 → 60) mantendo a coluna. **Lajes LP40 e LP50 não têm seção L** (aviso). **O catálogo L vale só até L85** (P17): L87/50, L92/60 e L97/60 do DWG
+não são usados como catálogo. Acima da maior L ≤ 85 de cada laje o plugin usa L "estendidas" de 5 em 5 cm
+até 120 cm (P13, docs/03 R12).
 
 ## Vigas T (nome `T{h}/{hinf}x{bw}`) — 39 seções
 bw 25/30/40/50; hinf 25/35/45/55/65; mesa = bw + 2×20; mísula 10 cm.

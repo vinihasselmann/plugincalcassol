@@ -523,3 +523,7 @@ o plugin não reproduz a planilha nos pontos F1–F13.
 - Se a escolha cair numa L estendida, o plugin mostra o aviso "conferir a forma".
 - O caso 15 do golden (vão 14 m, LP26,5, laje de 10 m, acidental de 500) não passava em nenhuma
   seção. Agora passa em L107/75x40, que também é uma divergência esperada em relação ao app.
+- **P16/P17 (2026-11-26):** o limite de 120 cm está confirmado. O catálogo da **viga L** só vai até
+  **L85**; L87, L92 e L97 do DWG passam a ser L estendidas.
+  - Exemplo com LP32: L77 (catálogo) → L82/45 → L87/50 → …
+  - Paridade com o app: 15 casos iguais e 4 divergências esperadas (0, 12, 15 e 18).

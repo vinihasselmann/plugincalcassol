@@ -83,35 +83,38 @@
   },
   "passou": true,
   "modo": "CP",
-  "avisos": [],
-  "mensagem": "reduzir seção para L87/50x40",
+  "avisos": [
+   "Seção modelada L97/60x40 não existe no catálogo L para laje LP32 com capa 5 cm (testada assim mesmo)",
+   "L82/45x40 é uma L estendida acima do catálogo (altura de 5 em 5 cm) — conferir a forma"
+  ],
+  "mensagem": "reduzir seção para L82/45x40",
   "secao_original": "L97/60x40",
-  "secao_tipo": "fixa",
+  "secao_tipo": "estendida",
   "secoes_testadas": [
    "L77/40x40",
-   "L87/50x40"
+   "L82/45x40"
   ],
   "secao": {
-   "nome": "L87/50x40",
+   "nome": "L82/45x40",
    "bw": 40,
    "bf": 20,
-   "h": 87,
-   "tipo": "fixa"
+   "h": 82.0,
+   "tipo": "estendida"
   },
   "layout": {
    "cord": [
+    4,
     6,
-    3,
     0
    ],
    "barras": [
-    2,
-    2,
+    4,
+    0,
     0
    ],
    "phi_barras": [
     25.0,
-    25.0,
+    10.0,
     10.0
    ]
   },
@@ -127,7 +130,7 @@
    "bw": 40,
    "bf": 20,
    "b_capa": 0,
-   "h": 87,
+   "h": 82.0,
    "capa": 5,
    "hs": 0,
    "laje": "LP32",
@@ -152,11 +155,11 @@
    "uso": "residencial",
    "cord": [
     {
-     "n": 6,
+     "n": 4,
      "phi": 12.7
     },
     {
-     "n": 3,
+     "n": 6,
      "phi": 12.7
     },
     {
@@ -175,13 +178,13 @@
    "barras": [
     {
      "ys": 5.0,
-     "n": 2,
+     "n": 4,
      "phi": 25.0
     },
     {
      "ys": 12.0,
-     "n": 2,
-     "phi": 25.0
+     "n": 0,
+     "phi": 10.0
     },
     {
      "ys": 18.0,
@@ -196,10 +199,10 @@
    },
    "frete": 0
   },
-  "C143": -48.9326569228578,
+  "C143": -48.67046555074697,
   "H140": -42.752077461369765,
-  "TX_passiva": 145.91945831227355,
-  "TX_prot": 28.59722627737226
+  "TX_passiva": 152.85538870133527,
+  "TX_prot": 33.896929133858265
  },
  {
   "entrada": {
@@ -285,7 +288,9 @@
   },
   "passou": true,
   "modo": "CP",
-  "avisos": [],
+  "avisos": [
+   "Seção modelada L97/60x40 não existe no catálogo L para laje LP32 com capa 5 cm (testada assim mesmo)"
+  ],
   "mensagem": "reduzir seção para L77/40x40",
   "secao_original": "L97/60x40",
   "secao_tipo": "fixa",
@@ -2499,20 +2504,23 @@
   },
   "passou": true,
   "modo": "CP",
-  "avisos": [],
-  "mensagem": "",
+  "avisos": [
+   "Seção modelada L87/50x40 não existe no catálogo L para laje LP32 com capa 5 cm (testada assim mesmo)",
+   "L82/45x40 é uma L estendida acima do catálogo (altura de 5 em 5 cm) — conferir a forma"
+  ],
+  "mensagem": "reduzir seção para L82/45x40",
   "secao_original": "L87/50x40",
-  "secao_tipo": "fixa",
+  "secao_tipo": "estendida",
   "secoes_testadas": [
    "L77/40x40",
-   "L87/50x40"
+   "L82/45x40"
   ],
   "secao": {
-   "nome": "L87/50x40",
+   "nome": "L82/45x40",
    "bw": 40,
    "bf": 20,
-   "h": 87,
-   "tipo": "fixa"
+   "h": 82.0,
+   "tipo": "estendida"
   },
   "layout": {
    "cord": [
@@ -2522,12 +2530,12 @@
    ],
    "barras": [
     2,
-    0,
+    2,
     0
    ],
    "phi_barras": [
     25.0,
-    10.0,
+    16.0,
     10.0
    ]
   },
@@ -2543,7 +2551,7 @@
    "bw": 40,
    "bf": 20,
    "b_capa": 0,
-   "h": 87,
+   "h": 82.0,
    "capa": 5,
    "hs": 0,
    "laje": "LP32",
@@ -2596,8 +2604,8 @@
     },
     {
      "ys": 12.0,
-     "n": 0,
-     "phi": 10.0
+     "n": 2,
+     "phi": 16.0
     },
     {
      "ys": 18.0,
@@ -2612,10 +2620,10 @@
    },
    "frete": 0
   },
-  "C143": -42.894104977645895,
+  "C143": -52.68820792378361,
   "H140": -42.752077461369765,
-  "TX_passiva": 117.79274488768428,
-  "TX_prot": 31.422700729927005
+  "TX_passiva": 134.94181712649103,
+  "TX_prot": 33.896929133858265
  },
  {
   "entrada": {
@@ -2902,7 +2910,9 @@
   },
   "passou": true,
   "modo": "CA",
-  "avisos": [],
+  "avisos": [
+   "Seção modelada L87/50x40 não existe no catálogo L para laje LP32 com capa 5 cm (testada assim mesmo)"
+  ],
   "mensagem": "reduzir seção para L77/40x40",
   "secao_original": "L87/50x40",
   "secao_tipo": "fixa",
@@ -3112,6 +3122,7 @@
   "secoes_testadas": [
    "L72/40x40",
    "L82/50x40",
+   "L87/55x40",
    "L92/60x40",
    "L97/65x40",
    "L102/70x40",

@@ -27,7 +27,7 @@ escolha por custo) foram substituídas. O histórico está em docs/07 §5 (D1–
 | R9 | **Aprovação:** verificações da planilha (abaixo) + **MRU/Msd ≥ 1,10** + R2 + taxa passiva ≤ **200** kg/m³ (≤ **160** sem protensão) + taxa protendida ≤ **40** kg/m³. | `aprovado()` |
 | R10 | **Escolha dentro da seção:** menor tupla, em ordem lexicográfica (abaixo), igual à do app. | `pontuacao()` |
 | R11 | Capa só **5, 7 ou 10** cm. | `capas_permitidas` |
-| R12 | **L estendida (P13, só VP-L):** acima da maior L do catálogo para a laje, a altura cresce de **5 em 5 cm** (hinf 65, 70…), mesma bw/bf, até `l_h_max` (120 cm, provisório). Só é alcançada quando nenhuma seção do catálogo passa; vem com aviso "conferir a forma". O app não tinha essa regra. | `l_passo_extra`, `l_h_max` |
+| R12 | **L estendida (P13/P17, só VP-L):** o catálogo L vale só até **L85** (`l_h_catalogo_max`). Acima da maior L ≤ 85 da laje, a altura cresce de **5 em 5 cm** (hinf +5…), mesma bw/bf, até `l_h_max` = **120 cm**. Ex.: LP32 → L77 (catálogo), L82/45, L87/50, L92/55… (estendidas). Só é alcançada quando nenhuma seção do catálogo passa; vem com aviso "conferir a forma". O app não tinha essa regra. | `l_passo_extra`, `l_h_max` |
 
 "Camada superior" = linhas `BARRA SUP.` (D153) e `CABO EQ.` superior (D101).
 

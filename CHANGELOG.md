@@ -9,7 +9,7 @@
   escolha lexicográfica). Paridade com o otimizador do app: 18/18 (tests/comparar_otimizador_app.py).
 - Capa do modelo define a altura das seções do catálogo (h = hinf + laje + capa); empate na moda
   do comprimento → o maior. Golden do otimizador regenerado (19 casos).
-- P13: L estendida acima do catálogo (altura de 5 em 5 cm, até 120 cm provisório), só VP-L; 55 testes.
+- P13/P16/P17: catálogo L só até L85; acima, L estendida de 5 em 5 cm até 120 cm, só VP-L; 55 testes.
 - Etapa 0: git (main), .venv (Python 3.14), .NET 8 SDK 8.0.428 instalado. PROMPTS: etapas 0, 3–7 ajustadas.
 
 ## 2026-11-26

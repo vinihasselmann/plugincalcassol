@@ -9,7 +9,7 @@ Ver docs/03-regras-de-dimensionamento.md.
   R1  Seções candidatas: a modelada (mesmo fora do catálogo) + todas as L do catálogo da mesma
       laje, com h = hinf + laje + capa DO MODELO, da menor para a maior (h·bw). (O app exige capa 5
       para casar com o catálogo; aqui a capa do modelo é usada — decisão 2026-11-26.)
-      Acima da maior L do catálogo: L "estendidas" com hinf +5, +10… até l_h_max (P13, só VP-L). A primeira seção com solução aprovada vence
+      Catálogo L só até L85; acima: L "estendidas" com hinf +5, +10… até l_h_max (P13/P17, só VP-L). A primeira seção com solução aprovada vence
       → pode REDUZIR a seção modelada.
   R2  Faixa: C143 dentro de H140 ± 10 kgf/cm², com ou sem protensão (E143/J143 da planilha não são
       exigidas). Sem cordoalhas usa 0,0001 na camada 1 (exigência da planilha).
@@ -59,7 +59,8 @@ class Config:
     taxa_protendida_max: float = 40.0
     capas_permitidas: Tuple[float, ...] = (5, 7, 10)
     l_passo_extra: float = 5.0                   # P13: L acima do catálogo, de 5 em 5 cm (0 = desliga)
-    l_h_max: float = 120.0                       # P13: altura máxima da L estendida (PROVISÓRIO)
+    l_h_max: float = 120.0                       # P13: altura máxima da L estendida (confirmado 2026-11-26)
+    l_h_catalogo_max: float = 85.0               # P17: catálogo L só até L85; acima → L estendida
 
 
 @dataclass
@@ -128,7 +129,8 @@ def sequencia_secoes(base: EntradaVPL, catalogo=None,
     definem bw, bf e hinf, e a altura usa a capa do MODELO: h = hinf + laje + capa.
     Ex.: LP26,5 (27 na planilha) com capa 7 → L74/40x40, L84/50x40, L94/60x40.
     Se a modelada coincide (h, bw) com uma do catálogo, vale a do catálogo.
-    P13 (decisão 2026-11-26, SÓ VIGA L): acima da maior L do catálogo a altura pode crescer de
+    P13/P17 (decisão 2026-11-26, SÓ VIGA L): o catálogo vale até L85 (cfg.l_h_catalogo_max; L87/L92/L97
+    do DWG ficam de fora). Acima da maior L do catálogo para a laje, a altura cresce de
     cfg.l_passo_extra em cfg.l_passo_extra cm (hinf +5, +10…) até cfg.l_h_max → tipo "estendida"."""
     cfg = cfg or Config()
     catalogo = catalogo or carregar_catalogo()
@@ -138,7 +140,8 @@ def sequencia_secoes(base: EntradaVPL, catalogo=None,
                                                     base.bw, base.bf, base.h, "modelada")}
     topo = None
     for s in catalogo["L_fixa"]:
-        if abs(s["hsup"] - (lp + CAPA_CATALOGO)) < 1e-6 and abs(s["bw"] - base.bw) < 1e-6:
+        if (abs(s["hsup"] - (lp + CAPA_CATALOGO)) < 1e-6 and abs(s["bw"] - base.bw) < 1e-6
+                and s["h"] <= cfg.l_h_catalogo_max + 1e-9):
             h = s["hinf"] + hsup
             nome = s["nome"] if abs(base.capa - CAPA_CATALOGO) < 1e-9 else rotulo(h, s["hinf"], s["bw"])
             cands[(float(h), float(s["bw"]))] = Secao(nome, s["bw"], s["bf"], h)
