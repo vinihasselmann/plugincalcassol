@@ -58,5 +58,5 @@ O resultado é "NÃO PASSA", acompanhado da melhor solução que passou só nas 
   definem bw, bf e hinf; a altura usa a capa lida do piso. Ex.: LP26,5 (27 na planilha) com
   capa 7 → L74/40x40, L84/50x40, L94/60x40 (caso 18 do golden). Aqui o plugin **difere do app**,
   que com capa ≠ 5 só testava a seção modelada.
-- Tempo em Python: 1–3 s por viga (18 750 cálculos por seção). O porte C# (etapa 3) pode podar a
-  busca, desde que a paridade com o golden se mantenha.
+- Tempo: Python 1–3 s por viga (18 750 cálculos por seção); C# (etapa 3) ≤ 0,5 s no pior caso do golden
+  (9 seções), com o cálculo de cada seção em paralelo e a escolha sequencial — sem poda, resultado idêntico.

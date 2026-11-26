@@ -22,6 +22,8 @@ entradas.append(EntradaVPL(vao=9, laje="LP20", capa=7, acd=300, vao_laje=7, bw=4
 entradas.append(EntradaVPL(vao=9.61, laje="LP20", acd=300, vao_laje=7.5, bw=40, bf=20, h=70))
 # capa do modelo ≠ 5 (decisão 2026-11-26): LP26,5 + capa 7 → L74/L84/L94; vão longo para forçar troca
 entradas.append(EntradaVPL(vao=11, laje="LP26,5", capa=7, acd=500, vao_laje=8, bw=40, bf=20, h=74))
+# não passa em nenhuma seção, nem nas L estendidas até 120 cm (caminho "NÃO PASSA")
+entradas.append(EntradaVPL(vao=20, laje="LP32", acd=500, vao_laje=10, bw=40, bf=20, h=77))
 
 casos = []
 for i, e in enumerate(entradas):

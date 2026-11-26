@@ -27,9 +27,11 @@ aprovação do projetista) o novo tipo → relatório/memorial.
   (opção B), sobre o nosso motor. Paridade com o otimizador do app (`tests/comparar_otimizador_app.py`).
 - `engine/catalogo_secoes.json` — catálogo de seções (DWG + PDF da prancha S01-B), áreas conferidas.
 - `tests/` — `pytest` (55 testes passando). `tests/golden/vpl_casos.json` = verdade do Excel;
-  `tests/golden/otimizador_casos.json` = saída de referência do otimizador (19 casos).
-- `src/` — solução C# (etapas 1–2): add-in Revit 2025 com a aba "Cassol" (botão ainda só "Olá");
-  `Core/Vigas/VPL/MotorVPL.cs` = porte do motor, **105 testes xUnit**; erro máx. 1e-15 × Python, 5e-15 × Excel.
+  `tests/golden/otimizador_casos.json` = saída de referência do otimizador (20 casos, 1 não passa).
+- `src/` — solução C# (etapas 1–3): add-in Revit 2025 com a aba "Cassol" (botão ainda só "Olá");
+  `Core/Vigas/VPL/MotorVPL.cs` = porte do motor (erro máx. 1e-15 × Python, 5e-15 × Excel);
+  `OtimizadorVPL.cs` + `Catalogo/CatalogoSecoes.cs` (catálogo embutido de engine/) = porte do otimizador,
+  paridade 20/20 com o golden, pior caso 0,47 s. **137 testes xUnit**.
   `tests/golden/vpl_motor_completo.json` = todas as 62 saídas do motor Python (59 casos) para o porte.
 
 ## Decisões de arquitetura

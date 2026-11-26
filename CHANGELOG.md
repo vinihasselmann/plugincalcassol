@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-11-26 (etapa 3)
+- OtimizadorVPL + ConfigOtimizador + CatalogoSecoes em C# (catálogo = engine/catalogo_secoes.json embutido).
+  Mesma ordem de geração (18 750 layouts) e mesma pontuação lexicográfica do Python; o cálculo de cada seção
+  roda em paralelo e a escolha é sequencial (empates = primeiro gerado) → paralelo = sequencial.
+- Golden do otimizador: +1 caso que não passa nem nas L estendidas (20 casos). Paridade C# 20/20
+  (passou, modo, seção/tipo, seções testadas, mensagem, avisos, layout, solução, C143/H140/taxas).
+- Desempenho: ResultadoVPL leve (vetor + dicionários sob demanda), MotorVPL sem alocações, layouts em
+  cache → pior caso 0,47 s (era 2,3 s). 137 testes xUnit.
+
 ## 2026-11-26 (etapa 2)
 - MotorVPL em C# (Core/Vigas/VPL: TabelasVPL, EntradaVPL, ResultadoVPL, MotorVPL), tradução fiel
   com a célula de origem em cada variável; divisão por zero lança exceção como no Python.

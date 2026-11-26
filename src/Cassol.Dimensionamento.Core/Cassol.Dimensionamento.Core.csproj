@@ -6,4 +6,14 @@
     <RootNamespace>Cassol.Dimensionamento.Core</RootNamespace>
   </PropertyGroup>
 
+  <ItemGroup>
+    <!-- Fonte única do catálogo: engine/catalogo_secoes.json (o mesmo que o otimizador Python usa) -->
+    <EmbeddedResource Include="..\..\engine\catalogo_secoes.json"
+                      LogicalName="Cassol.Dimensionamento.Core.catalogo_secoes.json" Link="Catalogo\catalogo_secoes.json" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Cassol.Dimensionamento.Core.Tests" />
+  </ItemGroup>
+
 </Project>

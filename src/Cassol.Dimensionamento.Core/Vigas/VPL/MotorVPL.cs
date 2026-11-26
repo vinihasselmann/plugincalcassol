@@ -82,25 +82,35 @@ public static class MotorVPL
         // --- Armaduras
         var cord = e.Cord;
         double C96 = e.Cob + 1 + cord[0].Phi / 20;
-        double[] yc = { C96, C96 + 4, C96 + 8 };                              // C96:C98
-        double[] Fp = cord.Select(c => AreaCordoalha(c.Phi) * c.N).ToArray(); // F96:F98
-        double[] Gp = Fp.Select(f => f * 15.2 * e.FatPi).ToArray();           // G96:G98
-        double asp = Soma(Fp);                                                // F99
-        double yp = D(Soma(Fp.Zip(yc, (f, y) => f * y)), asp);                // C99
-        double G99 = Soma(Gp);
+        Span<double> yc = stackalloc double[] { C96, C96 + 4, C96 + 8 };     // C96:C98
+        int nc = cord.Length;
+        Span<double> Fp = stackalloc double[nc];                              // F96:F98
+        Span<double> Gp = stackalloc double[nc];                              // G96:G98
+        for (int i = 0; i < nc; i++) { Fp[i] = AreaCordoalha(cord[i].Phi) * cord[i].N; Gp[i] = Fp[i] * 15.2 * e.FatPi; }
+        double asp = 0, sFy = 0, G99 = 0;
+        for (int i = 0; i < nc; i++) asp += Fp[i];                            // F99
+        for (int i = 0; i < Math.Min(nc, 3); i++) sFy += Fp[i] * yc[i];       // zip(Fp, yc)
+        double yp = D(sFy, asp);                                              // C99
+        for (int i = 0; i < nc; i++) G99 += Gp[i];
         double C101 = -(e.Cob + 1 + e.CordSup.Phi / 20);
         double F101 = AreaCordoalha(e.CordSup.Phi) * e.CordSup.N;
         double G101 = F101 * 15.2 * e.FatPi;
 
-        double[] Fs = e.Barras.Select(b => AreaBarra(b.Phi) * b.N).ToArray(); // F148:F150
-        double[] ys = e.Barras.Select(b => b.Ys).ToArray();                  // C148:C150
-        double F151 = Soma(Fs);
-        double C151 = F151 > 0 ? D(Soma(Fs.Zip(ys, (f, y) => f * y)), F151) : 0;
+        int nb = e.Barras.Length;
+        Span<double> Fs = stackalloc double[nb];                              // F148:F150
+        Span<double> ys = stackalloc double[nb];                              // C148:C150
+        for (int i = 0; i < nb; i++) { Fs[i] = AreaBarra(e.Barras[i].Phi) * e.Barras[i].N; ys[i] = e.Barras[i].Ys; }
+        double F151 = 0, sFsy = 0;
+        for (int i = 0; i < nb; i++) F151 += Fs[i];
+        for (int i = 0; i < nb; i++) sFsy += Fs[i] * ys[i];
+        double C151 = F151 > 0 ? D(sFsy, F151) : 0;
         double C153 = -(e.Cob + 0.8 + e.BarraSup.Phi / 20);
         double F153 = AreaBarra(e.BarraSup.Phi) * e.BarraSup.N;
 
+        double sIx = 0;
+        for (int i = 0; i < nb; i++) sIx += Fs[i] * (fat_i - 1) * P(cg - ys[i], 2);
         double ix = bw * P(hinf, 3) / 12 + A1 * P(cg - y1, 2) + bf * P(hsup, 3) / 12 + A2 * P(y2 - cg, 2)
-                    + Soma(Fs.Zip(ys, (f, y) => f * (fat_i - 1) * P(cg - y, 2)))
+                    + sIx
                     + F153 * (fat_i - 1) * P(h - cg + C153, 2);                // C64
         double ws = D(ix, h - cg);                                            // C66
         double wi = D(ix, cg);                                                // C67
@@ -186,22 +196,8 @@ public static class MotorVPL
         double G164 = (bc_eq + bf_eq) * capa;
         double G165 = bf_eq * (h - hinf - capa);
 
-        (double yeq, double acc, double y, double x, double M) Bloco(double Rp)
-        {
-            double Rs = F151 * 4347;
-            double yeq = D(Rp * yp + Rs * C151, Rp + Rs);
-            double acc = D(Rp + Rs, fcd_kgf);
-            double y;
-            if (acc <= G164) y = D(acc, bc_eq + bf_eq);
-            else if (acc <= G164 + G165) y = D(acc - G164, bf_eq);
-            else y = D(acc - G164 - G165, bw);
-            double x = y / 0.8;
-            double M;
-            if (y <= hsup) M = acc * fcd_kgf * (h - yeq - y / 2);
-            else M = hsup * bf * fcd_kgf * (h - yeq - hsup / 2)
-                     + (acc - hsup * bf) * fcd_kgf * (h - yeq - y + (y - hsup) / 2);
-            return (yeq, acc, y, x, M);
-        }
+        (double yeq, double acc, double y, double x, double M) Bloco(double Rp) =>
+            BlocoFlexao(Rp, F151, yp, C151, fcd_kgf, G164, G165, bc_eq, bf_eq, bw, hsup, bf, h);
 
         double C163 = asp * fpyd * 10;
         var (C165, _, _, C169, C173) = Bloco(C163);
@@ -245,48 +241,55 @@ public static class MotorVPL
             ? AC_m2 * (t231 + TX_prot * 8.5) + 1.3 * AC_m2 * e.Frete / 10
             : null;
 
-        var checks = new Dictionary<string, bool>
+        var checks = new[]
         {
-            ["ato_sup"] = H112 >= H109,          // J112
-            ["ato_inf"] = H113 <= H110,          // J113
-            ["montagem_sup"] = C131 <= C128,     // E131
-            ["montagem_inf"] = C132 >= C129,     // E132
-            ["elsd_sup"] = C142 <= C139,         // E142
-            ["elsd_inf"] = C143 >= C140,         // E143
-            ["elsf_sup"] = H142 <= H139,         // J142
-            ["elsf_inf"] = H143 >= H140,         // J143
-            ["elu_flexao"] = MRU > Msd,          // B203
-            ["elu_biela"] = VRd2 > Vsd,          // B212
-            ["dominio"] = dominio is not null,   // B195
+            H112 >= H109,          // J112 ato_sup
+            H113 <= H110,          // J113 ato_inf
+            C131 <= C128,          // E131 montagem_sup
+            C132 >= C129,          // E132 montagem_inf
+            C142 <= C139,          // E142 elsd_sup
+            C143 >= C140,          // E143 elsd_inf
+            H142 <= H139,          // J142 elsf_sup
+            H143 >= H140,          // J143 elsf_inf
+            MRU > Msd,             // B203 elu_flexao
+            VRd2 > Vsd,            // B212 elu_biela
+            dominio is not null,   // B195 dominio
         };
 
-        var v = new Dictionary<string, double>
+        // mesma ordem de ResultadoVPL.Nomes
+        var v = new[]
         {
-            ["eci"] = eci, ["ecs"] = ecs, ["fat_i"] = fat_i, ["fctm"] = fctm, ["fcti"] = fcti,
-            ["fctf"] = fctf, ["fat_cp"] = fat_cp,
-            ["hinf"] = hinf, ["hsup"] = hsup, ["ac"] = ac, ["cg"] = cg, ["ix"] = ix, ["ws"] = ws,
-            ["wi"] = wi, ["cg_f"] = cg_f, ["ix_f"] = ix_f,
-            ["pp_viga"] = pp_viga, ["g1"] = g1, ["g2"] = g2, ["q"] = q, ["Msd"] = Msd, ["RE"] = RE, ["RD"] = RD,
-            ["M_cqp"] = M_cqp, ["M_cf"] = M_cf, ["M_cr"] = M_cr, ["asp"] = asp, ["yp"] = yp, ["Fpi"] = G99,
-            ["TXp"] = TXp,
-            ["H109"] = H109, ["H110"] = H110, ["H112"] = H112, ["H113"] = H113, ["C115"] = C115,
-            ["C116"] = C116,
-            ["C121"] = C121, ["C122"] = C122, ["C128"] = C128, ["C129"] = C129, ["C131"] = C131,
-            ["C132"] = C132,
-            ["C139"] = C139, ["C140"] = C140, ["H140"] = H140, ["C142"] = C142, ["C143"] = C143,
-            ["H142"] = H142, ["H143"] = H143,
-            ["TXs"] = TXs, ["C171"] = C171, ["C190"] = C190, ["MRU"] = MRU,
-            ["Vsd"] = Vsd, ["VRd2"] = VRd2, ["Vc0"] = Vc0, ["Asw"] = Asw, ["TXasw"] = TXasw,
-            ["TX_passiva"] = TX_passiva, ["TX_prot"] = TX_prot,
+            eci, ecs, fat_i, fctm, fcti, fctf, fat_cp,
+            hinf, hsup, ac, cg, ix, ws, wi, cg_f, ix_f,
+            pp_viga, g1, g2, q, Msd, RE, RD,
+            M_cqp, M_cf, M_cr, asp, yp, G99, TXp,
+            H109, H110, H112, H113, C115, C116,
+            C121, C122, C128, C129, C131, C132,
+            C139, C140, H140, C142, C143, H142, H143,
+            TXs, C171, C190, MRU,
+            Vsd, VRd2, Vc0, Asw, TXasw,
+            TX_passiva, TX_prot,
         };
         return new ResultadoVPL(v, custo, dominio, checks);
     }
 
-    /// <summary>Soma na ordem dos elementos (igual ao sum() do Python).</summary>
-    private static double Soma(IEnumerable<double> xs)
+    /// <summary>Bloco de compressão da ELU flexão (linhas 163–193), para uma força de protensão Rp.</summary>
+    private static (double yeq, double acc, double y, double x, double M) BlocoFlexao(
+        double Rp, double F151, double yp, double C151, double fcd_kgf, double G164, double G165,
+        double bc_eq, double bf_eq, double bw, double hsup, double bf, double h)
     {
-        double s = 0;
-        foreach (var x in xs) s += x;
-        return s;
+        double Rs = F151 * 4347;
+        double yeq = D(Rp * yp + Rs * C151, Rp + Rs);
+        double acc = D(Rp + Rs, fcd_kgf);
+        double y;
+        if (acc <= G164) y = D(acc, bc_eq + bf_eq);
+        else if (acc <= G164 + G165) y = D(acc - G164, bf_eq);
+        else y = D(acc - G164 - G165, bw);
+        double x = y / 0.8;
+        double M;
+        if (y <= hsup) M = acc * fcd_kgf * (h - yeq - y / 2);
+        else M = hsup * bf * fcd_kgf * (h - yeq - hsup / 2)
+                 + (acc - hsup * bf) * fcd_kgf * (h - yeq - y + (y - hsup) / 2);
+        return (yeq, acc, y, x, M);
     }
 }

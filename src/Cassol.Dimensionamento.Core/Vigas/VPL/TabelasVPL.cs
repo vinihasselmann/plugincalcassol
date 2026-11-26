@@ -61,12 +61,14 @@ public static class TabelasVPL
         return res;
     }
 
+    // Chave inexistente = KeyError no Python (NÃO é capturado pelo otimizador, ao contrário de
+    // ValueError/ZeroDivisionError) → KeyNotFoundException aqui.
     internal static (double PesoProprio, double Espessura) Laje(string laje) =>
-        Lajes.TryGetValue(laje, out var v) ? v : throw new ArgumentException($"Laje desconhecida: {laje}");
+        Lajes.TryGetValue(laje, out var v) ? v : throw new KeyNotFoundException($"Laje desconhecida: {laje}");
 
     internal static double AreaCordoalha(double phi) =>
-        Cordoalhas.TryGetValue(phi, out var v) ? v : throw new ArgumentException($"Ø de cordoalha inválido: {phi}");
+        Cordoalhas.TryGetValue(phi, out var v) ? v : throw new KeyNotFoundException($"Ø de cordoalha inválido: {phi}");
 
     internal static (double Psi0, double Psi1, double Psi2) Uso(string uso) =>
-        Usos.TryGetValue(uso, out var v) ? v : throw new ArgumentException($"Uso desconhecido: {uso}");
+        Usos.TryGetValue(uso, out var v) ? v : throw new KeyNotFoundException($"Uso desconhecido: {uso}");
 }
