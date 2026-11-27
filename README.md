@@ -21,7 +21,15 @@ tests/
 referencias/              planilha VP-L original, DWG e PDF de seções, renders das pranchas
 ```
 
-Rodar testes: `python -m pytest tests -q`
+Ambiente novo: .NET SDK ≥ 8, Python ≥ 3.12 e Revit 2025.
+```
+python -m venv .venv
+.venv\Scripts\python -m pip install -r requirements.txt
+.uild.ps1            # build + testes + instala o add-in (Revit fechado)
+```
+Pastas que **não** vão para o git (copiar à mão entre computadores): `rvt-exemplo/`, `calcvigas-main/`, `CassolPreCalc/`.
+
+Rodar testes: `.venv\Scripts\python -m pytest tests -q` e `dotnet test src -c Release`
 
 Exemplo rápido:
 ```python

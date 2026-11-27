@@ -1,5 +1,18 @@
 # Changelog
 
+## 2026-11-26 (PC de casa — ambiente e plano da VP-T)
+- Ambiente montado no PC de casa: `.venv` (Python 3.14), .NET SDK 10 (compila net8.0); 55 pytest + 182 xUnit OK;
+  add-in instalado no Revit 2025 via `build.ps1`. LibreOffice ausente, Excel 16 presente.
+- `git init` (branch main) para sincronizar empresa ↔ casa. README com setup de ambiente novo.
+- Decisão: etapa 8 (memorial) adiada; próximos motores T → I → R → lajes. Plano da VP-T, dúvidas T1–T10 e
+  arquivos necessários em `docs/08-plano-VPT.md`. Aguardando a planilha VP-T em `referencias/`.
+- Planilha VP-T recebida (`referencias/VIGA 00 - VPT 00X00.xlsx`: 1 aba, 2551 fórmulas, 110 nomes). Leitura
+  inicial em docs/08: T pré-moldada com mesa em cima, lajes LP dos dois lados apoiadas na mesa (vãos e cargas
+  próprios), seção composta com capa colaborante, engaste opcional nas pontas, diagramas em 100 pontos.
+  T1–T3 respondidas pela planilha (a confirmar); novas dúvidas T11–T17.
+- PROMPTS.md: quadro "Onde estamos", "Mudança de rota", Fase 1b VP-T com prompts detalhados T0–T7
+  (T0 = validação pelo Excel via COM), roteiro das fases I/R/U/lajes; etapa 8 marcada como adiada.
+
 ## 2026-11-26 (etapa 7 — gravação no modelo)
 - Decisões do usuário: tipo novo "L{h}-{bw}x{hinf}cm-{marca}" (ex.: L75-40x50cm-V05) com a mesma Marca
   de tipo; tipo antigo fica no modelo; todas as peças da marca são trocadas, inclusive as incompatíveis

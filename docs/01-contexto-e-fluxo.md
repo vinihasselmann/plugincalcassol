@@ -16,6 +16,7 @@ Excel, por tentativa e erro de cordoalhas de protensão e barras passivas. Os da
 | Fase | Elemento | Planilha | Status |
 |---|---|---|---|
 | 1a | Viga L protendida (VP-L) | `VIGA_00 - VPL_00X00.xlsx` | motor validado + otimizador |
-| 1b | Vigas T, I, U, R | a receber | — |
+| 1b | Viga T (VP-T) | a receber (`referencias/`) | plano em docs/08 |
+| 1c | Vigas I, U, R | a receber | — |
 | 2 | Lajes | a receber | — |
 | 3 | Pilares | a receber | — |

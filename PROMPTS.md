@@ -6,6 +6,21 @@ Como usar:
 - Cada prompt assume que o Claude leu o `CLAUDE.md` (ele lê automaticamente ao abrir a pasta).
 - Faça um commit git ao fim de cada etapa (`git init` no prompt 0).
 - 🔶 = etapa que precisa de algo seu (arquivo, resposta ou teste no Revit).
+- Trabalho em **dois computadores** (empresa e casa) via git: ao fim de cada etapa, registrar o que foi
+  feito/decidido no CHANGELOG.md e no doc da fase (ex.: docs/08 "Registro de andamento"), commit e push.
+  Nada pode ficar só na conversa.
+
+## Onde estamos (atualizar a cada etapa)
+| Fase | Etapas | Status |
+|---|---|---|
+| 1a VP-L | 0–7 | ✅ feitas (7: falta só o 🔶 teste em cópia do modelo + Ctrl+Z) |
+| **1b VP-T** | **T0–T7** | ▶ **em andamento** — planilha recebida; próxima: **T0** |
+| 1c VP-I | I0–I7 | aguardando planilha |
+| 1d VR (e U) | R0–R7 | aguardando planilha |
+| 2 Lajes | J0–J7 | aguardando planilha |
+| Memoriais | 8 | adiada (decisão 2026-11-26) — feita depois das lajes, para todas as tipologias |
+| Validação / distribuição | 9–10 | depois dos memoriais |
+| 3 Pilares | — | futuro |
 
 ---
 
@@ -169,7 +184,156 @@ Nunca troque seção sem o checkbox "aplicar" marcado.
 
 ---
 
-## Etapa 8 — Memorial de cálculo
+# MUDANÇA DE ROTA (2026-11-26)
+Decisão do usuário: **antes do memorial (etapa 8)**, desenvolver os motores das outras tipologias na
+ordem **T → I → R → lajes**; os memoriais vêm depois, para todas de uma vez. Cada tipologia segue o
+mesmo processo da VP-L: mapear a planilha → réplica Python célula a célula → validar contra o Excel →
+golden → regras → otimizador → porte C# → Revit.
+
+---
+
+# Fase 1b — Viga T protendida (VP-T)
+
+Plano, dúvidas (T1–T17) e leitura inicial da planilha: **docs/08-plano-VPT.md**.
+Planilha: `referencias/VIGA 00 - VPT 00X00.xlsx` (aba "Viga T Protendida", 2551 fórmulas, 110 nomes).
+
+## Etapa T0 — Validação pelo Excel
+
+```
+Leia CLAUDE.md e docs/08-plano-VPT.md.
+O PC de casa tem Excel 16 e não tem LibreOffice; o PC da empresa tem LibreOffice.
+Refatore tests/validar_excel.py para ter um "recalculador" plugável:
+- LibreOffice (soffice --headless --convert-to xlsx, como hoje) e
+- Excel via COM (pywin32: abrir, Application.CalculateFull, salvar cópia, fechar; Excel invisível,
+  DisplayAlerts = False, sempre Quit no finally);
+- escolha automática (o que estiver disponível) ou forçada por --recalculador excel|libreoffice.
+Acrescente pywin32 ao requirements.txt (só Windows). Rode a validação VP-L com o Excel e confirme que
+os 40 casos batem com o golden atual (erro máx. na faixa de 1e-12; registre o valor obtido).
+Não mude o golden. Registre no CHANGELOG e em docs/08.
+```
+✅ Aceite: validação VP-L pelo Excel com erro máx. ≲ 1e-12; pytest e xUnit continuam verdes.
+
+## Etapa T1 — Mapeamento da planilha VP-T
+
+```
+Mapeie referencias/VIGA 00 - VPT 00X00.xlsx em docs/02-planilha-VPT.md, no mesmo formato de
+docs/02-planilha-VPL.md:
+1. Entradas (células sem fórmula usadas por fórmulas): célula, nome definido, rótulo, unidade,
+   valor do modelo, lista de validação. Inclua lajes LP.e/LP.d (C67:H68), b.capa, hc, eng.e/eng.d,
+   parede, uso/ψ (B128), cordoalhas (C153:E158), barras (C188:E193), Fat.Pi, %pf, perdas (M162:M163).
+2. Tabelas internas (N66:Q72 lajes, M153:N155 cordoalhas, O249:P255 barras, M347:O375 custo).
+3. Cadeia de cálculo por bloco (materiais, geometria pré-moldada, seção composta, cargas, diagramas
+   em 100 pontos V…DR, protensão/perdas, ELS, ELU flexão, cisalhamento, taxas) com as fórmulas.
+4. Verificações (todas as células "Tensão ok"/"Excede"/"Redimensionar"/textos) → nome do check.
+5. Nomes definidos: os 110, marcando os #REF! (b.l, bw.eq, fat.f, x.v2) e se algum é usado.
+6. Descubra se o bloco CARGAS PONTUAIS (AK85:BB93) influencia alguma saída (rastreie dependências
+   de C344, C346, C307, C308 e de todas as verificações). Idem para os gráficos.
+7. Diff com a VP-L: tabela "bloco VP-T × bloco VP-L — igual / igual com outras células / diferente",
+   para sabermos o que pode reaproveitar do vpl_engine.py.
+8. Identifique o análogo da faixa R2 (VP-L: C143 × H140) — hipótese C228 × H223.
+Não escreva código do motor ainda. Atualize docs/08 (registro) e o CHANGELOG.
+```
+✅ Aceite: 🔶 você revisa o docs/02-planilha-VPT.md; dúvidas novas vão para docs/08 e docs/05.
+
+## Etapa T2 — Motor Python VP-T + golden
+
+```
+Crie engine/vpt_engine.py replicando a planilha VP-T célula a célula (padrão de vpl_engine.py):
+EntradaVPT (dataclass com os valores do modelo da planilha como padrão), calcular() → ResultadoVPT
+com as mesmas saídas e dicionário de checks; comentário com a célula de origem em cada variável;
+os diagramas de 100 pontos (V…DR) replicados como laços, mantendo a mesma discretização (vao/100).
+Não corrija fórmulas — suspeitas vão para docs/05 (seção VP-T).
+Reaproveite funções de vpl_engine.py só onde o diff da T1 disse "igual"; senão duplique.
+Crie tests/validar_excel_vpt.py (ou parametrize o validar_excel.py) que gera 40 casos aleatórios
+cobrindo: bw 25/30/40/50, h.1, h.3 10/15/20, LP.e ≠ LP.d (inclusive h.4 > 0), vãos diferentes por
+lado, capa 5/7/10, CAA I–IV, uso/ψ, engaste 0/1 em cada ponta, parede, cordoalhas 0–3 camadas,
+barras e Ø variados — recalcula no Excel (T0) e grava tests/golden/vpt_casos.json.
+Adicione tests/test_vpt.py (golden, tolerância rel. 1e-9) e um caso fixo = o modelo da planilha.
+Gere também tests/golden/vpt_motor_completo.json (todas as saídas) para o porte C#.
+```
+✅ Aceite: 40/40 casos, erro máx. ~1e-12; pytest verde.
+
+## Etapa T3 — Pendências e perguntas de detalhamento
+
+```
+Com o motor pronto, atualize docs/05 (seção VP-T): fórmulas suspeitas (célula + observação) e
+as perguntas de regra T4–T17 de docs/08 reformuladas com exemplos numéricos do motor (ex.: efeito
+de b.capa 40 × máximo H47 numa viga típica). Proponha um valor provisório para cada uma.
+```
+🔶 Você leva as perguntas à engenharia e me responde. **T5 depende das respostas T4–T8, T11, T13, T15, T16.**
+
+## Etapa T4 — (opcional) Comparação com o app antigo
+
+```
+Se calcvigas-main/ estiver na pasta (PC da empresa): compare o motor VP-T do app e o
+VPT_SECTION_CATALOG com tests/golden/vpt_casos.json e com engine/catalogo_secoes.json["T"],
+adaptando tests/comparar_app_existente.py. Registre as diferenças em docs/07 (nova seção VP-T).
+```
+
+## Etapa T5 — Otimizador Python VP-T
+
+```
+Com as respostas da T3, escreva as regras da VP-T em docs/03 (seção VP-T, numeração RT1…) e crie
+engine/vpt_otimizador.py no padrão de vpl_otimizador.py: candidatas do catálogo T (regra de troca
+respondida em T4), layouts de cordoalhas/barras com limite por camada por bw, faixa R2 da T,
+tetos de taxa da tipologia T (padroes_projeto.json limites_taxas.T), ordem lexicográfica de escolha.
+Crie tests/gerar_golden_otimizador_vpt.py → tests/golden/otimizador_vpt_casos.json (~20 casos,
+pelo menos 1 que não passa) e testes pytest das regras de camada e da paridade.
+```
+✅ Aceite: pytest verde; 🔶 você confere 2–3 resultados contra a planilha à mão (planilha_mao/).
+
+## Etapa T6 — Porte C# (motor + otimizador VP-T)
+
+```
+Porte vpt_engine.py e vpt_otimizador.py para Cassol.Dimensionamento.Core/Vigas/VPT/
+(EntradaVPT, MotorVPT, ResultadoVPT, OtimizadorVPT), mesmas regras da etapa 2/3:
+tradução fiel, comentário da célula, double, sem corrigir fórmulas. Catálogo T já está no
+CatalogoSecoes embutido — exponha as seções T. Testes xUnit: vpt_casos.json e
+vpt_motor_completo.json (rel. 1e-9) e paridade com otimizador_vpt_casos.json; pior caso < 1 s.
+```
+✅ Aceite: paridade total; `dotnet test` e pytest verdes.
+
+## Etapa T7 — Integração Revit (generalização por tipologia)
+
+```
+Antes de codar, proponha em docs/06 o desenho genérico por tipologia (com L e T reais):
+interface comum (ex.: IDimensionadorTipologia: ler grupo → entradas → otimizar → resumo → plano de
+gravação), o que é específico (geometria, lajes de 1 ou 2 lados, desenho da seção, nomes de tipo)
+e o que é comum (agrupamento por marca, moda do vão, pior caso por laje, tetos de taxa, log CSV).
+Depois de eu aprovar:
+1. Mapeie a família T no config/mapeamento_parametros.json (🔶 com o modelo aberto, conferir pelo
+   Fluxor MCP ou pelo comando "Conferir parâmetros"): nome da família, SEÇÃO-*, mesa, assentos.
+2. Leitura: lajes dos dois lados (LP.e/LP.d com vão e cargas próprios), detecção geométrica dos
+   pisos dos dois lados, capa, cenários de pior caso (combinações de lajes por lado).
+3. Janela de entradas: desenho da seção T cotada (alma, mísula, mesa, lajes dos dois lados, capa) e
+   elevação; campos novos (b.capa, engaste, hc) conforme as respostas da T3.
+4. Janela de dimensionamento: mesma tabela, com a tipologia na linha; tetos da linha T.
+5. Gravação: tipo novo no padrão respondido em T10, TAXA-CA/CP, log CSV — mesma transação da L.
+Refatore a VP-L para a interface comum sem mudar resultado (testes da L continuam iguais).
+```
+✅ Aceite: 🔶 você roda num modelo com vigas L e T juntas, confere 2 marcas T contra planilha à mão e
+testa o Aplicar + Ctrl+Z numa cópia do modelo.
+
+---
+
+# Fase 1c — Vigas I (VP-I) · Fase 1d — Vigas R (VR) e U · Fase 2 — Lajes
+
+Para cada uma, ao receber a planilha em `referencias/`, crie `docs/0x-plano-<X>.md` (como o docs/08) e
+siga **as mesmas 8 etapas** da VP-T, com o prefixo da fase (I0–I7, R0–R7, J0–J7 para lajes):
+X0 recalculador (já pronto após a T0) · X1 mapeamento `docs/02-planilha-<X>.md` + diff com as
+anteriores · X2 motor Python + golden 40 casos · X3 pendências/perguntas · X4 comparação com o app
+(calcvigas-main tem VR e lajes alveolares) · X5 otimizador · X6 porte C# · X7 Revit (encaixando na
+interface comum criada na T7).
+Particularidades já conhecidas:
+- **I**: 7 formas no catálogo (I1–I6, I17/I37/I47/I67); geometria detalhada ainda não transcrita (docs/04);
+  pendência P12 (I5-135x60, base 40).
+- **R/U**: R adequáveis estão no JSON com `usar: false`; U8 (forma 8) 60/65/70 × 40.
+- **Lajes**: no Revit são **Piso** (não Quadro estrutural); vão e sobrecargas vêm da janela (docs/07 §8).
+  Não confundir **LP** (laje protendida) com **L** (viga).
+
+---
+
+## Etapa 8 — Memorial de cálculo  (ADIADA — depois das lajes; vale para todas as tipologias)
 
 ```
 Implemente Relatorio/MemorialVPL.cs: para cada marca, copia o template
@@ -211,7 +375,7 @@ equipe. Adicione versão do assembly e a versão do add-in visível no botão (t
 Recebi a planilha <NOME>.xlsx (em referencias/). Siga o mesmo processo da VP-L:
 1. Mapeie todas as células (entradas, fórmulas, verificações, nomes definidos) em docs/02-planilha-<X>.md.
 2. Replique em engine/<x>_engine.py célula a célula, com comentário da célula de origem.
-3. Adapte tests/validar_excel.py para gerar 40 casos, recalcular no LibreOffice e gerar
+3. Adapte tests/validar_excel.py para gerar 40 casos, recalcular no Excel ou LibreOffice (etapa T0) e gerar
    tests/golden/<x>_casos.json; erro máximo deve ser ~1e-12.
 4. Liste em docs/05 as fórmulas suspeitas e as regras de detalhamento que preciso definir.
 5. Se calcvigas-main tiver motor dessa tipologia (VP-T, VR, lajes alveolares), compare-o com o

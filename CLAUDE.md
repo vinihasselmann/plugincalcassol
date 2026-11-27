@@ -42,6 +42,12 @@ aprovação do projetista) o novo tipo → relatório/memorial.
 - Etapa 7: `Core/Vigas/Escrita/PlanoGravacao.cs` + `Revit/Escrita/GravadorResultados.cs` ("Aplicar"):
   tipo novo L{h}-{bw}x{hinf}cm-{marca}, mesma marca, tipo antigo mantido, todas as peças trocadas;
   log CSV ao lado do .rvt. 182 testes xUnit.
+- **Próximo (decisão 2026-11-26):** etapa 8 (memorial) adiada; antes, motores das outras tipologias na ordem
+  **T → I → R → lajes**. Planilha VP-T recebida (`referencias/VIGA 00 - VPT 00X00.xlsx`); plano, leitura inicial,
+  dúvidas (T1–T17) em `docs/08-plano-VPT.md`; roteiro T0–T7 no PROMPTS.md ("Fase 1b"). Próxima: **T0**.
+- Trabalho em **dois computadores** (empresa e casa), sincronizados por git: registrar TUDO que for feito/decidido
+  nos docs (CHANGELOG, docs/0x, CLAUDE.md) — nada pode ficar só na conversa. PC de casa: Excel 16 sim,
+  LibreOffice não; `rvt-exemplo/`, `calcvigas-main/`, `CassolPreCalc/` existem só no PC da empresa.
 
 ## Decisões de arquitetura
 - **Núcleo de cálculo separado do Revit** (biblioteca pura, testável sem Revit).
@@ -93,5 +99,6 @@ Paridade das regras: `tests/comparar_otimizador_app.py` (15/15 + 4 divergências
 - `docs/05-pendencias.md` — perguntas em aberto e fórmulas suspeitas
 - `docs/06-arquitetura-revit.md` — desenho do add-in
 - `docs/07-app-existente.md` — análise do app anterior (CassolPreCalc / calcvigas-main), respostas e decisões
+- `docs/08-plano-VPT.md` — plano de ataque da viga T (fases T0–T7, dúvidas, arquivos, andamento)
 - `config/mapeamento_parametros.json` — parâmetros Revit ↔ EntradaVPL (conferidos no rvt-exemplo)
 - `PROMPTS.md` — roteiro de implementação passo a passo

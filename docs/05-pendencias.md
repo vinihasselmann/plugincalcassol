@@ -37,6 +37,7 @@ Atualize este arquivo quando a engenharia responder. Marque com ✅ e a data.
 | # | Pergunta | Valor provisório no código |
 |---|---|---|
 | P12 | PDF/DWG: "I5-135x60" tem base cotada 40 — rótulo correto? | mantido como no desenho |
+| T1–T17 | Dúvidas da VP-T (T1–T3 já respondidas pela planilha, só confirmar; regras R1–R10, b.capa, hc, engaste, cargas pontuais, faixa R2, Ø, família Revit) — lista em docs/08 | — (motor VP-T não iniciado) |
 
 ## Fórmulas da planilha que parecem inconsistentes (o motor reproduz como está)
 | Célula | Observação |
