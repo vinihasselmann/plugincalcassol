@@ -40,11 +40,13 @@ public static class LeitorVigas
         File.WriteAllText(ArquivoLimitesUsuario, LimitesTaxas.Gravar(limites));
     }
 
-    public static ResultadoLeitura Ler(UIDocument uidoc, MapeamentoParametros mapa, PadroesProjeto padroes)
+    /// <param name="modeloInteiro">true: sem seleção, lê o modelo inteiro (botão "Dimensionar vigas", 2026-11-27);
+    /// false (padrão, comportamento original): sem seleção, lê a vista ativa.</param>
+    public static ResultadoLeitura Ler(UIDocument uidoc, MapeamentoParametros mapa, PadroesProjeto padroes, bool modeloInteiro = false)
     {
         var doc = uidoc.Document;
         var avisos = new List<string>();
-        var (vigas, origem, outras) = ColetarVPL(uidoc, mapa);
+        var (vigas, origem, outras) = ColetarVPL(uidoc, mapa, modeloInteiro);
         if (outras > 0) avisos.Add($"{outras} viga(s) de outras famílias/modelos ignoradas (só VP-L)");
         if (vigas.Count == 0) return new ResultadoLeitura(Array.Empty<GrupoViga>(), 0, origem, 0, avisos);
 
@@ -54,7 +56,7 @@ public static class LeitorVigas
     }
 
     /// <summary>VP-L = família do mapeamento e Modelo do tipo = "L".</summary>
-    private static (List<FamilyInstance> Vigas, string Origem, int Outras) ColetarVPL(UIDocument uidoc, MapeamentoParametros mapa)
+    private static (List<FamilyInstance> Vigas, string Origem, int Outras) ColetarVPL(UIDocument uidoc, MapeamentoParametros mapa, bool modeloInteiro)
     {
         var doc = uidoc.Document;
         var modelo = mapa.Campo("viga", "modelo");
@@ -69,9 +71,10 @@ public static class LeitorVigas
         string origem = "seleção";
         if (sel.Count == 0)
         {
-            sel = new FilteredElementCollector(doc, doc.ActiveView.Id).OfCategory(BuiltInCategory.OST_StructuralFraming)
+            var col = modeloInteiro ? new FilteredElementCollector(doc) : new FilteredElementCollector(doc, doc.ActiveView.Id);
+            sel = col.OfCategory(BuiltInCategory.OST_StructuralFraming)
                       .WhereElementIsNotElementType().Where(EhViga).Cast<FamilyInstance>().ToList();
-            origem = "vista ativa";
+            origem = modeloInteiro ? "modelo inteiro" : "vista ativa";
         }
         var vpl = sel.Where(EhVPL).ToList();
         return (vpl, origem, sel.Count - vpl.Count);

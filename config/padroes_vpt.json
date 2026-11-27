@@ -1,0 +1,20 @@
+{
+  "_descricao": "Padrões da VP-T que não vêm do modelo Revit (etapa T7). CAA, fck, fckj, fck da capa, uso, revestimento, capa se ausente e tetos de taxa (\"T\") vêm de padroes_projeto.json (obra, comum às tipologias — arquivo travado, só leitura). Valores daqui = os da planilha VP-T e as decisões RT9 (docs/03 §VP-T).",
+  "viga": {
+    "cob": { "valor": 3, "celula": "C10", "unidade": "cm", "obs": "planilha VP-T (a VP-L usa 2,5)" },
+    "b_capa": { "valor": 40, "celula": "C47", "unidade": "cm", "obs": "T11: 40 fixo" },
+    "hc": { "valor": 0, "celula": "C42", "unidade": "cm", "obs": "T12: 0" },
+    "eng_e": { "valor": 0, "celula": "C71", "obs": "T19: 0 = apoiado; editável na janela" },
+    "eng_d": { "valor": 0, "celula": "C72", "obs": "T19" },
+    "fat_pi": { "valor": 0.95, "celula": "C160" },
+    "fat_ps": { "valor": 0.3, "celula": "N158" },
+    "pf": { "valor": 0.21, "celula": "C180", "obs": "perdas finais" },
+    "pista": { "valor": 100, "celula": "M162", "unidade": "m" },
+    "acomodacao": { "valor": 6, "celula": "M163", "unidade": "mm" },
+    "fck_mt": { "valor": 35, "celula": "H204", "unidade": "MPa" },
+    "sinf_lim_mt": { "valor": 0, "celula": "C205", "obs": "T20: planilha T" },
+    "sinf_lim_elsd": { "valor": 0, "celula": "C223" },
+    "n_ram": { "valor": 2, "celula": "C334" },
+    "frete": { "valor": 0, "celula": "C354" }
+  }
+}

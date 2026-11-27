@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ponte MCP Cassol (Revit 2025). Instalação: ferramentas\revit-mcp\instalar.ps1
+     Este arquivo em %AppData%\Autodesk\Revit\Addins\2025\ e a DLL em ...\2025\Cassol.RevitMcp\ -->
+<RevitAddIns>
+  <AddIn Type="Application">
+    <Name>Cassol RevitMcp</Name>
+    <Assembly>Cassol.RevitMcp\Cassol.RevitMcp.dll</Assembly>
+    <AddInId>5b1f0d7e-3c2a-4e8b-9a61-2f4c7d9e8a13</AddInId>
+    <FullClassName>Cassol.RevitMcp.App</FullClassName>
+    <VendorId>CASSOL</VendorId>
+    <VendorDescription>Cassol Pré-Fabricados</VendorDescription>
+  </AddIn>
+</RevitAddIns>

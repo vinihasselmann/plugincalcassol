@@ -30,9 +30,9 @@ public class App : IExternalApplication
             "Cassol.DimensionarVigas",
             "Dimensionar\nvigas",
             typeof(App).Assembly.Location,
-            typeof(DimensionarVigasCmd).FullName)
+            typeof(DimensionarTodasCmd).FullName)   // L e T juntas, abas (2026-11-27); cálculo: motores próprios de cada tipologia
         {
-            ToolTip = "Dimensiona as vigas pré-moldadas Cassol (VP-L) direto do modelo.",
+            ToolTip = "Dimensiona todas as vigas pré-moldadas Cassol (VP-L e VP-T) da seleção — ou do modelo inteiro, se nada estiver selecionado. Abas L e T; Aplicar grava as duas juntas.",
             LongDescription = $"Cassol Dimensionamento v{Versao}",
             LargeImage = Icones.Botao(32, "VP"),
             Image = Icones.Botao(16, "V"),

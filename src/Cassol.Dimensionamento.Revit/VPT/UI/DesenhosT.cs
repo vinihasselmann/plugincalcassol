@@ -1,0 +1,154 @@
+using System.Windows;
+using System.Windows.Media;
+using Cassol.Dimensionamento.Core.Vigas.Leitura;
+using Cassol.Dimensionamento.Core.Vigas.VPT;
+using Cassol.Dimensionamento.Revit.UI;
+
+namespace Cassol.Dimensionamento.Revit.VPT.UI;
+
+/// <summary>
+/// Seção T cotada (planilha VP-T): alma bw × h.1, mísula h.2, mesa (bw + 40) × h.3; lajes LP dos dois lados apoiadas
+/// sobre a mesa (apoio da tabela N66:Q72), concreto moldado no local entre as pontas e capa por cima.
+/// </summary>
+public sealed class DesenhoSecaoT : DesenhoBase
+{
+    private VmMarcaT? MarcaT => DataContext as VmMarcaT;
+
+    private static bool InfoLaje(string modelo, out double esp, out double apoio)
+    {
+        esp = apoio = 0;
+        if (!TabelasVPT.Lajes.TryGetValue(modelo ?? "", out var t)) return false;
+        esp = AgrupadorVigas.EspessuraNominal(modelo!);
+        apoio = t.Apoio;
+        return true;
+    }
+
+    protected override void OnRender(DrawingContext dc)
+    {
+        dc.DrawRectangle(Brushes.White, null, new Rect(0, 0, ActualWidth, ActualHeight));
+        var m = MarcaT;
+        if (m?.Bw is not double bw || m.Hinf is not double h1 || m.H2 is not double h2 || m.H3 is not double h3 || bw <= 0)
+        { Vazio(dc, "seção incompleta no modelo"); return; }
+        var par = m.ParDesenho;
+        bool temE = InfoLaje(par?.Esq.Modelo ?? "", out var espE, out var apE);
+        bool temD = InfoLaje(par?.Dir.Modelo ?? "", out var espD, out var apD);
+        double capa = par is not null && Num.TryLer(par.Capa, out var c) ? c : 0;
+        double bs = bw + 40, hp = h1 + h2 + h3;
+        double espMax = Math.Max(temE ? espE : 0, temD ? espD : 0);
+        double h = hp + espMax + (espMax > 0 ? capa : 0);
+        double balanco = Math.Max(bs * 0.45, 30);
+        double larg = bs + 2 * balanco;
+
+        const double mE = 58, mD = 62, mS = 34, mI = 44;
+        double esc = Math.Min((ActualWidth - mE - mD) / larg, (ActualHeight - mS - mI) / h);
+        if (esc <= 0) return;
+        double x0 = mE + balanco * esc + bs / 2 * esc, y0 = mS + h * esc;   // origem = eixo, face inferior
+        Point P(double x, double y) => new(x0 + x * esc, y0 - y * esc);
+
+        // lajes (topo alinhado: a mais fina fica sobre o degrau h.4 — aqui só ilustrativo)
+        double topo = hp + espMax;
+        void LajeLado(bool tem, double esp, double apoio, int sinal, string rotulo)
+        {
+            if (!tem) { Escrever(dc, "(sem laje — informar)", P(sinal * (bs / 2 + balanco / 2), hp + 6), 10, Carga, centro: true); return; }
+            double xi = sinal * (bs / 2 - apoio), xf = sinal * (bs / 2 + balanco);
+            dc.DrawRectangle(Laje, Contorno, new Rect(P(Math.Min(xi, xf), topo), P(Math.Max(xi, xf), topo - esp)));
+            Escrever(dc, rotulo, P((xi + xf) / 2, topo - esp / 2), 10.5, centro: true, negrito: true);
+        }
+        LajeLado(temE, espE, apE, -1, $"{par?.Esq.Rotulo} · {par?.Esq.Modelo}");
+        LajeLado(temD, espD, apD, +1, $"{par?.Dir.Rotulo} · {par?.Dir.Modelo}");
+        // moldado no local entre as pontas das lajes
+        if (temE && temD)
+        {
+            double xe = -(bs / 2 - apE), xd = bs / 2 - apD;
+            dc.DrawRectangle(Concreto, Contorno, new Rect(P(xe, topo), P(xd, hp)));
+            Escrever(dc, $"bf {Num.Txt(xd - xe)}", P(0, (topo + hp) / 2), 9.5, centro: true);
+        }
+        if (capa > 0 && espMax > 0)
+        {
+            dc.DrawRectangle(Capa, Contorno, new Rect(P(-(bs / 2 + balanco), topo + capa), P(bs / 2 + balanco, topo)));
+            Escrever(dc, $"capa {Num.Txt(capa)}", P(bs / 2 + balanco * 0.55, topo + capa / 2), 9.5, centro: true);
+        }
+
+        // pré-moldado T: alma, mísula, mesa
+        dc.DrawGeometry(Concreto, Contorno, Poligono(
+            P(-bw / 2, 0), P(bw / 2, 0), P(bw / 2, h1), P(bs / 2, h1 + h2), P(bs / 2, hp),
+            P(-bs / 2, hp), P(-bs / 2, h1 + h2), P(-bw / 2, h1)));
+
+        // cotas
+        CotaH(dc, P(-bw / 2, 0).X, P(bw / 2, 0).X, y0 + 22, y0, $"bw {Num.Txt(bw)}");
+        CotaH(dc, P(-bs / 2, h).X, P(bs / 2, h).X, mS - 16, P(0, hp).Y, $"mesa {Num.Txt(bs)}");
+        double xc = P(-(bs / 2 + balanco), 0).X - 22;
+        CotaV(dc, P(0, 0).Y, P(0, hp).Y, xc, P(-bw / 2, 0).X, $"h {Num.Txt(hp)}");
+        double xd2 = P(bs / 2 + balanco, 0).X + 20;
+        CotaV(dc, P(0, 0).Y, P(0, h1).Y, xd2, P(bw / 2, 0).X, $"hinf {Num.Txt(h1)}");
+        CotaV(dc, P(0, h1).Y, P(0, h1 + h2).Y, xd2 + 22, P(bs / 2, h1).X, $"{Num.Txt(h2)}");
+        CotaV(dc, P(0, h1 + h2).Y, P(0, hp).Y, xd2, P(bs / 2, h1 + h2).X, $"mesa {Num.Txt(h3)}");
+    }
+}
+
+/// <summary>Viga T em elevação: vão de cálculo, apoios/engastes, carga das duas lajes e parede.</summary>
+public sealed class DesenhoElevacaoT : DesenhoBase
+{
+    private VmMarcaT? MarcaT => DataContext as VmMarcaT;
+
+    protected override void OnRender(DrawingContext dc)
+    {
+        dc.DrawRectangle(Brushes.White, null, new Rect(0, 0, ActualWidth, ActualHeight));
+        var m = MarcaT;
+        double vao = m?.VaoDesenhoM ?? 0;
+        if (m is null || vao <= 0) { Vazio(dc, "informe o vão de cálculo"); return; }
+
+        double h = (m.Hp ?? 50) / 100;
+        double hPar = Math.Max(0, Num.LerOuZero(m.HPar) is double hp && double.IsFinite(hp) ? hp : 0);
+        const double mE = 30, mD = 30, mI = 52;
+        double esc = (ActualWidth - mE - mD) / vao;
+        double hVigaPx = Math.Max(h * esc, 16);
+        double hParPx = Math.Min(hPar * esc, Math.Max(ActualHeight - mI - 96 - hVigaPx, 10));
+        double yInf = ActualHeight - mI, ySup = yInf - hVigaPx;
+        double X(double xm) => mE + xm * esc;
+
+        if (hPar > 0)
+        {
+            dc.DrawRectangle(Parede, Contorno, new Rect(X(0), ySup - hParPx, vao * esc, hParPx));
+            Escrever(dc, $"parede h = {Num.Txt(hPar)} m", new Point(X(vao / 2), ySup - hParPx / 2), 10.5, centro: true);
+        }
+        double yCargas = ySup - hParPx;
+        if (m.Pares.Count > 0)
+        {
+            double yq = yCargas - 22;
+            dc.DrawLine(PenCarga, new Point(X(0), yq), new Point(X(vao), yq));
+            int n = Math.Max(6, (int)(vao * esc / 40));
+            for (int i = 0; i <= n; i++)
+            {
+                double x = X(vao * i / n);
+                dc.DrawLine(PenCarga, new Point(x, yq), new Point(x, yCargas - 2));
+                dc.DrawLine(PenCarga, new Point(x - 2.5, yCargas - 6), new Point(x, yCargas - 2));
+                dc.DrawLine(PenCarga, new Point(x + 2.5, yCargas - 6), new Point(x, yCargas - 2));
+            }
+            string txt = string.Join("   |   ", m.Pares.Select(p =>
+                $"×{p.NPecas}: esq. {p.Esq.Modelo} vão {p.Esq.VaoLajeCm} cm ({p.Esq.Rev}+{p.Esq.Acd}) · dir. {p.Dir.Modelo} vão {p.Dir.VaoLajeCm} cm ({p.Dir.Rev}+{p.Dir.Acd}) kgf/m² · {p.Uso}"));
+            Escrever(dc, txt, new Point(X(vao / 2), yq - 40), 10.5, Carga, centro: true);
+        }
+
+        dc.DrawRectangle(Concreto, Contorno, new Rect(X(0), ySup, vao * esc, hVigaPx));
+        Escrever(dc, $"{m.Rotulo} — T pré-moldada h {Num.Txt(m.Hp ?? 0)} cm", new Point(X(vao / 2), (ySup + yInf) / 2), 10.5, centro: true, negrito: true);
+        double engE = Num.LerOuZero(m.EngE), engD = Num.LerOuZero(m.EngD);
+        foreach (var (xa, eng) in new[] { (0.0, engE), (vao, engD) })
+        {
+            if (eng > 0)
+            {
+                double s = xa == 0 ? -1 : 1;
+                dc.DrawLine(new Pen(Brushes.Black, 2), new Point(X(xa), ySup - 6), new Point(X(xa), yInf + 6));
+                for (int i = 0; i < 5; i++)
+                {
+                    double y = ySup - 4 + i * (hVigaPx + 10) / 5;
+                    dc.DrawLine(PenFino, new Point(X(xa), y), new Point(X(xa) + s * 8, y + 6));
+                }
+                Escrever(dc, $"engaste {Num.Txt(eng)}", new Point(X(xa) + s * -2 + (xa == 0 ? 30 : -30), yInf + 18), 9.5, Cota, centro: true);
+            }
+            else
+                dc.DrawGeometry(Brushes.White, Contorno, Poligono(new Point(X(xa), yInf), new Point(X(xa) - 8, yInf + 12), new Point(X(xa) + 8, yInf + 12)));
+        }
+        CotaH(dc, X(0), X(vao), yInf + 34, yInf + 14, $"vão de cálculo {Num.Txt(vao * 100)} cm");
+    }
+}

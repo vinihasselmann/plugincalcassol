@@ -1,0 +1,1099 @@
+[
+ {
+  "rotulo": "modelo_revit_V02_T45",
+  "entrada": {
+   "vao": 6.22,
+   "bw": 40,
+   "h1": 25,
+   "h3": 10,
+   "laje_e": "LP20",
+   "laje_d": "LP20",
+   "vao_laje_e": 7.5,
+   "vao_laje_d": 7.5,
+   "uso": "comercial"
+  },
+  "passou": true,
+  "modo": "CP",
+  "secao": "T45/25x40",
+  "secao_original": "T45/25x40",
+  "mensagem": "",
+  "secoes_testadas": [
+   "T45/25x40"
+  ],
+  "avisos": [],
+  "segundos": 2.01,
+  "layout": {
+   "cord": [
+    6,
+    0,
+    0
+   ],
+   "barras": [
+    2,
+    0,
+    0
+   ],
+   "phi_barras": [
+    16.0,
+    10.0,
+    10.0
+   ]
+  },
+  "calc": {
+   "Msd": 55.022158874999995,
+   "MRU": 61.210941053412554,
+   "Vsd": 35.384024999999994,
+   "VRd2": 198.58448652245883,
+   "C228": -47.996591119294045,
+   "H223": -42.752077461369765,
+   "TX_passiva": 87.07363770424685,
+   "TX_prot": 22.97125,
+   "MRU_Msd": 1.1124779962282525
+  }
+ },
+ {
+  "rotulo": "exemplo_planilha",
+  "entrada": {},
+  "passou": true,
+  "modo": "CP",
+  "secao": "T60/35x40",
+  "secao_original": "T50/25x40",
+  "mensagem": "aumentar seção para T60/35x40",
+  "secoes_testadas": [
+   "T45/25x40",
+   "T50/25x40",
+   "T55/35x40",
+   "T55/25x40",
+   "T60/35x40"
+  ],
+  "avisos": [],
+  "segundos": 8.98,
+  "layout": {
+   "cord": [
+    2,
+    9,
+    4
+   ],
+   "barras": [
+    6,
+    0,
+    0
+   ],
+   "phi_barras": [
+    16.0,
+    10.0,
+    10.0
+   ]
+  },
+  "calc": {
+   "Msd": 137.190291875,
+   "MRU": 198.50219343293656,
+   "Vsd": 60.303425000000004,
+   "VRd2": 244.3222676928153,
+   "C228": -49.97814251842066,
+   "H223": -42.752077461369765,
+   "TX_passiva": 94.75237444342144,
+   "TX_prot": 39.002250000000004,
+   "MRU_Msd": 1.4469113719343965
+  }
+ },
+ {
+  "rotulo": "bw25_vao6",
+  "entrada": {
+   "vao": 6.0,
+   "bw": 25,
+   "h1": 25,
+   "h3": 10,
+   "laje_e": "LP15",
+   "laje_d": "LP15",
+   "vao_laje_e": 5.0,
+   "vao_laje_d": 5.0,
+   "rev_e": 100,
+   "rev_d": 100,
+   "acd_e": 200,
+   "acd_d": 200
+  },
+  "passou": false,
+  "modo": "CP",
+  "secao": "T45/25x25",
+  "secao_original": "T45/25x25",
+  "mensagem": "Nenhuma seção T do catálogo (bw 25) passou com taxa CA <= 200 e taxa CP <= 40, MRU/Msd >= 1.1 e H223 - 10 <= C228 <= H223 + 10.",
+  "secoes_testadas": [
+   "T45/25x25",
+   "T50/25x25",
+   "T55/25x25"
+  ],
+  "avisos": [
+   "Nenhuma seção T do catálogo (bw 25) passou com taxa CA <= 200 e taxa CP <= 40, MRU/Msd >= 1.1 e H223 - 10 <= C228 <= H223 + 10.",
+   "Melhor tentativa reprova por: C228 -27.7 fora de H223 ± 10 (-42.8)"
+  ],
+  "segundos": 0.23,
+  "layout": {
+   "cord": [
+    2,
+    2,
+    0
+   ],
+   "barras": [
+    2,
+    0,
+    0
+   ],
+   "phi_barras": [
+    10.0,
+    10.0,
+    10.0
+   ]
+  },
+  "calc": {
+   "Msd": 26.479912499999998,
+   "MRU": 34.75720583352036,
+   "Vsd": 17.653275,
+   "VRd2": 119.15585184115989,
+   "C228": -27.743701560139648,
+   "H223": -42.752077461369765,
+   "TX_passiva": 87.28936616787017,
+   "TX_prot": 22.984,
+   "MRU_Msd": 1.3125876391593199
+  }
+ },
+ {
+  "rotulo": "bw25_vao12_nao_passa",
+  "entrada": {
+   "vao": 12.0,
+   "bw": 25,
+   "h1": 25,
+   "h3": 20,
+   "laje_e": "LP50",
+   "laje_d": "LP50",
+   "vao_laje_e": 12.0,
+   "vao_laje_d": 12.0,
+   "acd_e": 1000,
+   "acd_d": 1000
+  },
+  "passou": false,
+  "modo": "CP",
+  "secao": "T55/25x25",
+  "secao_original": "T55/25x25",
+  "mensagem": "Nenhuma seção T do catálogo (bw 25) passou com taxa CA <= 200 e taxa CP <= 40, MRU/Msd >= 1.1 e H223 - 10 <= C228 <= H223 + 10.",
+  "secoes_testadas": [
+   "T45/25x25",
+   "T50/25x25",
+   "T55/25x25"
+  ],
+  "avisos": [
+   "Nenhuma seção T do catálogo (bw 25) passou com taxa CA <= 200 e taxa CP <= 40, MRU/Msd >= 1.1 e H223 - 10 <= C228 <= H223 + 10.",
+   "Melhor tentativa reprova por: verificação montagem_sup da planilha; verificação montagem_inf da planilha; verificação elsd_sup_capa da planilha; verificação elsd_sup_pre_total da planilha; verificação elsf_sup_capa da planilha; verificação elsf_sup_pre_total da planilha; verificação elu_flexao da planilha; verificação elu_biela da planilha; verificação dominio da planilha; taxa passiva 377.4 > 200; MRU/Msd 0.299 < 1.1; C228 -1226.5 fora de H223 ± 10 (-42.8)"
+  ],
+  "segundos": 0.22,
+  "layout": {
+   "cord": [
+    2,
+    3,
+    0
+   ],
+   "barras": [
+    2,
+    2,
+    4
+   ],
+   "phi_barras": [
+    25.0,
+    25.0,
+    25.0
+   ]
+  },
+  "calc": {
+   "Msd": 614.38725,
+   "MRU": 183.79201211364264,
+   "Vsd": 204.79575,
+   "VRd2": 139.89991946115217,
+   "C228": -1226.5228712853348,
+   "H223": -42.752077461369765,
+   "TX_passiva": 377.36902218751027,
+   "TX_prot": 19.953347368421053,
+   "MRU_Msd": 0.2991468525976778
+  }
+ },
+ {
+  "rotulo": "bw30_vao8",
+  "entrada": {
+   "vao": 8.0,
+   "bw": 30,
+   "h1": 35,
+   "h3": 10,
+   "laje_e": "LP20",
+   "laje_d": "LP26,5",
+   "vao_laje_e": 7.0,
+   "vao_laje_d": 9.0
+  },
+  "passou": true,
+  "modo": "CP",
+  "secao": "T55/35x30",
+  "secao_original": "T55/35x30",
+  "mensagem": "",
+  "secoes_testadas": [
+   "T45/25x30",
+   "T50/25x30",
+   "T55/35x30"
+  ],
+  "avisos": [],
+  "segundos": 1.48,
+  "layout": {
+   "cord": [
+    2,
+    5,
+    3
+   ],
+   "barras": [
+    4,
+    2,
+    0
+   ],
+   "phi_barras": [
+    25.0,
+    10.0,
+    10.0
+   ]
+  },
+  "calc": {
+   "Msd": 98.66799999999999,
+   "MRU": 164.91449050520134,
+   "Vsd": 49.333999999999996,
+   "VRd2": 181.415583256962,
+   "C228": -52.33181965201741,
+   "H223": -42.752077461369765,
+   "TX_passiva": 131.72286769316347,
+   "TX_prot": 33.11469230769231,
+   "MRU_Msd": 1.671408060416765
+  }
+ },
+ {
+  "rotulo": "bw30_vao10_capa7",
+  "entrada": {
+   "vao": 10.0,
+   "bw": 30,
+   "h1": 45,
+   "h3": 10,
+   "capa": 7,
+   "laje_e": "LP26,5",
+   "laje_d": "LP26,5",
+   "vao_laje_e": 9.0,
+   "vao_laje_d": 9.0
+  },
+  "passou": true,
+  "modo": "CP",
+  "secao": "T85/55x30",
+  "secao_original": "T65/45x30",
+  "mensagem": "aumentar seção para T85/55x30",
+  "secoes_testadas": [
+   "T45/25x30",
+   "T50/25x30",
+   "T55/35x30",
+   "T55/25x30",
+   "T60/35x30",
+   "T65/45x30",
+   "T65/35x30",
+   "T70/45x30",
+   "T75/55x30",
+   "T75/45x30",
+   "T80/55x30",
+   "T85/55x30"
+  ],
+  "avisos": [],
+  "segundos": 5.64,
+  "layout": {
+   "cord": [
+    2,
+    7,
+    5
+   ],
+   "barras": [
+    4,
+    0,
+    0
+   ],
+   "phi_barras": [
+    25.0,
+    10.0,
+    10.0
+   ]
+  },
+  "calc": {
+   "Msd": 188.706875,
+   "MRU": 283.8653632073926,
+   "Vsd": 75.48275,
+   "VRd2": 249.09263295053677,
+   "C228": -46.106852267096954,
+   "H223": -42.752077461369765,
+   "TX_passiva": 104.47913250582135,
+   "TX_prot": 32.97616901408451,
+   "MRU_Msd": 1.504266144025715
+  }
+ },
+ {
+  "rotulo": "bw40_vao7_reduzir",
+  "entrada": {
+   "vao": 7.0,
+   "bw": 40,
+   "h1": 55,
+   "h3": 20,
+   "laje_e": "LP20",
+   "laje_d": "LP20",
+   "vao_laje_e": 6.0,
+   "vao_laje_d": 6.0,
+   "acd_e": 200,
+   "acd_d": 200
+  },
+  "passou": true,
+  "modo": "CP",
+  "secao": "T45/25x40",
+  "secao_original": "T85/55x40",
+  "mensagem": "reduzir seção para T45/25x40",
+  "secoes_testadas": [
+   "T45/25x40"
+  ],
+  "avisos": [],
+  "segundos": 2.01,
+  "layout": {
+   "cord": [
+    4,
+    3,
+    0
+   ],
+   "barras": [
+    4,
+    0,
+    0
+   ],
+   "phi_barras": [
+    10.0,
+    10.0,
+    10.0
+   ]
+  },
+  "calc": {
+   "Msd": 52.203374999999994,
+   "MRU": 65.52345358417466,
+   "Vsd": 29.830499999999997,
+   "VRd2": 192.88778322575553,
+   "C228": -47.10328677522678,
+   "H223": -42.752077461369765,
+   "TX_passiva": 84.19646243233419,
+   "TX_prot": 26.197000000000003,
+   "MRU_Msd": 1.2551574219899513
+  }
+ },
+ {
+  "rotulo": "bw40_vao11",
+  "entrada": {
+   "vao": 11.0,
+   "bw": 40,
+   "h1": 45,
+   "h3": 15,
+   "laje_e": "LP32",
+   "laje_d": "LP32",
+   "vao_laje_e": 10.0,
+   "vao_laje_d": 10.0
+  },
+  "passou": true,
+  "modo": "CP",
+  "secao": "T85/65x40",
+  "secao_original": "T70/45x40",
+  "mensagem": "aumentar seção para T85/65x40",
+  "secoes_testadas": [
+   "T45/25x40",
+   "T50/25x40",
+   "T55/35x40",
+   "T55/25x40",
+   "T60/35x40",
+   "T65/45x40",
+   "T65/35x40",
+   "T70/45x40",
+   "T75/55x40",
+   "T75/45x40",
+   "T80/55x40",
+   "T85/65x40"
+  ],
+  "avisos": [],
+  "segundos": 21.13,
+  "layout": {
+   "cord": [
+    4,
+    7,
+    8
+   ],
+   "barras": [
+    4,
+    2,
+    0
+   ],
+   "phi_barras": [
+    25.0,
+    20.0,
+    10.0
+   ]
+  },
+  "calc": {
+   "Msd": 254.36620000000005,
+   "MRU": 380.87934708299304,
+   "Vsd": 92.49680000000001,
+   "VRd2": 333.4624514127149,
+   "C228": -50.7716396333769,
+   "H223": -42.752077461369765,
+   "TX_passiva": 112.04459511143071,
+   "TX_prot": 38.9436,
+   "MRU_Msd": 1.4973661873432593
+  }
+ },
+ {
+  "rotulo": "bw40_vao12_CAA4",
+  "entrada": {
+   "caa": "IV",
+   "vao": 12.0,
+   "bw": 40,
+   "h1": 55,
+   "h3": 15,
+   "laje_e": "LP32",
+   "laje_d": "LP26,5",
+   "vao_laje_e": 10.0,
+   "vao_laje_d": 8.0
+  },
+  "passou": true,
+  "modo": "CP",
+  "secao": "T90/65x40",
+  "secao_original": "T80/55x40",
+  "mensagem": "aumentar seção para T90/65x40",
+  "secoes_testadas": [
+   "T45/25x40",
+   "T50/25x40",
+   "T55/35x40",
+   "T55/25x40",
+   "T60/35x40",
+   "T65/45x40",
+   "T65/35x40",
+   "T70/45x40",
+   "T75/55x40",
+   "T75/45x40",
+   "T80/55x40",
+   "T85/65x40",
+   "T85/55x40",
+   "T90/65x40"
+  ],
+  "avisos": [],
+  "segundos": 24.7,
+  "layout": {
+   "cord": [
+    4,
+    9,
+    6
+   ],
+   "barras": [
+    4,
+    0,
+    2
+   ],
+   "phi_barras": [
+    25.0,
+    10.0,
+    16.0
+   ]
+  },
+  "calc": {
+   "Msd": 275.067,
+   "MRU": 394.11929228049456,
+   "Vsd": 91.689,
+   "VRd2": 358.10289551590387,
+   "C228": -47.14710546222894,
+   "H223": -42.752077461369765,
+   "TX_passiva": 93.79231026788212,
+   "TX_prot": 33.14348936170213,
+   "MRU_Msd": 1.4328119777381312
+  }
+ },
+ {
+  "rotulo": "bw40_lajes_dif",
+  "entrada": {
+   "vao": 9.0,
+   "bw": 40,
+   "h1": 35,
+   "h3": 15,
+   "laje_e": "LP15",
+   "laje_d": "LP40",
+   "vao_laje_e": 5.0,
+   "vao_laje_d": 12.0
+  },
+  "passou": true,
+  "modo": "CP",
+  "secao": "T45/25x40",
+  "secao_original": "T60/35x40",
+  "mensagem": "reduzir seção para T45/25x40",
+  "secoes_testadas": [
+   "T45/25x40"
+  ],
+  "avisos": [],
+  "segundos": 1.97,
+  "layout": {
+   "cord": [
+    2,
+    5,
+    8
+   ],
+   "barras": [
+    6,
+    4,
+    0
+   ],
+   "phi_barras": [
+    25.0,
+    10.0,
+    10.0
+   ]
+  },
+  "calc": {
+   "Msd": 145.445625,
+   "MRU": 249.5421485631071,
+   "Vsd": 64.6425,
+   "VRd2": 240.49520854729053,
+   "C228": -51.15441102361413,
+   "H223": -42.752077461369765,
+   "TX_passiva": 119.41312362907094,
+   "TX_prot": 32.00184615384615,
+   "MRU_Msd": 1.7157074924949245
+  }
+ },
+ {
+  "rotulo": "bw40_uma_laje_curta",
+  "entrada": {
+   "vao": 8.5,
+   "bw": 40,
+   "h1": 35,
+   "h3": 10,
+   "laje_e": "LP26,5",
+   "laje_d": "LP26,5",
+   "vao_laje_e": 10.0,
+   "vao_laje_d": 3.0
+  },
+  "passou": true,
+  "modo": "CP",
+  "secao": "T50/25x40",
+  "secao_original": "T55/35x40",
+  "mensagem": "reduzir seção para T50/25x40",
+  "secoes_testadas": [
+   "T45/25x40",
+   "T50/25x40"
+  ],
+  "avisos": [],
+  "segundos": 3.74,
+  "layout": {
+   "cord": [
+    4,
+    9,
+    0
+   ],
+   "barras": [
+    4,
+    0,
+    0
+   ],
+   "phi_barras": [
+    25.0,
+    10.0,
+    10.0
+   ]
+  },
+  "calc": {
+   "Msd": 98.421659375,
+   "MRU": 177.7175108308907,
+   "Vsd": 46.316075,
+   "VRd2": 216.9537469827561,
+   "C228": -41.988254372939394,
+   "H223": -42.752077461369765,
+   "TX_passiva": 124.89192851895062,
+   "TX_prot": 39.04414285714286,
+   "MRU_Msd": 1.8056748073486815
+  }
+ },
+ {
+  "rotulo": "bw40_engaste_esq",
+  "entrada": {
+   "vao": 10.0,
+   "bw": 40,
+   "h1": 45,
+   "h3": 15,
+   "eng_e": 1,
+   "laje_e": "LP26,5",
+   "laje_d": "LP26,5",
+   "vao_laje_e": 9.0,
+   "vao_laje_d": 9.0
+  },
+  "passou": true,
+  "modo": "CP",
+  "secao": "T65/45x40",
+  "secao_original": "T70/45x40",
+  "mensagem": "reduzir seção para T65/45x40",
+  "secoes_testadas": [
+   "T45/25x40",
+   "T50/25x40",
+   "T55/35x40",
+   "T55/25x40",
+   "T60/35x40",
+   "T65/45x40"
+  ],
+  "avisos": [],
+  "segundos": 10.89,
+  "layout": {
+   "cord": [
+    6,
+    7,
+    2
+   ],
+   "barras": [
+    2,
+    2,
+    4
+   ],
+   "phi_barras": [
+    25.0,
+    25.0,
+    25.0
+   ]
+  },
+  "calc": {
+   "Msd": 142.054528,
+   "MRU": 280.4393080024623,
+   "Vsd": 80.857,
+   "VRd2": 266.25457538512296,
+   "C228": -52.704871281732494,
+   "H223": -42.752077461369765,
+   "TX_passiva": 164.8573589320192,
+   "TX_prot": 39.00225,
+   "MRU_Msd": 1.9741666242589768
+  }
+ },
+ {
+  "rotulo": "bw40_engaste_dois",
+  "entrada": {
+   "vao": 11.0,
+   "bw": 40,
+   "h1": 45,
+   "h3": 15,
+   "eng_e": 1,
+   "eng_d": 1,
+   "laje_e": "LP32",
+   "laje_d": "LP32",
+   "vao_laje_e": 9.0,
+   "vao_laje_d": 9.0
+  },
+  "passou": true,
+  "modo": "CP",
+  "secao": "T75/55x40",
+  "secao_original": "T70/45x40",
+  "mensagem": "aumentar seção para T75/55x40",
+  "secoes_testadas": [
+   "T45/25x40",
+   "T50/25x40",
+   "T55/35x40",
+   "T55/25x40",
+   "T60/35x40",
+   "T65/45x40",
+   "T65/35x40",
+   "T70/45x40",
+   "T75/55x40"
+  ],
+  "avisos": [],
+  "segundos": 16.26,
+  "layout": {
+   "cord": [
+    6,
+    7,
+    3
+   ],
+   "barras": [
+    2,
+    2,
+    0
+   ],
+   "phi_barras": [
+    20.0,
+    12.5,
+    10.0
+   ]
+  },
+  "calc": {
+   "Msd": 163.46495,
+   "MRU": 253.5633724025113,
+   "Vsd": 83.7738,
+   "VRd2": 305.522370441055,
+   "C228": -51.75102647824542,
+   "H223": -42.752077461369765,
+   "TX_passiva": 83.43510294221998,
+   "TX_prot": 36.81916666666667,
+   "MRU_Msd": 1.5511788453886373
+  }
+ },
+ {
+  "rotulo": "bw40_parede",
+  "entrada": {
+   "vao": 8.0,
+   "bw": 40,
+   "h1": 35,
+   "h3": 15,
+   "h_par": 3,
+   "laje_e": "LP20",
+   "laje_d": "LP20",
+   "vao_laje_e": 8.0,
+   "vao_laje_d": 8.0
+  },
+  "passou": true,
+  "modo": "CP",
+  "secao": "T55/35x40",
+  "secao_original": "T60/35x40",
+  "mensagem": "reduzir seção para T55/35x40",
+  "secoes_testadas": [
+   "T45/25x40",
+   "T50/25x40",
+   "T55/35x40"
+  ],
+  "avisos": [],
+  "segundos": 5.61,
+  "layout": {
+   "cord": [
+    6,
+    5,
+    0
+   ],
+   "barras": [
+    2,
+    0,
+    0
+   ],
+   "phi_barras": [
+    20.0,
+    10.0,
+    10.0
+   ]
+  },
+  "calc": {
+   "Msd": 105.27199999999999,
+   "MRU": 119.82651007760327,
+   "Vsd": 52.635999999999996,
+   "VRd2": 225.77329771127003,
+   "C228": -51.44021581687532,
+   "H223": -42.752077461369765,
+   "TX_passiva": 85.59908255396688,
+   "TX_prot": 33.51428571428571,
+   "MRU_Msd": 1.1382562322137253
+  }
+ },
+ {
+  "rotulo": "bw40_garagem_capa10",
+  "entrada": {
+   "vao": 9.6,
+   "bw": 40,
+   "h1": 45,
+   "h3": 10,
+   "capa": 10,
+   "uso": "garagem",
+   "laje_e": "LP26,5",
+   "laje_d": "LP26,5",
+   "vao_laje_e": 8.0,
+   "vao_laje_d": 8.0,
+   "acd_e": 500,
+   "acd_d": 500
+  },
+  "passou": true,
+  "modo": "CP",
+  "secao": "T70/45x40",
+  "secao_original": "T65/45x40",
+  "mensagem": "aumentar seção para T70/45x40",
+  "secoes_testadas": [
+   "T45/25x40",
+   "T50/25x40",
+   "T55/35x40",
+   "T55/25x40",
+   "T60/35x40",
+   "T65/45x40",
+   "T65/35x40",
+   "T70/45x40"
+  ],
+  "avisos": [],
+  "segundos": 14.21,
+  "layout": {
+   "cord": [
+    2,
+    9,
+    6
+   ],
+   "barras": [
+    6,
+    0,
+    0
+   ],
+   "phi_barras": [
+    20.0,
+    10.0,
+    10.0
+   ]
+  },
+  "calc": {
+   "Msd": 197.23392,
+   "MRU": 280.7743150523187,
+   "Vsd": 82.1808,
+   "VRd2": 276.1977428059375,
+   "C228": -51.0410972726667,
+   "H223": -42.752077461369765,
+   "TX_passiva": 104.41474214651532,
+   "TX_prot": 38.96966666666666,
+   "MRU_Msd": 1.423559979197892
+  }
+ },
+ {
+  "rotulo": "bw50_vao13",
+  "entrada": {
+   "vao": 13.0,
+   "bw": 50,
+   "h1": 55,
+   "h3": 15,
+   "laje_e": "LP40",
+   "laje_d": "LP40",
+   "vao_laje_e": 12.0,
+   "vao_laje_d": 12.0
+  },
+  "passou": false,
+  "modo": "CP",
+  "secao": "T95/65x50",
+  "secao_original": "T80/55x50",
+  "mensagem": "Nenhuma seção T do catálogo (bw 50) passou com taxa CA <= 200 e taxa CP <= 40, MRU/Msd >= 1.1 e H223 - 10 <= C228 <= H223 + 10.",
+  "secoes_testadas": [
+   "T65/45x50",
+   "T70/45x50",
+   "T75/55x50",
+   "T75/45x50",
+   "T80/55x50",
+   "T85/65x50",
+   "T85/55x50",
+   "T90/65x50",
+   "T95/65x50"
+  ],
+  "avisos": [
+   "Nenhuma seção T do catálogo (bw 50) passou com taxa CA <= 200 e taxa CP <= 40, MRU/Msd >= 1.1 e H223 - 10 <= C228 <= H223 + 10.",
+   "Melhor tentativa reprova por: verificação montagem_inf da planilha; verificação dominio da planilha; taxa passiva 229.2 > 200; C228 -209.2 fora de H223 ± 10 (-42.8)"
+  ],
+  "segundos": 42.92,
+  "layout": {
+   "cord": [
+    2,
+    3,
+    0
+   ],
+   "barras": [
+    8,
+    8,
+    10
+   ],
+   "phi_barras": [
+    25.0,
+    25.0,
+    25.0
+   ]
+  },
+  "calc": {
+   "Msd": 455.67153125000004,
+   "MRU": 655.0924502640217,
+   "Vsd": 140.206625,
+   "VRd2": 472.80722112717496,
+   "C228": -209.19126299865354,
+   "H223": -42.752077461369765,
+   "TX_passiva": 229.21258651444566,
+   "TX_prot": 8.2416,
+   "MRU_Msd": 1.4376418216581788
+  }
+ },
+ {
+  "rotulo": "bw50_vao14_pesado",
+  "entrada": {
+   "vao": 14.0,
+   "bw": 50,
+   "h1": 65,
+   "h3": 20,
+   "laje_e": "LP50",
+   "laje_d": "LP50",
+   "vao_laje_e": 14.0,
+   "vao_laje_d": 14.0,
+   "acd_e": 500,
+   "acd_d": 500
+  },
+  "passou": false,
+  "modo": "CP",
+  "secao": "T95/65x50",
+  "secao_original": "T95/65x50",
+  "mensagem": "Nenhuma seção T do catálogo (bw 50) passou com taxa CA <= 200 e taxa CP <= 40, MRU/Msd >= 1.1 e H223 - 10 <= C228 <= H223 + 10.",
+  "secoes_testadas": [
+   "T65/45x50",
+   "T70/45x50",
+   "T75/55x50",
+   "T75/45x50",
+   "T80/55x50",
+   "T85/65x50",
+   "T85/55x50",
+   "T90/65x50",
+   "T95/65x50"
+  ],
+  "avisos": [
+   "Nenhuma seção T do catálogo (bw 50) passou com taxa CA <= 200 e taxa CP <= 40, MRU/Msd >= 1.1 e H223 - 10 <= C228 <= H223 + 10.",
+   "Melhor tentativa reprova por: verificação montagem_sup da planilha; verificação montagem_inf da planilha; verificação elsd_sup_pre_total da planilha; verificação elsf_sup_pre_total da planilha; verificação elu_flexao da planilha; verificação dominio da planilha; taxa passiva 269.5 > 200; MRU/Msd 0.889 < 1.1; C228 -351.1 fora de H223 ± 10 (-42.8)"
+  ],
+  "segundos": 42.91,
+  "layout": {
+   "cord": [
+    2,
+    3,
+    0
+   ],
+   "barras": [
+    8,
+    8,
+    10
+   ],
+   "phi_barras": [
+    25.0,
+    25.0,
+    25.0
+   ]
+  },
+  "calc": {
+   "Msd": 772.258375,
+   "MRU": 686.7945414353701,
+   "Vsd": 220.64525,
+   "VRd2": 472.80722112717496,
+   "C228": -351.0863451318548,
+   "H223": -42.752077461369765,
+   "TX_passiva": 269.4741905398238,
+   "TX_prot": 8.2416,
+   "MRU_Msd": 0.8893325908383578
+  }
+ },
+ {
+  "rotulo": "bw50_residencial",
+  "entrada": {
+   "vao": 9.0,
+   "bw": 50,
+   "h1": 45,
+   "h3": 10,
+   "uso": "residencial",
+   "laje_e": "LP20",
+   "laje_d": "LP26,5",
+   "vao_laje_e": 7.0,
+   "vao_laje_d": 7.0
+  },
+  "passou": true,
+  "modo": "CP",
+  "secao": "T65/45x50",
+  "secao_original": "T65/45x50",
+  "mensagem": "",
+  "secoes_testadas": [
+   "T65/45x50"
+  ],
+  "avisos": [],
+  "segundos": 5.46,
+  "layout": {
+   "cord": [
+    8,
+    0,
+    0
+   ],
+   "barras": [
+    2,
+    2,
+    0
+   ],
+   "phi_barras": [
+    10.0,
+    25.0,
+    10.0
+   ]
+  },
+  "calc": {
+   "Msd": 119.707875,
+   "MRU": 133.53020761417037,
+   "Vsd": 53.203500000000005,
+   "VRd2": 350.71718132855085,
+   "C228": -44.004262864671155,
+   "H223": -42.752077461369765,
+   "TX_passiva": 76.64688558847314,
+   "TX_prot": 16.27064516129032,
+   "MRU_Msd": 1.1154671955723077
+  }
+ },
+ {
+  "rotulo": "modelada_fora_catalogo",
+  "entrada": {
+   "vao": 8.0,
+   "bw": 40,
+   "h1": 40,
+   "h3": 12,
+   "laje_e": "LP20",
+   "laje_d": "LP20",
+   "vao_laje_e": 7.0,
+   "vao_laje_d": 7.0
+  },
+  "passou": true,
+  "modo": "CP",
+  "secao": "T50/25x40",
+  "secao_original": "T62/40x40",
+  "mensagem": "reduzir seção para T50/25x40",
+  "secoes_testadas": [
+   "T45/25x40",
+   "T50/25x40"
+  ],
+  "avisos": [
+   "Seção modelada T62/40x40 não existe no catálogo T (testada assim mesmo)"
+  ],
+  "segundos": 3.8,
+  "layout": {
+   "cord": [
+    4,
+    7,
+    0
+   ],
+   "barras": [
+    4,
+    0,
+    0
+   ],
+   "phi_barras": [
+    10.0,
+    10.0,
+    10.0
+   ]
+  },
+  "calc": {
+   "Msd": 86.912,
+   "MRU": 102.43783288775504,
+   "Vsd": 43.456,
+   "VRd2": 206.7411298791022,
+   "C228": -45.588034990352796,
+   "H223": -42.752077461369765,
+   "TX_passiva": 75.41550690321954,
+   "TX_prot": 33.51428571428571,
+   "MRU_Msd": 1.1786385411422478
+  }
+ },
+ {
+  "rotulo": "capa_invalida",
+  "entrada": {
+   "capa": 6
+  },
+  "passou": false,
+  "modo": "",
+  "secao": null,
+  "secao_original": "",
+  "mensagem": "Capa 6 cm inválida (use 5, 7, 10)",
+  "secoes_testadas": [],
+  "avisos": [
+   "Capa 6 cm inválida (use 5, 7, 10)"
+  ],
+  "segundos": 0.0
+ }
+]

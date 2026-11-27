@@ -1,18 +1,30 @@
-"""Gera casos aleatórios, recalcula a planilha original no LibreOffice, compara com o motor
-e grava tests/golden/vpl_casos.json (casos de referência usados pelos testes automáticos).
+"""Gera casos aleatórios (semente fixa 7), recalcula a planilha original no Excel ou no
+LibreOffice, compara com o motor e com o golden atual e, só com --gravar-golden, regrava
+tests/golden/vpl_casos.json (casos de referência usados pelos testes automáticos).
 
-Uso: python tests/validar_excel.py "referencias/VIGA_00 - VPL_00X00.xlsx" /tmp/val 40
-Requer LibreOffice (soffice) no PATH.
+Uso:
+  python tests/validar_excel.py "referencias/VIGA_00 - VPL_00X00.xlsx" <pasta_tmp> [N]
+         [--recalculador auto|excel|libreoffice] [--gravar-golden]
+Recalculador (tests/recalcular.py): Excel via COM (pywin32) ou LibreOffice (soffice); "auto" usa o
+que estiver instalado (Excel primeiro).
 """
-import os, json, dataclasses, random, subprocess, sys, shutil, warnings
+import os, json, dataclasses, random, sys, warnings, argparse
 import openpyxl
 warnings.filterwarnings("ignore")
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'engine'))
+AQUI = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(AQUI, '..', 'engine'))
+sys.path.insert(0, AQUI)
 from vpl_engine import *
+from recalcular import recalcular, RECALCULADORES
 
-SRC = sys.argv[1]
-OUT = sys.argv[2]
-N = int(sys.argv[3]) if len(sys.argv) > 3 else 40
+ap = argparse.ArgumentParser()
+ap.add_argument("planilha")
+ap.add_argument("saida")
+ap.add_argument("n", nargs="?", type=int, default=40)
+ap.add_argument("--recalculador", choices=RECALCULADORES, default="auto")
+ap.add_argument("--gravar-golden", action="store_true", help="regrava tests/golden/vpl_casos.json")
+ARGS = ap.parse_args()
+SRC, OUT, N = ARGS.planilha, ARGS.saida, ARGS.n
 os.makedirs(OUT, exist_ok=True)
 random.seed(7)
 
@@ -79,9 +91,8 @@ casos = [caso_aleatorio(i) for i in range(N)]
 for i, e in enumerate(casos):
     escrever(e, f"{OUT}/caso_{i:03d}.xlsx")
 rec = f"{OUT}/recalc"
-os.makedirs(rec, exist_ok=True)
-subprocess.run(["soffice", "--headless", "--calc", "--convert-to", "xlsx", "--outdir", rec] +
-               [f"{OUT}/caso_{i:03d}.xlsx" for i in range(N)], check=True, capture_output=True)
+usado = recalcular([f"{OUT}/caso_{i:03d}.xlsx" for i in range(N)], rec, ARGS.recalculador)
+print("recalculador:", usado)
 
 pior = 0; falhas = 0; golden = []
 for i, e in enumerate(casos):
@@ -103,7 +114,26 @@ for i, e in enumerate(casos):
         pior = max(pior, err)
         if err > 1e-9:
             print(f"caso {i} {k}: excel={xv} motor={mv} err={err:.2e}"); falhas += 1
-print(f"{N} casos, {len(CELLS)} grandezas cada; diferenças: {falhas}; maior erro relativo: {pior:.2e}")
-gpath = os.path.join(os.path.dirname(os.path.abspath(__file__)), "golden", "vpl_casos.json")
-json.dump(golden, open(gpath, "w"), ensure_ascii=False, indent=1)
-print("golden salvo em", gpath)
+print(f"motor x {usado}: {N} casos, {len(CELLS)} grandezas cada; diferenças: {falhas}; maior erro relativo: {pior:.2e}")
+
+# planilha recalculada agora x golden atual (gerado no outro recalculador/PC)
+gpath = os.path.join(AQUI, "golden", "vpl_casos.json")
+atual = json.load(open(gpath, encoding="utf-8"))
+pior_g = 0; dif_g = 0
+for i, (novo, velho) in enumerate(zip(golden, atual)):
+    if novo["entrada"] != velho["entrada"]:
+        print(f"caso {i}: entrada diferente do golden atual (semente/gerador mudou?)"); dif_g += 1; continue
+    for k in CELLS:
+        a, b = novo["excel"][k], velho["excel"].get(k)
+        if isinstance(a, (int, float)) and isinstance(b, (int, float)):
+            err = abs(a - b) / max(1e-6, abs(b)); pior_g = max(pior_g, err)
+            if err > 1e-9: print(f"caso {i} {k}: {usado}={a} golden={b} err={err:.2e}"); dif_g += 1
+        elif a != b:
+            print(f"caso {i} {k}: {usado}={a!r} golden={b!r}"); dif_g += 1
+print(f"{usado} x golden atual ({len(atual)} casos): diferenças: {dif_g}; maior erro relativo: {pior_g:.2e}")
+
+if ARGS.gravar_golden:
+    json.dump(golden, open(gpath, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    print("golden salvo em", gpath)
+else:
+    print("golden NÃO regravado (use --gravar-golden)")

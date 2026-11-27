@@ -1,0 +1,30 @@
+{
+  "_status": "rev. 1 — conferido no rvt-exemplo pela ponte MCP própria (2026-11-27, docs/08 §Família T). Os parâmetros das LAJES vêm de config/mapeamento_parametros.json (mesmos pisos da L — só leitura).",
+  "_convencao": "Mesmo formato do mapeamento da L (lido pela mesma classe MapeamentoParametros). Arquivo próprio porque o da L é travado (tests/test_vpl_intocavel.py).",
+  "vigas": {
+    "_descricao": "Categoria Quadro estrutural. VP-T = família CASSOL-PREO-Viga-T (parâmetro de tipo Modelo = 'T').",
+    "filtro": {
+      "categoria": "OST_StructuralFraming",
+      "familia": "CASSOL-PREO-Viga-T",
+      "modelo": { "parametro": "Modelo", "nivel": "tipo", "builtin": "ALL_MODEL_MODEL", "valor": "T" }
+    },
+    "identificacao": {
+      "marca_tipo": { "parametro": "Marca de tipo", "nivel": "tipo", "builtin": "ALL_MODEL_TYPE_MARK", "exemplo": "V02" },
+      "nome_tipo": { "parametro": "Nome do tipo", "nivel": "tipo", "builtin": "SYMBOL_NAME_PARAM", "exemplo": "T45-40x25cm",
+                     "obs": "Padrão 'T{h}-{bw}x{hinf}cm' (catálogo 'T{h}/{hinf}x{bw}')." }
+    },
+    "entradas": {
+      "hp": { "campo": "EntradaVPT (h.p = h.1 + h.2 + h.3)", "celula": "C44", "parametro": "SEÇÃO-Altura", "nivel": "tipo", "unidade_revit": "cm", "exemplo": "45" },
+      "bw": { "campo": "EntradaVPT.bw", "celula": "C38", "parametro": "ALMA-Largura", "nivel": "tipo", "unidade_revit": "cm", "exemplo": "40" },
+      "h3": { "campo": "EntradaVPT.h3 (mesa)", "celula": "C41", "parametro": "MESA SUPERIOR-Altura", "nivel": "tipo", "unidade_revit": "cm", "exemplo": "10" },
+      "h2": { "campo": "EntradaVPT.h2 (mísula, só leitura na família)", "celula": "C40", "parametro": "ABA SUPERIOR-Altura", "nivel": "tipo", "unidade_revit": "cm", "exemplo": "10" },
+      "hc": { "campo": "(conferência; cálculo usa 0 — RT9)", "celula": "C42", "parametro": "EXTENSÃO DA ALMA-Altura", "nivel": "tipo", "unidade_revit": "cm", "exemplo": "0" },
+      "solidarizacao": { "campo": "(conferência ≈ maior laje + capa)", "parametro": "SOLIDARIZAÇÃO-Altura", "nivel": "tipo", "unidade_revit": "cm", "exemplo": "25" },
+      "vao": { "campo": "EntradaVPT.vao", "celula": "C6", "parametro": "PEÇA-Comprimento", "nivel": "instancia", "unidade_revit": "cm", "exemplo": "622,46" }
+    },
+    "saidas": {
+      "taxa_passiva": { "campo": "ResultadoVPT.TxPassiva", "celula": "C344", "parametro": "TAXA-CA", "nivel": "tipo", "unidade_revit": "kg/m³" },
+      "taxa_protendida": { "campo": "ResultadoVPT.TxProt", "celula": "C346", "parametro": "TAXA-CP", "nivel": "tipo", "unidade_revit": "kg/m³" }
+    }
+  }
+}

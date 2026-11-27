@@ -26,6 +26,9 @@
     <!-- mapeamento de parâmetros (lido em tempo de execução, ao lado da DLL) -->
     <None Include="..\..\config\mapeamento_parametros.json" Link="mapeamento_parametros.json" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\..\config\padroes_projeto.json" Link="padroes_projeto.json" CopyToOutputDirectory="PreserveNewest" />
+    <!-- VP-T (T7): mapeamento e padrões próprios (os da L são travados) -->
+    <None Include="..\..\config\mapeamento_parametros_vpt.json" Link="mapeamento_parametros_vpt.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\config\padroes_vpt.json" Link="padroes_vpt.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
 </Project>

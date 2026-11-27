@@ -63,3 +63,36 @@ O resultado é "NÃO PASSA", acompanhado da melhor solução que passou só nas 
   que com capa ≠ 5 só testava a seção modelada.
 - Tempo: Python 1–3 s por viga (18 750 cálculos por seção); C# (etapa 3) ≤ 0,5 s no pior caso do golden
   (9 seções), com o cálculo de cada seção em paralelo e a escolha sequencial — sem poda, resultado idêntico.
+
+---
+
+# VP-T — regras do otimizador (respostas do usuário 2026-11-27, docs/08)
+Valem **só para a viga T**. As regras da VP-L acima **não mudam** (CLAUDE.md, regra inviolável).
+Células da planilha T: docs/02-planilha-VPT.md.
+
+| # | Regra |
+|---|---|
+| RT1 | **Candidatas:** seção modelada + T do catálogo (`catalogo_secoes.json["T"]`) com o **mesmo bw**, da menor para a maior; a primeira aprovada vence (**pode reduzir**). **Sem T estendida**: se nenhuma passa → NÃO PASSA com a melhor tentativa. |
+| RT2 | **Faixa** `H223 − 10 ≤ C228 ≤ H223 + 10` kgf/cm² (σinf ELS-D × −fctf·10), com e sem protensão. E228 e J228 não exigidas. |
+| RT3 | Camadas compartilhadas e limites por bw iguais a R3/R4 (25 → 4/5/4; 30 → 6/7/6; 40 → 8/9/8; 50 → 10/11/10). |
+| RT4 | Paridade igual a R5. |
+| RT5 | Cordoalha inferior **só Ø12,7** (inclusive camada 3); barras Ø por camada ∈ {10; 12,5; 16; 20; 25}. |
+| RT6 | Dados da planilha T: barras em ys **5 / 12 / 18**; cordoalhas pela fórmula C153:C155 (`cob+1+Ø/20`, +4, +8); **barra superior 2Ø12,5**; **cabo superior 2Ø9,5 obrigatório com protensão** (0 sem protensão) — T7b, como na L. |
+| RT7 | **Aprovação:** verificações da planilha T (J169, J170, E207, E208, E225:E227, J225:J227, B300, B310, B321) + **MRU/Msd ≥ 1,10** + RT2 + tetos `limites_taxas.T` (200 / 160 sem protensão / 40). |
+| RT8 | Escolha: mesma ordem lexicográfica da L (R10); custo fora. |
+| RT9 | Entradas fixas da T: `b.capa` = 40, `hc` = 0, engaste esq./dir. = 0 (editável na janela), σinf montagem ≥ 0 (C205), PP LP26,5 = 370 (tabela da planilha T). Sem cargas pontuais. |
+| RT10 | Revit: tipo novo `T{h}-{bw}x{hinf}cm-{marca}`, mesma Marca de tipo (como a L). |
+
+## VP-T — como o otimizador aplica (engine/vpt_otimizador.py, etapa T5, 2026-11-27)
+- **Ordem das candidatas (RT1):** mesmo bw, por **(h, área do pré-moldado, hinf)** — com h igual vem primeiro a de
+  menos concreto (ex.: bw 40: T45/25 → T50/25 → T55/35 → T55/25 → T60/35 …, 15 seções). A modelada fora do catálogo
+  entra na mesma ordem, com aviso. Seção trocada: "reduzir/aumentar seção para T…".
+- Seção montada a partir do catálogo: bw, h.1 = hinf, h.2 = 10, h.3 = mesa, hc = 0 (RT9).
+- Espaço de busca idêntico ao da VP-L (18 750 layouts para bw 40; 725 para bw 25), mesma pontuação lexicográfica.
+- Quando nada passa: relata a melhor tentativa que passa nas verificações da planilha (senão a de maior MRU/Msd)
+  e lista **os motivos** (verificações, taxas, MRU/Msd, faixa C228).
+- Desempenho (Python): 2–25 s por viga que passa; até ~45 s quando nenhuma das 9 seções bw 50 passa. Os
+  diagramas do motor ficam em cache (dependem só de cargas/vão/engaste — resultado idêntico).
+- **Observação (para a engenharia):** em T bw 25 leve (ex.: vão 6 m, LP15) a faixa RT2 pode não fechar: com 4 por
+  camada e cordoalhas em pares, a protensão anda em degraus grandes (4 cordoalhas → C228 −27,7, acima de −32,8;
+  menos não passa nas verificações). Mesmo comportamento decidido para a L (P7: não aceita) — relatado como NÃO PASSA.

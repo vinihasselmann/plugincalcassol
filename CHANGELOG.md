@@ -1,5 +1,95 @@
 # Changelog
 
+## 2026-11-27 (um botão dimensiona L e T juntas — abas)
+- Regra esclarecida pelo usuário: intocáveis são os **motores de cálculo** da L; interface/integração podem ser unificadas
+  sem mudar o resultado da L (CLAUDE.md, memória, docstring de `tests/test_vpl_intocavel.py`).
+- "Dimensionar vigas" → `DimensionarTodasCmd`: seleção ou **modelo inteiro**; janelas unificadas com abas L | T
+  (`UI/Unificada/`: VmTodas, JanelaEntradasTodas, JanelaDimensionamentoTodas, painéis gerados como cópia das janelas
+  existentes); "Dimensionar tudo"; Aplicar grava L e T numa TransactionGroup só.
+- Integração alterada: `LeitorVigas.Ler(…, modeloInteiro = false)` (hash atualizado na trava com o motivo), `LeitorVigasT`,
+  `VmConfigT` (tetos compartilhados), `App.cs`. Roteador removido. Motores da L inalterados. 200 pytest + 300 xUnit.
+
+## 2026-11-27 (etapa T7a/T7b — VP-T no Revit)
+- Decisões do usuário (docs/06): opção C (L congelada, pilha nova para a T), **um botão só** via roteador, T de borda →
+  projetista informa a laje do outro lado, log CSV separado ("… - Cassol dimensionamento VPT.csv").
+- Conferido no modelo pela ponte MCP: lajes apoiam 20 cm sobre a mesa; sonda dos pisos na borda da mesa ((bw+40)/2 + 5).
+- Core: `Vigas/VPT/Leitura/*` (agrupamento por marca com cenário = par de lajes, entradas, pior caso, linha da tabela),
+  `Vigas/VPT/Escrita/PlanoGravacaoT.cs` (tipo `T{h}-{bw}x{hinf}cm-{marca}`, taxas arredondadas como na L);
+  `config/padroes_vpt.json` (cob 3, b.capa 40, hc 0, engaste 0, perdas…). 8 testes novos.
+- Revit: `config/mapeamento_parametros_vpt.json`; `Revit/VPT/*` (leitor, gravador com TransactionGroup própria, janelas de
+  entradas e de dimensionamento da T com desenho da seção T e das duas lajes); `DimensionarVigasRoteadorCmd` (só L → comando
+  da L inalterado; só T → T; ambas → pergunta). `App.cs`: botão aponta para o roteador. `.csproj`: copia os JSON da T.
+- Trava `tests/test_vpl_intocavel.py` ampliada para 41 arquivos (leitura, janelas, gravação e mapeamento da L).
+- 200 pytest + 300 xUnit. Falta T7c (instalar com o Revit fechado e testar).
+
+## 2026-11-27 (etapa T6 — porte C# da VP-T)
+- `Core/Vigas/VPT/`: `TabelasVPT`, `EntradaVPT` (records, JSON snake_case), `ResultadoVPT` (propriedades + `Celulas`
+  completas sob demanda), `MotorVPT` (porte linha a linha; regra de subtração do Excel; cache dos diagramas;
+  divisão por zero lança exceção como no Python), `OtimizadorVPT` (+ `ConfigOtimizadorT`, `SecaoT`, `LayoutVPT`;
+  catálogo T lido do JSON bruto do `CatalogoSecoes` — arquivo travado não foi alterado; cálculo paralelo, escolha
+  sequencial). Nenhum arquivo da VP-L alterado (trava de hashes ok).
+- Testes `MotorVPTTests` (golden do motor Python: erro 0; golden do Excel: 7e-14) e `OtimizadorVPTTests` (20/20, regras
+  de camada, ordem das seções, montagem). Tempo: 0,02–0,7 s por viga que passa; pior caso 1,2–1,8 s.
+- **292 xUnit** + 174 pytest.
+
+## 2026-11-27 (etapa T5 — otimizador Python VP-T)
+- `engine/vpt_otimizador.py` (independente de vpl_otimizador.py): candidatas do catálogo T de mesmo bw por (h, área,
+  hinf); layouts/paridade/pontuação iguais à L; faixa RT2 em C228 × H223 ± 10; cabo sup. 2Ø9,5 com protensão, barra
+  sup. 2Ø12,5, cordoalha só Ø12,7; tetos 200/160/40; motivos de reprovação quando nada passa.
+- `engine/vpt_engine.py`: cache (lru_cache) dos diagramas — função pura, goldens idênticos; 0,6 → 0,08 ms/cálculo.
+- Golden `tests/golden/otimizador_vpt_casos.json` (20 casos) + `tests/test_vpt_otimizador.py` (regras de camada,
+  ordem das seções, montagem, faixa, paridade dos casos rápidos). Nova pendência T22 (bw 25 leve × faixa RT2).
+- T3 registrada (dúvidas já respondidas); T4 adiada para o PC da empresa (calcvigas-main). **174 pytest** + 182 xUnit.
+
+## 2026-11-27 (etapa T2 — motor Python VP-T)
+- `engine/vpt_engine.py`: réplica célula a célula da planilha VP-T (materiais, geometria T + seção composta, cargas
+  das duas lajes, diagramas de 101 pontos com engaste, protensão com perdas calculadas, montagem, ELS, ELU por zonas,
+  cisalhamento, taxas, custo). Arquivo independente — não importa nada da VP-L.
+- Exemplo da planilha: 253/253 células (4e-16). `tests/validar_excel_vpt.py`: 40 casos no Excel 16 → 10 040 valores,
+  0 diferenças, erro máx. 7e-14. Goldens `tests/golden/vpt_casos.json` e `vpt_motor_completo.json`.
+- Regra de aritmética do Excel medida (a − b = 0 até 7 ULPs) e reproduzida só no teste de sinal do diagrama;
+  DT118/H47 (informativos) comparados com tolerância de 1 ponto.
+- **Trava da VP-L:** `tests/test_vpl_intocavel.py` confere o hash (CRLF→LF) de 15 arquivos que definem o resultado da L
+  (motor/otimizador Python, catálogo, goldens L, config, Core/Vigas/VPL/*.cs, CatalogoSecoes.cs). Mudar qualquer um
+  exige aprovação explícita do usuário. Consequência: dados da T (mapeamento Revit, limites etc.) vão em arquivos próprios.
+- `tests/test_vpt.py` (84 testes). Total: **154 pytest** + 182 xUnit (VP-L inalterada).
+
+## 2026-11-27 (T7b, T9 e 1º uso da ponte MCP própria)
+- T7b: cabo superior da T = 2Ø9,5 obrigatório com protensão (RT6, como na L).
+- T9: família `CASSOL-PREO-Viga-T` lida no Revit pela ponte `cassol-revit` (primeiro uso real, ok): 45 tipos
+  `T{h}-{bw}x{hinf}cm`; parâmetros SEÇÃO-Altura, ALMA-Largura, MESA SUPERIOR-Altura/Largura, ABA SUPERIOR-Altura,
+  EXTENSÃO DA ALMA-Altura, SOLIDARIZAÇÃO-Altura/Largura, TAXA-CA/CP (docs/08 §Família T). Mapeamento da L intocado.
+- Todas as dúvidas T1–T21 fechadas. Próxima etapa: T2.
+
+## 2026-11-27 (respostas VP-T + ponte MCP própria para o Revit)
+- Respostas do usuário T1–T21 (docs/08) → regras **RT1–RT10** da VP-T em docs/03 (só T; VP-L intocada).
+  Em aberto: T7b (cabo superior 0 × 2Ø9,5) e T9 (família T no Revit).
+- **Regra: nunca usar o Fluxor** (desinstalado pelo usuário) nem portas de plugins de terceiros.
+- `ferramentas/revit-mcp/`: ponte MCP própria — add-in `Cassol.RevitMcp` (TCP só em 127.0.0.1 + token, ExternalEvent),
+  servidor MCP `servidor_mcp.py` (SDK `mcp` 2.x), `.mcp.json` (servidor `cassol-revit`), `instalar.ps1`.
+  10 ferramentas: 8 de leitura/seleção + `definir_parametro` e `trocar_tipo` com confirmação Sim/Não no Revit
+  (Transaction desfazível). Projeto separado de `src/` — não afeta o dimensionamento. Instalado no PC de casa.
+
+## 2026-11-26 (etapa T1 — mapeamento da planilha VP-T)
+- **Regra do usuário: a VP-L é intocável** — nenhuma linha que mude resultado da viga L (CLAUDE.md, decisões).
+- `docs/02-planilha-VPT.md`: entradas (células PREENCHER), tabelas, geometria da T (alma, mísula, mesa, degrau,
+  pescoço, moldado no local, capa), cadeia de cálculo em 12 blocos, 15 verificações com o equivalente VP-L,
+  saídas (C344 TAXA-CA, C346 TAXA-CP), fórmulas mortas, diff com a VP-L, fórmulas suspeitas.
+- `tests/mapear_planilha.py`: grafo de dependências (fórmulas + nomes definidos) → entradas, fórmulas vivas/mortas,
+  nomes #REF!. VP-T: 2551 fórmulas, 2092 vivas, 459 mortas; bloco de cargas pontuais morto (T14 respondida).
+- Achados: H47 = largura colaborante máx. da NBR (informativo); faixa R2 da T = C228 × H223 (a confirmar);
+  **PP LP26,5 = 370 na VP-T × 340 na VP-L** (T18). Novas dúvidas T18–T21 em docs/08 e docs/05.
+- Nenhum código de motor alterado; 55 pytest + 182 xUnit inalterados.
+
+## 2026-11-26 (etapa T0 — validação pelo Excel)
+- `tests/recalcular.py`: recalculador plugável — Excel via COM (pywin32, instância separada com DispatchEx,
+  invisível, sempre fecha) ou LibreOffice (soffice); `auto` = Excel se houver, senão LibreOffice.
+- `tests/validar_excel.py`: argparse, `--recalculador auto|excel|libreoffice`; compara também a planilha
+  recalculada com o golden atual; **só regrava o golden com `--gravar-golden`** (antes regravava sempre).
+- Resultado VP-L no Excel 16 (PC de casa): motor × Excel 0 diferenças, erro máx. **3,8e-15**; Excel × golden
+  (LibreOffice, PC da empresa) 0 diferenças, erro máx. **5,0e-15** (40 casos × 18 grandezas). Golden inalterado.
+- requirements.txt: `pywin32` (só Windows). 55 pytest + 182 xUnit OK.
+
 ## 2026-11-26 (PC de casa — ambiente e plano da VP-T)
 - Ambiente montado no PC de casa: `.venv` (Python 3.14), .NET SDK 10 (compila net8.0); 55 pytest + 182 xUnit OK;
   add-in instalado no Revit 2025 via `build.ps1`. LibreOffice ausente, Excel 16 presente.

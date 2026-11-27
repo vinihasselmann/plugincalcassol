@@ -33,11 +33,13 @@ Atualize este arquivo quando a engenharia responder. Marque com ✅ e a data.
 | P21 | Moda do vão com ruído de modelagem (obra real V07: 6 peças entre 947,5 e 953,1 cm perdiam para 3× 307,4) | ✅ 2026-11-26 — comprimentos que diferem até **10 cm** formam uma faixa; vale a faixa com mais peças e, dela, o **maior** comprimento (empate → a faixa maior). V07 → 953,1 cm |
 | P22 | Laje mais alta que o assento da peça (V05 assento 25 sob LP26,5) | ✅ 2026-11-26 — cenário **incompatível**: fora do pior caso, aviso "PEÇAS INCOMPATÍVEIS — separar a marca ou corrigir o modelo"; marca só com cenários incompatíveis não fica pronta |
 
+| T1–T21 (VP-T) | Respostas do usuário 2026-11-27 — tabela em docs/08, regras RT1–RT10 em docs/03; T9 família lida no Revit | ✅ 2026-11-27 (todas) |
+
 ## Em aberto
+| T22 | VP-T bw 25 leve pode não fechar a faixa RT2 (degraus de protensão grandes — docs/03 §VP-T, golden `bw25_vao6`). Manter NÃO PASSA (como P7 da L) ou abrir exceção? | NÃO PASSA (igual à L) |
 | # | Pergunta | Valor provisório no código |
 |---|---|---|
 | P12 | PDF/DWG: "I5-135x60" tem base cotada 40 — rótulo correto? | mantido como no desenho |
-| T1–T17 | Dúvidas da VP-T (T1–T3 já respondidas pela planilha, só confirmar; regras R1–R10, b.capa, hc, engaste, cargas pontuais, faixa R2, Ø, família Revit) — lista em docs/08 | — (motor VP-T não iniciado) |
 
 ## Fórmulas da planilha que parecem inconsistentes (o motor reproduz como está)
 | Célula | Observação |
@@ -49,3 +51,22 @@ Atualize este arquivo quando a engenharia responder. Marque com ✅ e a data.
 | C22 | `Eci.j = 5600·fckj` sem raiz (não é usada em nenhuma outra célula). |
 | bw.eq, fat.f | nomes definidos com `#REF!` (não usados). |
 | C206 | Vsd = maior reação; não considera dente Gerber (texto do C233 avisa). |
+
+## Fórmulas da planilha VP-T que parecem inconsistentes (o motor VP-T vai reproduzir como está)
+Detalhes em docs/02-planilha-VPT.md §"Fórmulas que parecem inconsistentes".
+| Célula | Observação |
+|---|---|
+| C21 | 2º ramo do IF testa `fck` em vez de `fck.cp` (igual à VP-L C18). |
+| N69:O69 | PP da LP26,5 = 370 kgf/m² (VP-L: 340). Dúvida T18. |
+| C35/C36/D67/L67 | VLOOKUP aproximado na tabela de lajes. |
+| C122 / C123 | possível sobreposição da capa sobre bf; revestimento com bf/2 por laje. |
+| N121/N122 | engaste só com 1,4·(g3+q). |
+| C205 | limite σinf de montagem = 0 (VP-L: −fctf·10·fck.mt/fck). Dúvida T20. |
+| C271 × C290 | γc 1,4 no domínio 3 × 1,3 no domínio 2. |
+| C291 | "ACC − As,eq" não usado. |
+| C323 | Vc0 com a área `ac − bw·yp` em vez de bw·d. |
+| C337 | estribo da mesa com 3,35 cm²/m fixo. |
+
+## Observação de aritmética (não é pendência de engenharia)
+- O Excel zera `a − b` quando a e b distam ≤ 7 ULPs (medido no Excel 16, 2026-11-27). O motor VP-T reproduz isso no
+  diagrama de momentos (apoio); só DT118/H47 (informativos) dependem disso — docs/02-planilha-VPT.md §Motor e validação.

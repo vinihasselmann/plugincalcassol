@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "cassol-revit": {
+      "type": "stdio",
+      "command": ".venv\\Scripts\\python.exe",
+      "args": ["ferramentas\\revit-mcp\\servidor_mcp.py"]
+    }
+  }
+}

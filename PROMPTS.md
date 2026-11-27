@@ -14,7 +14,8 @@ Como usar:
 | Fase | Etapas | Status |
 |---|---|---|
 | 1a VP-L | 0–7 | ✅ feitas (7: falta só o 🔶 teste em cópia do modelo + Ctrl+Z) |
-| **1b VP-T** | **T0–T7** | ▶ **em andamento** — planilha recebida; próxima: **T0** |
+| **1b VP-T** | **T0–T7** | ▶ **em andamento** — T0 ✅ T1 ✅; respostas T1–T21 ✅; T0–T3 ✅ T5 ✅ T6 ✅ T7a ✅ T7b ✅ (botão único, abas L | T); próxima: **T7c** 🔶 (instalar com Revit fechado + testar); T4 no PC da empresa; conferência à mão pendente |
+| Ferramenta | ponte MCP Revit | ✅ `ferramentas/revit-mcp` (própria; Fluxor proibido) — instalar em cada PC |
 | 1c VP-I | I0–I7 | aguardando planilha |
 | 1d VR (e U) | R0–R7 | aguardando planilha |
 | 2 Lajes | J0–J7 | aguardando planilha |
@@ -212,6 +213,9 @@ os 40 casos batem com o golden atual (erro máx. na faixa de 1e-12; registre o v
 Não mude o golden. Registre no CHANGELOG e em docs/08.
 ```
 ✅ Aceite: validação VP-L pelo Excel com erro máx. ≲ 1e-12; pytest e xUnit continuam verdes.
+**Feito 2026-11-26:** motor × Excel 3,8e-15; Excel × golden 5,0e-15. Comando:
+`.venv\Scripts\python tests\validar_excel.py "referencias/VIGA_00 - VPL_00X00.xlsx" %TEMP%\val 40 --recalculador excel`
+(acrescente `--gravar-golden` só quando o motor/gerador mudar de propósito).
 
 ## Etapa T1 — Mapeamento da planilha VP-T
 
@@ -234,6 +238,8 @@ docs/02-planilha-VPL.md:
 Não escreva código do motor ainda. Atualize docs/08 (registro) e o CHANGELOG.
 ```
 ✅ Aceite: 🔶 você revisa o docs/02-planilha-VPT.md; dúvidas novas vão para docs/08 e docs/05.
+**Feito 2026-11-26:** docs/02-planilha-VPT.md + `tests/mapear_planilha.py`; dúvidas T18–T21. Lembrete para a T2:
+**VP-L intocável** — vpt_engine.py é arquivo novo; tabelas/funções iguais são copiadas, não importadas do vpl_engine.
 
 ## Etapa T2 — Motor Python VP-T + golden
 
@@ -252,6 +258,9 @@ Adicione tests/test_vpt.py (golden, tolerância rel. 1e-9) e um caso fixo = o mo
 Gere também tests/golden/vpt_motor_completo.json (todas as saídas) para o porte C#.
 ```
 ✅ Aceite: 40/40 casos, erro máx. ~1e-12; pytest verde.
+**Feito 2026-11-27:** 10 040 valores, 0 diferenças, erro máx. 7e-14 (Excel 16). Comando:
+`.venv\Scripts\python tests\validar_excel_vpt.py "referencias/VIGA 00 - VPT 00X00.xlsx" %TEMP%\val_vpt 40 --recalculador excel`
+(`--gravar-golden` só quando o motor mudar de propósito). Trava da VP-L: `tests/test_vpl_intocavel.py`.
 
 ## Etapa T3 — Pendências e perguntas de detalhamento
 
@@ -281,6 +290,8 @@ Crie tests/gerar_golden_otimizador_vpt.py → tests/golden/otimizador_vpt_casos.
 pelo menos 1 que não passa) e testes pytest das regras de camada e da paridade.
 ```
 ✅ Aceite: pytest verde; 🔶 você confere 2–3 resultados contra a planilha à mão (planilha_mao/).
+**Feito 2026-11-27:** `engine/vpt_otimizador.py`, golden 20 casos (`python tests/gerar_golden_otimizador_vpt.py`, ~4 min),
+`tests/test_vpt_otimizador.py`. Falta a 🔶 conferência à mão (planilhas reais de viga T em `planilha_mao/`).
 
 ## Etapa T6 — Porte C# (motor + otimizador VP-T)
 
@@ -292,6 +303,8 @@ CatalogoSecoes embutido — exponha as seções T. Testes xUnit: vpt_casos.json 
 vpt_motor_completo.json (rel. 1e-9) e paridade com otimizador_vpt_casos.json; pior caso < 1 s.
 ```
 ✅ Aceite: paridade total; `dotnet test` e pytest verdes.
+**Feito 2026-11-27:** motor C# = Python bit a bit (40 casos), × Excel 7e-14; otimizador 20/20; 292 xUnit. Pior caso
+1,2–1,8 s (bw 50, nenhuma das 9 seções passa); vigas que passam ≤ 0,7 s.
 
 ## Etapa T7 — Integração Revit (generalização por tipologia)
 
@@ -313,6 +326,12 @@ Refatore a VP-L para a interface comum sem mudar resultado (testes da L continua
 ```
 ✅ Aceite: 🔶 você roda num modelo com vigas L e T juntas, confere 2 marcas T contra planilha à mão e
 testa o Aplicar + Ctrl+Z numa cópia do modelo.
+**Feito 2026-11-27 (T7a/T7b):** opção C aprovada; botão único via roteador; detalhes em docs/06 §T7.
+**T7c — roteiro de teste 🔶:** (1) feche o Revit e rode `.\build.ps1`; (2) abra o rvt-exemplo (cópia!), sem seleção,
+numa vista 3D com L e T → "Dimensionar vigas" deve perguntar L ou T; (3) escolha L → janelas e resultados da L iguais a
+antes; (4) escolha T → V02 com par LA00|LA01 (LP20|LP26,5), desenho da seção T, dimensiona; (5) Aplicar numa cópia,
+conferir TAXA-CA/CP e o tipo novo (se trocou), log "… VPT.csv", Ctrl+Z desfaz tudo; (6) selecionar só uma T de borda
+(se houver) → pede a laje do outro lado.
 
 ---
 

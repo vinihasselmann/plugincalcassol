@@ -44,19 +44,45 @@ aprovação do projetista) o novo tipo → relatório/memorial.
   log CSV ao lado do .rvt. 182 testes xUnit.
 - **Próximo (decisão 2026-11-26):** etapa 8 (memorial) adiada; antes, motores das outras tipologias na ordem
   **T → I → R → lajes**. Planilha VP-T recebida (`referencias/VIGA 00 - VPT 00X00.xlsx`); plano, leitura inicial,
-  dúvidas (T1–T17) em `docs/08-plano-VPT.md`; roteiro T0–T7 no PROMPTS.md ("Fase 1b"). Próxima: **T0**.
+  dúvidas (T1–T17) em `docs/08-plano-VPT.md`; roteiro T0–T7 no PROMPTS.md ("Fase 1b"). T0 ✅ (recalculador
+  Excel/LibreOffice em `tests/recalcular.py`). T1 ✅ (`docs/02-planilha-VPT.md`; análise de planilha em
+  `tests/mapear_planilha.py`). Próxima: revisão do usuário → **T2** (motor Python VP-T).
+  Respostas T1–T21 recebidas 2026-11-27 (regras RT1–RT10 em docs/03 §VP-T), todas fechadas; família T no Revit
+  (`CASSOL-PREO-Viga-T`, tipos `T{h}-{bw}x{hinf}cm`) em docs/08 §Família T.
+  **T2 ✅** `engine/vpt_engine.py` (40 casos no Excel 16: 0 diferenças, 7e-14; goldens `tests/golden/vpt_*.json`).
+  **T5 ✅** `engine/vpt_otimizador.py` (regras RT1–RT10; golden `tests/golden/otimizador_vpt_casos.json`, 20 casos).
+  **T6 ✅** `src/Cassol.Dimensionamento.Core/Vigas/VPT/` (MotorVPT = Python bit a bit; OtimizadorVPT 20/20 com o golden).
+  Testes: **174 pytest** (inclui `test_vpt*.py` e a trava `test_vpl_intocavel.py`) + **292 xUnit** (182 L + 110 T).
+  **T7a/T7b ✅** (opção C aprovada — docs/06 §T7): pilha nova `Core/Vigas/VPT/Leitura|Escrita` + `Revit/VPT/*`. **Botão único
+  "Dimensionar vigas" = `DimensionarTodasCmd`: TODAS as vigas L e T (seleção ou modelo inteiro), janelas com abas L | T
+  (`UI/Unificada/`), Aplicar grava as duas juntas** (docs/06 §Revisão 2026-11-27); config `mapeamento_parametros_vpt.json`
+  e `padroes_vpt.json`. 200 pytest + 300 xUnit. Próxima: **T7c** 🔶 (instalar com o Revit fechado + testar no modelo).
+  Pendentes: conferência à mão com planilhas reais de T; T4 (comparar com calcvigas) no PC da empresa.
 - Trabalho em **dois computadores** (empresa e casa), sincronizados por git: registrar TUDO que for feito/decidido
   nos docs (CHANGELOG, docs/0x, CLAUDE.md) — nada pode ficar só na conversa. PC de casa: Excel 16 sim,
   LibreOffice não; `rvt-exemplo/`, `calcvigas-main/`, `CassolPreCalc/` existem só no PC da empresa.
 
 ## Decisões de arquitetura
+- **REGRA (usuário, 2026-11-27): NUNCA usar o Fluxor** (nem nenhuma porta de plugin de terceiro) para acessar o
+  Revit. Acesso ao Revit só pela ponte MCP própria `ferramentas/revit-mcp` (servidor `cassol-revit` no `.mcp.json`;
+  leitura livre, escrita com confirmação Sim/Não no Revit). Instalar em cada PC: `ferramentas\revit-mcp\instalar.ps1`.
+- **REGRA INVIOLÁVEL (usuário, 2026-11-26): a VP-L funciona e NÃO pode mudar.** *Esclarecido em 2026-11-27: a regra vale para os
+  **motores de cálculo** (motor, otimizador, catálogo, goldens, config da L). Interface e integração Revit (janelas, comandos,
+  leitura/gravação) podem ser alteradas/unificadas — ex.: um botão dimensiona L e T juntas, com abas — desde que o resultado
+  da L continue idêntico e nada que a L usa quebre.* Ao desenvolver T, I, R, lajes,
+  nunca alterar nenhuma linha que possa mudar qualquer resultado da viga L: `engine/vpl_engine.py`,
+  `engine/vpl_otimizador.py`, `Core/Vigas/VPL/*`, entradas L do catálogo, goldens VP-L, limites da L, leitura/gravação
+  da L no Revit. Tipologia nova = arquivos próprios (na dúvida, duplicar em vez de compartilhar). Qualquer refatoração
+  de código comum (ex.: generalização da T7) só com aprovação prévia do usuário **e** com todos os goldens VP-L
+  (pytest + xUnit) idênticos antes/depois. **Trava automática:** `tests/test_vpl_intocavel.py` (hash de 15 arquivos da L,
+  incl. `engine/catalogo_secoes.json`, `config/*.json`) — dados novos da T/I/R vão em arquivos próprios.
 - **Núcleo de cálculo separado do Revit** (biblioteca pura, testável sem Revit).
 - O motor Python em `engine/` é a **implementação de referência (oráculo)**. Qualquer porte (C#)
   precisa reproduzir `tests/golden/*.json` com tolerância relativa 1e-9.
 - Plugin final: **C# add-in para Revit 2025 (.NET 8, `net8.0-windows`)**, solução em `src/`.
   Núcleo `Cassol.Dimensionamento.Core` sem dependência do Revit.
 - Planilha nova (lajes, pilares, outras vigas) = mesmo processo: replicar em Python → validar contra
-  o Excel via LibreOffice → gerar golden → portar para C#.
+  o Excel (Excel via COM ou LibreOffice — `tests/recalcular.py`) → gerar golden → portar para C#.
 
 ## Regras de dimensionamento (VP-L) — ver docs/03
 Decisão 2026-11-26 ("opção B"): **cálculo = engine/vpl_engine.py** (réplica da planilha);
@@ -94,6 +120,7 @@ Paridade das regras: `tests/comparar_otimizador_app.py` (15/15 + 4 divergências
 ## Mapa de documentos
 - `docs/01-contexto-e-fluxo.md` — contexto de negócio
 - `docs/02-planilha-VPL.md` — mapeamento célula → variável, entradas, verificações
+- `docs/02-planilha-VPT.md` — idem para a viga T (etapa T1)
 - `docs/03-regras-de-dimensionamento.md` — regras + como o otimizador as aplica
 - `docs/04-catalogo-secoes.md` — catálogo e lógica de troca de seção
 - `docs/05-pendencias.md` — perguntas em aberto e fórmulas suspeitas
@@ -102,3 +129,4 @@ Paridade das regras: `tests/comparar_otimizador_app.py` (15/15 + 4 divergências
 - `docs/08-plano-VPT.md` — plano de ataque da viga T (fases T0–T7, dúvidas, arquivos, andamento)
 - `config/mapeamento_parametros.json` — parâmetros Revit ↔ EntradaVPL (conferidos no rvt-exemplo)
 - `PROMPTS.md` — roteiro de implementação passo a passo
+- `ferramentas/revit-mcp/README.md` — ponte MCP própria Claude ↔ Revit (instalação, ferramentas, segurança)
