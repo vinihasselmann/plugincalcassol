@@ -45,6 +45,8 @@ public sealed record EntradasMarca
     public double VaoCm { get; init; }
     /// <summary>Altura da parede sobre a viga (m) — C47.</summary>
     public double HPar { get; init; }
+    /// <summary>Largura colaborante da capa b.capa (C31, cm) — digitável por marca (M1, 2026-12-03); padrão da obra.</summary>
+    public double BCapa { get; init; }
     /// <summary>Duas cargas pontuais (x em m; G1/G2/Q em tf). X = 0 e cargas 0 = sem carga.</summary>
     public CargaPontual[] Pontuais { get; init; } = { new(), new() };
     public IReadOnlyList<EntradasLaje> Lajes { get; init; } = Array.Empty<EntradasLaje>();
@@ -81,7 +83,7 @@ public static class EditorEntradas
         return new EntradasMarca
         {
             Marca = g.Rotulo, Caa = obra.Caa, Fck = obra.Fck, Fckj = obra.Fckj, FckCp = obra.FckCp,
-            VaoCm = Math.Round(b.Vao * 100, 2), HPar = b.HPar,
+            VaoCm = Math.Round(b.Vao * 100, 2), HPar = b.HPar, BCapa = b.BCapa,
             Pontuais = new[] { Copia(b.Pontuais, 0), Copia(b.Pontuais, 1) },
             Lajes = lajes,
         };
@@ -101,6 +103,7 @@ public static class EditorEntradas
         if (fckj > fck) e.Add($"fckj {F(fckj)} > fck {F(fck)}");
         if (m.VaoCm <= 0) e.Add("informe o vão de cálculo");
         if (m.HPar < 0) e.Add("altura de parede negativa");
+        if (m.BCapa < 0) e.Add("b.capa negativo");
         for (int i = 0; i < m.Pontuais.Length; i++)
         {
             var p = m.Pontuais[i];
@@ -135,7 +138,7 @@ public static class EditorEntradas
         var baseE = g.EntradaBase with
         {
             Caa = o.Caa, Fck = o.Fck, Fckj = o.Fckj, FckCp = o.FckCp,
-            Vao = m.VaoCm / 100.0, HPar = m.HPar,
+            Vao = m.VaoCm / 100.0, HPar = m.HPar, BCapa = m.BCapa,
             Pontuais = new[] { Copia(m.Pontuais, 0), Copia(m.Pontuais, 1) },
         };
 

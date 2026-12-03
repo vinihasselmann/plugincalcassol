@@ -41,6 +41,8 @@ public sealed record EntradasMarcaT
     /// <summary>Engastamento esq./dir. (C71/C72): 0 = apoiado (RT9/T19).</summary>
     public double EngE { get; init; }
     public double EngD { get; init; }
+    /// <summary>b.capa (C47, cm) — digitável por marca (M1, 2026-12-03); padrão 40 (RT9).</summary>
+    public double BCapa { get; init; } = 40;
     public IReadOnlyList<EntradasParT> Pares { get; init; } = Array.Empty<EntradasParT>();
 }
 
@@ -83,7 +85,7 @@ public static class EditorEntradasT
         {
             Marca = g.Rotulo, Caa = obra.Caa, Fck = obra.Fck, Fckj = obra.Fckj, FckCp = obra.FckCp,
             VaoCm = Math.Round((b?.Vao ?? 0) * 100, 2), HPar = b?.HPar ?? 0, EngE = b?.EngE ?? 0, EngD = b?.EngD ?? 0,
-            Pares = pares,
+            BCapa = b?.BCapa ?? 40, Pares = pares,
         };
     }
 
@@ -105,6 +107,7 @@ public static class EditorEntradasT
         if (m.VaoCm <= 0) e.Add("informe o vão de cálculo");
         if (m.HPar < 0) e.Add("altura de parede negativa");
         if (m.EngE < 0 || m.EngE > 1 || m.EngD < 0 || m.EngD > 1) e.Add("engaste entre 0 (apoiado) e 1 (engastado)");
+        if (m.BCapa <= 0) e.Add("b.capa precisa ser > 0");
         if (m.Pares.Count == 0) e.Add("nenhum par de lajes para dimensionar");
         foreach (var p in m.Pares)
         {
@@ -132,7 +135,7 @@ public static class EditorEntradasT
         var baseE = g.EntradaBase with
         {
             Caa = o.Caa, Fck = o.Fck, Fckj = o.Fckj, FckCp = o.FckCp, Vao = m.VaoCm / 100.0, HPar = m.HPar,
-            EngE = m.EngE, EngD = m.EngD,
+            EngE = m.EngE, EngD = m.EngD, BCapa = m.BCapa,
         };
         var cenarios = new List<CenarioT>();
         foreach (var p in m.Pares)

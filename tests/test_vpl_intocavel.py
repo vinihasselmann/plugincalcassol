@@ -48,11 +48,11 @@ HASHES = {
     "src/Cassol.Dimensionamento.Revit/UI/JanelaEntradas.xaml.cs": "c32f5a47718b183668de79091594d6e5736ae1d9852d27a926a622391b1b6fa8",
     "src/Cassol.Dimensionamento.Revit/UI/Mvvm.cs": "f2b7a1d64cb4b2fe8c5d2a029742f3a51a184eac6b8225e641a50f8ae0090f89",
     "src/Cassol.Dimensionamento.Revit/UI/VmDimensionamento.cs": "1c029898f7296bca1e6ebe0b2f09c7358963e572305404074a5574515a1254a7",
-    "src/Cassol.Dimensionamento.Revit/UI/VmEntradas.cs": "f41ddedcb9bb28a64eb2fb9c31d7c396320eb3509d17435426d8b83ead35ad30",
+    "src/Cassol.Dimensionamento.Revit/UI/VmEntradas.cs": "9a3c7df850864c0e25172ecbc765142c7d373cf9dcbb4b662a4cfb43b3c82698",   # 2026-12-03 (M1, aprovado pelo usuário): + campo b.capa digitável por marca (padrão da obra 0 = resultado idêntico) — integração, não motor
     "src/Cassol.Dimensionamento.Core/Vigas/Leitura/AgrupadorVigas.cs": "df1285510360f524fe6b9e362a7d23571af144d0accece435b544738c4afef8a",
     "src/Cassol.Dimensionamento.Core/Vigas/Leitura/DadosLidos.cs": "58cd7c00df5ac36c2a313d959102d491b04026da14a79c3a00b93a47dac51c31",
     "src/Cassol.Dimensionamento.Core/Vigas/Leitura/DimensionadorGrupo.cs": "90a4e8e339368fa1a5132474125180d9c9de382b626768b7036153a4d6bf7ef3",
-    "src/Cassol.Dimensionamento.Core/Vigas/Leitura/EntradasMarca.cs": "21458d41541f6783b484ce28acbe6d6391411485c3e92bc26ef39adfd41b9c4f",
+    "src/Cassol.Dimensionamento.Core/Vigas/Leitura/EntradasMarca.cs": "fce6b4ede3677a1419da7520bd3f6bb1b2fea1a1a893e46daa81620cab5ab143",   # 2026-12-03 (M1, aprovado pelo usuário): + campo b.capa digitável por marca (padrão da obra 0 = resultado idêntico) — integração, não motor
     "src/Cassol.Dimensionamento.Core/Vigas/Leitura/LimitesTaxas.cs": "806eb7b0d1c4b8abd470c016c5d1a25215f9ad67f14d6faf77480dcfab5a93ae",
     "src/Cassol.Dimensionamento.Core/Vigas/Leitura/PadroesProjeto.cs": "bee995233e2a110b846ce60a4c633f82c5c3c4be4d092103fc69b58d47c369ba",
     "src/Cassol.Dimensionamento.Core/Vigas/Leitura/ResumoResultado.cs": "51563dbe871fb20cb662bf0273379624f79ca6153a7015ac770a75adc217394a",

@@ -302,7 +302,13 @@ def calcular(e: EntradaVPI) -> dict:
     _, _, _, mneg, mpos = _diagrama(vao, m_e, Q112, 1.3 * g1 + 1.4 * g2, Q114, g3 + q, 0.7)
     Msd = max(mpos)                                              # N114
     Q116 = max(Q112, Q113) + Q114                                # Vsd
-    R.update(N109=N109, N110=N110, N112=m_e, N113=m_d, Q112=Q112, Q113=Q113, Q114=Q114, N114=Msd, Q116=Q116)
+    # informativos (fórmulas "mortas" da planilha — não entram em nenhuma saída): largura colaborante máxima da capa
+    # DT109 = SUM(V109:DR109)*20 + bf (V109 = vão/100 onde M- = 0); H52 = ROUNDDOWN(DT109); H51 = (H52 − bf)/2
+    DT109 = sum(vao / 100 if mn == 0 else 0 for mn in mneg) * 20 + bf
+    H52 = math.floor(DT109) if DT109 >= 0 else math.ceil(DT109)
+    H51 = (H52 - bf) / 2
+    R.update(N109=N109, N110=N110, N112=m_e, N113=m_d, Q112=Q112, Q113=Q113, Q114=Q114, N114=Msd, Q116=Q116,
+             DT109=DT109, H52=H52, H51=H51)
 
     # ---------------- ELS (CQP 124–128, CF 130–134, CR 136–140)
     g12 = g1 + g2                                                # D125/D131/D137
@@ -541,7 +547,7 @@ def calcular(e: EntradaVPI) -> dict:
     }
     # apelidos legíveis
     R.update(Msd=Msd_elu, MRU=MRU, MRU_Msd=MRU / Msd_elu, Vsd=vsd, VRd2=VRd2, TX_passiva=TX_passiva,
-             TX_prot=TX_prot, sigma_inf_elsd=C221, h=h, hv=hv)
+             TX_prot=TX_prot, sigma_inf_elsd=C221, h=h, hv=hv, b_capa_max=H52)
     return R
 
 

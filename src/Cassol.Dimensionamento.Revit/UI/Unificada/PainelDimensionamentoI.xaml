@@ -170,6 +170,7 @@
                     </DataGridTemplateColumn>
                     <DataGridTextColumn Header="Lajes esq.|dir." Binding="{Binding Lajes, Mode=OneWay}" IsReadOnly="True" Width="170"/>
                     <DataGridTextColumn Header="Rev+acd esq./dir." Binding="{Binding Cargas, Mode=OneWay}" IsReadOnly="True" Width="150"/>
+                    <DataGridTextColumn Header="Cargas dist. G1/G2/Q (tf/m)" Binding="{Binding CargasDistribuidas, Mode=OneWay}" IsReadOnly="True" Width="96"/>
                     <DataGridTemplateColumn Header="Parede (m)" Width="66">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate><TextBox Text="{Binding HPar, UpdateSourceTrigger=PropertyChanged}" HorizontalContentAlignment="Right" BorderThickness="0" Background="#FFFDF2"/></DataTemplate>

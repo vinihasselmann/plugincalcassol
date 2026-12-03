@@ -103,7 +103,7 @@ public class LeituraVPITests
         Assert.Empty(EditorEntradasI.Validar(obra, m));
         var e = Assert.Single(EditorEntradasI.Aplicar(g, obra, m).Cenarios).Entrada;
         Assert.Equal((0.5, 0.3, 0.8, 1.0), (e.ScG1, e.ScG2, e.ScQ, e.EngE));
-        Assert.Contains(EditorEntradasI.Validar(obra, m with { ScQ = -1 }), x => x.Contains("cargas extras"));
+        Assert.Contains(EditorEntradasI.Validar(obra, m with { ScQ = -1 }), x => x.Contains("cargas distribuídas"));
     }
 
     [Fact]

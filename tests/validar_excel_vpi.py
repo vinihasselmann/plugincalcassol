@@ -19,6 +19,9 @@ from vpi_engine import (EntradaVPI, CamadaCordI, CamadaBarraI, LAJES_I, USO_TXT_
 from recalcular import recalcular, RECALCULADORES
 
 CELULA = re.compile(r"^[A-Z]{1,2}\d+$")
+# DT109/H52/H51 (largura colaborante máxima, só informativa — referência do b.capa na janela): contam pontos do
+# diagrama com M- = 0; no apoio o Excel pode contar um ponto a mais/menos. Tolerância: 1 passo (20·vão/100) + 1.
+INFORMATIVAS = {"DT109", "H52", "H51"}
 with open(os.path.join(AQUI, "..", "engine", "catalogo_vpi.json"), encoding="utf-8") as f:
     SECOES = json.load(f)["I"]
 
@@ -128,6 +131,10 @@ def main():
                          "motor": {k: v for k, v in (r or {}).items() if isinstance(v, (int, float, str, bool, dict))}})
         for k in celulas:
             xv, mv = excel[k], r[k]
+            if k in INFORMATIVAS and isinstance(xv, (int, float)):
+                if abs(xv - mv) > 20 * e.vao / 100 + 1 + 1e-9:
+                    print(f"caso {i} {k} (informativa): excel={xv} motor={mv}"); dif += 1
+                continue
             if isinstance(xv, (int, float)) and isinstance(mv, (int, float)):
                 err = abs(xv - mv) / max(1e-6, abs(xv)); pior = max(pior, err); n_cmp += 1
                 if err > 1e-9:

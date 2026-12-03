@@ -69,7 +69,7 @@ public sealed class VmMarca : Observavel
 {
     private readonly VmEntradas _dono;
     private bool _sobrescrever;
-    private string _caa = "II", _fck = "", _fckj = "", _fckCp = "", _vao = "", _hPar = "";
+    private string _caa = "II", _fck = "", _fckj = "", _fckCp = "", _vao = "", _hPar = "", _bCapa = "";
 
     public GrupoViga Grupo { get; }
     public ObservableCollection<VmPontual> Pontuais { get; } = new();
@@ -121,6 +121,8 @@ public sealed class VmMarca : Observavel
     public string FckCp { get => _fckCp; set { if (Definir(ref _fckCp, value)) Alterou(); } }
     public string VaoCm { get => _vao; set { if (Definir(ref _vao, value)) Alterou(); } }
     public string HPar { get => _hPar; set { if (Definir(ref _hPar, value)) Alterou(); } }
+    /// <summary>b.capa (C31, cm) — digitável (M1, 2026-12-03); padrão da obra (0).</summary>
+    public string BCapa { get => _bCapa; set { if (Definir(ref _bCapa, value)) Alterou(); } }
 
     /// <summary>Recarrega a partir de entradas (valores iniciais ou instantâneo salvo).</summary>
     public void Carregar(EntradasMarca m)
@@ -130,7 +132,7 @@ public sealed class VmMarca : Observavel
         Pontuais.Clear(); Lajes.Clear();
         _sobrescrever = m.SobrescreverObra;
         _caa = m.Caa; _fck = Num.Txt(m.Fck); _fckj = Num.Txt(m.Fckj); _fckCp = Num.Txt(m.FckCp);
-        _vao = m.VaoCm > 0 ? Num.Txt(m.VaoCm) : ""; _hPar = Num.Txt(m.HPar);
+        _vao = m.VaoCm > 0 ? Num.Txt(m.VaoCm) : ""; _hPar = Num.Txt(m.HPar); _bCapa = Num.Txt(m.BCapa);
         for (int i = 0; i < m.Pontuais.Length; i++) Pontuais.Add(VmPontual.De($"P{i + 1}", m.Pontuais[i]));
         foreach (var l in m.Lajes) Lajes.Add(VmLaje.De(l));
         foreach (var p in Pontuais) p.PropertyChanged += Filho;
@@ -143,12 +145,12 @@ public sealed class VmMarca : Observavel
     /// <summary>Guarda o texto digitado; a ação devolvida restaura.</summary>
     public Action Instantaneo()
     {
-        var c = (_sobrescrever, _caa, _fck, _fckj, _fckCp, _vao, _hPar);
+        var c = (_sobrescrever, _caa, _fck, _fckj, _fckCp, _vao, _hPar, _bCapa);
         var pts = Pontuais.Select(p => (p.X, p.G1, p.G2, p.Q)).ToList();
         var ljs = Lajes.Select(l => (l.Modelo, l.VaoLajeCm, l.Rev, l.Acd, l.Uso)).ToList();
         return () =>
         {
-            (_sobrescrever, _caa, _fck, _fckj, _fckCp, _vao, _hPar) = c;
+            (_sobrescrever, _caa, _fck, _fckj, _fckCp, _vao, _hPar, _bCapa) = c;
             for (int i = 0; i < pts.Count; i++) (Pontuais[i].X, Pontuais[i].G1, Pontuais[i].G2, Pontuais[i].Q) = pts[i];
             for (int i = 0; i < ljs.Count; i++)
                 (Lajes[i].Modelo, Lajes[i].VaoLajeCm, Lajes[i].Rev, Lajes[i].Acd, Lajes[i].Uso) = ljs[i];
@@ -175,7 +177,7 @@ public sealed class VmMarca : Observavel
     {
         Marca = Rotulo, SobrescreverObra = SobrescreverObra, Caa = Caa,
         Fck = Num.Ler(Fck), Fckj = Num.Ler(Fckj), FckCp = Num.Ler(FckCp),
-        VaoCm = Num.TryLer(VaoCm, out var v) ? v : 0, HPar = Num.LerOuZero(HPar),
+        VaoCm = Num.TryLer(VaoCm, out var v) ? v : 0, HPar = Num.LerOuZero(HPar), BCapa = Num.LerOuZero(BCapa),
         Pontuais = Pontuais.Select(p => p.Carga()).ToArray(),
         Lajes = Lajes.Select(l => l.Entradas()).ToList(),
     };
@@ -193,7 +195,7 @@ public sealed class VmMarca : Observavel
             }
             if (SobrescreverObra) { Num1("fck", Fck); Num1("fckj", Fckj); Num1("fck capa", FckCp); }
             if (!string.IsNullOrWhiteSpace(VaoCm)) Num1("vão", VaoCm);
-            Num1("parede", HPar, true);
+            Num1("parede", HPar, true); Num1("b.capa", BCapa, true);
             foreach (var p in Pontuais)
             { Num1($"{p.Nome} x", p.X, true); Num1($"{p.Nome} G1", p.G1, true); Num1($"{p.Nome} G2", p.G2, true); Num1($"{p.Nome} Q", p.Q, true); }
             foreach (var l in Lajes.Where(l => !l.Incompativel))

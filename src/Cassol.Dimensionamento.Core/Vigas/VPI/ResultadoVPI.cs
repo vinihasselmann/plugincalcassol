@@ -17,6 +17,8 @@ public sealed class ResultadoVPI
     public double H { get; init; }            // C50
     public double Hv { get; init; }           // C49
     public double Ac { get; init; }           // C88 (cm²)
+    /// <summary>H52 — largura colaborante máxima da capa (informativo; referência do b.capa na janela).</summary>
+    public double BCapaMax { get; init; }
     public double MruMsd => MRU / Msd;
 
     /// <summary>Verificações da planilha por chave (ato_sup, montagem_inf, elsd_inf, dominio…).</summary>

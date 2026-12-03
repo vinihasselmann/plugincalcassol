@@ -19,6 +19,7 @@ sys.path.insert(0, os.path.join(AQUI, "..", "engine"))
 from vpi_engine import (EntradaVPI, CamadaCordI, CamadaBarraI, calcular, _sub_excel)  # noqa: E402
 
 CELULA = re.compile(r"^[A-Z]{1,2}\d+$")
+INFORMATIVAS = {"DT109", "H52", "H51"}
 PLANILHA = os.path.join(AQUI, "..", "referencias", "VIGA 01 - VPI 50X90.xlsx")
 GOLDEN = json.load(open(os.path.join(AQUI, "golden", "vpi_casos.json"), encoding="utf-8"))
 COMPLETO = json.load(open(os.path.join(AQUI, "golden", "vpi_motor_completo.json"), encoding="utf-8"))
@@ -36,10 +37,13 @@ def _entrada(d):
 @pytest.mark.parametrize("i", range(len(GOLDEN)))
 def test_golden_excel(i):
     caso = GOLDEN[i]
-    r = calcular(_entrada(caso["entrada"]))
+    e = _entrada(caso["entrada"])
+    r = calcular(e)
     for k, xv in caso["excel"].items():
         mv = r[k]
-        if isinstance(xv, (int, float)) and not isinstance(xv, bool):
+        if k in INFORMATIVAS:
+            assert abs(xv - mv) <= 20 * e.vao / 100 + 1 + 1e-9, (k, xv, mv)
+        elif isinstance(xv, (int, float)) and not isinstance(xv, bool):
             assert mv == pytest.approx(xv, rel=1e-9, abs=1e-9), (k, xv, mv)
         else:
             assert mv == xv, (k, xv, mv)

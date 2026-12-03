@@ -74,6 +74,7 @@ def main():
     saida = []
     for rotulo, kw in CASOS:
         t = time.perf_counter()
+        kw = {"b_capa": 40, **kw}            # RI9: padrão 40 (antes forçado na montagem; M1 — digitável por marca)
         res = dimensionar_i(EntradaVPI(**kw))
         seg = time.perf_counter() - t
         saida.append(serializar(rotulo, kw, res, seg))

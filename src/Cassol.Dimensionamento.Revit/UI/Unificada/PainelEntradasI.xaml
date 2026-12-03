@@ -100,15 +100,22 @@
                                          ToolTip="C68 — 0 = apoiado (padrão); 1 = engastado"/>
                             </StackPanel>
                             <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
-                                <TextBlock Style="{StaticResource Rot}" Text="Cargas extras (tf/m):  SC-G1"/>
+                                <TextBlock Style="{StaticResource Rot}" Text="b.capa — largura colaborante da capa (cm)"/>
+                                <TextBox Style="{StaticResource Num}" Text="{Binding BCapa, UpdateSourceTrigger=PropertyChanged}"
+                                         ToolTip="C52 (padrão: 40) — largura da capa que trabalha junto com a viga (compressão no ELU e seção composta). Padrão da tipologia; ajuste por marca."/>
+                                <TextBlock Text="{Binding BCapaReferencia}" Foreground="#666" VerticalAlignment="Center"/>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                                <TextBlock Style="{StaticResource Rot}" Text="Cargas distribuídas sobre a viga (tf/m; ex.: estrutura do telhado) —  SC-G1"
+                                           ToolTip="Planilha I, células C56:C58 (CARGAS DISTRIBUÍDAS). Digite em tf/m; vazio/0 = sem carga."/>
                                 <TextBox Style="{StaticResource Num}" Text="{Binding ScG1, UpdateSourceTrigger=PropertyChanged}"
-                                         ToolTip="C56 — sobrecarga permanente pouco variável (entra em g.1)"/>
+                                         ToolTip="C56 SC-G1 — sobrecarga permanente pouco variável (ex.: peso próprio da estrutura do telhado). Entra em g.1 (fase do pré-moldado, ELU ×1,3)."/>
                                 <TextBlock Style="{StaticResource Rot}" Text="SC-G2"/>
                                 <TextBox Style="{StaticResource Num}" Text="{Binding ScG2, UpdateSourceTrigger=PropertyChanged}"
-                                         ToolTip="C57 — sobrecarga permanente pós-solidarização (entra em g.3)"/>
+                                         ToolTip="C57 SC-G2 — sobrecarga permanente aplicada após a solidarização (ex.: telhas, forro, instalações). Entra em g.3 (ELU ×1,4)."/>
                                 <TextBlock Style="{StaticResource Rot}" Text="SC-Q"/>
                                 <TextBox Style="{StaticResource Num}" Text="{Binding ScQ, UpdateSourceTrigger=PropertyChanged}"
-                                         ToolTip="C58 — sobrecarga acidental (entra em q)"/>
+                                         ToolTip="C58 SC-Q — sobrecarga acidental (ex.: sobrecarga de cobertura). Entra em q (ELU ×1,4; serviço com ψ)."/>
                             </StackPanel>
                             <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
                                 <CheckBox Content="Sobrescrever os padrões da obra nesta marca:" VerticalAlignment="Center" Margin="0,0,12,0"

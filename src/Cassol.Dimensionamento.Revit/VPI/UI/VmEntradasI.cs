@@ -67,7 +67,7 @@ public sealed class VmMarcaI : Observavel
     private readonly VmEntradasI _dono;
     private bool _sobrescrever;
     private string _caa = "II", _fck = "", _fckj = "", _fckCp = "", _vao = "", _hPar = "", _engE = "", _engD = "",
-                   _scG1 = "", _scG2 = "", _scQ = "";
+                   _scG1 = "", _scG2 = "", _scQ = "", _bCapa = "";
 
     public GrupoVigaI Grupo { get; }
     public ObservableCollection<VmParI> Pares { get; } = new();
@@ -126,6 +126,22 @@ public sealed class VmMarcaI : Observavel
     public string ScG1 { get => _scG1; set { if (Definir(ref _scG1, value)) Alterou(); } }
     public string ScG2 { get => _scG2; set { if (Definir(ref _scG2, value)) Alterou(); } }
     public string ScQ { get => _scQ; set { if (Definir(ref _scQ, value)) Alterou(); } }
+    /// <summary>b.capa (C52, cm) — digitável (M1, 2026-12-03); padrão 40.</summary>
+    public string BCapa { get => _bCapa; set { if (Definir(ref _bCapa, value)) Alterou(); } }
+    /// <summary>Referência: largura colaborante máxima da planilha (H52 = bf + 20·trecho de M+), com as entradas atuais.</summary>
+    public string BCapaReferencia
+    {
+        get
+        {
+            try
+            {
+                var c = GrupoAplicado().Cenarios.FirstOrDefault(x => !x.Incompleto);
+                if (c is null || TemErros) return "";
+                return $"máx. da norma (H52) ≈ {Num.Txt(MotorVPI.Calcular(c.Entrada).BCapaMax)} cm";
+            }
+            catch (Exception) { return ""; }
+        }
+    }
 
     public void Carregar(EntradasMarcaI m)
     {
@@ -134,7 +150,7 @@ public sealed class VmMarcaI : Observavel
         _sobrescrever = m.SobrescreverObra;
         _caa = m.Caa; _fck = Num.Txt(m.Fck); _fckj = Num.Txt(m.Fckj); _fckCp = Num.Txt(m.FckCp);
         _vao = m.VaoCm > 0 ? Num.Txt(m.VaoCm) : ""; _hPar = Num.Txt(m.HPar); _engE = Num.Txt(m.EngE); _engD = Num.Txt(m.EngD);
-        _scG1 = Num.Txt(m.ScG1); _scG2 = Num.Txt(m.ScG2); _scQ = Num.Txt(m.ScQ);
+        _scG1 = Num.Txt(m.ScG1); _scG2 = Num.Txt(m.ScG2); _scQ = Num.Txt(m.ScQ); _bCapa = Num.Txt(m.BCapa);
         foreach (var p in m.Pares) { var v = VmParI.De(p); Ligar(v); Pares.Add(v); }
         Avisar(string.Empty);
     }
@@ -146,13 +162,13 @@ public sealed class VmMarcaI : Observavel
     public Action Instantaneo()
     {
         var c = (_sobrescrever, _caa, _fck, _fckj, _fckCp, _vao, _hPar, _engE, _engD);
-        var sc = (_scG1, _scG2, _scQ);
+        var sc = (_scG1, _scG2, _scQ, _bCapa);
         var ps = Pares.Select(p => (p.Capa, p.Uso, p.Esq.Modelo, p.Esq.VaoLajeCm, p.Esq.Rev, p.Esq.Acd,
                                     p.Dir.Modelo, p.Dir.VaoLajeCm, p.Dir.Rev, p.Dir.Acd)).ToList();
         return () =>
         {
             (_sobrescrever, _caa, _fck, _fckj, _fckCp, _vao, _hPar, _engE, _engD) = c;
-            (_scG1, _scG2, _scQ) = sc;
+            (_scG1, _scG2, _scQ, _bCapa) = sc;
             for (int i = 0; i < ps.Count; i++)
             {
                 var p = Pares[i]; var s = ps[i];
@@ -166,7 +182,7 @@ public sealed class VmMarcaI : Observavel
 
     public void Alterou()
     {
-        Avisar(nameof(Erros)); Avisar(nameof(TemErros)); Avisar(nameof(Desenho));
+        Avisar(nameof(Erros)); Avisar(nameof(TemErros)); Avisar(nameof(Desenho)); Avisar(nameof(BCapaReferencia));
         Alterada?.Invoke(this, EventArgs.Empty);
     }
 
@@ -178,7 +194,7 @@ public sealed class VmMarcaI : Observavel
     {
         Marca = Rotulo, SobrescreverObra = SobrescreverObra, Caa = Caa, Fck = Num.Ler(Fck), Fckj = Num.Ler(Fckj), FckCp = Num.Ler(FckCp),
         VaoCm = Num.TryLer(VaoCm, out var v) ? v : 0, HPar = Num.LerOuZero(HPar), EngE = Num.LerOuZero(EngE), EngD = Num.LerOuZero(EngD),
-        ScG1 = Num.LerOuZero(ScG1), ScG2 = Num.LerOuZero(ScG2), ScQ = Num.LerOuZero(ScQ),
+        ScG1 = Num.LerOuZero(ScG1), ScG2 = Num.LerOuZero(ScG2), ScQ = Num.LerOuZero(ScQ), BCapa = Num.TryLer(BCapa, out var bc) ? bc : 0,
         Pares = Pares.Select(p => p.Entradas()).ToList(),
     };
 
@@ -196,7 +212,7 @@ public sealed class VmMarcaI : Observavel
             if (SobrescreverObra) { N1("fck", Fck); N1("fckj", Fckj); N1("fck capa", FckCp); }
             if (!string.IsNullOrWhiteSpace(VaoCm)) N1("vão", VaoCm);
             N1("parede", HPar, true); N1("engaste esq.", EngE, true); N1("engaste dir.", EngD, true);
-            N1("SC-G1", ScG1, true); N1("SC-G2", ScG2, true); N1("SC-Q", ScQ, true);
+            N1("SC-G1", ScG1, true); N1("SC-G2", ScG2, true); N1("SC-Q", ScQ, true); N1("b.capa", BCapa);
             foreach (var p in Pares)
             {
                 N1($"{p.Rotulo} capa", p.Capa);

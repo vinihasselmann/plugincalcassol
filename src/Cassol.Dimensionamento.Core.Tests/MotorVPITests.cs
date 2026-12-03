@@ -21,6 +21,9 @@ internal static class GoldenVPI
         Math.Abs(atual - esperado) <= Math.Max(rel * Math.Abs(esperado), abs);
 
     public static readonly Regex Celula = new(@"^[A-Z]{1,2}\d+$", RegexOptions.Compiled);
+
+    /// <summary>DT109/H52/H51 (informativos): ±1 ponto do diagrama, como DT118/H47 na T.</summary>
+    public static readonly HashSet<string> Informativas = new() { "DT109", "H52", "H51" };
 }
 
 /// <summary>Porte do motor VP-I: paridade com tests/golden/vpi_motor_completo.json (motor Python) e
@@ -36,7 +39,7 @@ public class MotorVPITests
     public static IEnumerable<object[]> IndicesCompleto() => Indices(Completo.Count);
     public static IEnumerable<object[]> IndicesExcel() => Indices(Excel.Count);
 
-    private static int Comparar(string origem, int caso, ResultadoVPI r, JsonObject esperado, ref double pior)
+    private static int Comparar(string origem, int caso, ResultadoVPI r, JsonObject esperado, ref double pior, double vao)
     {
         int n = 0;
         foreach (var (k, no) in esperado)
@@ -52,6 +55,11 @@ public class MotorVPITests
             }
             double v = el.GetDouble();
             Assert.True(r.Celulas!.TryGetValue(k, out var atual), $"{origem} caso {caso}: célula {k} ausente");
+            if (GoldenVPI.Informativas.Contains(k) && origem == "excel")
+            {
+                Assert.True(Math.Abs(atual - v) <= 20 * vao / 100 + 1 + 1e-9, $"{origem} caso {caso} {k}: {atual} × {v}");
+                continue;
+            }
             Assert.True(GoldenVPI.Proximo(atual, v), $"{origem} caso {caso} {k}: C# {atual:R} × {v:R}");
             if (Math.Abs(v) > 1e-6) pior = Math.Max(pior, Math.Abs(atual - v) / Math.Abs(v));
         }
@@ -63,10 +71,11 @@ public class MotorVPITests
     public void Motor_igual_ao_motor_python(int caso)
     {
         var g = Completo[caso]!;
-        var r = MotorVPI.Calcular(GoldenVPI.Entrada(g["entrada"]!), completo: true);
+        var e = GoldenVPI.Entrada(g["entrada"]!);
+        var r = MotorVPI.Calcular(e, completo: true);
         double pior = 0;
         var motor = g["motor"]!.AsObject();
-        int n = Comparar("motor", caso, r, motor, ref pior);
+        int n = Comparar("motor", caso, r, motor, ref pior, e.Vao);
         Assert.True(n > 240);
         foreach (var (k, v) in motor["checks"]!.AsObject())
             Assert.Equal(v!.GetValue<bool>(), r.Checks[k]);
@@ -78,9 +87,10 @@ public class MotorVPITests
     public void Motor_igual_ao_excel(int caso)
     {
         var g = Excel[caso]!;
-        var r = MotorVPI.Calcular(GoldenVPI.Entrada(g["entrada"]!), completo: true);
+        var e = GoldenVPI.Entrada(g["entrada"]!);
+        var r = MotorVPI.Calcular(e, completo: true);
         double pior = 0;
-        Comparar("excel", caso, r, g["excel"]!.AsObject(), ref pior);
+        Comparar("excel", caso, r, g["excel"]!.AsObject(), ref pior, e.Vao);
         _saida.WriteLine($"caso {caso}: maior erro relativo × Excel {pior:E2}");
     }
 
@@ -97,6 +107,7 @@ public class MotorVPITests
         Assert.True(GoldenVPI.Proximo(r.C221, -18.648568163888307, 1e-12));
         Assert.Equal("Excede", r.Textos["E221"]);
         Assert.EndsWith("domínio II de ruptura", r.Textos["B295"]);
+        Assert.Equal(221, r.BCapaMax);                  // H52 do caso real
     }
 
     [Fact]

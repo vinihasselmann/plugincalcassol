@@ -16,7 +16,6 @@ public sealed record ConfigOtimizadorI
     public double PhiCordSup { get; init; } = 9.5;
     public int NBarraSup { get; init; } = 2;
     public double PhiBarraSup { get; init; } = 10.0;
-    public double BCapa { get; init; } = 40.0;                           // RI9
     public string[] Checks { get; init; } =
     {
         "ato_sup", "ato_inf", "montagem_sup", "montagem_inf",
@@ -220,7 +219,6 @@ public static class OtimizadorVPI
         return b with
         {
             Bs = sec.Bs, Bw = sec.Bw, Ba = sec.Ba, H1 = sec.H1, H2 = sec.H2, H3 = sec.H3, H4 = sec.H4, H5 = sec.H5,
-            BCapa = cfg.BCapa,
             Cord = new[] { new CamadaCordI(c1, cfg.PhiCord), new CamadaCordI(L.Cord[1], cfg.PhiCord), new CamadaCordI(L.Cord[2], cfg.PhiCord) },
             CordSup = new CamadaCordI(L.NCord > 0 ? cfg.NCordSup : 0, cfg.PhiCordSup),
             Barras = Enumerable.Range(0, 3).Select(i => new CamadaBarraI(cfg.YsBarras[i], L.Barras[i], L.PhiBarras[i])).ToArray(),

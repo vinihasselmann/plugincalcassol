@@ -109,7 +109,8 @@ public class OtimizadorVPITests
         Assert.Equal((2.0, 10.0), (e.BarraSup.N, e.BarraSup.Phi));   // RI6
         Assert.All(e.Cord, c => Assert.Equal(12.7, c.Phi));          // RI5
         Assert.Equal(new[] { 5.0, 12.0, 18.0 }, e.Barras.Select(b => b.Ys));
-        Assert.Equal(40, e.BCapa);                                   // RI9
+        Assert.Equal(new EntradaVPI().BCapa, e.BCapa);               // M1: b.capa vem da marca
+        Assert.Equal(120, OtimizadorVPI.Montar(new EntradaVPI { BCapa = 120 }, sec, com, cfg).BCapa);
         Assert.Equal(50, cfg.TaxaProtendidaMax);                     // I14
     }
 }

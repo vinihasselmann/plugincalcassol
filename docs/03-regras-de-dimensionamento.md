@@ -113,7 +113,7 @@ Células da planilha I (`referencias/VIGA 01 - VPI 50X90.xlsx`): docs/02-planilh
 | RI6 | Barras em ys **5 / 12 / 18** (como L/T, não os 4/8/15 do caso real); cordoalhas pela fórmula C147:C149; cabo superior 2Ø9,5 obrigatório com protensão (0 sem); barra superior 2Ø10. |
 | RI7 | **Aprovação:** verificações da planilha I (docs/02-planilha-VPI.md §Verificações) + MRU/Msd ≥ 1,10 + RI2 + tetos da I **200 / 160 sem protensão / 50** (I14, 2026-12-03 — L e T continuam 40). A taxa passiva da planilha I (C339) **inclui o estribo**. |
 | RI8 | Escolha: mesma ordem lexicográfica da L/T; custo fora. |
-| RI9 | Entradas padrão da I: `b.capa` = 40 fixo (como a T); fck 50 / fckj 35 / fck.cp 40 / cob 2,5; SC-G1/G2/Q, parede e engaste = 0 (editáveis); PP das lajes = tabela da planilha I. Sem cargas pontuais. |
+| RI9 | Entradas padrão da I: `b.capa` = 40 (digitável por marca desde M1, 2026-12-03 — vale para L/T/I: L 0, T 40, I 40); fck 50 / fckj 35 / fck.cp 40 / cob 2,5; SC-G1/G2/Q, parede e engaste = 0 (editáveis); PP das lajes = tabela da planilha I. Sem cargas pontuais. |
 | RI10 | Revit: nome do tipo novo a definir (I13 — ler a família I no PC da empresa). |
 
 ## VP-I — como o otimizador aplica (engine/vpi_otimizador.py, etapa I5, 2026-12-03)

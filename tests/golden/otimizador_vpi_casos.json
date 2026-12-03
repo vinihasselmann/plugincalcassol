@@ -1,7 +1,9 @@
 [
  {
   "rotulo": "viga01_caso_real",
-  "entrada": {},
+  "entrada": {
+   "b_capa": 40
+  },
   "passou": true,
   "modo": "CP",
   "secao": "I1-80x50",
@@ -46,6 +48,7 @@
  {
   "rotulo": "b40_vao10_I1_65",
   "entrada": {
+   "b_capa": 40,
    "bs": 40,
    "bw": 40,
    "ba": 10,
@@ -108,6 +111,7 @@
  {
   "rotulo": "b40_vao14_I3_90",
   "entrada": {
+   "b_capa": 40,
    "bs": 40,
    "bw": 40,
    "ba": 10,
@@ -183,6 +187,7 @@
  {
   "rotulo": "b40_vao16_I4_100",
   "entrada": {
+   "b_capa": 40,
    "bs": 40,
    "bw": 40,
    "ba": 11,
@@ -258,6 +263,7 @@
  {
   "rotulo": "b40_vao11_reduzir",
   "entrada": {
+   "b_capa": 40,
    "bs": 40,
    "bw": 40,
    "ba": 11,
@@ -321,6 +327,7 @@
  {
   "rotulo": "b40_vao14_CAA4",
   "entrada": {
+   "b_capa": 40,
    "bs": 40,
    "bw": 40,
    "ba": 10,
@@ -397,6 +404,7 @@
  {
   "rotulo": "b40_lajes_dif",
   "entrada": {
+   "b_capa": 40,
    "bs": 40,
    "bw": 40,
    "ba": 10,
@@ -470,6 +478,7 @@
  {
   "rotulo": "b40_engaste_esq",
   "entrada": {
+   "b_capa": 40,
    "bs": 40,
    "bw": 40,
    "ba": 10,
@@ -546,6 +555,7 @@
  {
   "rotulo": "b40_parede",
   "entrada": {
+   "b_capa": 40,
    "bs": 40,
    "bw": 40,
    "ba": 10,
@@ -618,6 +628,7 @@
  {
   "rotulo": "b40_garagem_capa7",
   "entrada": {
+   "b_capa": 40,
    "bs": 40,
    "bw": 40,
    "ba": 10,
@@ -691,6 +702,7 @@
  {
   "rotulo": "b40_cargas_extras",
   "entrada": {
+   "b_capa": 40,
    "bs": 40,
    "bw": 40,
    "ba": 10,
@@ -764,6 +776,7 @@
  {
   "rotulo": "b50_vao15_I4_110",
   "entrada": {
+   "b_capa": 40,
    "bs": 50,
    "bw": 50,
    "ba": 21,
@@ -844,6 +857,7 @@
  {
   "rotulo": "b50_vao18_pesado",
   "entrada": {
+   "b_capa": 40,
    "bs": 50,
    "bw": 50,
    "ba": 11,
@@ -924,6 +938,7 @@
  {
   "rotulo": "b50_residencial",
   "entrada": {
+   "b_capa": 40,
    "bs": 50,
    "bw": 50,
    "ba": 20,
@@ -989,6 +1004,7 @@
  {
   "rotulo": "b55_vao16_I6_120",
   "entrada": {
+   "b_capa": 40,
    "bs": 55,
    "bw": 55,
    "ba": 16,
@@ -1055,6 +1071,7 @@
  {
   "rotulo": "b55_vao20_pesado",
   "entrada": {
+   "b_capa": 40,
    "bs": 55,
    "bw": 55,
    "ba": 16,
@@ -1121,6 +1138,7 @@
  {
   "rotulo": "b40_vao9_leve",
   "entrada": {
+   "b_capa": 40,
    "bs": 40,
    "bw": 40,
    "ba": 10,
@@ -1181,6 +1199,7 @@
  {
   "rotulo": "b50_vao12_CAA3",
   "entrada": {
+   "b_capa": 40,
    "bs": 50,
    "bw": 50,
    "ba": 20,
@@ -1246,6 +1265,7 @@
  {
   "rotulo": "b55_vao12",
   "entrada": {
+   "b_capa": 40,
    "bs": 55,
    "bw": 55,
    "ba": 16,
@@ -1305,6 +1325,7 @@
  {
   "rotulo": "modelada_fora_catalogo",
   "entrada": {
+   "b_capa": 40,
    "bs": 40,
    "bw": 40,
    "ba": 12,
@@ -1377,6 +1398,7 @@
  {
   "rotulo": "b40_vao22_nao_passa",
   "entrada": {
+   "b_capa": 40,
    "bs": 40,
    "bw": 40,
    "ba": 11,
@@ -1452,6 +1474,7 @@
  {
   "rotulo": "capa_invalida",
   "entrada": {
+   "b_capa": 40,
    "capa": 6
   },
   "passou": false,
@@ -1468,6 +1491,7 @@
  {
   "rotulo": "b60_sem_limite",
   "entrada": {
+   "b_capa": 40,
    "bs": 60,
    "bw": 60,
    "ba": 30

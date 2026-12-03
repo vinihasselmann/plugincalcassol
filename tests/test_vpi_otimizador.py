@@ -58,7 +58,8 @@ def test_montagem_superior_cordoalhas_e_bcapa():
     assert (e.barra_sup.n, e.barra_sup.phi) == (2, 10)           # RI6: barra superior 2Ø10
     assert all(c.phi == 12.7 for c in e.cord)                    # RI5
     assert [b.ys for b in e.barras] == [5, 12, 18]               # RI6
-    assert e.b_capa == 40                                        # RI9 (a planilha VIGA 01 tem 170)
+    assert e.b_capa == EntradaVPI().b_capa                       # M1: b.capa vem da marca (não é mais forçado)
+    assert montar_i(EntradaVPI(b_capa=120), seq[0], com, cfg).b_capa == 120
     assert (e.bs, e.bw, e.ba, e.h1, e.h2, e.h3, e.h4, e.h5) == (
         seq[0].bs, seq[0].bw, seq[0].ba, seq[0].h1, seq[0].h2, seq[0].h3, seq[0].h4, seq[0].h5)
     e0 = montar_i(EntradaVPI(), seq[0], sem, cfg)

@@ -202,3 +202,27 @@ Regras (vale igual à L/T?)
 ## Dúvida nova (2026-12-03, etapa I5)
 - **I14** Teto da taxa protendida da I = 40 kg/m³ (como L/T)? Com a faixa −5…+5, vários casos moderados só reprovam pela
   taxa CP (43–49 kg/m³); com teto 50 passariam. Manter 40, subir para a I, ou outra regra? (dados em docs/03 §VP-I)
+
+## Melhorias pedidas após o teste no Revit (2026-12-03) — plano aprovado pelo usuário
+Conferência da V01 (planilha à mão `VIGA 01 - VPI 50X75`) × plugin: o plugin reproduz a planilha exatamente; as
+diferenças vinham de capa 10 (mão) × 5 (piso LA02 do modelo), b.capa 170 × 40 (RI9) e barras ys 4/8/15 × 5/12/18 (RI6).
+Decisões (respostas 1–5):
+- **M1 `b.capa` digitável por marca nas três vigas** (L, T e I). Padrões: **L 0** (padroes_projeto), **T 40**, **I 40**;
+  ao lado, o máximo da norma da planilha como referência (T: H47; I: H52). L: autorizado mexer nos arquivos travados da
+  interface (`Core/Vigas/Leitura/EntradasMarca.cs`, `Revit/UI/VmEntradas.cs`) — motor da L intocado, padrão 0 →
+  resultado idêntico; trava atualizada com o motivo.
+- **M2 cargas pontuais na T e na I** (até 2, x + G1/G2/Q, como na L) = **extensão nossa** (as planilhas T/I têm o bloco
+  quebrado com #REF! e ele não chega ao Msd/Vsd). Convenção da L: ELU 1,3·G1 + 1,4·(G2 + Q); ELS G1 + G2 + ψ·Q; entram
+  nos diagramas de 101 pontos (Msd e momentos de serviço) e nas reações (Vsd); não entram na montagem. **Com engaste > 0
+  as pontuais são tratadas como viga biapoiada, com aviso.** Sem pontuais → resultado bit a bit igual (goldens T/I
+  inalterados).
+- **M3 cargas distribuídas da I (SC-G1/SC-G2/SC-Q, C56:C58 — ex.: estrutura do telhado)**: já existiam (I7a/I7b);
+  ficam **digitadas na janela** (sem parâmetro do Revit); só a I. Melhorar rótulos/tooltips e mostrar na tabela.
+- Ordem: M3 → M1 → M2; build + teste no Revit + commit a cada fase.
+- **M3 ✅** rótulos/tooltips "Cargas distribuídas sobre a viga (ex.: estrutura do telhado) — SC-G1/SC-G2/SC-Q" na aba I e
+  coluna "Cargas dist. G1/G2/Q" na tabela de dimensionamento da I.
+- **M1 ✅** `b.capa` por marca: L (padrão da obra 0 — `EntradasMarca`/`VmMarca`, hashes da trava atualizados com o motivo),
+  T (padrão 40) e I (padrão 40; o otimizador da I deixou de forçar 40 — usa o da marca; goldens do otimizador com
+  `b_capa: 40` explícito, resultados idênticos). Referência "máx. da norma" ao lado do campo: T = H47, I = H52 (DT109
+  implementado no motor I — informativo, validado no Excel com tolerância de 1 ponto do diagrama, como DT118/H47 da T).
+  Testes `BCapaEditavelTests` (3). 340 pytest + 433 xUnit. Próxima: **M2** (pontuais na T e I).

@@ -18,7 +18,8 @@ deles; a parte igual — geração de layouts, paridade, pontuação — foi cop
        (0 sem); barra superior 2Ø10.
   RI7  Aprovação: verificações da planilha I + MRU/Msd ≥ 1,10 + RI2 + tetos da I 200 / 160 / **50** (I14).
   RI8  Escolha: mesma ordem lexicográfica da VP-L/VP-T; custo fora.
-  RI9  b.capa = 40 fixo (forçado na montagem); demais entradas vêm da base (padrões da I).
+  RI9  b.capa vem da base (padrão 40 em config/padroes_vpi.json; digitável por marca — M1, 2026-12-03); demais
+       entradas também vêm da base (padrões da I).
 """
 from __future__ import annotations
 
@@ -45,7 +46,6 @@ class ConfigI:
     phi_cord_sup: float = 9.5
     n_barra_sup: int = 2
     phi_barra_sup: float = 10.0
-    b_capa: float = 40.0                         # RI9
     checks: Tuple[str, ...] = ("ato_sup", "ato_inf", "montagem_sup", "montagem_inf",
                                "elsd_sup_capa", "elsd_sup_pre", "elsd_sup_pre_total",
                                "elsf_sup_capa", "elsf_sup_pre", "elsf_sup_pre_total",
@@ -225,7 +225,6 @@ def montar_i(base: EntradaVPI, sec: SecaoI, L: LayoutI, cfg: ConfigI) -> Entrada
     c1 = L.cord[0] if L.n_cord > 0 else CORD_ZERO_I
     return replace(
         base, bs=sec.bs, bw=sec.bw, ba=sec.ba, h1=sec.h1, h2=sec.h2, h3=sec.h3, h4=sec.h4, h5=sec.h5,
-        b_capa=cfg.b_capa,
         cord=[CamadaCordI(c1, cfg.phi_cord), CamadaCordI(L.cord[1], cfg.phi_cord),
               CamadaCordI(L.cord[2], cfg.phi_cord)],
         cord_sup=CamadaCordI(cfg.n_cord_sup if L.n_cord > 0 else 0, cfg.phi_cord_sup),

@@ -37,6 +37,7 @@ Atualize este arquivo quando a engenharia responder. Marque com ✅ e a data.
 
 ## Em aberto
 | I1–I12 (VP-I) | Respostas do usuário 2026-12-03 — tabela em docs/09, regras RI1–RI10 em docs/03. Formas 2, 5 fora; forma 7 fora do automático; I1-80x50 = 0,277 m² (geometria) | ✅ 2026-12-03 |
+| M1–M3 (2026-12-03) | b.capa editável (L 0 / T 40 / I 40); pontuais na T e I como extensão (biapoiada com aviso se engaste > 0); cargas distribuídas da I digitadas | ✅ decididos — docs/09 §Melhorias |
 | I14 (VP-I) | Teto da taxa protendida da I | ✅ 2026-12-03 — **50 kg/m³ na I** (L/T seguem 40). Python: `ConfigI`. Revit (I7): config própria da I — `padroes_projeto.json` (travado) não foi alterado |
 | I3/I13 (VP-I) | Família I lida no modelo real 30.352-01 (docs/09 §Família I no Revit) | ✅ 2026-12-03 |
 | I15 (VP-I) | Nome do tipo novo | ✅ 2026-12-03 — como L/T: **nome do tipo da família para a seção + `-{marca}`**. Varredura dos 69 tipos: `I{h}-{b}x{h}cm`, e `_MS{h.5}cm` na forma de mesa superior mais grossa quando 2 formas têm o mesmo h e b (I3-100/105, I4-120/125). Gravado em `catalogo_vpi.json` → `tipo_revit` (38/38 conferidos) |

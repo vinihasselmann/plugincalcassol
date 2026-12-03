@@ -212,6 +212,13 @@ public static class MotorVPI
         var dElu = CalcDiagrama(vao, m_e, Q112, 1.3 * g1 + 1.4 * g2, Q114, g3 + q, 0.7);
         double Msd = dElu.MPos.Max();                                                  // N114
         double Q116 = Math.Max(Q112, Q113) + Q114;                                     // Vsd
+        // informativos (fórmulas mortas da planilha): largura colaborante máxima da capa — referência do b.capa
+        double soma109 = 0;
+        foreach (var mn in dElu.MNeg) soma109 += mn == 0 ? vao / 100 : 0;
+        double DT109 = soma109 * 20 + bf;
+        double H52 = DT109 >= 0 ? Math.Floor(DT109) : Math.Ceiling(DT109);
+        double H51 = (H52 - bf) / 2;
+        S("DT109", DT109); S("H52", H52); S("H51", H51);
         S("N109", N109); S("N110", N110); S("N112", m_e); S("N113", m_d); S("Q112", Q112); S("Q113", Q113);
         S("Q114", Q114); S("N114", Msd); S("Q116", Q116);
 
@@ -435,7 +442,7 @@ public static class MotorVPI
         return new ResultadoVPI
         {
             Msd = Msd, MRU = MRU, Vsd = vsd, VRd2 = VRd2, TxPassiva = TX_passiva, TxProt = TX_prot,
-            C221 = C221, H = h, Hv = hv, Ac = ac, Checks = checks, Textos = textos, Celulas = R,
+            C221 = C221, H = h, Hv = hv, Ac = ac, BCapaMax = H52, Checks = checks, Textos = textos, Celulas = R,
         };
     }
 }

@@ -48,6 +48,15 @@ public sealed class VmLinhaI : Observavel
     public string Lajes => string.Join(", ", Marca.Pares.Select(p => $"{p.Esq.Modelo}|{p.Dir.Modelo} ×{p.NPecas}"));
     public IEnumerable<string> ModelosLaje => Marca.Pares.SelectMany(p => new[] { p.Esq.Modelo, p.Dir.Modelo }).Where(m => m.Length > 0);
     public string Cargas => string.Join(" | ", Marca.Pares.Select(p => $"{p.Esq.Rev}+{p.Esq.Acd} / {p.Dir.Rev}+{p.Dir.Acd}")) + " kgf/m²";
+    /// <summary>SC-G1/SC-G2/SC-Q (C56:C58) — cargas distribuídas sobre a viga (ex.: telhado); "—" se todas 0.</summary>
+    public string CargasDistribuidas
+    {
+        get
+        {
+            double g1 = Num.LerOuZero(Marca.ScG1), g2 = Num.LerOuZero(Marca.ScG2), q = Num.LerOuZero(Marca.ScQ);
+            return g1 == 0 && g2 == 0 && q == 0 ? "—" : $"{Num.Txt(g1)} / {Num.Txt(g2)} / {Num.Txt(q)}";
+        }
+    }
 
     public string ProtensaoCurta => _r.Protensao.Split(' ')[0];
     public bool Aplicar { get => _aplicar; set { if (Definir(ref _aplicar, value && PodeAplicar)) Mudou?.Invoke(this, EventArgs.Empty); } }

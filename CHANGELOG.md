@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-03 (M3 e M1 — cargas distribuídas da I e b.capa digitável)
+- M3: aba I com rótulos/tooltips das cargas distribuídas (SC-G1/G2/Q, ex.: telhado) e coluna na tabela.
+- M1: campo b.capa por marca nas abas L (padrão 0), T (40) e I (40), com referência do máximo da norma (T H47, I H52).
+  L: **alterados com aprovação do usuário** `Core/Vigas/Leitura/EntradasMarca.cs` e `Revit/UI/VmEntradas.cs` (só o campo;
+  motor/otimizador/goldens da L intocados; padrão 0 = resultado idêntico) — hashes atualizados em `tests/test_vpl_intocavel.py`.
+  I: otimizador usa o b.capa da marca (não força mais 40); motor I ganhou DT109/H52/H51 (informativos, conferidos no Excel);
+  goldens vpi_* regravados (0 diferenças). `BCapaEditavelTests`. 340 pytest + 433 xUnit.
+
 ## 2026-12-03 (etapa I7b — viga I no Revit, aba I)
 - `config/mapeamento_parametros_vpi.json`, `Revit/VPI/` (LeitorVigasI, GravadorResultadosI, UI: VmEntradasI, VmDimensionamentoI,
   DesenhosI), `UI/Unificada/PainelEntradasI|PainelDimensionamentoI`; aba I em VmTodas e nas janelas unificadas;
