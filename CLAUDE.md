@@ -63,7 +63,9 @@ aprovação do projetista) o novo tipo → relatório/memorial.
   faixa σinf −5…+5; só formas 1/3/4/6; b.capa 40; ys 5/12/18). **I0 ✅** `engine/catalogo_vpi.json` (38 seções) · **I1 ✅** `docs/02-planilha-VPI.md`
   (diff com a T: motor próprio; suspeitas SI1–SI9 em docs/05). **I2 ✅** `engine/vpi_engine.py` (VIGA 01 idêntica ao Excel;
   40 casos no Excel 16: 0 diferenças, 6e-16; goldens `tests/golden/vpi_*.json`). **I5 ✅** `engine/vpi_otimizador.py` (golden
-  `otimizador_vpi_casos.json`, 23 casos; VIGA 01 → I3-95x50). **339 pytest.** Dúvida I14 (teto CP 40 na I). Próxima: **I6** (porte C#).
+  `otimizador_vpi_casos.json`, 23 casos; VIGA 01 → I3-95x50). **I14 ✅** teto CP da I = 50 (L/T 40).
+  **I6 ✅** `Core/Vigas/VPI/` (MotorVPI = Python bit a bit; OtimizadorVPI 23/23; catálogo I embutido). **339 pytest + 412 xUnit.**
+  Próxima: **I7** (Revit: ler a família I no PC da empresa — I3/I13 — e aba I na janela unificada).
   Pendentes: conferência à mão com planilhas reais de T; T4 (comparar com calcvigas) no PC da empresa.
 - Trabalho em **dois computadores** (empresa e casa), sincronizados por git: registrar TUDO que for feito/decidido
   nos docs (CHANGELOG, docs/0x, CLAUDE.md) — nada pode ficar só na conversa. PC de casa: Excel 16 sim,

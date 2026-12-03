@@ -16,7 +16,7 @@ Como usar:
 | 1a VP-L | 0–7 | ✅ feitas (7: falta só o 🔶 teste em cópia do modelo + Ctrl+Z) |
 | 1b VP-T | T0–T7 | ✅ T0–T3, T5, T6, T7 (T7c testada no Revit pelo usuário 2026-12-03); pendentes: T4 no PC da empresa; conferência à mão com planilhas reais de T |
 | Ferramenta | ponte MCP Revit | ✅ `ferramentas/revit-mcp` (própria; Fluxor proibido) — instalar em cada PC |
-| **1c VP-I** | **I0–I7** | ▶ **em andamento** — planilha recebida 2026-12-03; plano/leitura inicial em docs/09; respostas I1–I12 ✅ (RI1–RI10 em docs/03); I0 ✅ I1 ✅ I2 ✅ I3 ✅ I5 ✅; próxima: **I6** (porte C#); dúvida I14 |
+| **1c VP-I** | **I0–I7** | ▶ **em andamento** — planilha recebida 2026-12-03; plano/leitura inicial em docs/09; respostas I1–I12 ✅ (RI1–RI10 em docs/03); I0 ✅ I1 ✅ I2 ✅ I3 ✅ I5 ✅ I6 ✅ (I14: teto CP 50); próxima: **I7** (Revit — família I no PC da empresa) |
 | 1d VR (e U) | R0–R7 | aguardando planilha |
 | 2 Lajes | J0–J7 | aguardando planilha |
 | Memoriais | 8 | adiada (decisão 2026-11-26) — feita depois das lajes, para todas as tipologias |

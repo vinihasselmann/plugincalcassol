@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-03 (I14 + etapa I6 — porte C# da VP-I)
+- **I14:** teto da taxa protendida da viga I = **50 kg/m³** (L/T seguem 40). Golden do otimizador regenerado: 12 de 21
+  casos válidos passam; VIGA 01 → reduz para I1-80x50 (6+9 Ø12,7, 4Ø25 + 2Ø20, C221 −3,9, CP 45,1).
+- **I6:** `Core/Vigas/VPI/` (TabelasVPI, EntradaVPI, ResultadoVPI, MotorVPI, OtimizadorVPI) — porte fiel do Python;
+  `engine/catalogo_vpi.json` embutido no Core (recurso novo no `.csproj`). Motor = Python bit a bit, × Excel ~6e-16;
+  otimizador 23/23; 0,6–2,8 s por viga. `MotorVPITests` + `OtimizadorVPITests` (112). **339 pytest + 412 xUnit.**
+
 ## 2026-12-03 (etapa I5 — otimizador Python VP-I)
 - `engine/vpi_otimizador.py` (arquivo novo; RI1–RI9): candidatas do `catalogo_vpi.json` de mesmo b, qualquer forma, por
   (h, área, nome); faixa −5 ≤ C221 ≤ +5; camadas 40 → 8/9/8, 50/55 → 10/11/10; b.capa 40; barra sup. 2Ø10.

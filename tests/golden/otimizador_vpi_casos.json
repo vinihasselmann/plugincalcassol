@@ -4,45 +4,43 @@
   "entrada": {},
   "passou": true,
   "modo": "CP",
-  "secao": "I3-95x50",
+  "secao": "I1-80x50",
   "secao_original": "I3-90x50",
-  "mensagem": "aumentar seção para I3-95x50",
+  "mensagem": "reduzir seção para I1-80x50",
   "secoes_testadas": [
    "I1-65x50",
    "I1-70x50",
    "I1-75x50",
-   "I1-80x50",
-   "I3-90x50",
-   "I3-95x50"
+   "I1-80x50"
   ],
   "avisos": [],
-  "segundos": 26.03,
+  "segundos": 17.99,
   "layout": {
    "cord": [
-    8,
-    5,
+    6,
+    9,
     0
    ],
    "barras": [
+    4,
     2,
-    0,
     0
    ],
    "phi_barras": [
+    25.0,
     20.0,
-    10.0,
     10.0
    ]
   },
   "calc": {
-   "Msd": 209.1301203125,
-   "MRU": 233.9880462152829,
-   "Vsd": 88.0547875,
-   "VRd2": 174.84665934065933,
-   "C221": 1.981335171393276,
-   "TX_passiva": 121.28413206984322,
-   "TX_prot": 37.82823529411765,
-   "MRU_Msd": 1.1188634418879408
+   "Msd": 208.69015156249998,
+   "MRU": 280.97431812232685,
+   "Vsd": 87.8695375,
+   "VRd2": 150.37457142857147,
+   "C221": -3.8877761119886856,
+   "TX_passiva": 184.774624631089,
+   "TX_prot": 45.05675090252708,
+   "MRU_Msd": 1.3463707607600195
   }
  },
  {
@@ -68,24 +66,21 @@
   },
   "passou": true,
   "modo": "CP",
-  "secao": "I4-100x40",
+  "secao": "I1-80x40",
   "secao_original": "I1-65x40",
-  "mensagem": "aumentar seção para I4-100x40",
+  "mensagem": "aumentar seção para I1-80x40",
   "secoes_testadas": [
    "I1-65x40",
    "I1-70x40",
    "I1-75x40",
-   "I1-80x40",
-   "I3-90x40",
-   "I3-95x40",
-   "I4-100x40"
+   "I1-80x40"
   ],
   "avisos": [],
-  "segundos": 11.34,
+  "segundos": 6.71,
   "layout": {
    "cord": [
     6,
-    2,
+    4,
     0
    ],
    "barras": [
@@ -94,20 +89,20 @@
     0
    ],
    "phi_barras": [
-    10.0,
+    25.0,
     10.0,
     10.0
    ]
   },
   "calc": {
-   "Msd": 116.36749999999996,
-   "MRU": 150.1339908345179,
-   "Vsd": 46.547,
-   "VRd2": 100.86544285714287,
-   "C221": -3.5595579986192476,
-   "TX_passiva": 119.44699704849603,
-   "TX_prot": 36.93232217573221,
-   "MRU_Msd": 1.290171146020306
+   "Msd": 116.60312499999999,
+   "MRU": 175.31818987713112,
+   "Vsd": 46.64125,
+   "VRd2": 75.80442857142856,
+   "C221": -4.87026385362941,
+   "TX_passiva": 150.2843332202536,
+   "TX_prot": 43.70467005076142,
+   "MRU_Msd": 1.5035462375226318
   }
  },
  {
@@ -135,7 +130,7 @@
   "modo": "CP",
   "secao": "I4-120x40",
   "secao_original": "I3-90x40",
-  "mensagem": "Nenhuma seção I do catálogo (b 40) passou com taxa CA <= 200 e taxa CP <= 40, MRU/Msd >= 1.1 e -5 <= C221 <= 5.",
+  "mensagem": "Nenhuma seção I do catálogo (b 40) passou com taxa CA <= 200 e taxa CP <= 50, MRU/Msd >= 1.1 e -5 <= C221 <= 5.",
   "secoes_testadas": [
    "I1-65x40",
    "I1-70x40",
@@ -153,10 +148,10 @@
    "I4-125x40"
   ],
   "avisos": [
-   "Nenhuma seção I do catálogo (b 40) passou com taxa CA <= 200 e taxa CP <= 40, MRU/Msd >= 1.1 e -5 <= C221 <= 5.",
-   "Melhor tentativa reprova por: taxa protendida 54.6 > 40; C221 -33.7 fora da faixa -5 … 5"
+   "Nenhuma seção I do catálogo (b 40) passou com taxa CA <= 200 e taxa CP <= 50, MRU/Msd >= 1.1 e -5 <= C221 <= 5.",
+   "Melhor tentativa reprova por: taxa protendida 54.6 > 50; C221 -33.7 fora da faixa -5 … 5"
   ],
-  "segundos": 21.7,
+  "segundos": 22.28,
   "layout": {
    "cord": [
     4,
@@ -210,7 +205,7 @@
   "modo": "CP",
   "secao": "I4-125x40",
   "secao_original": "I4-100x40",
-  "mensagem": "Nenhuma seção I do catálogo (b 40) passou com taxa CA <= 200 e taxa CP <= 40, MRU/Msd >= 1.1 e -5 <= C221 <= 5.",
+  "mensagem": "Nenhuma seção I do catálogo (b 40) passou com taxa CA <= 200 e taxa CP <= 50, MRU/Msd >= 1.1 e -5 <= C221 <= 5.",
   "secoes_testadas": [
    "I1-65x40",
    "I1-70x40",
@@ -228,10 +223,10 @@
    "I4-125x40"
   ],
   "avisos": [
-   "Nenhuma seção I do catálogo (b 40) passou com taxa CA <= 200 e taxa CP <= 40, MRU/Msd >= 1.1 e -5 <= C221 <= 5.",
+   "Nenhuma seção I do catálogo (b 40) passou com taxa CA <= 200 e taxa CP <= 50, MRU/Msd >= 1.1 e -5 <= C221 <= 5.",
    "Melhor tentativa reprova por: verificação montagem_inf da planilha; verificação elsf_sup_pre_total da planilha; verificação elu_biela da planilha; verificação dominio da planilha; taxa passiva 416.6 > 200; MRU/Msd 1.030 < 1.1; C221 -243.6 fora da faixa -5 … 5"
   ],
-  "segundos": 21.56,
+  "segundos": 22.1,
   "layout": {
    "cord": [
     2,
@@ -283,25 +278,22 @@
   },
   "passou": true,
   "modo": "CP",
-  "secao": "I3-100x40",
+  "secao": "I3-90x40",
   "secao_original": "I4-125x40",
-  "mensagem": "reduzir seção para I3-100x40",
+  "mensagem": "reduzir seção para I3-90x40",
   "secoes_testadas": [
    "I1-65x40",
    "I1-70x40",
    "I1-75x40",
    "I1-80x40",
-   "I3-90x40",
-   "I3-95x40",
-   "I4-100x40",
-   "I3-100x40"
+   "I3-90x40"
   ],
   "avisos": [],
-  "segundos": 12.93,
+  "segundos": 8.32,
   "layout": {
    "cord": [
     6,
-    3,
+    4,
     0
    ],
    "barras": [
@@ -316,14 +308,14 @@
    ]
   },
   "calc": {
-   "Msd": 122.2326875,
-   "MRU": 165.80986217632002,
-   "Vsd": 44.448249999999994,
-   "VRd2": 91.43871428571428,
-   "C221": -2.300469967248034,
-   "TX_passiva": 108.93929165106282,
-   "TX_prot": 36.61514018691589,
-   "MRU_Msd": 1.3565099939107534
+   "Msd": 120.2664375,
+   "MRU": 165.279312435483,
+   "Vsd": 43.73324999999999,
+   "VRd2": 83.51871428571431,
+   "C221": -1.9864472332829806,
+   "TX_passiva": 127.2782889492027,
+   "TX_prot": 49.48172413793103,
+   "MRU_Msd": 1.3742762808242575
   }
  },
  {
@@ -352,7 +344,7 @@
   "modo": "CP",
   "secao": "I4-125x40",
   "secao_original": "I3-95x40",
-  "mensagem": "Nenhuma seção I do catálogo (b 40) passou com taxa CA <= 200 e taxa CP <= 40, MRU/Msd >= 1.1 e -5 <= C221 <= 5.",
+  "mensagem": "Nenhuma seção I do catálogo (b 40) passou com taxa CA <= 200 e taxa CP <= 50, MRU/Msd >= 1.1 e -5 <= C221 <= 5.",
   "secoes_testadas": [
    "I1-65x40",
    "I1-70x40",
@@ -370,10 +362,10 @@
    "I4-125x40"
   ],
   "avisos": [
-   "Nenhuma seção I do catálogo (b 40) passou com taxa CA <= 200 e taxa CP <= 40, MRU/Msd >= 1.1 e -5 <= C221 <= 5.",
-   "Melhor tentativa reprova por: taxa protendida 48.2 > 40; MRU/Msd 1.001 < 1.1; C221 -97.8 fora da faixa -5 … 5"
+   "Nenhuma seção I do catálogo (b 40) passou com taxa CA <= 200 e taxa CP <= 50, MRU/Msd >= 1.1 e -5 <= C221 <= 5.",
+   "Melhor tentativa reprova por: MRU/Msd 1.001 < 1.1; C221 -97.8 fora da faixa -5 … 5"
   ],
-  "segundos": 21.55,
+  "segundos": 22.07,
   "layout": {
    "cord": [
     4,
@@ -425,7 +417,7 @@
   "modo": "CP",
   "secao": "I4-120x40",
   "secao_original": "I3-90x40",
-  "mensagem": "Nenhuma seção I do catálogo (b 40) passou com taxa CA <= 200 e taxa CP <= 40, MRU/Msd >= 1.1 e -5 <= C221 <= 5.",
+  "mensagem": "Nenhuma seção I do catálogo (b 40) passou com taxa CA <= 200 e taxa CP <= 50, MRU/Msd >= 1.1 e -5 <= C221 <= 5.",
   "secoes_testadas": [
    "I1-65x40",
    "I1-70x40",
@@ -443,10 +435,10 @@
    "I4-125x40"
   ],
   "avisos": [
-   "Nenhuma seção I do catálogo (b 40) passou com taxa CA <= 200 e taxa CP <= 40, MRU/Msd >= 1.1 e -5 <= C221 <= 5.",
-   "Melhor tentativa reprova por: taxa protendida 46.0 > 40; MRU/Msd 1.035 < 1.1; C221 -58.9 fora da faixa -5 … 5"
+   "Nenhuma seção I do catálogo (b 40) passou com taxa CA <= 200 e taxa CP <= 50, MRU/Msd >= 1.1 e -5 <= C221 <= 5.",
+   "Melhor tentativa reprova por: MRU/Msd 1.035 < 1.1; C221 -58.9 fora da faixa -5 … 5"
   ],
-  "segundos": 21.6,
+  "segundos": 21.97,
   "layout": {
    "cord": [
     6,
@@ -501,7 +493,7 @@
   "modo": "CP",
   "secao": "I4-125x40",
   "secao_original": "I3-90x40",
-  "mensagem": "Nenhuma seção I do catálogo (b 40) passou com taxa CA <= 200 e taxa CP <= 40, MRU/Msd >= 1.1 e -5 <= C221 <= 5.",
+  "mensagem": "Nenhuma seção I do catálogo (b 40) passou com taxa CA <= 200 e taxa CP <= 50, MRU/Msd >= 1.1 e -5 <= C221 <= 5.",
   "secoes_testadas": [
    "I1-65x40",
    "I1-70x40",
@@ -519,10 +511,10 @@
    "I4-125x40"
   ],
   "avisos": [
-   "Nenhuma seção I do catálogo (b 40) passou com taxa CA <= 200 e taxa CP <= 40, MRU/Msd >= 1.1 e -5 <= C221 <= 5.",
+   "Nenhuma seção I do catálogo (b 40) passou com taxa CA <= 200 e taxa CP <= 50, MRU/Msd >= 1.1 e -5 <= C221 <= 5.",
    "Melhor tentativa reprova por: verificação montagem_inf da planilha; verificação elu_biela da planilha; verificação dominio da planilha; taxa passiva 410.5 > 200; C221 -152.0 fora da faixa -5 … 5"
   ],
-  "segundos": 21.91,
+  "segundos": 22.1,
   "layout": {
    "cord": [
     2,
@@ -573,11 +565,11 @@
    "rev_e": 150,
    "rev_d": 150
   },
-  "passou": false,
+  "passou": true,
   "modo": "CP",
-  "secao": "I4-115x40",
+  "secao": "I4-120x40",
   "secao_original": "I3-90x40",
-  "mensagem": "Nenhuma seção I do catálogo (b 40) passou com taxa CA <= 200 e taxa CP <= 40, MRU/Msd >= 1.1 e -5 <= C221 <= 5.",
+  "mensagem": "aumentar seção para I4-120x40",
   "secoes_testadas": [
    "I1-65x40",
    "I1-70x40",
@@ -591,14 +583,10 @@
    "I3-105x40",
    "I4-110x40",
    "I4-115x40",
-   "I4-120x40",
-   "I4-125x40"
+   "I4-120x40"
   ],
-  "avisos": [
-   "Nenhuma seção I do catálogo (b 40) passou com taxa CA <= 200 e taxa CP <= 40, MRU/Msd >= 1.1 e -5 <= C221 <= 5.",
-   "Melhor tentativa reprova por: taxa protendida 49.7 > 40; C221 -6.1 fora da faixa -5 … 5"
-  ],
-  "segundos": 22.16,
+  "avisos": [],
+  "segundos": 21.1,
   "layout": {
    "cord": [
     6,
@@ -608,23 +596,23 @@
    "barras": [
     2,
     0,
-    0
+    2
    ],
    "phi_barras": [
     25.0,
     10.0,
-    10.0
+    20.0
    ]
   },
   "calc": {
-   "Msd": 280.6632,
-   "MRU": 318.4855411389021,
-   "Vsd": 93.5544,
-   "VRd2": 112.4060142857143,
-   "C221": -6.115263700499227,
-   "TX_passiva": 165.28307337648084,
-   "TX_prot": 49.6843949044586,
-   "MRU_Msd": 1.134760599675704
+   "Msd": 281.83320000000003,
+   "MRU": 357.66060893941534,
+   "Vsd": 93.9444,
+   "VRd2": 116.64887142857145,
+   "C221": 1.0458898573124316,
+   "TX_passiva": 173.32323624268508,
+   "TX_prot": 46.02035398230088,
+   "MRU_Msd": 1.2690506616658908
   }
  },
  {
@@ -650,11 +638,11 @@
    "rev_e": 150,
    "rev_d": 150
   },
-  "passou": false,
+  "passou": true,
   "modo": "CP",
   "secao": "I4-120x40",
   "secao_original": "I3-90x40",
-  "mensagem": "Nenhuma seção I do catálogo (b 40) passou com taxa CA <= 200 e taxa CP <= 40, MRU/Msd >= 1.1 e -5 <= C221 <= 5.",
+  "mensagem": "aumentar seção para I4-120x40",
   "secoes_testadas": [
    "I1-65x40",
    "I1-70x40",
@@ -668,40 +656,36 @@
    "I3-105x40",
    "I4-110x40",
    "I4-115x40",
-   "I4-120x40",
-   "I4-125x40"
+   "I4-120x40"
   ],
-  "avisos": [
-   "Nenhuma seção I do catálogo (b 40) passou com taxa CA <= 200 e taxa CP <= 40, MRU/Msd >= 1.1 e -5 <= C221 <= 5.",
-   "Melhor tentativa reprova por: taxa protendida 46.0 > 40; C221 -14.8 fora da faixa -5 … 5"
-  ],
-  "segundos": 22.03,
+  "avisos": [],
+  "segundos": 20.87,
   "layout": {
    "cord": [
     6,
-    9,
-    0
+    7,
+    3
    ],
    "barras": [
     2,
-    0,
+    2,
     0
    ],
    "phi_barras": [
     25.0,
-    10.0,
+    12.5,
     10.0
    ]
   },
   "calc": {
    "Msd": 258.31227499999994,
-   "MRU": 325.3769280112068,
+   "MRU": 348.89463438472507,
    "Vsd": 79.48069999999998,
-   "VRd2": 119.36430000000001,
-   "C221": -14.804507868958275,
-   "TX_passiva": 142.58809133475083,
-   "TX_prot": 46.02035398230088,
-   "MRU_Msd": 1.2596262721591798
+   "VRd2": 118.6430142857143,
+   "C221": -2.832538392609635,
+   "TX_passiva": 150.07397443225753,
+   "TX_prot": 48.875,
+   "MRU_Msd": 1.350669976425724
   }
  },
  {
@@ -728,11 +712,11 @@
    "rev_e": 150,
    "rev_d": 150
   },
-  "passou": false,
+  "passou": true,
   "modo": "CP",
-  "secao": "I4-120x40",
+  "secao": "I4-115x40",
   "secao_original": "I3-90x40",
-  "mensagem": "Nenhuma seção I do catálogo (b 40) passou com taxa CA <= 200 e taxa CP <= 40, MRU/Msd >= 1.1 e -5 <= C221 <= 5.",
+  "mensagem": "aumentar seção para I4-115x40",
   "secoes_testadas": [
    "I1-65x40",
    "I1-70x40",
@@ -745,19 +729,14 @@
    "I4-105x40",
    "I3-105x40",
    "I4-110x40",
-   "I4-115x40",
-   "I4-120x40",
-   "I4-125x40"
+   "I4-115x40"
   ],
-  "avisos": [
-   "Nenhuma seção I do catálogo (b 40) passou com taxa CA <= 200 e taxa CP <= 40, MRU/Msd >= 1.1 e -5 <= C221 <= 5.",
-   "Melhor tentativa reprova por: taxa protendida 43.2 > 40; MRU/Msd 1.054 < 1.1"
-  ],
-  "segundos": 22.17,
+  "avisos": [],
+  "segundos": 19.37,
   "layout": {
    "cord": [
     6,
-    8,
+    9,
     0
    ],
    "barras": [
@@ -766,20 +745,20 @@
     0
    ],
    "phi_barras": [
-    16.0,
+    25.0,
     10.0,
     10.0
    ]
   },
   "calc": {
-   "Msd": 273.0132,
-   "MRU": 287.83095484744075,
-   "Vsd": 91.0044,
-   "VRd2": 116.7458510204082,
-   "C221": -2.4843887774115814,
-   "TX_passiva": 135.8674708213993,
-   "TX_prot": 43.16570796460177,
-   "MRU_Msd": 1.0542748660044305
+   "Msd": 271.8432,
+   "MRU": 318.4855411389021,
+   "Vsd": 90.6144,
+   "VRd2": 112.4060142857143,
+   "C221": 4.976003688043832,
+   "TX_passiva": 162.6479293116996,
+   "TX_prot": 49.6843949044586,
+   "MRU_Msd": 1.1715781050947827
   }
  },
  {
@@ -807,7 +786,7 @@
   "modo": "CP",
   "secao": "I4-125x50",
   "secao_original": "I4-110x50",
-  "mensagem": "Nenhuma seção I do catálogo (b 50) passou com taxa CA <= 200 e taxa CP <= 40, MRU/Msd >= 1.1 e -5 <= C221 <= 5.",
+  "mensagem": "Nenhuma seção I do catálogo (b 50) passou com taxa CA <= 200 e taxa CP <= 50, MRU/Msd >= 1.1 e -5 <= C221 <= 5.",
   "secoes_testadas": [
    "I1-65x50",
    "I1-70x50",
@@ -830,10 +809,10 @@
    "I6-140x50"
   ],
   "avisos": [
-   "Nenhuma seção I do catálogo (b 50) passou com taxa CA <= 200 e taxa CP <= 40, MRU/Msd >= 1.1 e -5 <= C221 <= 5.",
-   "Melhor tentativa reprova por: taxa protendida 44.9 > 40; MRU/Msd 1.035 < 1.1; C221 -76.2 fora da faixa -5 … 5"
+   "Nenhuma seção I do catálogo (b 50) passou com taxa CA <= 200 e taxa CP <= 50, MRU/Msd >= 1.1 e -5 <= C221 <= 5.",
+   "Melhor tentativa reprova por: MRU/Msd 1.035 < 1.1; C221 -76.2 fora da faixa -5 … 5"
   ],
-  "segundos": 78.97,
+  "segundos": 78.53,
   "layout": {
    "cord": [
     4,
@@ -887,7 +866,7 @@
   "modo": "CP",
   "secao": "I6-140x50",
   "secao_original": "I6-130x50",
-  "mensagem": "Nenhuma seção I do catálogo (b 50) passou com taxa CA <= 200 e taxa CP <= 40, MRU/Msd >= 1.1 e -5 <= C221 <= 5.",
+  "mensagem": "Nenhuma seção I do catálogo (b 50) passou com taxa CA <= 200 e taxa CP <= 50, MRU/Msd >= 1.1 e -5 <= C221 <= 5.",
   "secoes_testadas": [
    "I1-65x50",
    "I1-70x50",
@@ -910,10 +889,10 @@
    "I6-140x50"
   ],
   "avisos": [
-   "Nenhuma seção I do catálogo (b 50) passou com taxa CA <= 200 e taxa CP <= 40, MRU/Msd >= 1.1 e -5 <= C221 <= 5.",
+   "Nenhuma seção I do catálogo (b 50) passou com taxa CA <= 200 e taxa CP <= 50, MRU/Msd >= 1.1 e -5 <= C221 <= 5.",
    "Melhor tentativa reprova por: verificação montagem_sup da planilha; verificação montagem_inf da planilha; verificação elsd_sup_pre_total da planilha; verificação elsf_sup_pre_total da planilha; verificação elu_flexao da planilha; verificação elu_biela da planilha; verificação dominio da planilha; taxa passiva 472.3 > 200; MRU/Msd 0.672 < 1.1; C221 -361.2 fora da faixa -5 … 5"
   ],
-  "segundos": 78.74,
+  "segundos": 77.58,
   "layout": {
    "cord": [
     2,
@@ -966,25 +945,23 @@
   },
   "passou": true,
   "modo": "CP",
-  "secao": "I3-100x50",
+  "secao": "I3-95x50",
   "secao_original": "I3-90x50",
-  "mensagem": "aumentar seção para I3-100x50",
+  "mensagem": "aumentar seção para I3-95x50",
   "secoes_testadas": [
    "I1-65x50",
    "I1-70x50",
    "I1-75x50",
    "I1-80x50",
    "I3-90x50",
-   "I3-95x50",
-   "I4-100x50",
-   "I3-100x50"
+   "I3-95x50"
   ],
   "avisos": [],
-  "segundos": 34.8,
+  "segundos": 25.68,
   "layout": {
    "cord": [
     8,
-    6,
+    7,
     0
    ],
    "barras": [
@@ -999,14 +976,14 @@
    ]
   },
   "calc": {
-   "Msd": 184.43699999999998,
-   "MRU": 238.76747773574704,
-   "Vsd": 61.479,
-   "VRd2": 182.28967346938776,
-   "C221": -1.6671078264196595,
-   "TX_passiva": 80.39160598960811,
-   "TX_prot": 37.281974522293,
-   "MRU_Msd": 1.2945747205590368
+   "Msd": 182.97449999999998,
+   "MRU": 241.36480509391689,
+   "Vsd": 60.9915,
+   "VRd2": 174.34028571428573,
+   "C221": 2.0540893279747543,
+   "TX_passiva": 85.88590145954421,
+   "TX_prot": 43.18588235294118,
+   "MRU_Msd": 1.3191171725782387
   }
  },
  {
@@ -1034,7 +1011,7 @@
   "modo": "CP",
   "secao": "I6-140x55",
   "secao_original": "I6-120x55",
-  "mensagem": "Nenhuma seção I do catálogo (b 55) passou com taxa CA <= 200 e taxa CP <= 40, MRU/Msd >= 1.1 e -5 <= C221 <= 5.",
+  "mensagem": "Nenhuma seção I do catálogo (b 55) passou com taxa CA <= 200 e taxa CP <= 50, MRU/Msd >= 1.1 e -5 <= C221 <= 5.",
   "secoes_testadas": [
    "I6-120x55",
    "I6-125x55",
@@ -1043,10 +1020,10 @@
    "I6-140x55"
   ],
   "avisos": [
-   "Nenhuma seção I do catálogo (b 55) passou com taxa CA <= 200 e taxa CP <= 40, MRU/Msd >= 1.1 e -5 <= C221 <= 5.",
-   "Melhor tentativa reprova por: taxa protendida 46.1 > 40; MRU/Msd 1.001 < 1.1; C221 -53.3 fora da faixa -5 … 5"
+   "Nenhuma seção I do catálogo (b 55) passou com taxa CA <= 200 e taxa CP <= 50, MRU/Msd >= 1.1 e -5 <= C221 <= 5.",
+   "Melhor tentativa reprova por: MRU/Msd 1.001 < 1.1; C221 -53.3 fora da faixa -5 … 5"
   ],
-  "segundos": 21.17,
+  "segundos": 21.38,
   "layout": {
    "cord": [
     8,
@@ -1100,7 +1077,7 @@
   "modo": "CP",
   "secao": "I6-140x55",
   "secao_original": "I6-140x55",
-  "mensagem": "Nenhuma seção I do catálogo (b 55) passou com taxa CA <= 200 e taxa CP <= 40, MRU/Msd >= 1.1 e -5 <= C221 <= 5.",
+  "mensagem": "Nenhuma seção I do catálogo (b 55) passou com taxa CA <= 200 e taxa CP <= 50, MRU/Msd >= 1.1 e -5 <= C221 <= 5.",
   "secoes_testadas": [
    "I6-120x55",
    "I6-125x55",
@@ -1109,10 +1086,10 @@
    "I6-140x55"
   ],
   "avisos": [
-   "Nenhuma seção I do catálogo (b 55) passou com taxa CA <= 200 e taxa CP <= 40, MRU/Msd >= 1.1 e -5 <= C221 <= 5.",
+   "Nenhuma seção I do catálogo (b 55) passou com taxa CA <= 200 e taxa CP <= 50, MRU/Msd >= 1.1 e -5 <= C221 <= 5.",
    "Melhor tentativa reprova por: verificação montagem_sup da planilha; verificação montagem_inf da planilha; verificação elsd_sup_pre_total da planilha; verificação elsf_sup_capa da planilha; verificação elsf_sup_pre_total da planilha; verificação elu_flexao da planilha; verificação elu_biela da planilha; verificação dominio da planilha; taxa passiva 467.9 > 200; MRU/Msd 0.392 < 1.1; C221 -573.2 fora da faixa -5 … 5"
   ],
-  "segundos": 20.96,
+  "segundos": 21.55,
   "layout": {
    "cord": [
     2,
@@ -1164,21 +1141,19 @@
   },
   "passou": true,
   "modo": "CP",
-  "secao": "I1-80x40",
+  "secao": "I1-70x40",
   "secao_original": "I1-75x40",
-  "mensagem": "aumentar seção para I1-80x40",
+  "mensagem": "reduzir seção para I1-70x40",
   "secoes_testadas": [
    "I1-65x40",
-   "I1-70x40",
-   "I1-75x40",
-   "I1-80x40"
+   "I1-70x40"
   ],
   "avisos": [],
-  "segundos": 6.47,
+  "segundos": 3.46,
   "layout": {
    "cord": [
     6,
-    2,
+    3,
     0
    ],
    "barras": [
@@ -1193,14 +1168,14 @@
    ]
   },
   "calc": {
-   "Msd": 90.05428124999999,
-   "MRU": 124.67757387036762,
-   "Vsd": 40.024125,
-   "VRd2": 76.2672857142857,
-   "C221": 1.031340113472993,
-   "TX_passiva": 109.4282413760441,
-   "TX_prot": 35.84497461928934,
-   "MRU_Msd": 1.3844713670441697
+   "Msd": 88.73803124999999,
+   "MRU": 123.1082179855381,
+   "Vsd": 39.43912499999999,
+   "VRd2": 68.29585714285714,
+   "C221": 2.1667623661092037,
+   "TX_passiva": 130.26854459785554,
+   "TX_prot": 49.90853503184713,
+   "MRU_Msd": 1.3873219436062045
   }
  },
  {
@@ -1227,26 +1202,23 @@
   },
   "passou": true,
   "modo": "CP",
-  "secao": "I4-105x50",
+  "secao": "I3-95x50",
   "secao_original": "I3-95x50",
-  "mensagem": "aumentar seção para I4-105x50",
+  "mensagem": "",
   "secoes_testadas": [
    "I1-65x50",
    "I1-70x50",
    "I1-75x50",
    "I1-80x50",
    "I3-90x50",
-   "I3-95x50",
-   "I4-100x50",
-   "I3-100x50",
-   "I4-105x50"
+   "I3-95x50"
   ],
   "avisos": [],
-  "segundos": 39.19,
+  "segundos": 27.44,
   "layout": {
    "cord": [
     8,
-    7,
+    8,
     0
    ],
    "barras": [
@@ -1261,14 +1233,14 @@
    ]
   },
   "calc": {
-   "Msd": 202.9617,
-   "MRU": 264.1290643664364,
-   "Vsd": 67.65390000000001,
-   "VRd2": 199.25730000000004,
-   "C221": 0.1118642311810305,
-   "TX_passiva": 82.61075592759016,
-   "TX_prot": 39.47096774193548,
-   "MRU_Msd": 1.3013739260482957
+   "Msd": 201.3705,
+   "MRU": 254.31078174630272,
+   "Vsd": 67.1235,
+   "VRd2": 174.13457142857143,
+   "C221": -4.0444045368238335,
+   "TX_passiva": 91.11669894299062,
+   "TX_prot": 45.86470588235294,
+   "MRU_Msd": 1.2628998872541048
   }
  },
  {
@@ -1301,7 +1273,7 @@
    "I6-120x55"
   ],
   "avisos": [],
-  "segundos": 4.88,
+  "segundos": 6.19,
   "layout": {
    "cord": [
     8,
@@ -1353,9 +1325,9 @@
   },
   "passou": true,
   "modo": "CP",
-  "secao": "I4-120x40",
+  "secao": "I4-110x40",
   "secao_original": "I-95x40",
-  "mensagem": "aumentar seção para I4-120x40",
+  "mensagem": "aumentar seção para I4-110x40",
   "secoes_testadas": [
    "I1-65x40",
    "I1-70x40",
@@ -1368,40 +1340,38 @@
    "I3-100x40",
    "I4-105x40",
    "I3-105x40",
-   "I4-110x40",
-   "I4-115x40",
-   "I4-120x40"
+   "I4-110x40"
   ],
   "avisos": [
    "Seção modelada I-95x40 não existe no catálogo I (testada assim mesmo)"
   ],
-  "segundos": 22.44,
+  "segundos": 20.73,
   "layout": {
    "cord": [
     6,
-    6,
+    7,
     0
    ],
    "barras": [
     2,
-    2,
+    0,
     0
    ],
    "phi_barras": [
-    25.0,
-    16.0,
+    20.0,
+    10.0,
     10.0
    ]
   },
   "calc": {
-   "Msd": 233.59319999999997,
-   "MRU": 302.3678333580441,
-   "Vsd": 77.86439999999999,
-   "VRd2": 116.98830000000002,
-   "C221": -4.971885751990655,
-   "TX_passiva": 153.29874211578175,
-   "TX_prot": 37.456415929203544,
-   "MRU_Msd": 1.2944205283289245
+   "Msd": 231.25319999999994,
+   "MRU": 260.9122703680647,
+   "Vsd": 77.08439999999999,
+   "VRd2": 108.37203626373629,
+   "C221": -3.8440330922201156,
+   "TX_passiva": 149.3443506336278,
+   "TX_prot": 47.285294117647055,
+   "MRU_Msd": 1.1282536646760555
   }
  },
  {
@@ -1429,7 +1399,7 @@
   "modo": "CP",
   "secao": "I4-125x40",
   "secao_original": "I4-125x40",
-  "mensagem": "Nenhuma seção I do catálogo (b 40) passou com taxa CA <= 200 e taxa CP <= 40, MRU/Msd >= 1.1 e -5 <= C221 <= 5.",
+  "mensagem": "Nenhuma seção I do catálogo (b 40) passou com taxa CA <= 200 e taxa CP <= 50, MRU/Msd >= 1.1 e -5 <= C221 <= 5.",
   "secoes_testadas": [
    "I1-65x40",
    "I1-70x40",
@@ -1447,10 +1417,10 @@
    "I4-125x40"
   ],
   "avisos": [
-   "Nenhuma seção I do catálogo (b 40) passou com taxa CA <= 200 e taxa CP <= 40, MRU/Msd >= 1.1 e -5 <= C221 <= 5.",
+   "Nenhuma seção I do catálogo (b 40) passou com taxa CA <= 200 e taxa CP <= 50, MRU/Msd >= 1.1 e -5 <= C221 <= 5.",
    "Melhor tentativa reprova por: verificação montagem_sup da planilha; verificação montagem_inf da planilha; verificação elsd_sup_capa da planilha; verificação elsd_sup_pre da planilha; verificação elsd_sup_pre_total da planilha; verificação elsf_sup_capa da planilha; verificação elsf_sup_pre da planilha; verificação elsf_sup_pre_total da planilha; verificação elu_flexao da planilha; verificação elu_biela da planilha; verificação dominio da planilha; taxa passiva 643.9 > 200; MRU/Msd 0.195 < 1.1; C221 -1165.2 fora da faixa -5 … 5"
   ],
-  "segundos": 21.66,
+  "segundos": 21.94,
   "layout": {
    "cord": [
     2,

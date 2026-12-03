@@ -10,6 +10,9 @@
     <!-- Fonte única do catálogo: engine/catalogo_secoes.json (o mesmo que o otimizador Python usa) -->
     <EmbeddedResource Include="..\..\engine\catalogo_secoes.json"
                       LogicalName="Cassol.Dimensionamento.Core.catalogo_secoes.json" Link="Catalogo\catalogo_secoes.json" />
+    <!-- Catálogo da viga I (arquivo próprio — etapa I0): engine/catalogo_vpi.json -->
+    <EmbeddedResource Include="..\..\engine\catalogo_vpi.json"
+                      LogicalName="Cassol.Dimensionamento.Core.catalogo_vpi.json" Link="Catalogo\catalogo_vpi.json" />
   </ItemGroup>
 
   <ItemGroup>

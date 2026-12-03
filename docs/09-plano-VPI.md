@@ -85,7 +85,7 @@ O catálogo da I entrará num arquivo **novo** (`engine/catalogo_vpi.json`) com 
 | I5 | **faixa da tensão inferior perto de zero: `−5 ≤ C221 ≤ +5` kgf/cm²** (σinf ELS-D) — diferente da L/T (que usam −fctf·10 ± 10). Assumido "com e sem protensão", como na L/T |
 | I6 | mesmo limite das anteriores: 40 → 8/9/8; 50 → 10/11/10; **55 → 10/11/10** (igual a 50, conservador) |
 | I7 | como na L/T: barras em ys **5 / 12 / 18**, Ø 10/12,5/16/20/25 (sem 32); cordoalha só Ø12,7; cabo superior 2Ø9,5 obrigatório com protensão; barra superior 2Ø10 (planilha I) |
-| I8 | tetos 200 / 160 sem protensão / 40 kg/m³ (`limites_taxas.I`) |
+| I8 / I14 | tetos 200 / 160 sem protensão / **50** kg/m³ na taxa protendida (I14, 2026-12-03 — subiu de 40; L/T seguem 40) |
 | I9 | `b.capa` = **40 fixo**, como na T |
 | I10 | materiais padrão do caso real: fck 50 / fckj 35 / fck.cp 40 / cob 2,5 (editáveis) |
 | I11 | cargas extras SC-G1/SC-G2/SC-Q e parede = 0 por padrão, editáveis na janela de entradas |
@@ -125,7 +125,7 @@ Regras (vale igual à L/T?)
 | I3 Pendências ✅ (SI1–SI8 mantidas; SI9 J221 não exigida) | fórmulas suspeitas em docs/05 §VP-I | I2 |
 | I4 Comparação app | (opcional, PC da empresa) | arquivo 3 |
 | I5 Otimizador Python ✅ | `engine/vpi_otimizador.py` + golden | I4–I8 respondidas |
-| I6 Porte C# | `Core/Vigas/VPI/*` (MotorVPI, OtimizadorVPI), paridade 1e-9 | I5 |
+| I6 Porte C# ✅ | `Core/Vigas/VPI/*` (MotorVPI, OtimizadorVPI), paridade 1e-9 | I5 |
 | I7 Revit | leitura/gravação da I + **aba I** na janela unificada | arquivo 4, I3, I13 |
 
 ## Registro de andamento
@@ -145,6 +145,12 @@ Regras (vale igual à L/T?)
   `tests/golden/otimizador_vpi_casos.json` (23 casos: 8 passam, 13 não, 2 entradas inválidas… ver docs/03);
   `tests/test_vpi_otimizador.py`. **339 pytest.** VIGA 01 → aumenta para I3-95x50. Dúvida nova **I14** (teto CP 40 na I).
   Próximo: **I6** (porte C#: MotorVPI + OtimizadorVPI) — I14 não bloqueia (o teto é configuração).
+- 2026-12-03 — **I14 ✅** teto CP da I = 50 (golden regenerado: 12 de 21 passam; VIGA 01 → reduz para I1-80x50).
+  **I6 ✅** `src/Cassol.Dimensionamento.Core/Vigas/VPI/` (TabelasVPI, EntradaVPI, ResultadoVPI, MotorVPI, OtimizadorVPI;
+  catálogo `engine/catalogo_vpi.json` embutido no Core). Motor C# = Python **bit a bit** (erro 0), × Excel ~6e-16;
+  otimizador 23/23 com o golden; 0,6–2,8 s por viga (Python 18–78 s). Testes `MotorVPITests` + `OtimizadorVPITests`
+  (112). **339 pytest + 412 xUnit.** Nenhum arquivo da L/T alterado (só o `.csproj` do Core ganhou o recurso).
+  Próximo: **I7** (Revit — leitura da família I no PC da empresa, I3/I13; aba I na janela unificada).
 
 ## Dúvida nova (2026-12-03, etapa I5)
 - **I14** Teto da taxa protendida da I = 40 kg/m³ (como L/T)? Com a faixa −5…+5, vários casos moderados só reprovam pela

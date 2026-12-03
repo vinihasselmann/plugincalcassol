@@ -16,7 +16,7 @@ deles; a parte igual — geração de layouts, paridade, pontuação — foi cop
   RI5  Cordoalha só Ø12,7; barras Ø por camada ∈ {10; 12,5; 16; 20; 25}.
   RI6  Barras ys 5/12/18; cordoalhas pela fórmula C147:C149; cabo superior 2Ø9,5 obrigatório com protensão
        (0 sem); barra superior 2Ø10.
-  RI7  Aprovação: verificações da planilha I + MRU/Msd ≥ 1,10 + RI2 + tetos limites_taxas.I (200/160/40).
+  RI7  Aprovação: verificações da planilha I + MRU/Msd ≥ 1,10 + RI2 + tetos da I 200 / 160 / **50** (I14).
   RI8  Escolha: mesma ordem lexicográfica da VP-L/VP-T; custo fora.
   RI9  b.capa = 40 fixo (forçado na montagem); demais entradas vêm da base (padrões da I).
 """
@@ -53,7 +53,7 @@ class ConfigI:
     mru_msd_min: float = 1.10
     taxa_passiva_max: float = 200.0              # limites_taxas.I
     taxa_passiva_max_sem_protensao: float = 160.0
-    taxa_protendida_max: float = 40.0
+    taxa_protendida_max: float = 50.0            # I14 (usuário 2026-12-03): 50 na I (L/T seguem 40)
     capas_permitidas: Tuple[float, ...] = (5, 7, 10)
 
 

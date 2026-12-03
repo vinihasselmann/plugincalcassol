@@ -111,7 +111,7 @@ Células da planilha I (`referencias/VIGA 01 - VPI 50X90.xlsx`): docs/02-planilh
 | RI4 | Paridade igual a R4/R5 (nunca 1 por camada; barras pares; cam 1 ≥ 2 barras). |
 | RI5 | Cordoalha inferior só Ø12,7; barras Ø por camada ∈ {10; 12,5; 16; 20; 25}. |
 | RI6 | Barras em ys **5 / 12 / 18** (como L/T, não os 4/8/15 do caso real); cordoalhas pela fórmula C147:C149; cabo superior 2Ø9,5 obrigatório com protensão (0 sem); barra superior 2Ø10. |
-| RI7 | **Aprovação:** verificações da planilha I (a listar na I1) + MRU/Msd ≥ 1,10 + RI2 + tetos `limites_taxas.I` (200 / 160 sem protensão / 40). A taxa passiva da planilha I (C339) **inclui o estribo**. |
+| RI7 | **Aprovação:** verificações da planilha I (docs/02-planilha-VPI.md §Verificações) + MRU/Msd ≥ 1,10 + RI2 + tetos da I **200 / 160 sem protensão / 50** (I14, 2026-12-03 — L e T continuam 40). A taxa passiva da planilha I (C339) **inclui o estribo**. |
 | RI8 | Escolha: mesma ordem lexicográfica da L/T; custo fora. |
 | RI9 | Entradas padrão da I: `b.capa` = 40 fixo (como a T); fck 50 / fckj 35 / fck.cp 40 / cob 2,5; SC-G1/G2/Q, parede e engaste = 0 (editáveis); PP das lajes = tabela da planilha I. Sem cargas pontuais. |
 | RI10 | Revit: nome do tipo novo a definir (I13 — ler a família I no PC da empresa). |
@@ -126,10 +126,9 @@ Células da planilha I (`referencias/VIGA 01 - VPI 50X90.xlsx`): docs/02-planilh
 - Espaço de busca: b 40 → 18 750 layouts (= L/T); b 50 e 55 → 50 780. Pontuação lexicográfica igual à L/T, com a
   distância à faixa −5…+5 no lugar da RT2.
 - Desempenho (Python): 5–40 s por viga que passa; ~21 s (b 40/55) a ~80 s (b 50, 19 seções) quando nada passa.
-- **VIGA 01 (caso real):** a armadura à mão (8+3 cordoalhas, 2Ø25) dá C221 = −18,6 (fora da faixa). Na I3-90x50 a faixa
-  só fecha com 8+6 cordoalhas (C221 +5,8, taxa CP 44,3 > 40) → o otimizador **aumenta para I3-95x50** (8+5 Ø12,7,
-  2Ø20; C221 +2,0; MRU/Msd 1,12; CA 121,3; CP 37,8).
-- **Observação (para a engenharia — I14):** no golden (23 casos), 8 passam e 13 não. Os vãos de 14–22 m com LP32–LP50
-  estouram a capacidade do catálogo; mas vários casos moderados reprovam **só pelo teto CP 40** (com teto 50 passam:
-  b40_parede → I4-120x40 C221 +1,0 CP 46,0; b40_garagem_capa7 → I4-120x40 C221 −2,8 CP 48,9). Afrouxar a faixa para ±15
-  não resolve esses casos. O teto é configurável (`limites_taxas.I`).
+- **VIGA 01 (caso real):** a armadura à mão (8+3 cordoalhas, 2Ø25) dá C221 = −18,6 (fora da faixa). Com teto CP 40 o
+  otimizador subia para I3-95x50; **com o teto 50 (I14)** ele **reduz para I1-80x50**: 6+9 cordoalhas Ø12,7, barras
+  4Ø25 + 2Ø20; C221 −3,9; MRU/Msd 1,35; CA 184,8; CP 45,1.
+- **I14 (2026-12-03):** com teto CP 40, 8 de 21 casos válidos do golden passavam; vários moderados reprovavam só pela taxa
+  CP (43–49). O usuário fixou **50 kg/m³ só na I** → 12 de 21 passam. Os que seguem reprovando (vãos 14–22 m com
+  LP32–LP50) estouram a capacidade do catálogo (MRU/Msd, σinf). Desempenho C# (I6): 0,6–2,8 s por viga.
