@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-03 (família I lida no Revit)
+- Ponte `cassol-revit` no modelo real 30.352-01: família `CASSOL-PREO-Viga-I` (69 tipos, 104 peças I), parâmetros →
+  planilha VP-I, padrão de nome `I{h}-{b}x{h}cm[_BA|_MS][-marca]`, lajes LP20/LP26,5 — docs/09 §Família I no Revit.
+  Dúvidas novas I15 (nome do tipo novo) e I16 (bloqueio de tipos com extensão/seção superior).
+
 ## 2026-12-03 (etapa I7a — VP-I no Core, sem Revit)
 - `Core/Vigas/VPI/Leitura/` (LeituraI, EntradasMarcaI, ResultadoGrupoI) e `Escrita/PlanoGravacaoI.cs`: agrupamento por
   marca, pares de lajes → pior caso, I de borda, forma 7 bloqueada, cargas extras SC-G1/G2/Q na janela, resumo da linha

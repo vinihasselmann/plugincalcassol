@@ -38,7 +38,9 @@ Atualize este arquivo quando a engenharia responder. Marque com ✅ e a data.
 ## Em aberto
 | I1–I12 (VP-I) | Respostas do usuário 2026-12-03 — tabela em docs/09, regras RI1–RI10 em docs/03. Formas 2, 5 fora; forma 7 fora do automático; I1-80x50 = 0,277 m² (geometria) | ✅ 2026-12-03 |
 | I14 (VP-I) | Teto da taxa protendida da I | ✅ 2026-12-03 — **50 kg/m³ na I** (L/T seguem 40). Python: `ConfigI`. Revit (I7): config própria da I — `padroes_projeto.json` (travado) não foi alterado |
-| I3/I13 (VP-I) | Nome da família/tipo I no Revit e padrão do tipo novo — ler no PC da empresa | pendente |
+| I3/I13 (VP-I) | Família I lida no modelo real 30.352-01 (docs/09 §Família I no Revit) | ✅ 2026-12-03 |
+| I15 (VP-I) | Nome do tipo novo: `I{h}-{b}x{h}cm-{marca}`, com `_MS{h.5}cm` quando o catálogo tem 2 formas com o mesmo h e b? | pendente |
+| I16 (VP-I) | Bloquear (não dimensionar) tipos I com EXTENSÃO DA ALMA ≠ 0 ou SEÇÃO SUPERIOR visível/altura > 0? | pendente |
 | T22 | VP-T bw 25 leve pode não fechar a faixa RT2 (degraus de protensão grandes — docs/03 §VP-T, golden `bw25_vao6`). Manter NÃO PASSA (como P7 da L) ou abrir exceção? | NÃO PASSA (igual à L) |
 | # | Pergunta | Valor provisório no código |
 |---|---|---|

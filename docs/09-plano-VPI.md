@@ -80,7 +80,7 @@ O catálogo da I entrará num arquivo **novo** (`engine/catalogo_vpi.json`) com 
 |---|---|
 | I1 | (implícito) como a planilha: lajes LP dos dois lados apoiadas na mesa superior, `bf = bs − be − bd` |
 | I2 | **Formas 2 e 5 fora** (mesa superior mais larga que a base — "não considerar"). **Forma 7 fora do automático** (cavidade na mesa; se a modelada for forma 7, avisa e não dimensiona). **I1-80x50 = geometria do desenho (0,277 m²)** — o 0,273 da prancha é erro de texto. Com as formas 2 e 5 fora, as divergências I5-120x50 e I5-135x60 deixam de importar. **Candidatas: formas 1, 3, 4 e 6** (todas com topo = base). |
-| I3 / I13 | pendente — ler a família I no Revit (PC da empresa, ponte `cassol-revit`) |
+| I3 / I13 | ✅ família lida 2026-12-03 (§Família I no Revit); `b` do nome = mesa inferior ✓. Nome do tipo novo: ver I15 |
 | I4 | **pode trocar de forma e pode reduzir** (candidatas de mesmo b, qualquer forma válida) |
 | I5 | **faixa da tensão inferior perto de zero: `−5 ≤ C221 ≤ +5` kgf/cm²** (σinf ELS-D) — diferente da L/T (que usam −fctf·10 ± 10). Assumido "com e sem protensão", como na L/T |
 | I6 | mesmo limite das anteriores: 40 → 8/9/8; 50 → 10/11/10; **55 → 10/11/10** (igual a 50, conservador) |
@@ -90,6 +90,40 @@ O catálogo da I entrará num arquivo **novo** (`engine/catalogo_vpi.json`) com 
 | I10 | materiais padrão do caso real: fck 50 / fckj 35 / fck.cp 40 / cob 2,5 (editáveis) |
 | I11 | cargas extras SC-G1/SC-G2/SC-Q e parede = 0 por padrão, editáveis na janela de entradas |
 | I12 | engaste padrão 0 (apoiado), editável |
+
+## Família I no Revit (I3/I13, lida 2026-12-03 com a ponte `cassol-revit`, PC de casa)
+Modelo real `30.352-01 - MODELO - ORC.rvt` (`Downloads\projetobase\projetobase\projetoreal\`): 246 vigas, das quais
+**104 I** — `I90-50x90cm-V01` ×46, `I90-40x90cm-V03` ×37, `I90-50x90cm-V02` ×14, `I95-40x95cm-V02` ×7 (+ L, T, R).
+- Família **`CASSOL-PREO-Viga-I`**, 69 tipos. Nome = **`I{h}-{b}x{h}cm[_sufixo][-marca]`** (h = SEÇÃO-Altura, b = mesa
+  inferior). Sufixos: `_BA65/75/85cm` = mesa superior alargada (formas 2/5 — fora, RI1); `_MS20/25/30/35cm` = altura da
+  mesa superior, usado para distinguir formas de mesmo h e b (ex.: `I105-40x105cm_MS25cm` = forma 3; `I120-50x120cm_MS30cm`
+  = forma 4). Nenhum tipo representa a forma 7 (cavidade).
+- Parâmetros de **tipo** (cm) → planilha VP-I:
+
+  | Parâmetro | I90-50x90cm-V01 | Planilha | Obs. |
+  |---|---|---|---|
+  | `SEÇÃO-Altura` | 90 | h.p (C49) | editável |
+  | `MESA INFERIOR-Altura` | 10 | h.1 (C44) | editável |
+  | `MESA INFERIOR-Largura` | 50 | bw (C42) | **somente leitura** = ALMA + 2·ABA INFERIOR-Lagura |
+  | `ABA INFERIOR-Altura` | 8 | h.2 (C45) | editável |
+  | `ABA INFERIOR-Lagura` (sic) | 15 | (bw − ba)/2 | editável |
+  | `ALMA-Largura` | 20 | ba (C43) | editável |
+  | `ABA SUPERIOR-Altura` | 8 | h.4 (C47) | editável |
+  | `ABA SUPERIOR-Lagura` (sic) | 15 | (bs − ba)/2 | editável |
+  | `MESA SUPERIOR-Altura` | 10 | h.5 (C48) | editável |
+  | `MESA SUPERIOR-Largura` | 50 | bs (C41) | **somente leitura** |
+  | `EXTENSÃO DA ALMA-Altura` | 0 | — | ≠ 0 fora dos 5 trechos da planilha |
+  | `SEÇÃO SUPERIOR-Altura/-Largura/-Deslocamento/-Visibilidade` | 0 / 20 / 0 / Não | — | bloco extra, oculto em todos os tipos |
+  | `SOLIDARIZAÇÃO-Altura` / `-Largura` | 25 / 20 | maior laje + capa / — | V02 (LP26,5 + 7) = 33,5 |
+  | `TAXA-CA`, `TAXA-CP` | 145 / 36 kg/m³ | C339, C341 | graváveis (já preenchidas à mão na obra) |
+  | `Marca de tipo` | V01 | agrupamento | |
+- **h.3 = SEÇÃO-Altura − h.1 − h.2 − h.4 − h.5** (90 − 10 − 8 − 8 − 10 = 54 ✓ I3-90x50).
+- Conferência com o catálogo I: V01/V02 (I90-50) = **I3-90x50**; V02 (I95-40) = **I3-95x40**; V03 = **I3-90x40**;
+  `I65-40x65cm` = I1-65x40; `I120-55x120cm` = I6-120x55; `_BA65cm` = I2 (forma 2, fora).
+- Instância: `PEÇA-Comprimento` (947,46 na V01 — vão, como L/T), `PEÇA-Altura Total` 115 (= 90 + 25), `PEÇA-Largura Preo` 50.
+- Lajes do modelo: `LA02-LP20 SC=1000` (capa **5**, vão 780 — a mesma laje da VIGA 01, mas a planilha à mão usou capa
+  **10**), `LA01-LP26.5 SC=2000` (capa 7), `LA03-LP20 SC=500` (capa 5). O plugin usa a capa do modelo.
+- Taxas já gravadas à mão: V01 145 / 36 (planilha VIGA 01: 141,6 → 145 e 35,5 → 36 — mesmo arredondamento do plugin).
 
 ## Dúvidas (perguntas originais — respostas acima)
 Sobre a peça
