@@ -208,3 +208,9 @@ Esclarecimento do usuário: a separação exigida é a dos **motores de cálculo
   (ou seleção) e o Aplicar grava as três numa TransactionGroup só; `.csproj` copia os 2 JSON da I. Nenhum arquivo travado
   da L alterado (só DimensionarTodasCmd, VmTodas e as janelas unificadas, que não são da L).
 - **I7c:** instalar com o Revit fechado e testar no modelo (como a T7c).
+
+## Peças no modelo (2026-12-03)
+Na janela unificada de dimensionamento, a barra acima do detalhe da marca lista "todas da marca ×N" e, se a marca tem
+tipos diferentes, um link por tipo. Clique = `PecasNoModelo.Mostrar` (definida no `DimensionarTodasCmd`): `Selection.SetElementIds`
++ `ShowElements` com a janela escondida e um TaskDialog "Esc (ou Fechar) para voltar" (opção B do usuário). A janela é modal: girar/zoom
+com o mouse só depois de fechá-la (janela não-modal exigiria gravar via ExternalEvent — não feito).

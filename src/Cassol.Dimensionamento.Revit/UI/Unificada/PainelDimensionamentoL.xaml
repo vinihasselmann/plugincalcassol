@@ -2,6 +2,7 @@
 <UserControl x:Class="Cassol.Dimensionamento.Revit.UI.Unificada.PainelDimensionamentoL"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:u="clr-namespace:Cassol.Dimensionamento.Revit.UI.Unificada"
              FontFamily="Segoe UI" FontSize="12">
     <UserControl.Resources>
         <Style x:Key="Contador" TargetType="Border">
@@ -195,9 +196,12 @@
             </DataGrid>
 
             <GridSplitter Grid.Row="1" HorizontalAlignment="Stretch" Background="Transparent"/>
-            <TextBox Grid.Row="2" Text="{Binding Selecionada.Detalhe, Mode=OneWay}" IsReadOnly="True" FontFamily="Consolas"
-                     FontSize="11.5" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto" TextWrapping="NoWrap"
-                     Background="White" BorderBrush="#D0D4DA" Padding="6"/>
+            <DockPanel Grid.Row="2">
+                <u:BarraPecas x:Name="Pecas" DockPanel.Dock="Top"/>
+                <TextBox Text="{Binding Selecionada.Detalhe, Mode=OneWay}" IsReadOnly="True" FontFamily="Consolas"
+                         FontSize="11.5" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto" TextWrapping="NoWrap"
+                         Background="White" BorderBrush="#D0D4DA" Padding="6"/>
+            </DockPanel>
         </Grid>
     </DockPanel>
 </UserControl>

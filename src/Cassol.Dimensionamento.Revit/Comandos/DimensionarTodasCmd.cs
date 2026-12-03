@@ -127,7 +127,25 @@ public class DimensionarTodasCmd : IExternalCommand
         var jD = new JanelaDimensionamentoTodas(vm);
         new WindowInteropHelper(jD).Owner = dono;
         jD.Loaded += async (_, _) => await vm.Dimensionar();
-        jD.ShowDialog();
+        // "Peças no modelo" (2026-12-03, opção B): seleciona, esconde a janela, enquadra a vista e espera Esc. Só seleção — não grava nada.
+        PecasNoModelo.Mostrar = (ids, rotulo) =>
+        {
+            var lista = ids.Select(i => new ElementId(i)).Where(id => doc.GetElement(id) is not null).ToList();
+            if (lista.Count == 0) { TaskDialog.Show(Titulo, $"Nenhuma peça de {rotulo} encontrada no modelo."); return; }
+            jD.Visibility = System.Windows.Visibility.Hidden;
+            try
+            {
+                uidoc.Selection.SetElementIds(lista);
+                uidoc.ShowElements(lista);
+                uidoc.RefreshActiveView();
+                TaskDialog.Show(Titulo, $"{lista.Count} peça(s) selecionada(s): {rotulo}.\n\n" +
+                                        "Esc (ou Fechar) volta ao dimensionamento. A seleção continua no Revit depois de fechar a janela.");
+            }
+            catch (Exception ex) { TaskDialog.Show(Titulo, $"Não foi possível mostrar as peças: {ex.Message}"); }
+            finally { jD.Visibility = System.Windows.Visibility.Visible; jD.Activate(); }
+        };
+        try { jD.ShowDialog(); }
+        finally { PecasNoModelo.Mostrar = null; }
         return Result.Succeeded;
     }
 }

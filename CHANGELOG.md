@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-03 ("Peças no modelo" — clicar seleciona as peças da marca no Revit, abas L, T e I)
+- Barra acima do detalhe da marca (`UI/Unificada/BarraPecas.cs`): "todas da marca ×N" e, quando a marca tem tipos
+  diferentes (aviso "marca com N tipos diferentes"), um link por tipo. Clique (opção B): seleciona as peças, esconde a janela,
+  enquadra a vista (`ShowElements`) e espera Esc (ou Fechar) para voltar; a seleção fica no Revit ao fechar. Só seleção — não grava.
+- Ação definida em `DimensionarTodasCmd` (`PecasNoModelo.Mostrar`); painéis `PainelDimensionamentoL/T/I`. Nenhum arquivo travado.
+
 ## 2026-12-03 (opção "Testar viga sem protensão" — último recurso, L e T)
 - Caso V08 (viga T de rampa, 2,47 m): NÃO PASSA no plugin, passa à mão com 2Ø20. Regra nova (docs/03 §Último recurso):
   rodada 1 = otimizador de sempre; só se não passar, rodada 2 só com barras, sem exigir σinf de montagem nem a faixa
