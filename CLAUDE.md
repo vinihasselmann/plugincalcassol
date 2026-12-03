@@ -69,6 +69,12 @@ aprovação do projetista) o novo tipo → relatório/memorial.
   Família I lida no modelo real 30.352-01 (docs/09); I15 (nome = tipo da família + marca) e I16 (bloqueio) ✅.
   **I7b ✅** botão único com **abas L | T | I** (`Revit/VPI/*`, `config/mapeamento_parametros_vpi.json`). 340 pytest + 430 xUnit.
   **I7c ✅** testada no Revit (V01 conferida contra planilha à mão 50X75 — diferenças só de capa/b.capa/ys).
+  **Fase R (VP-R) iniciada 2026-12-03:** R = **motor da L** (bw = bf, sem laje por padrão; planilha VAR de concreto armado
+  não usada). Regras RR1–RR8, família `CASSOL-PREO-Viga-R` (seção paramétrica SEÇÃO-Largura/Altura) em `docs/10-plano-VPR.md`.
+  **R0 ✅**. **R1 ✅** `engine/vpr_engine.py` = **cópia** do motor da L (L intocada; + linha "0" sem laje; capa 0; sem protensão = 0,01
+  cord. na camada 2) — 40 casos no Excel (planilha da L), 0 diferenças; V11 à mão idêntica. **R2 ✅** `engine/vpr_otimizador.py`
+  (RR1–RR8, golden 12 casos). **R3 ✅** `Core/Vigas/VPR/` (cópias C# da L +
+  OtimizadorVPR; 40/40 Excel, 12/12 golden). **508 pytest + 564 xUnit.** Próxima: R4 (Revit: aba R). Pendente do usuário: limite por camada bw 15/20/35/45 (RR8).
   **Opção "Testar viga sem protensão" ✅ (2026-12-03, L e T, não I):** último recurso só quando a rodada 1 dá NÃO PASSA
   (só barras; sem exigir σinf montagem nem faixa) — código separado `engine/sem_protensao.py` + `Core/Vigas/SemProtensao/`;
   otimizadores/goldens antigos intocados; caixa geral + por marca (docs/03 §Último recurso). Fecha T22 (V08 da rampa).
@@ -147,6 +153,7 @@ Paridade das regras: `tests/comparar_otimizador_app.py` (15/15 + 4 divergências
 - `docs/07-app-existente.md` — análise do app anterior (CassolPreCalc / calcvigas-main), respostas e decisões
 - `docs/08-plano-VPT.md` — plano de ataque da viga T (fases T0–T7, dúvidas, arquivos, andamento)
 - `docs/09-plano-VPI.md` — plano de ataque da viga I (fases I0–I7, geometria do catálogo I, dúvidas I1–I13)
+- `docs/10-plano-VPR.md` — plano da viga R (motor da L, regras RR1–RR8, família R no Revit, fases R0–R4)
 - `config/mapeamento_parametros.json` — parâmetros Revit ↔ EntradaVPL (conferidos no rvt-exemplo)
 - `PROMPTS.md` — roteiro de implementação passo a passo
 - `ferramentas/revit-mcp/README.md` — ponte MCP própria Claude ↔ Revit (instalação, ferramentas, segurança)

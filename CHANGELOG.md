@@ -1,5 +1,28 @@
 # Changelog
 
+## 2026-12-03 (fase R — R3: porte C#)
+- `Core/Vigas/VPR/`: `TabelasVPR`, `EntradaVPR`, `ResultadoVPR`, `MotorVPR` = cópias dos arquivos C# da L (renomeados;
+  linha "0" das lajes; padrões da R) e `OtimizadorVPR` (porte de `engine/vpr_otimizador.py`). Arquivos da L intocados (hash).
+- `MotorVPRTests` (40 casos do Excel + todas as saídas do Python + V11), `OtimizadorVPRTests` (12/12 com o golden),
+  teste de integridade das cópias C# em `tests/test_vpr.py`. 508 pytest + 564 xUnit.
+
+## 2026-12-03 (fase R — R2: otimizador da R)
+- `engine/vpr_otimizador.py` (arquivo próprio; layouts/pontuação copiados da L): seções 15–50 × 30–120 de 5 em 5 por
+  área; só barras primeiro (sem montagem_inf/faixa), protensão só com bw ≥ 25; altura igualada à maior L (h_alvo);
+  limites por camada RR8 confirmados. `tests/test_vpr_otimizador.py` + golden `otimizador_vpr_casos.json` (12 casos).
+
+## 2026-12-03 (fase R — R1: motor da R)
+- `engine/vpr_engine.py`: **cópia independente** do motor da L (a L não pode mudar — usuário) com a linha "0" (sem laje)
+  da tabela O37:Q43 e padrões da R (20x50, laje "0", capa 0, 0,01 cord. na camada 2). Fórmulas idênticas (teste).
+- `tests/validar_excel_vpr.py`: 40 casos R na planilha da L recalculados no Excel 16 → 0 diferenças (1,9e-15);
+  golden `tests/golden/vpr_casos.json`; `tests/test_vpr.py` (inclui a V11 à mão). Motor e planilha da L intocados.
+
+## 2026-12-03 (fase R — R0: plano da viga R)
+- `docs/10-plano-VPR.md`: R calculada pelo **motor da L** (decisão do usuário; motor intocado — bw = bf, sem laje e sem
+  parede por padrão, testado); planilha VAR (concreto armado) analisada e não usada; regras RR1–RR8 (seções de 5 em 5,
+  bw ≥ 15, h ≥ 30, só barras antes de protensão, protensão só com bw ≥ 25, altura = maior L dimensionada); família
+  `CASSOL-PREO-Viga-R` lida no Revit (SEÇÃO-Largura/Altura no tipo, TAXA-CA/CP, nome R{h}-{bw}x{h}cm-{marca}).
+
 ## 2026-12-03 ("Peças no modelo" — clicar seleciona as peças da marca no Revit, abas L, T e I)
 - Barra acima do detalhe da marca (`UI/Unificada/BarraPecas.cs`): "todas da marca ×N" e, quando a marca tem tipos
   diferentes (aviso "marca com N tipos diferentes"), um link por tipo. Clique (opção B): seleciona as peças, esconde a janela,
