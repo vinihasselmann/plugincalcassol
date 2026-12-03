@@ -196,8 +196,15 @@ Esclarecimento do usuário: a separação exigida é a dos **motores de cálculo
   arquivo do usuário, vale o dele: `PadroesVPI.LimitesEfetivos`). Testes `LeituraVPITests` (10).
 - **Nome do tipo novo — PROVISÓRIO:** `{seção do catálogo}-{marca}` (ex.: `I1-80x50-V01`) até ler a família I (I13); o
   rvt-exemplo tem `I70-40x70cm`.
-- **I7b (falta — precisa do modelo com a família I):** `config/mapeamento_parametros_vpi.json` (parâmetros da família I →
-  bs/bw/ba/h.1…h.5, detecção da forma 7), LeitorVigasI, GravadorResultadosI, janelas da I (desenho da seção I com as duas
-  lajes), **aba I** em `UI/Unificada/` e "Aplicar" gravando L + T + I na mesma TransactionGroup; `.csproj` do Revit copia
-  `padroes_vpi.json`.
+- **I7b ✅ (2026-12-03):** `config/mapeamento_parametros_vpi.json` (família `CASSOL-PREO-Viga-I`, Modelo "I"; h.3 =
+  SEÇÃO-Altura − h.1 − h.2 − h.4 − h.5; larguras das mesas lidas, com fallback alma + 2·aba); `Revit/VPI/LeitorVigasI.cs`
+  (sonda das lajes na borda da mesa superior bs/2 + 5; **I16: EXTENSÃO DA ALMA ≠ 0 ou SEÇÃO SUPERIOR ligada → avisa e não
+  dimensiona**); `Revit/VPI/GravadorResultadosI.cs` (TransactionGroup própria; tipo novo = `tipo_revit` + `-{marca}`;
+  grava ALMA-Largura, ABA INFERIOR/SUPERIOR-Lagura = (mesa − alma)/2, as alturas e SEÇÃO-Altura — as larguras das mesas
+  são fórmula; log "… - Cassol dimensionamento VPI.csv"); `Revit/VPI/UI/` (VmEntradasI com cargas extras SC-G1/G2/Q,
+  VmConfigI — faixa −5…+5 editável, linha "I" da tabela de tetos com o teto efetivo da I —, VmDimensionamentoI, DesenhosI
+  — seção I cotada com as duas lajes e elevação); `UI/Unificada/PainelEntradasI` e `PainelDimensionamentoI` (coluna C221);
+  **aba I** em VmTodas/JanelaEntradasTodas/JanelaDimensionamentoTodas; `DimensionarTodasCmd` lê L + T + I do modelo inteiro
+  (ou seleção) e o Aplicar grava as três numa TransactionGroup só; `.csproj` copia os 2 JSON da I. Nenhum arquivo travado
+  da L alterado (só DimensionarTodasCmd, VmTodas e as janelas unificadas, que não são da L).
 - **I7c:** instalar com o Revit fechado e testar no modelo (como a T7c).

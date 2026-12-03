@@ -164,7 +164,7 @@ Regras (vale igual à L/T?)
 | I4 Comparação app | (opcional, PC da empresa) | arquivo 3 |
 | I5 Otimizador Python ✅ | `engine/vpi_otimizador.py` + golden | I4–I8 respondidas |
 | I6 Porte C# ✅ | `Core/Vigas/VPI/*` (MotorVPI, OtimizadorVPI), paridade 1e-9 | I5 |
-| I7 Revit (I7a ✅ Core; I7b/I7c pendentes) | leitura/gravação da I + **aba I** na janela unificada | arquivo 4, I3, I13 |
+| I7 Revit (I7a ✅ Core; I7b ✅ Revit; I7c 🔶 teste no modelo) | leitura/gravação da I + **aba I** na janela unificada | arquivo 4, I3, I13 |
 
 ## Registro de andamento
 - 2026-12-03 — T7c ✅ confirmada pelo usuário. Planilha VP-I recebida (caso real VIGA 01 I3-90x50, mesma em
@@ -193,6 +193,11 @@ Regras (vale igual à L/T?)
   detalhes em docs/06 §VP-I no Revit. VIGA 01 pelo fluxo da janela (padrões da obra) → I1-80x50, igual ao golden.
   **339 pytest + 422 xUnit.** Próximo: **I7b** — precisa ler a família I num modelo (PC da empresa, ou modelo com vigas I
   aberto aqui + ponte `cassol-revit`): parâmetros, nome do tipo (I13), como reconhecer a forma 7.
+- 2026-12-03 — Família I lida no modelo real (§Família I no Revit); **I15 ✅** (nome = tipo da família + marca);
+  **I16 ✅** (usuário: EXTENSÃO DA ALMA ≠ 0 / SEÇÃO SUPERIOR ligada → avisa e não dimensiona). **I7b ✅** leitor,
+  gravador, janelas e **aba I** no botão único (docs/06 §VP-I no Revit). 340 pytest + 430 xUnit. Próximo: **I7c** 🔶 —
+  fechar o Revit, `.uild.ps1`, abrir o 30.352-01 (cópia!) e testar: V01/V02/V03 na aba I, desenho, dimensionar,
+  Aplicar + Ctrl+Z; L e T iguais a antes.
 
 ## Dúvida nova (2026-12-03, etapa I5)
 - **I14** Teto da taxa protendida da I = 40 kg/m³ (como L/T)? Com a faixa −5…+5, vários casos moderados só reprovam pela

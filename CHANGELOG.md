@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-03 (etapa I7b — viga I no Revit, aba I)
+- `config/mapeamento_parametros_vpi.json`, `Revit/VPI/` (LeitorVigasI, GravadorResultadosI, UI: VmEntradasI, VmDimensionamentoI,
+  DesenhosI), `UI/Unificada/PainelEntradasI|PainelDimensionamentoI`; aba I em VmTodas e nas janelas unificadas;
+  `DimensionarTodasCmd` lê e grava L + T + I juntas. I16 ✅: EXTENSÃO DA ALMA/SEÇÃO SUPERIOR → avisa e não dimensiona.
+- Build sem avisos; 340 pytest + 430 xUnit; arquivos travados da L intactos. Falta I7c (instalar e testar no Revit).
+
 ## 2026-12-03 (família I lida no Revit)
 - Ponte `cassol-revit` no modelo real 30.352-01: família `CASSOL-PREO-Viga-I` (69 tipos, 104 peças I), parâmetros →
   planilha VP-I, padrão de nome `I{h}-{b}x{h}cm[_BA|_MS][-marca]`, lajes LP20/LP26,5 — docs/09 §Família I no Revit.

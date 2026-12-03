@@ -6,21 +6,24 @@ using Cassol.Dimensionamento.Revit.Escrita;
 using Cassol.Dimensionamento.Revit.Leitura;
 using Cassol.Dimensionamento.Revit.UI;
 using Cassol.Dimensionamento.Revit.UI.Unificada;
+using Cassol.Dimensionamento.Revit.VPI;
+using Cassol.Dimensionamento.Revit.VPI.UI;
 using Cassol.Dimensionamento.Revit.VPT;
 using Cassol.Dimensionamento.Revit.VPT.UI;
 
 namespace Cassol.Dimensionamento.Revit.Comandos;
 
 /// <summary>
-/// Botão "Dimensionar vigas" (decisão 2026-11-27): lê TODAS as vigas L e T — a seleção, ou o modelo inteiro se nada
-/// está selecionado —, abre a janela de entradas com abas L | T e a de dimensionamento (dimensiona tudo); "Aplicar"
-/// grava L e T numa TransactionGroup só. Cálculo: MotorVPL/OtimizadorVPL (L, inalterados) e MotorVPT/OtimizadorVPT (T).
+/// Botão "Dimensionar vigas" (decisão 2026-11-27; I na I7b, 2026-12-03): lê TODAS as vigas L, T e I — a seleção, ou o
+/// modelo inteiro se nada está selecionado —, abre a janela de entradas com abas L | T | I e a de dimensionamento
+/// (dimensiona tudo); "Aplicar" grava L, T e I numa TransactionGroup só. Cálculo: MotorVPL/OtimizadorVPL (L, inalterados),
+/// MotorVPT/OtimizadorVPT (T) e MotorVPI/OtimizadorVPI (I).
 /// </summary>
 [Transaction(TransactionMode.Manual)]
 public class DimensionarTodasCmd : IExternalCommand
 {
     private const string Titulo = "Cassol — Dimensionar vigas";
-    public const string NomeGrupo = "Cassol - Dimensionamento de vigas (L e T)";
+    public const string NomeGrupo = "Cassol - Dimensionamento de vigas (L, T e I)";
 
     public Result Execute(ExternalCommandData dadosComando, ref string mensagem, ElementSet elementos)
     {
@@ -53,19 +56,34 @@ public class DimensionarTodasCmd : IExternalCommand
         }
         catch (Exception ex) { erroT = ex.Message; }
 
-        int nT = rT?.NVigas ?? 0;
-        if (rL.NVigas == 0 && nT == 0)
+        ConfigI? cfgI = null;
+        ResultadoLeituraI? rI = null;
+        string erroI = "";
+        try
         {
-            TaskDialog.Show(Titulo, $"Nenhuma viga VP-L ou VP-T na {rL.Origem}." + (erroT.Length > 0 ? $"\n\nLeitura das vigas T falhou: {erroT}" : ""));
+            cfgI = LeitorVigasI.CarregarConfig();
+            rI = LeitorVigasI.Ler(uidoc, cfgI, modeloInteiro: true);
+        }
+        catch (Exception ex) { erroI = ex.Message; }
+
+        int nT = rT?.NVigas ?? 0, nI = rI?.NVigas ?? 0;
+        if (rL.NVigas == 0 && nT == 0 && nI == 0)
+        {
+            TaskDialog.Show(Titulo, $"Nenhuma viga VP-L, VP-T ou VP-I na {rL.Origem}." +
+                                    (erroT.Length > 0 ? $"\n\nLeitura das vigas T falhou: {erroT}" : "") +
+                                    (erroI.Length > 0 ? $"\n\nLeitura das vigas I falhou: {erroI}" : ""));
             return Result.Cancelled;
         }
         if (erroT.Length > 0)
             TaskDialog.Show(Titulo, $"As vigas T não puderam ser lidas e ficam de fora:\n{erroT}");
+        if (erroI.Length > 0)
+            TaskDialog.Show(Titulo, $"As vigas I não puderam ser lidas e ficam de fora:\n{erroI}");
 
-        string origem = $"{rL.NVigas} viga(s) L + {nT} viga(s) T ({rL.Origem}) · {doc.Title}";
+        string origem = $"{rL.NVigas} viga(s) L + {nT} T + {nI} I ({rL.Origem}) · {doc.Title}";
         var vmL = rL.NVigas > 0 ? new VmEntradas(rL.Grupos, padroes, origem) : null;
         var vmT = nT > 0 ? new VmEntradasT(rT!.Grupos, cfgT!.Obra, origem, vmL?.Config.Limites) : null;
-        var vm = new VmTodas(vmL, vmT, origem);
+        var vmI = nI > 0 ? new VmEntradasI(rI!.Grupos, cfgI!.Obra, cfgI.Padroes, origem, vmL?.Config.Limites ?? vmT?.Config.Limites) : null;
+        var vm = new VmTodas(vmL, vmT, origem, vmI);
 
         var dono = uiapp.MainWindowHandle;
         var jE = new JanelaEntradasTodas(vm);
@@ -73,11 +91,11 @@ public class DimensionarTodasCmd : IExternalCommand
         if (jE.ShowDialog() != true) return Result.Cancelled;
 
         vm.CriarDimensionamento();
-        vm.Gravador = (altL, altT) =>
+        vm.Gravador = (altL, altT, altI) =>
         {
             using var tg = new TransactionGroup(doc, NomeGrupo);
             tg.Start();
-            ResultadoGravacao? gl = null, gt = null;
+            ResultadoGravacao? gl = null, gt = null, gi = null;
             if (altL.Count > 0)
             {
                 gl = GravadorResultados.Gravar(doc, mapaL, altL);
@@ -93,8 +111,18 @@ public class DimensionarTodasCmd : IExternalCommand
                         (gl is not null ? "\n(a gravação das vigas L também foi desfeita; o log CSV da L pode ter linhas desta tentativa)" : ""));
                 }
             }
+            if (altI.Count > 0)
+            {
+                gi = GravadorResultadosI.Gravar(doc, cfgI!.MapaI, altI);
+                if (!gi.Ok)
+                {
+                    tg.RollBack();
+                    return new ResultadoGravacaoTodas(false, gl, gt, $"vigas I: {gi.Erro}" +
+                        (gl is not null || gt is not null ? "\n(as gravações das vigas L/T também foram desfeitas; os logs CSV podem ter linhas desta tentativa)" : ""), gi);
+                }
+            }
             tg.Assimilate();
-            return new ResultadoGravacaoTodas(true, gl, gt);
+            return new ResultadoGravacaoTodas(true, gl, gt, "", gi);
         };
         var jD = new JanelaDimensionamentoTodas(vm);
         new WindowInteropHelper(jD).Owner = dono;

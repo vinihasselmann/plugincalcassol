@@ -34,7 +34,7 @@
     </Window.Resources>
 
     <DockPanel Margin="10">
-        <GroupBox DockPanel.Dock="Top" Header="Padrões da obra (config/padroes_projeto.json) — valem para vigas L e T sem sobrescrita">
+        <GroupBox DockPanel.Dock="Top" Header="Padrões da obra (config/padroes_projeto.json) — valem para vigas L, T e I sem sobrescrita">
             <StackPanel Orientation="Horizontal">
                 <TextBlock Style="{StaticResource Rot}" Text="CAA"/>
                 <ComboBox Width="60" Margin="0,0,14,0" ItemsSource="{Binding Caas}" SelectedItem="{Binding Caa}"/>
@@ -64,6 +64,10 @@
             <TabItem Visibility="{Binding TemT, Converter={StaticResource BoolVis}}">
                 <TabItem.Header><TextBlock Text="{Binding TituloT}" FontWeight="SemiBold" Margin="6,2"/></TabItem.Header>
                 <u:PainelEntradasT DataContext="{Binding T}" Margin="0,8,0,0"/>
+            </TabItem>
+            <TabItem Visibility="{Binding TemI, Converter={StaticResource BoolVis}}">
+                <TabItem.Header><TextBlock Text="{Binding TituloI}" FontWeight="SemiBold" Margin="6,2"/></TabItem.Header>
+                <u:PainelEntradasI DataContext="{Binding I}" Margin="0,8,0,0"/>
             </TabItem>
         </TabControl>
     </DockPanel>

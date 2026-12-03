@@ -23,7 +23,7 @@
     </Window.Resources>
 
     <DockPanel Margin="10">
-        <!-- contadores gerais (L + T) -->
+        <!-- contadores gerais (L + T + I) -->
         <DockPanel DockPanel.Dock="Top" Margin="0,0,0,8">
             <StackPanel Orientation="Horizontal">
                 <TextBlock Text="Todas as vigas:" VerticalAlignment="Center" FontWeight="SemiBold" Margin="0,0,10,0"/>
@@ -51,7 +51,7 @@
                 <Button Style="{StaticResource Botao}" Content="Dimensionar tudo" FontWeight="SemiBold" Command="{Binding DimensionarCmd}"/>
                 <Button Style="{StaticResource Botao}" Content="Cancelar cálculo" Command="{Binding CancelarCmd}"/>
                 <Button Style="{StaticResource Botao}" IsEnabled="{Binding PodeGravar}" Click="Aplicar_Click" FontWeight="SemiBold"
-                        ToolTip="Grava no modelo as linhas marcadas das duas abas (L e T): taxas e, se a seção mudou, o tipo novo. Um Ctrl+Z desfaz tudo.">
+                        ToolTip="Grava no modelo as linhas marcadas das abas (L, T e I): taxas e, se a seção mudou, o tipo novo. Um Ctrl+Z desfaz tudo.">
                     <TextBlock><Run Text="Aplicar ("/><Run Text="{Binding NAplicar, Mode=OneWay}"/><Run Text=")"/></TextBlock>
                 </Button>
                 <Button Style="{StaticResource Botao}" Content="Exportar memorial" IsEnabled="False"
@@ -70,6 +70,10 @@
             <TabItem Visibility="{Binding TemT, Converter={StaticResource BoolVis}}">
                 <TabItem.Header><TextBlock Text="{Binding TituloT}" FontWeight="SemiBold" Margin="6,2"/></TabItem.Header>
                 <u:PainelDimensionamentoT DataContext="{Binding DT}" Margin="0,8,0,0"/>
+            </TabItem>
+            <TabItem Visibility="{Binding TemI, Converter={StaticResource BoolVis}}">
+                <TabItem.Header><TextBlock Text="{Binding TituloI}" FontWeight="SemiBold" Margin="6,2"/></TabItem.Header>
+                <u:PainelDimensionamentoI DataContext="{Binding DI}" Margin="0,8,0,0"/>
             </TabItem>
         </TabControl>
     </DockPanel>

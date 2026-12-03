@@ -3,7 +3,7 @@ using System.Windows.Markup;
 
 namespace Cassol.Dimensionamento.Revit.UI.Unificada;
 
-/// <summary>Janela de entradas unificada: padrões da obra comuns + abas L e T.</summary>
+/// <summary>Janela de entradas unificada: padrões da obra comuns + abas L, T e I.</summary>
 public partial class JanelaEntradasTodas : Window
 {
     private readonly VmTodas _vm;
@@ -24,8 +24,9 @@ public partial class JanelaEntradasTodas : Window
             return;
         }
         var pend = (_vm.L?.Marcas.Where(m => m.TemErros).Select(m => $"L {m.Rotulo}: {m.Erros[0]}") ?? Enumerable.Empty<string>())
-            .Concat(_vm.T?.Marcas.Where(m => m.TemErros).Select(m => $"T {m.Rotulo}: {m.Erros[0]}") ?? Enumerable.Empty<string>()).ToList();
-        int total = (_vm.L?.Marcas.Count ?? 0) + (_vm.T?.Marcas.Count ?? 0);
+            .Concat(_vm.T?.Marcas.Where(m => m.TemErros).Select(m => $"T {m.Rotulo}: {m.Erros[0]}") ?? Enumerable.Empty<string>())
+            .Concat(_vm.I?.Marcas.Where(m => m.TemErros).Select(m => $"I {m.Rotulo}: {m.Erros[0]}") ?? Enumerable.Empty<string>()).ToList();
+        int total = (_vm.L?.Marcas.Count ?? 0) + (_vm.T?.Marcas.Count ?? 0) + (_vm.I?.Marcas.Count ?? 0);
         if (pend.Count == total)
         {
             MessageBox.Show(this, "Nenhuma marca está pronta para dimensionar:\n\n" + string.Join("\n", pend), Title,

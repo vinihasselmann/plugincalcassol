@@ -29,6 +29,9 @@
     <!-- VP-T (T7): mapeamento e padrões próprios (os da L são travados) -->
     <None Include="..\..\config\mapeamento_parametros_vpt.json" Link="mapeamento_parametros_vpt.json" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\..\config\padroes_vpt.json" Link="padroes_vpt.json" CopyToOutputDirectory="PreserveNewest" />
+    <!-- VP-I (I7b): mapeamento e padrões próprios -->
+    <None Include="..\..\config\mapeamento_parametros_vpi.json" Link="mapeamento_parametros_vpi.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\config\padroes_vpi.json" Link="padroes_vpi.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
 </Project>

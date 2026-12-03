@@ -1,0 +1,38 @@
+{
+  "_status": "rev. 1 — conferido no modelo real 30.352-01 pela ponte MCP própria (2026-12-03, docs/09 §Família I no Revit; varredura dos 69 tipos). Os parâmetros das LAJES vêm de config/mapeamento_parametros.json (mesmos pisos da L — só leitura).",
+  "_convencao": "Mesmo formato do mapeamento da L/T (lido pela mesma classe MapeamentoParametros). Arquivo próprio porque o da L é travado (tests/test_vpl_intocavel.py). Atenção: a família grafa 'Lagura' (sic) nas abas.",
+  "vigas": {
+    "_descricao": "Categoria Quadro estrutural. VP-I = família CASSOL-PREO-Viga-I (parâmetro de tipo Modelo = 'I').",
+    "filtro": {
+      "categoria": "OST_StructuralFraming",
+      "familia": "CASSOL-PREO-Viga-I",
+      "modelo": { "parametro": "Modelo", "nivel": "tipo", "builtin": "ALL_MODEL_MODEL", "valor": "I" }
+    },
+    "identificacao": {
+      "marca_tipo": { "parametro": "Marca de tipo", "nivel": "tipo", "builtin": "ALL_MODEL_TYPE_MARK", "exemplo": "V01" },
+      "nome_tipo": { "parametro": "Nome do tipo", "nivel": "tipo", "builtin": "SYMBOL_NAME_PARAM", "exemplo": "I90-50x90cm-V01",
+                     "obs": "Padrão 'I{h}-{b}x{h}cm[_MS{h5}cm|_BA{bs}cm]' (+ '-{marca}'); catálogo 'I{forma}-{h}x{b}' → campo tipo_revit." }
+    },
+    "entradas": {
+      "hp": { "campo": "h.p (soma dos 5 trechos)", "celula": "C49", "parametro": "SEÇÃO-Altura", "nivel": "tipo", "unidade_revit": "cm", "exemplo": "90" },
+      "h1": { "campo": "EntradaVPI.h1 (mesa inferior)", "celula": "C44", "parametro": "MESA INFERIOR-Altura", "nivel": "tipo", "unidade_revit": "cm", "exemplo": "10" },
+      "h2": { "campo": "EntradaVPI.h2 (mísula inferior)", "celula": "C45", "parametro": "ABA INFERIOR-Altura", "nivel": "tipo", "unidade_revit": "cm", "exemplo": "8" },
+      "aba_inf_largura": { "campo": "(bw − ba)/2", "parametro": "ABA INFERIOR-Lagura", "nivel": "tipo", "unidade_revit": "cm", "exemplo": "15" },
+      "ba": { "campo": "EntradaVPI.ba (alma)", "celula": "C43", "parametro": "ALMA-Largura", "nivel": "tipo", "unidade_revit": "cm", "exemplo": "20" },
+      "h4": { "campo": "EntradaVPI.h4 (mísula superior)", "celula": "C47", "parametro": "ABA SUPERIOR-Altura", "nivel": "tipo", "unidade_revit": "cm", "exemplo": "8" },
+      "aba_sup_largura": { "campo": "(bs − ba)/2", "parametro": "ABA SUPERIOR-Lagura", "nivel": "tipo", "unidade_revit": "cm", "exemplo": "15" },
+      "h5": { "campo": "EntradaVPI.h5 (mesa superior)", "celula": "C48", "parametro": "MESA SUPERIOR-Altura", "nivel": "tipo", "unidade_revit": "cm", "exemplo": "10" },
+      "bw": { "campo": "EntradaVPI.bw (mesa inferior; somente leitura = ALMA + 2·ABA INFERIOR)", "celula": "C42", "parametro": "MESA INFERIOR-Largura", "nivel": "tipo", "unidade_revit": "cm", "exemplo": "50" },
+      "bs": { "campo": "EntradaVPI.bs (mesa superior; somente leitura = ALMA + 2·ABA SUPERIOR)", "celula": "C41", "parametro": "MESA SUPERIOR-Largura", "nivel": "tipo", "unidade_revit": "cm", "exemplo": "50" },
+      "extensao_alma": { "campo": "(I16: ≠ 0 → não dimensiona)", "parametro": "EXTENSÃO DA ALMA-Altura", "nivel": "tipo", "unidade_revit": "cm", "exemplo": "0" },
+      "secao_sup_altura": { "campo": "(I16: > 0 → não dimensiona)", "parametro": "SEÇÃO SUPERIOR-Altura", "nivel": "tipo", "unidade_revit": "cm", "exemplo": "0" },
+      "secao_sup_visivel": { "campo": "(I16: Sim → não dimensiona)", "parametro": "SEÇÃO SUPERIOR-Visibilidade", "nivel": "tipo", "exemplo": "Não" },
+      "solidarizacao": { "campo": "(conferência ≈ maior laje + capa)", "parametro": "SOLIDARIZAÇÃO-Altura", "nivel": "tipo", "unidade_revit": "cm", "exemplo": "25" },
+      "vao": { "campo": "EntradaVPI.vao", "celula": "C6", "parametro": "PEÇA-Comprimento", "nivel": "instancia", "unidade_revit": "cm", "exemplo": "947,46" }
+    },
+    "saidas": {
+      "taxa_passiva": { "campo": "ResultadoVPI.TxPassiva", "celula": "C339", "parametro": "TAXA-CA", "nivel": "tipo", "unidade_revit": "kg/m³" },
+      "taxa_protendida": { "campo": "ResultadoVPI.TxProt", "celula": "C341", "parametro": "TAXA-CP", "nivel": "tipo", "unidade_revit": "kg/m³" }
+    }
+  }
+}
