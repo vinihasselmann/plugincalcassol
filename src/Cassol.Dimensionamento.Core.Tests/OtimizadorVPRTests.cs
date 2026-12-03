@@ -5,6 +5,7 @@ using Cassol.Dimensionamento.Core.Vigas.VPR;
 namespace Cassol.Dimensionamento.Core.Tests;
 
 /// <summary>Otimizador da R (fase R3): paridade com tests/golden/otimizador_vpr_casos.json (Python) + regras RR1–RR8.</summary>
+[Collection(ColecaoPesadosR.Nome)]
 public class OtimizadorVPRTests
 {
     private static readonly JsonArray G = Golden.Carregar("otimizador_vpr_casos.json");

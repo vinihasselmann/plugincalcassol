@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-03 (fase R — R4a/R4b: viga R no Revit, aba R)
+- Core `Vigas/VPR/Leitura|Escrita`: agrupamento por marca, entradas com caixas **Laje** e **Parede** desligadas por padrão
+  (parede digitada; laje pré-preenchida com a detectada), dimensionamento da marca com a altura da maior L, linha da tabela,
+  plano de gravação (`R{h}-{bw}x{h}cm-{marca}`). `LeituraVPRTests`.
+- Revit `VPR/`: leitor (família CASSOL-PREO-Viga-R, Modelo "R"; altura de todas as L do modelo), gravador (duplica o tipo,
+  SEÇÃO-Largura/Altura, TAXA-CA/CP, log próprio), aba **R** nas janelas de entradas e de dimensionamento, R dimensionada
+  depois da L, Aplicar grava L+T+I+R numa TransactionGroup só. `config/mapeamento_parametros_vpr.json`. Nada da L alterado.
+
 ## 2026-12-03 (fase R — R3: porte C#)
 - `Core/Vigas/VPR/`: `TabelasVPR`, `EntradaVPR`, `ResultadoVPR`, `MotorVPR` = cópias dos arquivos C# da L (renomeados;
   linha "0" das lajes; padrões da R) e `OtimizadorVPR` (porte de `engine/vpr_otimizador.py`). Arquivos da L intocados (hash).

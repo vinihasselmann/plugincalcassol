@@ -74,7 +74,8 @@ aprovação do projetista) o novo tipo → relatório/memorial.
   **R0 ✅**. **R1 ✅** `engine/vpr_engine.py` = **cópia** do motor da L (L intocada; + linha "0" sem laje; capa 0; sem protensão = 0,01
   cord. na camada 2) — 40 casos no Excel (planilha da L), 0 diferenças; V11 à mão idêntica. **R2 ✅** `engine/vpr_otimizador.py`
   (RR1–RR8, golden 12 casos). **R3 ✅** `Core/Vigas/VPR/` (cópias C# da L +
-  OtimizadorVPR; 40/40 Excel, 12/12 golden). **508 pytest + 564 xUnit.** Próxima: R4 (Revit: aba R). Pendente do usuário: limite por camada bw 15/20/35/45 (RR8).
+  OtimizadorVPR; 40/40 Excel, 12/12 golden). **508 pytest + 564 xUnit.** **R4a/R4b ✅** (pilha Core +
+  Revit, aba **R** nas janelas; 570 xUnit). Próxima: R4c (teste no Revit). Pendente do usuário: limite por camada bw 15/20/35/45 (RR8).
   **Opção "Testar viga sem protensão" ✅ (2026-12-03, L e T, não I):** último recurso só quando a rodada 1 dá NÃO PASSA
   (só barras; sem exigir σinf montagem nem faixa) — código separado `engine/sem_protensao.py` + `Core/Vigas/SemProtensao/`;
   otimizadores/goldens antigos intocados; caixa geral + por marca (docs/03 §Último recurso). Fecha T22 (V08 da rampa).
@@ -138,7 +139,7 @@ Paridade das regras: `tests/comparar_otimizador_app.py` (15/15 + 4 divergências
 - Não "corrigir" fórmulas da planilha por conta própria: divergências suspeitas ficam listadas em
   `docs/05-pendencias.md` até a engenharia decidir.
 - Toda mudança no motor roda `.venv\Scripts\python -m pytest tests -q` **e** `dotnet test src -c Release`
-  (ou `.uild.ps1 -SemInstalar`). Mudou regra/motor Python → `python tests/gerar_golden_otimizador.py`
+  (ou `.\build.ps1 -SemInstalar`). Mudou regra/motor Python → `python tests/gerar_golden_otimizador.py`
   (regenera também o golden completo do motor).
 
 ## Mapa de documentos

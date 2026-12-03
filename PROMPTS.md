@@ -16,8 +16,9 @@ Como usar:
 | 1a VP-L | 0–7 | ✅ feitas (7: falta só o 🔶 teste em cópia do modelo + Ctrl+Z) |
 | 1b VP-T | T0–T7 | ✅ T0–T3, T5, T6, T7 (T7c testada no Revit pelo usuário 2026-12-03); pendentes: T4 no PC da empresa; conferência à mão com planilhas reais de T |
 | Ferramenta | ponte MCP Revit | ✅ `ferramentas/revit-mcp` (própria; Fluxor proibido) — instalar em cada PC |
-| **1c VP-I** | **I0–I7** | ▶ **em andamento** — planilha recebida 2026-12-03; plano/leitura inicial em docs/09; respostas I1–I12 ✅ (RI1–RI10 em docs/03); I0–I7 ✅ (abas L/T/I, testada no Revit); melhorias M1–M3 ✅ (b.capa, pontuais T/I, cargas distribuídas I); próxima: teste das melhorias no Revit; depois fase R |
-| 1d VR (e U) | R0–R7 | aguardando planilha |
+| 1c VP-I | I0–I7 | ✅ I0–I7 (abas L/T/I, testada no Revit); melhorias M1–M3 ✅; "Testar viga sem protensão" (L/T) ✅; "Peças no modelo" ✅ |
+| **1d VP-R** | **R0–R4c** | ▶ **R0–R4b ✅ (2026-12-03)**, motor = cópia do motor da L (docs/10); **falta R4c: teste do usuário no Revit** (instalar com o Revit fechado) + commit da R4 |
+| 1d U | — | futuro (R/U adequáveis no catálogo com `usar: false`; U8 60/65/70 × 40) |
 | 2 Lajes | J0–J7 | aguardando planilha |
 | Memoriais | 8 | adiada (decisão 2026-11-26) — feita depois das lajes, para todas as tipologias |
 | Validação / distribuição | 9–10 | depois dos memoriais |
@@ -348,9 +349,42 @@ Particularidades já conhecidas:
 - **I**: plano em **docs/09-plano-VPI.md** (planilha `referencias/VIGA 01 - VPI 50X90.xlsx`, caso real I3-90x50).
   Geometria das formas 1–6 transcrita em docs/09 (59/63 áreas conferidas); forma 7 não cabe nos 5 trechos da planilha;
   pendência P12 (I5-135x60, base 40).
-- **R/U**: R adequáveis estão no JSON com `usar: false`; U8 (forma 8) 60/65/70 × 40.
+- **R**: ver a seção "Fase 1d — Viga R" abaixo (feita com o motor da L duplicado). **U**: U8 (forma 8) 60/65/70 × 40 — futuro.
 - **Lajes**: no Revit são **Piso** (não Quadro estrutural); vão e sobrecargas vêm da janela (docs/07 §8).
   Não confundir **LP** (laje protendida) com **L** (viga).
+
+---
+
+# Fase 1d — Viga R (VP-R)  — plano: docs/10-plano-VPR.md
+
+Contexto (usuário, 2026-12-03): na Cassol a R é **viga de fechamento** (99,99 %): sem laje, só parede → caixas **Laje** e
+**Parede** DESLIGADAS por padrão (parede digitada, ex.: 2,60 m). Sem formas pré-definidas: seções de **5 em 5 cm**. Passa
+estruturalmente e depois, por estética, **altura = maior viga L do projeto** (ex.: L 40x65 e 40x75; R passa 20x55 → 20x75).
+Planilha `referencias/VIGA XX - VAR 00X00.xls` = concreto armado NBR 6118, **não usada**: a R é calculada na **planilha da L**
+(bf = bw, laje "0", capa 0, 0,01 cordoalha na camada 2 quando sem protensão — tudo zero quebra a planilha).
+**A L não pode mudar de forma alguma** → tudo da R é **cópia** (motor, porte C#), com testes que garantem fórmulas idênticas.
+
+Regras RR1–RR8 (docs/10): bw ≥ 15, h ≥ 30, passo 5, por área; em cada seção 1º só barras (sem montagem_inf e sem faixa C143),
+senão com protensão (só bw ≥ 25, regras normais da L); MRU/Msd ≥ 1,10; CA ≤ 160 só barras (tetos "R"); altura final = maior L
+DEPOIS de dimensionada (só vigas L; se a R precisar de mais, fica a dela); camadas 15/20 → 2/2/2, 25 → 4/5/4, 30/35 → 6/7/6,
+40/45 → 8/9/8, 50 → 10/11/10.
+
+| Etapa | Entrega | Status |
+|---|---|---|
+| R0 | plano docs/10 + família `CASSOL-PREO-Viga-R` lida no Revit (SEÇÃO-Largura/Altura no tipo, TAXA-CA/CP, `R{h}-{bw}x{h}cm`) | ✅ |
+| R1 | `engine/vpr_engine.py` = cópia do motor da L + linha "0" das lajes; `tests/validar_excel_vpr.py` (40 casos na planilha da L, Excel: 0 diferenças); V11 à mão idêntica | ✅ |
+| R2 | `engine/vpr_otimizador.py` (RR1–RR8) + golden 12 casos | ✅ |
+| R3 | porte C# `Core/Vigas/VPR/` (cópias da L + OtimizadorVPR) — 40/40 Excel, 12/12 golden | ✅ |
+| R4a | Core `Vigas/VPR/Leitura|Escrita` (agrupamento, entradas com caixas, AlturaMaiorL, linha, plano de gravação) | ✅ |
+| R4b | Revit `VPR/` + aba **R** nas janelas unificadas (R dimensionada depois da L; Aplicar L+T+I+R) | ✅ |
+| R4c | 🔶 teste do usuário no Revit (V10/V11 do 30.352-01), depois commit | pendente |
+
+Prompt para retomar a R4c:
+```
+Leia CLAUDE.md, docs/10-plano-VPR.md e PROMPTS.md (Fase 1d). Com o Revit fechado, rode .\build.ps1. Depois,
+no Revit, teste a aba R (V10/V11), confira altura igualada à maior L, parede ligada/desligada e o Aplicar.
+```
+Melhorias possíveis depois: desenhos da seção/elevação na aba R.
 
 ---
 

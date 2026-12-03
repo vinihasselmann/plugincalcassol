@@ -75,6 +75,10 @@
                 <TabItem.Header><TextBlock Text="{Binding TituloI}" FontWeight="SemiBold" Margin="6,2"/></TabItem.Header>
                 <u:PainelDimensionamentoI DataContext="{Binding DI}" Margin="0,8,0,0"/>
             </TabItem>
+            <TabItem Visibility="{Binding TemR, Converter={StaticResource BoolVis}}">
+                <TabItem.Header><TextBlock Text="{Binding TituloR}" FontWeight="SemiBold" Margin="6,2"/></TabItem.Header>
+                <u:PainelDimensionamentoR DataContext="{Binding DR}" Margin="0,8,0,0"/>
+            </TabItem>
         </TabControl>
     </DockPanel>
 </Window>

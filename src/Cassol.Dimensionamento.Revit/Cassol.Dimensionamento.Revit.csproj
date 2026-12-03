@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
   <!-- Add-in para Revit 2025 (.NET 8, WPF). -->
   <PropertyGroup>
@@ -32,6 +32,7 @@
     <!-- VP-I (I7b): mapeamento e padrões próprios -->
     <None Include="..\..\config\mapeamento_parametros_vpi.json" Link="mapeamento_parametros_vpi.json" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\..\config\padroes_vpi.json" Link="padroes_vpi.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\config\mapeamento_parametros_vpr.json" Link="mapeamento_parametros_vpr.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
 </Project>

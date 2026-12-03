@@ -1,0 +1,26 @@
+{
+  "_status": "rev. 1 — conferido no modelo real 30.352-01 pela ponte MCP própria (2026-12-03, docs/10 §Família R no Revit). Os parâmetros das LAJES vêm de config/mapeamento_parametros.json (mesmos pisos da L — só leitura).",
+  "_convencao": "Mesmo formato do mapeamento da L/T/I (lido pela mesma classe MapeamentoParametros). Arquivo próprio porque o da L é travado.",
+  "vigas": {
+    "_descricao": "Categoria Quadro estrutural. VP-R = família CASSOL-PREO-Viga-R (parâmetro de tipo Modelo = 'R'). Seção paramétrica no TIPO.",
+    "filtro": {
+      "categoria": "OST_StructuralFraming",
+      "familia": "CASSOL-PREO-Viga-R",
+      "modelo": { "parametro": "Modelo", "nivel": "tipo", "builtin": "ALL_MODEL_MODEL", "valor": "R" }
+    },
+    "identificacao": {
+      "marca_tipo": { "parametro": "Marca de tipo", "nivel": "tipo", "builtin": "ALL_MODEL_TYPE_MARK", "exemplo": "V10" },
+      "nome_tipo": { "parametro": "Nome do tipo", "nivel": "tipo", "builtin": "SYMBOL_NAME_PARAM", "exemplo": "R90-30x90cm-V10",
+                     "obs": "Padrão 'R{h}-{bw}x{h}cm' (+ '-{marca}')." }
+    },
+    "entradas": {
+      "bw": { "campo": "EntradaVPR.bw = bf", "celula": "C29/C30", "parametro": "SEÇÃO-Largura", "nivel": "tipo", "unidade_revit": "cm", "exemplo": "30" },
+      "h": { "campo": "EntradaVPR.h", "celula": "C32", "parametro": "SEÇÃO-Altura", "nivel": "tipo", "unidade_revit": "cm", "exemplo": "90" },
+      "vao": { "campo": "EntradaVPR.vao", "celula": "C3", "parametro": "PEÇA-Comprimento", "nivel": "instancia", "unidade_revit": "cm", "exemplo": "630,91" }
+    },
+    "saidas": {
+      "taxa_passiva": { "campo": "ResultadoVPR.TxPassiva", "celula": "C233", "parametro": "TAXA-CA", "nivel": "tipo", "unidade_revit": "kg/m³" },
+      "taxa_protendida": { "campo": "ResultadoVPR.TxProt", "celula": "C235", "parametro": "TAXA-CP", "nivel": "tipo", "unidade_revit": "kg/m³" }
+    }
+  }
+}

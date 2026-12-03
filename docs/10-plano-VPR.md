@@ -71,7 +71,9 @@ Teste: R 20x70, vão 9,13 m, sem parede → Msd 4,74 tf·m (= 1,3·0,35·9,13²/
 | R1 | `engine/vpr_engine.py` (cópia do motor da L + linha "0") + Excel 40 casos + V11 | ✅ 2026-12-03 |
 | R2 | `engine/vpr_otimizador.py` (RR1–RR8) + golden `tests/golden/otimizador_vpr_casos.json` (12 casos) | ✅ 2026-12-03 |
 | R3 | porte C# `Core/Vigas/VPR/`: `TabelasVPR/EntradaVPR/ResultadoVPR/MotorVPR` = cópias da L (+ linha "0", padrões R, tipos `CamadaCordR`…) + `OtimizadorVPR` (porte de vpr_otimizador.py) — 40/40 Excel, 12/12 golden; teste de integridade da cópia (`test_copia_csharp_so_difere_da_l_em_nomes_e_dados`) | ✅ 2026-12-03 |
-| R4 | Revit: `config/mapeamento_parametros_vpr.json`, leitor/gravador, aba **R** (caixas Laje/Parede, altura da parede), R depois da L; teste do usuário | |
+| R4a | Core: `Core/Vigas/VPR/Leitura` (LeituraR: VigaLidaR/GrupoVigaR/AgrupadorVigasR/PadroesVPR; EntradasMarcaR/EditorEntradasR com caixas Laje/Parede; ResultadoGrupoR: DimensionadorGrupoR + AlturaMaiorL + ResumoResultadoR) e `Escrita/PlanoGravacaoR` (tipo `R{h}-{bw}x{h}cm-{marca}`, TAXA-CP 0 só barras); `LeituraVPRTests` | ✅ 2026-12-03 |
+| R4b | Revit: `config/mapeamento_parametros_vpr.json`, `Revit/VPR/` (LeitorVigasR + `AlturasLDoModelo` — altura modelada de TODAS as L do modelo, independe da seleção; GravadorResultadosR: duplica o tipo e grava SEÇÃO-Largura/Altura + taxas; log "… VPR.csv"; UI VmEntradasR/VmDimensionamentoR), painéis `PainelEntradasR`/`PainelDimensionamentoR` (sem desenhos), aba **R** nas duas janelas, R dimensionada por último (altura da maior L: dimensionada se passou, senão a modelada), Aplicar grava L+T+I+R juntas, "Peças no modelo" na aba R | ✅ 2026-12-03 |
+| R4c | teste do usuário no Revit | |
 
 ## Arquivos
 Novos e próprios (nada da L muda): `engine/vpr_engine.py`, `engine/vpr_otimizador.py`, `tests/test_vpr*.py`,
