@@ -37,6 +37,7 @@ Atualize este arquivo quando a engenharia responder. Marque com ✅ e a data.
 
 ## Em aberto
 | I1–I12 (VP-I) | Respostas do usuário 2026-12-03 — tabela em docs/09, regras RI1–RI10 em docs/03. Formas 2, 5 fora; forma 7 fora do automático; I1-80x50 = 0,277 m² (geometria) | ✅ 2026-12-03 |
+| I14 (VP-I) | Teto da taxa protendida da I: 40 (como L/T) reprova casos moderados que só passariam com ~50 (docs/03 §VP-I, I5) | pendente |
 | I3/I13 (VP-I) | Nome da família/tipo I no Revit e padrão do tipo novo — ler no PC da empresa | pendente |
 | T22 | VP-T bw 25 leve pode não fechar a faixa RT2 (degraus de protensão grandes — docs/03 §VP-T, golden `bw25_vao6`). Manter NÃO PASSA (como P7 da L) ou abrir exceção? | NÃO PASSA (igual à L) |
 | # | Pergunta | Valor provisório no código |

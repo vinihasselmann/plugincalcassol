@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-03 (etapa I5 — otimizador Python VP-I)
+- `engine/vpi_otimizador.py` (arquivo novo; RI1–RI9): candidatas do `catalogo_vpi.json` de mesmo b, qualquer forma, por
+  (h, área, nome); faixa −5 ≤ C221 ≤ +5; camadas 40 → 8/9/8, 50/55 → 10/11/10; b.capa 40; barra sup. 2Ø10.
+- Golden `tests/golden/otimizador_vpi_casos.json` (23 casos; gerador `tests/gerar_golden_otimizador_vpi.py`) e
+  `tests/test_vpi_otimizador.py`. **339 pytest.** VIGA 01 → aumenta para I3-95x50 (8+5 Ø12,7, 2Ø20, C221 +2,0).
+- Dúvida I14 (teto CP 40 na I) em docs/09 e docs/05.
+
 ## 2026-12-03 (etapa I2 — motor Python VP-I)
 - `engine/vpi_engine.py`: réplica célula a célula da planilha VP-I (arquivo novo; nada importado da L/T).
 - Caso real VIGA 01: 242 células idênticas aos valores gravados pelo Excel (4e-16). 40 casos aleatórios recalculados no

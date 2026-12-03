@@ -1,0 +1,1516 @@
+[
+ {
+  "rotulo": "viga01_caso_real",
+  "entrada": {},
+  "passou": true,
+  "modo": "CP",
+  "secao": "I3-95x50",
+  "secao_original": "I3-90x50",
+  "mensagem": "aumentar seção para I3-95x50",
+  "secoes_testadas": [
+   "I1-65x50",
+   "I1-70x50",
+   "I1-75x50",
+   "I1-80x50",
+   "I3-90x50",
+   "I3-95x50"
+  ],
+  "avisos": [],
+  "segundos": 26.03,
+  "layout": {
+   "cord": [
+    8,
+    5,
+    0
+   ],
+   "barras": [
+    2,
+    0,
+    0
+   ],
+   "phi_barras": [
+    20.0,
+    10.0,
+    10.0
+   ]
+  },
+  "calc": {
+   "Msd": 209.1301203125,
+   "MRU": 233.9880462152829,
+   "Vsd": 88.0547875,
+   "VRd2": 174.84665934065933,
+   "C221": 1.981335171393276,
+   "TX_passiva": 121.28413206984322,
+   "TX_prot": 37.82823529411765,
+   "MRU_Msd": 1.1188634418879408
+  }
+ },
+ {
+  "rotulo": "b40_vao10_I1_65",
+  "entrada": {
+   "bs": 40,
+   "bw": 40,
+   "ba": 10,
+   "h1": 8,
+   "h2": 7,
+   "h3": 34,
+   "h4": 7,
+   "h5": 9,
+   "vao": 10.0,
+   "laje_e": "LP20",
+   "laje_d": "LP20",
+   "vao_laje_e": 6.0,
+   "vao_laje_d": 6.0,
+   "acd_e": 300,
+   "acd_d": 300,
+   "rev_e": 150,
+   "rev_d": 150
+  },
+  "passou": true,
+  "modo": "CP",
+  "secao": "I4-100x40",
+  "secao_original": "I1-65x40",
+  "mensagem": "aumentar seção para I4-100x40",
+  "secoes_testadas": [
+   "I1-65x40",
+   "I1-70x40",
+   "I1-75x40",
+   "I1-80x40",
+   "I3-90x40",
+   "I3-95x40",
+   "I4-100x40"
+  ],
+  "avisos": [],
+  "segundos": 11.34,
+  "layout": {
+   "cord": [
+    6,
+    2,
+    0
+   ],
+   "barras": [
+    2,
+    0,
+    0
+   ],
+   "phi_barras": [
+    10.0,
+    10.0,
+    10.0
+   ]
+  },
+  "calc": {
+   "Msd": 116.36749999999996,
+   "MRU": 150.1339908345179,
+   "Vsd": 46.547,
+   "VRd2": 100.86544285714287,
+   "C221": -3.5595579986192476,
+   "TX_passiva": 119.44699704849603,
+   "TX_prot": 36.93232217573221,
+   "MRU_Msd": 1.290171146020306
+  }
+ },
+ {
+  "rotulo": "b40_vao14_I3_90",
+  "entrada": {
+   "bs": 40,
+   "bw": 40,
+   "ba": 10,
+   "h1": 10,
+   "h2": 8,
+   "h3": 54,
+   "h4": 8,
+   "h5": 10,
+   "vao": 14.0,
+   "laje_e": "LP26,5",
+   "laje_d": "LP26,5",
+   "vao_laje_e": 8.0,
+   "vao_laje_d": 8.0,
+   "acd_e": 500,
+   "acd_d": 500,
+   "rev_e": 150,
+   "rev_d": 150
+  },
+  "passou": false,
+  "modo": "CP",
+  "secao": "I4-120x40",
+  "secao_original": "I3-90x40",
+  "mensagem": "Nenhuma seção I do catálogo (b 40) passou com taxa CA <= 200 e taxa CP <= 40, MRU/Msd >= 1.1 e -5 <= C221 <= 5.",
+  "secoes_testadas": [
+   "I1-65x40",
+   "I1-70x40",
+   "I1-75x40",
+   "I1-80x40",
+   "I3-90x40",
+   "I3-95x40",
+   "I4-100x40",
+   "I3-100x40",
+   "I4-105x40",
+   "I3-105x40",
+   "I4-110x40",
+   "I4-115x40",
+   "I4-120x40",
+   "I4-125x40"
+  ],
+  "avisos": [
+   "Nenhuma seção I do catálogo (b 40) passou com taxa CA <= 200 e taxa CP <= 40, MRU/Msd >= 1.1 e -5 <= C221 <= 5.",
+   "Melhor tentativa reprova por: taxa protendida 54.6 > 40; C221 -33.7 fora da faixa -5 … 5"
+  ],
+  "segundos": 21.7,
+  "layout": {
+   "cord": [
+    4,
+    9,
+    5
+   ],
+   "barras": [
+    4,
+    0,
+    0
+   ],
+   "phi_barras": [
+    25.0,
+    10.0,
+    10.0
+   ]
+  },
+  "calc": {
+   "Msd": 376.17300000000006,
+   "MRU": 423.1685328793822,
+   "Vsd": 107.47800000000001,
+   "VRd2": 119.85458571428575,
+   "C221": -33.73027163289139,
+   "TX_passiva": 194.69449290582213,
+   "TX_prot": 54.584292035398235,
+   "MRU_Msd": 1.1249306379760966
+  }
+ },
+ {
+  "rotulo": "b40_vao16_I4_100",
+  "entrada": {
+   "bs": 40,
+   "bw": 40,
+   "ba": 11,
+   "h1": 10,
+   "h2": 8,
+   "h3": 64,
+   "h4": 8,
+   "h5": 10,
+   "vao": 16.0,
+   "laje_e": "LP26,5",
+   "laje_d": "LP26,5",
+   "vao_laje_e": 9.0,
+   "vao_laje_d": 9.0,
+   "acd_e": 500,
+   "acd_d": 500,
+   "rev_e": 150,
+   "rev_d": 150
+  },
+  "passou": false,
+  "modo": "CP",
+  "secao": "I4-125x40",
+  "secao_original": "I4-100x40",
+  "mensagem": "Nenhuma seção I do catálogo (b 40) passou com taxa CA <= 200 e taxa CP <= 40, MRU/Msd >= 1.1 e -5 <= C221 <= 5.",
+  "secoes_testadas": [
+   "I1-65x40",
+   "I1-70x40",
+   "I1-75x40",
+   "I1-80x40",
+   "I3-90x40",
+   "I3-95x40",
+   "I4-100x40",
+   "I3-100x40",
+   "I4-105x40",
+   "I3-105x40",
+   "I4-110x40",
+   "I4-115x40",
+   "I4-120x40",
+   "I4-125x40"
+  ],
+  "avisos": [
+   "Nenhuma seção I do catálogo (b 40) passou com taxa CA <= 200 e taxa CP <= 40, MRU/Msd >= 1.1 e -5 <= C221 <= 5.",
+   "Melhor tentativa reprova por: verificação montagem_inf da planilha; verificação elsf_sup_pre_total da planilha; verificação elu_biela da planilha; verificação dominio da planilha; taxa passiva 416.6 > 200; MRU/Msd 1.030 < 1.1; C221 -243.6 fora da faixa -5 … 5"
+  ],
+  "segundos": 21.56,
+  "layout": {
+   "cord": [
+    2,
+    3,
+    0
+   ],
+   "barras": [
+    6,
+    6,
+    8
+   ],
+   "phi_barras": [
+    25.0,
+    25.0,
+    25.0
+   ]
+  },
+  "calc": {
+   "Msd": 550.24,
+   "MRU": 566.5683545828035,
+   "Vsd": 137.56,
+   "VRd2": 125.6437285714286,
+   "C221": -243.5775774935767,
+   "TX_passiva": 416.6141263862543,
+   "TX_prot": 16.27376373626374,
+   "MRU_Msd": 1.0296749683461826
+  }
+ },
+ {
+  "rotulo": "b40_vao11_reduzir",
+  "entrada": {
+   "bs": 40,
+   "bw": 40,
+   "ba": 11,
+   "h1": 10,
+   "h2": 8,
+   "h3": 64,
+   "h4": 8,
+   "h5": 35,
+   "vao": 11.0,
+   "laje_e": "LP20",
+   "laje_d": "LP20",
+   "vao_laje_e": 6.0,
+   "vao_laje_d": 6.0,
+   "acd_e": 200,
+   "acd_d": 200,
+   "rev_e": 100,
+   "rev_d": 100
+  },
+  "passou": true,
+  "modo": "CP",
+  "secao": "I3-100x40",
+  "secao_original": "I4-125x40",
+  "mensagem": "reduzir seção para I3-100x40",
+  "secoes_testadas": [
+   "I1-65x40",
+   "I1-70x40",
+   "I1-75x40",
+   "I1-80x40",
+   "I3-90x40",
+   "I3-95x40",
+   "I4-100x40",
+   "I3-100x40"
+  ],
+  "avisos": [],
+  "segundos": 12.93,
+  "layout": {
+   "cord": [
+    6,
+    3,
+    0
+   ],
+   "barras": [
+    2,
+    0,
+    0
+   ],
+   "phi_barras": [
+    10.0,
+    10.0,
+    10.0
+   ]
+  },
+  "calc": {
+   "Msd": 122.2326875,
+   "MRU": 165.80986217632002,
+   "Vsd": 44.448249999999994,
+   "VRd2": 91.43871428571428,
+   "C221": -2.300469967248034,
+   "TX_passiva": 108.93929165106282,
+   "TX_prot": 36.61514018691589,
+   "MRU_Msd": 1.3565099939107534
+  }
+ },
+ {
+  "rotulo": "b40_vao14_CAA4",
+  "entrada": {
+   "bs": 40,
+   "bw": 40,
+   "ba": 10,
+   "h1": 10,
+   "h2": 8,
+   "h3": 54,
+   "h4": 8,
+   "h5": 15,
+   "caa": "IV",
+   "vao": 14.0,
+   "laje_e": "LP32",
+   "laje_d": "LP32",
+   "vao_laje_e": 9.0,
+   "vao_laje_d": 9.0,
+   "acd_e": 500,
+   "acd_d": 500,
+   "rev_e": 150,
+   "rev_d": 150
+  },
+  "passou": false,
+  "modo": "CP",
+  "secao": "I4-125x40",
+  "secao_original": "I3-95x40",
+  "mensagem": "Nenhuma seção I do catálogo (b 40) passou com taxa CA <= 200 e taxa CP <= 40, MRU/Msd >= 1.1 e -5 <= C221 <= 5.",
+  "secoes_testadas": [
+   "I1-65x40",
+   "I1-70x40",
+   "I1-75x40",
+   "I1-80x40",
+   "I3-90x40",
+   "I3-95x40",
+   "I4-100x40",
+   "I3-100x40",
+   "I4-105x40",
+   "I3-105x40",
+   "I4-110x40",
+   "I4-115x40",
+   "I4-120x40",
+   "I4-125x40"
+  ],
+  "avisos": [
+   "Nenhuma seção I do catálogo (b 40) passou com taxa CA <= 200 e taxa CP <= 40, MRU/Msd >= 1.1 e -5 <= C221 <= 5.",
+   "Melhor tentativa reprova por: taxa protendida 48.2 > 40; MRU/Msd 1.001 < 1.1; C221 -97.8 fora da faixa -5 … 5"
+  ],
+  "segundos": 21.55,
+  "layout": {
+   "cord": [
+    4,
+    9,
+    4
+   ],
+   "barras": [
+    4,
+    0,
+    2
+   ],
+   "phi_barras": [
+    25.0,
+    10.0,
+    10.0
+   ]
+  },
+  "calc": {
+   "Msd": 433.79210000000006,
+   "MRU": 434.2907874024899,
+   "Vsd": 123.9406,
+   "VRd2": 127.68030000000002,
+   "C221": -97.79031431903684,
+   "TX_passiva": 198.9211540611799,
+   "TX_prot": 48.17678571428572,
+   "MRU_Msd": 1.0011496000099813
+  }
+ },
+ {
+  "rotulo": "b40_lajes_dif",
+  "entrada": {
+   "bs": 40,
+   "bw": 40,
+   "ba": 10,
+   "h1": 10,
+   "h2": 8,
+   "h3": 54,
+   "h4": 8,
+   "h5": 10,
+   "vao": 13.0,
+   "laje_e": "LP15",
+   "laje_d": "LP40",
+   "vao_laje_e": 5.0,
+   "vao_laje_d": 12.0,
+   "acd_e": 300,
+   "acd_d": 500
+  },
+  "passou": false,
+  "modo": "CP",
+  "secao": "I4-120x40",
+  "secao_original": "I3-90x40",
+  "mensagem": "Nenhuma seção I do catálogo (b 40) passou com taxa CA <= 200 e taxa CP <= 40, MRU/Msd >= 1.1 e -5 <= C221 <= 5.",
+  "secoes_testadas": [
+   "I1-65x40",
+   "I1-70x40",
+   "I1-75x40",
+   "I1-80x40",
+   "I3-90x40",
+   "I3-95x40",
+   "I4-100x40",
+   "I3-100x40",
+   "I4-105x40",
+   "I3-105x40",
+   "I4-110x40",
+   "I4-115x40",
+   "I4-120x40",
+   "I4-125x40"
+  ],
+  "avisos": [
+   "Nenhuma seção I do catálogo (b 40) passou com taxa CA <= 200 e taxa CP <= 40, MRU/Msd >= 1.1 e -5 <= C221 <= 5.",
+   "Melhor tentativa reprova por: taxa protendida 46.0 > 40; MRU/Msd 1.035 < 1.1; C221 -58.9 fora da faixa -5 … 5"
+  ],
+  "segundos": 21.6,
+  "layout": {
+   "cord": [
+    6,
+    9,
+    0
+   ],
+   "barras": [
+    2,
+    0,
+    0
+   ],
+   "phi_barras": [
+    25.0,
+    10.0,
+    10.0
+   ]
+  },
+  "calc": {
+   "Msd": 353.4043499999999,
+   "MRU": 365.64096250139903,
+   "Vsd": 108.7398,
+   "VRd2": 130.2260142857143,
+   "C221": -58.88865373372555,
+   "TX_passiva": 164.205855703542,
+   "TX_prot": 46.02035398230088,
+   "MRU_Msd": 1.0346249628828823
+  }
+ },
+ {
+  "rotulo": "b40_engaste_esq",
+  "entrada": {
+   "bs": 40,
+   "bw": 40,
+   "ba": 10,
+   "h1": 10,
+   "h2": 8,
+   "h3": 54,
+   "h4": 8,
+   "h5": 10,
+   "vao": 15.0,
+   "eng_e": 1,
+   "laje_e": "LP26,5",
+   "laje_d": "LP26,5",
+   "vao_laje_e": 8.0,
+   "vao_laje_d": 8.0,
+   "acd_e": 500,
+   "acd_d": 500,
+   "rev_e": 150,
+   "rev_d": 150
+  },
+  "passou": false,
+  "modo": "CP",
+  "secao": "I4-125x40",
+  "secao_original": "I3-90x40",
+  "mensagem": "Nenhuma seção I do catálogo (b 40) passou com taxa CA <= 200 e taxa CP <= 40, MRU/Msd >= 1.1 e -5 <= C221 <= 5.",
+  "secoes_testadas": [
+   "I1-65x40",
+   "I1-70x40",
+   "I1-75x40",
+   "I1-80x40",
+   "I3-90x40",
+   "I3-95x40",
+   "I4-100x40",
+   "I3-100x40",
+   "I4-105x40",
+   "I3-105x40",
+   "I4-110x40",
+   "I4-115x40",
+   "I4-120x40",
+   "I4-125x40"
+  ],
+  "avisos": [
+   "Nenhuma seção I do catálogo (b 40) passou com taxa CA <= 200 e taxa CP <= 40, MRU/Msd >= 1.1 e -5 <= C221 <= 5.",
+   "Melhor tentativa reprova por: verificação montagem_inf da planilha; verificação elu_biela da planilha; verificação dominio da planilha; taxa passiva 410.5 > 200; C221 -152.0 fora da faixa -5 … 5"
+  ],
+  "segundos": 21.91,
+  "layout": {
+   "cord": [
+    2,
+    3,
+    0
+   ],
+   "barras": [
+    6,
+    6,
+    8
+   ],
+   "phi_barras": [
+    25.0,
+    25.0,
+    25.0
+   ]
+  },
+  "calc": {
+   "Msd": 335.97333000000003,
+   "MRU": 566.5683545828035,
+   "Vsd": 129.49725,
+   "VRd2": 125.6437285714286,
+   "C221": -151.98121659916725,
+   "TX_passiva": 410.45672627979224,
+   "TX_prot": 16.27376373626374,
+   "MRU_Msd": 1.6863491949876006
+  }
+ },
+ {
+  "rotulo": "b40_parede",
+  "entrada": {
+   "bs": 40,
+   "bw": 40,
+   "ba": 10,
+   "h1": 10,
+   "h2": 8,
+   "h3": 54,
+   "h4": 8,
+   "h5": 10,
+   "vao": 12.0,
+   "h_par": 3,
+   "laje_e": "LP20",
+   "laje_d": "LP20",
+   "vao_laje_e": 8.0,
+   "vao_laje_d": 8.0,
+   "acd_e": 500,
+   "acd_d": 500,
+   "rev_e": 150,
+   "rev_d": 150
+  },
+  "passou": false,
+  "modo": "CP",
+  "secao": "I4-115x40",
+  "secao_original": "I3-90x40",
+  "mensagem": "Nenhuma seção I do catálogo (b 40) passou com taxa CA <= 200 e taxa CP <= 40, MRU/Msd >= 1.1 e -5 <= C221 <= 5.",
+  "secoes_testadas": [
+   "I1-65x40",
+   "I1-70x40",
+   "I1-75x40",
+   "I1-80x40",
+   "I3-90x40",
+   "I3-95x40",
+   "I4-100x40",
+   "I3-100x40",
+   "I4-105x40",
+   "I3-105x40",
+   "I4-110x40",
+   "I4-115x40",
+   "I4-120x40",
+   "I4-125x40"
+  ],
+  "avisos": [
+   "Nenhuma seção I do catálogo (b 40) passou com taxa CA <= 200 e taxa CP <= 40, MRU/Msd >= 1.1 e -5 <= C221 <= 5.",
+   "Melhor tentativa reprova por: taxa protendida 49.7 > 40; C221 -6.1 fora da faixa -5 … 5"
+  ],
+  "segundos": 22.16,
+  "layout": {
+   "cord": [
+    6,
+    9,
+    0
+   ],
+   "barras": [
+    2,
+    0,
+    0
+   ],
+   "phi_barras": [
+    25.0,
+    10.0,
+    10.0
+   ]
+  },
+  "calc": {
+   "Msd": 280.6632,
+   "MRU": 318.4855411389021,
+   "Vsd": 93.5544,
+   "VRd2": 112.4060142857143,
+   "C221": -6.115263700499227,
+   "TX_passiva": 165.28307337648084,
+   "TX_prot": 49.6843949044586,
+   "MRU_Msd": 1.134760599675704
+  }
+ },
+ {
+  "rotulo": "b40_garagem_capa7",
+  "entrada": {
+   "bs": 40,
+   "bw": 40,
+   "ba": 10,
+   "h1": 10,
+   "h2": 8,
+   "h3": 54,
+   "h4": 8,
+   "h5": 10,
+   "vao": 13.0,
+   "capa": 7,
+   "uso": "garagem",
+   "laje_e": "LP26,5",
+   "laje_d": "LP26,5",
+   "vao_laje_e": 8.0,
+   "vao_laje_d": 8.0,
+   "acd_e": 300,
+   "acd_d": 300,
+   "rev_e": 150,
+   "rev_d": 150
+  },
+  "passou": false,
+  "modo": "CP",
+  "secao": "I4-120x40",
+  "secao_original": "I3-90x40",
+  "mensagem": "Nenhuma seção I do catálogo (b 40) passou com taxa CA <= 200 e taxa CP <= 40, MRU/Msd >= 1.1 e -5 <= C221 <= 5.",
+  "secoes_testadas": [
+   "I1-65x40",
+   "I1-70x40",
+   "I1-75x40",
+   "I1-80x40",
+   "I3-90x40",
+   "I3-95x40",
+   "I4-100x40",
+   "I3-100x40",
+   "I4-105x40",
+   "I3-105x40",
+   "I4-110x40",
+   "I4-115x40",
+   "I4-120x40",
+   "I4-125x40"
+  ],
+  "avisos": [
+   "Nenhuma seção I do catálogo (b 40) passou com taxa CA <= 200 e taxa CP <= 40, MRU/Msd >= 1.1 e -5 <= C221 <= 5.",
+   "Melhor tentativa reprova por: taxa protendida 46.0 > 40; C221 -14.8 fora da faixa -5 … 5"
+  ],
+  "segundos": 22.03,
+  "layout": {
+   "cord": [
+    6,
+    9,
+    0
+   ],
+   "barras": [
+    2,
+    0,
+    0
+   ],
+   "phi_barras": [
+    25.0,
+    10.0,
+    10.0
+   ]
+  },
+  "calc": {
+   "Msd": 258.31227499999994,
+   "MRU": 325.3769280112068,
+   "Vsd": 79.48069999999998,
+   "VRd2": 119.36430000000001,
+   "C221": -14.804507868958275,
+   "TX_passiva": 142.58809133475083,
+   "TX_prot": 46.02035398230088,
+   "MRU_Msd": 1.2596262721591798
+  }
+ },
+ {
+  "rotulo": "b40_cargas_extras",
+  "entrada": {
+   "bs": 40,
+   "bw": 40,
+   "ba": 10,
+   "h1": 10,
+   "h2": 8,
+   "h3": 54,
+   "h4": 8,
+   "h5": 10,
+   "vao": 12.0,
+   "sc_g1": 0.5,
+   "sc_g2": 0.3,
+   "sc_q": 0.8,
+   "laje_e": "LP20",
+   "laje_d": "LP20",
+   "vao_laje_e": 7.0,
+   "vao_laje_d": 7.0,
+   "acd_e": 500,
+   "acd_d": 500,
+   "rev_e": 150,
+   "rev_d": 150
+  },
+  "passou": false,
+  "modo": "CP",
+  "secao": "I4-120x40",
+  "secao_original": "I3-90x40",
+  "mensagem": "Nenhuma seção I do catálogo (b 40) passou com taxa CA <= 200 e taxa CP <= 40, MRU/Msd >= 1.1 e -5 <= C221 <= 5.",
+  "secoes_testadas": [
+   "I1-65x40",
+   "I1-70x40",
+   "I1-75x40",
+   "I1-80x40",
+   "I3-90x40",
+   "I3-95x40",
+   "I4-100x40",
+   "I3-100x40",
+   "I4-105x40",
+   "I3-105x40",
+   "I4-110x40",
+   "I4-115x40",
+   "I4-120x40",
+   "I4-125x40"
+  ],
+  "avisos": [
+   "Nenhuma seção I do catálogo (b 40) passou com taxa CA <= 200 e taxa CP <= 40, MRU/Msd >= 1.1 e -5 <= C221 <= 5.",
+   "Melhor tentativa reprova por: taxa protendida 43.2 > 40; MRU/Msd 1.054 < 1.1"
+  ],
+  "segundos": 22.17,
+  "layout": {
+   "cord": [
+    6,
+    8,
+    0
+   ],
+   "barras": [
+    2,
+    0,
+    0
+   ],
+   "phi_barras": [
+    16.0,
+    10.0,
+    10.0
+   ]
+  },
+  "calc": {
+   "Msd": 273.0132,
+   "MRU": 287.83095484744075,
+   "Vsd": 91.0044,
+   "VRd2": 116.7458510204082,
+   "C221": -2.4843887774115814,
+   "TX_passiva": 135.8674708213993,
+   "TX_prot": 43.16570796460177,
+   "MRU_Msd": 1.0542748660044305
+  }
+ },
+ {
+  "rotulo": "b50_vao15_I4_110",
+  "entrada": {
+   "bs": 50,
+   "bw": 50,
+   "ba": 21,
+   "h1": 10,
+   "h2": 8,
+   "h3": 64,
+   "h4": 8,
+   "h5": 20,
+   "vao": 15.0,
+   "laje_e": "LP32",
+   "laje_d": "LP32",
+   "vao_laje_e": 10.0,
+   "vao_laje_d": 10.0,
+   "acd_e": 500,
+   "acd_d": 500,
+   "rev_e": 150,
+   "rev_d": 150
+  },
+  "passou": false,
+  "modo": "CP",
+  "secao": "I4-125x50",
+  "secao_original": "I4-110x50",
+  "mensagem": "Nenhuma seção I do catálogo (b 50) passou com taxa CA <= 200 e taxa CP <= 40, MRU/Msd >= 1.1 e -5 <= C221 <= 5.",
+  "secoes_testadas": [
+   "I1-65x50",
+   "I1-70x50",
+   "I1-75x50",
+   "I1-80x50",
+   "I3-90x50",
+   "I3-95x50",
+   "I4-100x50",
+   "I3-100x50",
+   "I4-105x50",
+   "I3-105x50",
+   "I4-110x50",
+   "I4-115x50",
+   "I6-120x50",
+   "I4-120x50",
+   "I6-125x50",
+   "I4-125x50",
+   "I6-130x50",
+   "I6-135x50",
+   "I6-140x50"
+  ],
+  "avisos": [
+   "Nenhuma seção I do catálogo (b 50) passou com taxa CA <= 200 e taxa CP <= 40, MRU/Msd >= 1.1 e -5 <= C221 <= 5.",
+   "Melhor tentativa reprova por: taxa protendida 44.9 > 40; MRU/Msd 1.035 < 1.1; C221 -76.2 fora da faixa -5 … 5"
+  ],
+  "segundos": 78.97,
+  "layout": {
+   "cord": [
+    4,
+    11,
+    8
+   ],
+   "barras": [
+    6,
+    0,
+    0
+   ],
+   "phi_barras": [
+    25.0,
+    10.0,
+    10.0
+   ]
+  },
+  "calc": {
+   "Msd": 567.8732812499999,
+   "MRU": 587.949455574267,
+   "Vsd": 151.432875,
+   "VRd2": 242.62634347826094,
+   "C221": -76.15338922432385,
+   "TX_passiva": 165.04370615802605,
+   "TX_prot": 44.86823642479578,
+   "MRU_Msd": 1.0353532645171746
+  }
+ },
+ {
+  "rotulo": "b50_vao18_pesado",
+  "entrada": {
+   "bs": 50,
+   "bw": 50,
+   "ba": 11,
+   "h1": 10,
+   "h2": 10,
+   "h3": 75,
+   "h4": 10,
+   "h5": 25,
+   "vao": 18.0,
+   "laje_e": "LP40",
+   "laje_d": "LP40",
+   "vao_laje_e": 12.0,
+   "vao_laje_d": 12.0,
+   "acd_e": 800,
+   "acd_d": 800,
+   "rev_e": 150,
+   "rev_d": 150
+  },
+  "passou": false,
+  "modo": "CP",
+  "secao": "I6-140x50",
+  "secao_original": "I6-130x50",
+  "mensagem": "Nenhuma seção I do catálogo (b 50) passou com taxa CA <= 200 e taxa CP <= 40, MRU/Msd >= 1.1 e -5 <= C221 <= 5.",
+  "secoes_testadas": [
+   "I1-65x50",
+   "I1-70x50",
+   "I1-75x50",
+   "I1-80x50",
+   "I3-90x50",
+   "I3-95x50",
+   "I4-100x50",
+   "I3-100x50",
+   "I4-105x50",
+   "I3-105x50",
+   "I4-110x50",
+   "I4-115x50",
+   "I6-120x50",
+   "I4-120x50",
+   "I6-125x50",
+   "I4-125x50",
+   "I6-130x50",
+   "I6-135x50",
+   "I6-140x50"
+  ],
+  "avisos": [
+   "Nenhuma seção I do catálogo (b 50) passou com taxa CA <= 200 e taxa CP <= 40, MRU/Msd >= 1.1 e -5 <= C221 <= 5.",
+   "Melhor tentativa reprova por: verificação montagem_sup da planilha; verificação montagem_inf da planilha; verificação elsd_sup_pre_total da planilha; verificação elsf_sup_pre_total da planilha; verificação elu_flexao da planilha; verificação elu_biela da planilha; verificação dominio da planilha; taxa passiva 472.3 > 200; MRU/Msd 0.672 < 1.1; C221 -361.2 fora da faixa -5 … 5"
+  ],
+  "segundos": 78.74,
+  "layout": {
+   "cord": [
+    2,
+    3,
+    0
+   ],
+   "barras": [
+    8,
+    8,
+    10
+   ],
+   "phi_barras": [
+    25.0,
+    25.0,
+    25.0
+   ]
+  },
+  "calc": {
+   "Msd": 1204.0498124999997,
+   "MRU": 808.6888654453707,
+   "Vsd": 267.56662499999993,
+   "VRd2": 147.19744285714287,
+   "C221": -361.2226506411233,
+   "TX_passiva": 472.2666059803181,
+   "TX_prot": 12.860027137042064,
+   "MRU_Msd": 0.6716407054341623
+  }
+ },
+ {
+  "rotulo": "b50_residencial",
+  "entrada": {
+   "bs": 50,
+   "bw": 50,
+   "ba": 20,
+   "h1": 10,
+   "h2": 8,
+   "h3": 54,
+   "h4": 8,
+   "h5": 10,
+   "vao": 12.0,
+   "uso": "residencial",
+   "laje_e": "LP20",
+   "laje_d": "LP20",
+   "vao_laje_e": 7.0,
+   "vao_laje_d": 7.0,
+   "acd_e": 200,
+   "acd_d": 200,
+   "rev_e": 150,
+   "rev_d": 150
+  },
+  "passou": true,
+  "modo": "CP",
+  "secao": "I3-100x50",
+  "secao_original": "I3-90x50",
+  "mensagem": "aumentar seção para I3-100x50",
+  "secoes_testadas": [
+   "I1-65x50",
+   "I1-70x50",
+   "I1-75x50",
+   "I1-80x50",
+   "I3-90x50",
+   "I3-95x50",
+   "I4-100x50",
+   "I3-100x50"
+  ],
+  "avisos": [],
+  "segundos": 34.8,
+  "layout": {
+   "cord": [
+    8,
+    6,
+    0
+   ],
+   "barras": [
+    2,
+    0,
+    0
+   ],
+   "phi_barras": [
+    10.0,
+    10.0,
+    10.0
+   ]
+  },
+  "calc": {
+   "Msd": 184.43699999999998,
+   "MRU": 238.76747773574704,
+   "Vsd": 61.479,
+   "VRd2": 182.28967346938776,
+   "C221": -1.6671078264196595,
+   "TX_passiva": 80.39160598960811,
+   "TX_prot": 37.281974522293,
+   "MRU_Msd": 1.2945747205590368
+  }
+ },
+ {
+  "rotulo": "b55_vao16_I6_120",
+  "entrada": {
+   "bs": 55,
+   "bw": 55,
+   "ba": 16,
+   "h1": 10,
+   "h2": 10,
+   "h3": 75,
+   "h4": 10,
+   "h5": 15,
+   "vao": 16.0,
+   "laje_e": "LP32",
+   "laje_d": "LP32",
+   "vao_laje_e": 10.0,
+   "vao_laje_d": 10.0,
+   "acd_e": 500,
+   "acd_d": 500,
+   "rev_e": 150,
+   "rev_d": 150
+  },
+  "passou": false,
+  "modo": "CP",
+  "secao": "I6-140x55",
+  "secao_original": "I6-120x55",
+  "mensagem": "Nenhuma seção I do catálogo (b 55) passou com taxa CA <= 200 e taxa CP <= 40, MRU/Msd >= 1.1 e -5 <= C221 <= 5.",
+  "secoes_testadas": [
+   "I6-120x55",
+   "I6-125x55",
+   "I6-130x55",
+   "I6-135x55",
+   "I6-140x55"
+  ],
+  "avisos": [
+   "Nenhuma seção I do catálogo (b 55) passou com taxa CA <= 200 e taxa CP <= 40, MRU/Msd >= 1.1 e -5 <= C221 <= 5.",
+   "Melhor tentativa reprova por: taxa protendida 46.1 > 40; MRU/Msd 1.001 < 1.1; C221 -53.3 fora da faixa -5 … 5"
+  ],
+  "segundos": 21.17,
+  "layout": {
+   "cord": [
+    8,
+    9,
+    8
+   ],
+   "barras": [
+    2,
+    2,
+    0
+   ],
+   "phi_barras": [
+    25.0,
+    25.0,
+    10.0
+   ]
+  },
+  "calc": {
+   "Msd": 652.2407999999999,
+   "MRU": 652.6586965322489,
+   "Vsd": 163.0602,
+   "VRd2": 204.23108571428577,
+   "C221": -53.29693412128158,
+   "TX_passiva": 150.28831830037362,
+   "TX_prot": 46.117491448118585,
+   "MRU_Msd": 1.0006407089716696
+  }
+ },
+ {
+  "rotulo": "b55_vao20_pesado",
+  "entrada": {
+   "bs": 55,
+   "bw": 55,
+   "ba": 16,
+   "h1": 10,
+   "h2": 10,
+   "h3": 75,
+   "h4": 10,
+   "h5": 35,
+   "vao": 20.0,
+   "laje_e": "LP50",
+   "laje_d": "LP50",
+   "vao_laje_e": 14.0,
+   "vao_laje_d": 14.0,
+   "acd_e": 1000,
+   "acd_d": 1000,
+   "rev_e": 150,
+   "rev_d": 150
+  },
+  "passou": false,
+  "modo": "CP",
+  "secao": "I6-140x55",
+  "secao_original": "I6-140x55",
+  "mensagem": "Nenhuma seção I do catálogo (b 55) passou com taxa CA <= 200 e taxa CP <= 40, MRU/Msd >= 1.1 e -5 <= C221 <= 5.",
+  "secoes_testadas": [
+   "I6-120x55",
+   "I6-125x55",
+   "I6-130x55",
+   "I6-135x55",
+   "I6-140x55"
+  ],
+  "avisos": [
+   "Nenhuma seção I do catálogo (b 55) passou com taxa CA <= 200 e taxa CP <= 40, MRU/Msd >= 1.1 e -5 <= C221 <= 5.",
+   "Melhor tentativa reprova por: verificação montagem_sup da planilha; verificação montagem_inf da planilha; verificação elsd_sup_pre_total da planilha; verificação elsf_sup_capa da planilha; verificação elsf_sup_pre_total da planilha; verificação elu_flexao da planilha; verificação elu_biela da planilha; verificação dominio da planilha; taxa passiva 467.9 > 200; MRU/Msd 0.392 < 1.1; C221 -573.2 fora da faixa -5 … 5"
+  ],
+  "segundos": 20.96,
+  "layout": {
+   "cord": [
+    2,
+    3,
+    0
+   ],
+   "barras": [
+    8,
+    8,
+    10
+   ],
+   "phi_barras": [
+    25.0,
+    25.0,
+    25.0
+   ]
+  },
+  "calc": {
+   "Msd": 2068.53125,
+   "MRU": 809.9281831244327,
+   "Vsd": 413.70624999999995,
+   "VRd2": 223.9796571428572,
+   "C221": -573.2261446137591,
+   "TX_passiva": 467.89691311431767,
+   "TX_prot": 10.807115165336375,
+   "MRU_Msd": 0.391547472693213
+  }
+ },
+ {
+  "rotulo": "b40_vao9_leve",
+  "entrada": {
+   "bs": 40,
+   "bw": 40,
+   "ba": 10,
+   "h1": 8,
+   "h2": 7,
+   "h3": 34,
+   "h4": 7,
+   "h5": 19,
+   "vao": 9.0,
+   "laje_e": "LP20",
+   "laje_d": "LP20",
+   "vao_laje_e": 6.0,
+   "vao_laje_d": 6.0,
+   "acd_e": 300,
+   "acd_d": 300,
+   "rev_e": 100,
+   "rev_d": 100
+  },
+  "passou": true,
+  "modo": "CP",
+  "secao": "I1-80x40",
+  "secao_original": "I1-75x40",
+  "mensagem": "aumentar seção para I1-80x40",
+  "secoes_testadas": [
+   "I1-65x40",
+   "I1-70x40",
+   "I1-75x40",
+   "I1-80x40"
+  ],
+  "avisos": [],
+  "segundos": 6.47,
+  "layout": {
+   "cord": [
+    6,
+    2,
+    0
+   ],
+   "barras": [
+    2,
+    0,
+    0
+   ],
+   "phi_barras": [
+    10.0,
+    10.0,
+    10.0
+   ]
+  },
+  "calc": {
+   "Msd": 90.05428124999999,
+   "MRU": 124.67757387036762,
+   "Vsd": 40.024125,
+   "VRd2": 76.2672857142857,
+   "C221": 1.031340113472993,
+   "TX_passiva": 109.4282413760441,
+   "TX_prot": 35.84497461928934,
+   "MRU_Msd": 1.3844713670441697
+  }
+ },
+ {
+  "rotulo": "b50_vao12_CAA3",
+  "entrada": {
+   "bs": 50,
+   "bw": 50,
+   "ba": 20,
+   "h1": 10,
+   "h2": 8,
+   "h3": 54,
+   "h4": 8,
+   "h5": 15,
+   "caa": "III",
+   "vao": 12.0,
+   "laje_e": "LP20",
+   "laje_d": "LP20",
+   "vao_laje_e": 7.0,
+   "vao_laje_d": 7.0,
+   "acd_e": 300,
+   "acd_d": 300,
+   "rev_e": 150,
+   "rev_d": 150
+  },
+  "passou": true,
+  "modo": "CP",
+  "secao": "I4-105x50",
+  "secao_original": "I3-95x50",
+  "mensagem": "aumentar seção para I4-105x50",
+  "secoes_testadas": [
+   "I1-65x50",
+   "I1-70x50",
+   "I1-75x50",
+   "I1-80x50",
+   "I3-90x50",
+   "I3-95x50",
+   "I4-100x50",
+   "I3-100x50",
+   "I4-105x50"
+  ],
+  "avisos": [],
+  "segundos": 39.19,
+  "layout": {
+   "cord": [
+    8,
+    7,
+    0
+   ],
+   "barras": [
+    2,
+    0,
+    0
+   ],
+   "phi_barras": [
+    10.0,
+    10.0,
+    10.0
+   ]
+  },
+  "calc": {
+   "Msd": 202.9617,
+   "MRU": 264.1290643664364,
+   "Vsd": 67.65390000000001,
+   "VRd2": 199.25730000000004,
+   "C221": 0.1118642311810305,
+   "TX_passiva": 82.61075592759016,
+   "TX_prot": 39.47096774193548,
+   "MRU_Msd": 1.3013739260482957
+  }
+ },
+ {
+  "rotulo": "b55_vao12",
+  "entrada": {
+   "bs": 55,
+   "bw": 55,
+   "ba": 16,
+   "h1": 10,
+   "h2": 10,
+   "h3": 75,
+   "h4": 10,
+   "h5": 15,
+   "vao": 12.0,
+   "laje_e": "LP26,5",
+   "laje_d": "LP26,5",
+   "vao_laje_e": 8.0,
+   "vao_laje_d": 8.0,
+   "acd_e": 300,
+   "acd_d": 300,
+   "rev_e": 150,
+   "rev_d": 150
+  },
+  "passou": true,
+  "modo": "CP",
+  "secao": "I6-120x55",
+  "secao_original": "I6-120x55",
+  "mensagem": "",
+  "secoes_testadas": [
+   "I6-120x55"
+  ],
+  "avisos": [],
+  "segundos": 4.88,
+  "layout": {
+   "cord": [
+    8,
+    7,
+    0
+   ],
+   "barras": [
+    2,
+    0,
+    0
+   ],
+   "phi_barras": [
+    10.0,
+    10.0,
+    10.0
+   ]
+  },
+  "calc": {
+   "Msd": 243.99675,
+   "MRU": 318.9922554147141,
+   "Vsd": 81.33225,
+   "VRd2": 177.24137142857145,
+   "C221": 3.582422182010557,
+   "TX_passiva": 95.86948777674053,
+   "TX_prot": 37.99305936073059,
+   "MRU_Msd": 1.3073627227195204
+  }
+ },
+ {
+  "rotulo": "modelada_fora_catalogo",
+  "entrada": {
+   "bs": 40,
+   "bw": 40,
+   "ba": 12,
+   "h1": 10,
+   "h2": 8,
+   "h3": 54,
+   "h4": 8,
+   "h5": 15,
+   "vao": 12.0,
+   "laje_e": "LP20",
+   "laje_d": "LP20",
+   "vao_laje_e": 7.0,
+   "vao_laje_d": 7.0,
+   "acd_e": 500,
+   "acd_d": 500,
+   "rev_e": 150,
+   "rev_d": 150
+  },
+  "passou": true,
+  "modo": "CP",
+  "secao": "I4-120x40",
+  "secao_original": "I-95x40",
+  "mensagem": "aumentar seção para I4-120x40",
+  "secoes_testadas": [
+   "I1-65x40",
+   "I1-70x40",
+   "I1-75x40",
+   "I1-80x40",
+   "I3-90x40",
+   "I3-95x40",
+   "I-95x40",
+   "I4-100x40",
+   "I3-100x40",
+   "I4-105x40",
+   "I3-105x40",
+   "I4-110x40",
+   "I4-115x40",
+   "I4-120x40"
+  ],
+  "avisos": [
+   "Seção modelada I-95x40 não existe no catálogo I (testada assim mesmo)"
+  ],
+  "segundos": 22.44,
+  "layout": {
+   "cord": [
+    6,
+    6,
+    0
+   ],
+   "barras": [
+    2,
+    2,
+    0
+   ],
+   "phi_barras": [
+    25.0,
+    16.0,
+    10.0
+   ]
+  },
+  "calc": {
+   "Msd": 233.59319999999997,
+   "MRU": 302.3678333580441,
+   "Vsd": 77.86439999999999,
+   "VRd2": 116.98830000000002,
+   "C221": -4.971885751990655,
+   "TX_passiva": 153.29874211578175,
+   "TX_prot": 37.456415929203544,
+   "MRU_Msd": 1.2944205283289245
+  }
+ },
+ {
+  "rotulo": "b40_vao22_nao_passa",
+  "entrada": {
+   "bs": 40,
+   "bw": 40,
+   "ba": 11,
+   "h1": 10,
+   "h2": 8,
+   "h3": 64,
+   "h4": 8,
+   "h5": 35,
+   "vao": 22.0,
+   "laje_e": "LP50",
+   "laje_d": "LP50",
+   "vao_laje_e": 14.0,
+   "vao_laje_d": 14.0,
+   "acd_e": 1000,
+   "acd_d": 1000,
+   "rev_e": 150,
+   "rev_d": 150
+  },
+  "passou": false,
+  "modo": "CP",
+  "secao": "I4-125x40",
+  "secao_original": "I4-125x40",
+  "mensagem": "Nenhuma seção I do catálogo (b 40) passou com taxa CA <= 200 e taxa CP <= 40, MRU/Msd >= 1.1 e -5 <= C221 <= 5.",
+  "secoes_testadas": [
+   "I1-65x40",
+   "I1-70x40",
+   "I1-75x40",
+   "I1-80x40",
+   "I3-90x40",
+   "I3-95x40",
+   "I4-100x40",
+   "I3-100x40",
+   "I4-105x40",
+   "I3-105x40",
+   "I4-110x40",
+   "I4-115x40",
+   "I4-120x40",
+   "I4-125x40"
+  ],
+  "avisos": [
+   "Nenhuma seção I do catálogo (b 40) passou com taxa CA <= 200 e taxa CP <= 40, MRU/Msd >= 1.1 e -5 <= C221 <= 5.",
+   "Melhor tentativa reprova por: verificação montagem_sup da planilha; verificação montagem_inf da planilha; verificação elsd_sup_capa da planilha; verificação elsd_sup_pre da planilha; verificação elsd_sup_pre_total da planilha; verificação elsf_sup_capa da planilha; verificação elsf_sup_pre da planilha; verificação elsf_sup_pre_total da planilha; verificação elu_flexao da planilha; verificação elu_biela da planilha; verificação dominio da planilha; taxa passiva 643.9 > 200; MRU/Msd 0.195 < 1.1; C221 -1165.2 fora da faixa -5 … 5"
+  ],
+  "segundos": 21.66,
+  "layout": {
+   "cord": [
+    2,
+    3,
+    0
+   ],
+   "barras": [
+    6,
+    6,
+    8
+   ],
+   "phi_barras": [
+    25.0,
+    25.0,
+    25.0
+   ]
+  },
+  "calc": {
+   "Msd": 2440.2917,
+   "MRU": 474.86761692635685,
+   "Vsd": 443.6894,
+   "VRd2": 141.25744285714288,
+   "C221": -1165.2181516538465,
+   "TX_passiva": 643.8657109121186,
+   "TX_prot": 16.27376373626374,
+   "MRU_Msd": 0.19459461216311016
+  }
+ },
+ {
+  "rotulo": "capa_invalida",
+  "entrada": {
+   "capa": 6
+  },
+  "passou": false,
+  "modo": "",
+  "secao": null,
+  "secao_original": "",
+  "mensagem": "Capa 6 cm inválida (use 5, 7, 10)",
+  "secoes_testadas": [],
+  "avisos": [
+   "Capa 6 cm inválida (use 5, 7, 10)"
+  ],
+  "segundos": 0.0
+ },
+ {
+  "rotulo": "b60_sem_limite",
+  "entrada": {
+   "bs": 60,
+   "bw": 60,
+   "ba": 30
+  },
+  "passou": false,
+  "modo": "",
+  "secao": null,
+  "secao_original": "",
+  "mensagem": "b 60 (mesa inferior) sem limites de camada cadastrados",
+  "secoes_testadas": [],
+  "avisos": [
+   "b 60 (mesa inferior) sem limites de camada cadastrados"
+  ],
+  "segundos": 0.0
+ }
+]
