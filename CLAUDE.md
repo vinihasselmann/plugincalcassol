@@ -61,7 +61,8 @@ aprovação do projetista) o novo tipo → relatório/memorial.
   `planilha_mao/`). Plano, leitura inicial, geometria do catálogo I (formas 1–6 paramétricas, 59/63 áreas ok; forma 7 fora
   dos 5 trechos da planilha) e dúvidas **I1–I13** em `docs/09-plano-VPI.md`. Respostas I1–I12 ✅ (regras **RI1–RI10** em docs/03:
   faixa σinf −5…+5; só formas 1/3/4/6; b.capa 40; ys 5/12/18). **I0 ✅** `engine/catalogo_vpi.json` (38 seções) · **I1 ✅** `docs/02-planilha-VPI.md`
-  (diff com a T: motor próprio; suspeitas SI1–SI9 em docs/05). 241 pytest. Próxima: **I2** (motor Python VP-I + golden).
+  (diff com a T: motor próprio; suspeitas SI1–SI9 em docs/05). **I2 ✅** `engine/vpi_engine.py` (VIGA 01 idêntica ao Excel;
+  40 casos no Excel 16: 0 diferenças, 6e-16; goldens `tests/golden/vpi_*.json`). **326 pytest.** Próxima: **I5** (otimizador VP-I).
   Pendentes: conferência à mão com planilhas reais de T; T4 (comparar com calcvigas) no PC da empresa.
 - Trabalho em **dois computadores** (empresa e casa), sincronizados por git: registrar TUDO que for feito/decidido
   nos docs (CHANGELOG, docs/0x, CLAUDE.md) — nada pode ficar só na conversa. PC de casa: Excel 16 sim,

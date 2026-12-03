@@ -194,3 +194,16 @@ ac.sup, acc.2, acc.3, b.l, b.s, b.s1, bw.eq, fat.f, fcts, hinf, hsup, mr.5.
 - **SI6** Densidade do aço: 0,782 em C155/C332 × 0,785 em C188 (igual à T).
 - **SI7** VRd2/Vc0 usam a largura da alma `ba` também no trecho moldado no local (conservador).
 - **SI8** Lajes com espessuras diferentes: moldado com a altura da **maior** laje em toda a largura bf (sem degrau).
+
+## Motor e validação (etapa I2, 2026-12-03)
+- `engine/vpi_engine.py` (`EntradaVPI` com os valores da VIGA 01 como padrão; `calcular()` → {célula: valor} + `checks`
+  + apelidos `Msd`, `MRU`, `MRU_Msd`, `Vsd`, `VRd2`, `TX_passiva`, `TX_prot`, `sigma_inf_elsd`). Independente da L e da T
+  (tabelas, `_diagrama` com cache e a regra de subtração do Excel `_sub_excel` copiados da VP-T).
+- **VIGA 01 (caso real) × valores gravados pelo Excel:** 242 células, 0 diferenças, erro máx. 4e-16.
+- **40 casos aleatórios recalculados no Excel 16** (`tests/validar_excel_vpi.py`, semente 13; formas 1/3/4/6 + 15 % fora
+  do catálogo, fck até 60, CAA I–IV, lajes diferentes, engastes, SC-G1/G2/Q, parede, qm): **9680 valores, 0 diferenças,
+  erro máx. 6,4e-16**. Cobertura: y3/y2 em todos os trechos (capa, moldado, mesa, mísula, alma), domínios II/III e
+  ruptura frágil. Não exercitados: Vsw ≤ 0 e Asw = Asw.min (comparações simples).
+- Goldens: `tests/golden/vpi_casos.json` (Excel) e `tests/golden/vpi_motor_completo.json` (motor — base do porte C#).
+  Testes: `tests/test_vpi.py` (85). Regerar: `python tests/validar_excel_vpi.py "referencias/VIGA 01 - VPI 50X90.xlsx"
+  %TEMP%pi 40 --recalculador excel --gravar-golden`.

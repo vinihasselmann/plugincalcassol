@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-03 (etapa I2 — motor Python VP-I)
+- `engine/vpi_engine.py`: réplica célula a célula da planilha VP-I (arquivo novo; nada importado da L/T).
+- Caso real VIGA 01: 242 células idênticas aos valores gravados pelo Excel (4e-16). 40 casos aleatórios recalculados no
+  Excel 16 (`tests/validar_excel_vpi.py`): 9680 valores, 0 diferenças, 6,4e-16.
+- Goldens `tests/golden/vpi_casos.json` e `vpi_motor_completo.json`; `tests/test_vpi.py` (85 testes). SI9 aceita pelo
+  usuário (J221 não exigida); SI1–SI8 mantidas (I3 ✅). **326 pytest**; trava da L intacta.
+
 ## 2026-12-03 (T7c ✅; início da fase I)
 - T7c confirmada pelo usuário: botão único com abas L | T funcionando no Revit.
 - Planilha VP-I recebida: `referencias/VIGA 01 - VPI 50X90.xlsx` (caso real VIGA 01, I3-90x50; cópia idêntica em

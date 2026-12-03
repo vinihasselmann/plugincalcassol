@@ -121,8 +121,8 @@ Regras (vale igual à L/T?)
 |---|---|---|
 | I0 Catálogo ✅ | `engine/catalogo_vpi.json` (38 seções, formas 1/3/4/6) gerado por `tests/gerar_catalogo_vpi.py`; `tests/test_vpi_catalogo.py` | I2 ✅ |
 | I1 Mapeamento ✅ | `docs/02-planilha-VPI.md` (entradas, cadeia de cálculo, verificações, nomes) + **diff com a VP-T** | arquivo 1 |
-| I2 Motor Python | `engine/vpi_engine.py` célula a célula; 40 casos no Excel → `tests/golden/vpi_*.json`; caso VIGA 01 idêntico | I1 |
-| I3 Pendências | fórmulas suspeitas em docs/05 §VP-I | I2 |
+| I2 Motor Python ✅ | `engine/vpi_engine.py` célula a célula; 40 casos no Excel → `tests/golden/vpi_*.json`; caso VIGA 01 idêntico | I1 |
+| I3 Pendências ✅ (SI1–SI8 mantidas; SI9 J221 não exigida) | fórmulas suspeitas em docs/05 §VP-I | I2 |
 | I4 Comparação app | (opcional, PC da empresa) | arquivo 3 |
 | I5 Otimizador Python | `engine/vpi_otimizador.py` + golden | I4–I8 respondidas |
 | I6 Porte C# | `Core/Vigas/VPI/*` (MotorVPI, OtimizadorVPI), paridade 1e-9 | I5 |
@@ -138,3 +138,6 @@ Regras (vale igual à L/T?)
   `docs/02-planilha-VPI.md`: entradas, cadeia de cálculo, verificações, diff com a VP-T (diagramas/tabelas iguais;
   geometria, perdas, ELU flexão, cisalhamento e TX.s diferentes → motor próprio), suspeitas SI1–SI9 em docs/05.
   Próximo: revisão do usuário → **I2** (motor Python + 40 casos no Excel + caso VIGA 01).
+- 2026-12-03 — SI9 aceita (J221 não exigida), SI1–SI8 mantidas → **I3 ✅**. **I2 ✅** `engine/vpi_engine.py`: VIGA 01
+  idêntica aos valores do Excel (242 células, 4e-16); 40 casos no Excel 16 → 0 diferenças (6,4e-16); goldens
+  `tests/golden/vpi_*.json`; `tests/test_vpi.py`. **326 pytest.** Próximo: **I5** (otimizador Python VP-I, regras RI1–RI10).
