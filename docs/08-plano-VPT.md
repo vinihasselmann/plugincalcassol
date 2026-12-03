@@ -210,5 +210,5 @@ genérico. Cada motor continua separado e fiel à sua planilha.
 - 2026-11-27 (fim da sessão no PC de casa) — **Próximos passos:** 🔶 T7c (testar no Revit o botão único com abas L | T:
   resultados da L iguais aos de antes, V02 na aba T, Aplicar + Ctrl+Z numa cópia); conferência à mão com planilhas reais de
   viga T (`planilha_mao/`); T4 (comparar com calcvigas-main) no PC da empresa; no PC da empresa rodar
-  `.venv\Scripts\python -m pip install -r requirements.txt` e `ferramentas
-evit-mcp\instalar.ps1` (Revit fechado). Depois: fase I.
+  `.venv\Scripts\python -m pip install -r requirements.txt` e `ferramentas\revit-mcp\instalar.ps1` (Revit fechado). Depois: fase I.
+- 2026-12-03 — **T7c ✅** testada no Revit pelo usuário. Fase I iniciada (docs/09-plano-VPI.md).

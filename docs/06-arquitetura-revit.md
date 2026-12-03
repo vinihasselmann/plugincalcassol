@@ -169,7 +169,7 @@ Revit
   UI: VmEntradasT, VmDimensionamentoT, DesenhosT — seção T com as duas lajes —, JanelaEntradasT, JanelaDimensionamentoT);
   `Revit/Comandos/DimensionarVigasRoteadorCmd.cs`. Arquivos existentes alterados: **só** `App.cs` (destino/tooltip do
   botão) e o `.csproj` (copia os 2 JSON da T). Nenhum arquivo da L alterado — trava ampliada para 41 arquivos.
-- **T7c 🔶** pendente: instalar com o Revit fechado (`.\build.ps1`) e testar no modelo (ver PROMPTS, etapa T7).
+- **T7c ✅** 2026-12-03: instalada e testada no Revit pelo usuário (botão único, abas L | T).
 
 ## Revisão 2026-11-27 — um botão dimensiona TUDO (abas L | T)
 Esclarecimento do usuário: a separação exigida é a dos **motores de cálculo**; a interface pode ser única.

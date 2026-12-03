@@ -36,6 +36,8 @@ Atualize este arquivo quando a engenharia responder. Marque com ✅ e a data.
 | T1–T21 (VP-T) | Respostas do usuário 2026-11-27 — tabela em docs/08, regras RT1–RT10 em docs/03; T9 família lida no Revit | ✅ 2026-11-27 (todas) |
 
 ## Em aberto
+| I1–I12 (VP-I) | Respostas do usuário 2026-12-03 — tabela em docs/09, regras RI1–RI10 em docs/03. Formas 2, 5 fora; forma 7 fora do automático; I1-80x50 = 0,277 m² (geometria) | ✅ 2026-12-03 |
+| I3/I13 (VP-I) | Nome da família/tipo I no Revit e padrão do tipo novo — ler no PC da empresa | pendente |
 | T22 | VP-T bw 25 leve pode não fechar a faixa RT2 (degraus de protensão grandes — docs/03 §VP-T, golden `bw25_vao6`). Manter NÃO PASSA (como P7 da L) ou abrir exceção? | NÃO PASSA (igual à L) |
 | # | Pergunta | Valor provisório no código |
 |---|---|---|
@@ -70,3 +72,17 @@ Detalhes em docs/02-planilha-VPT.md §"Fórmulas que parecem inconsistentes".
 ## Observação de aritmética (não é pendência de engenharia)
 - O Excel zera `a − b` quando a e b distam ≤ 7 ULPs (medido no Excel 16, 2026-11-27). O motor VP-T reproduz isso no
   diagrama de momentos (apoio); só DT118/H47 (informativos) dependem disso — docs/02-planilha-VPT.md §Motor e validação.
+
+## Fórmulas da planilha VP-I que parecem inconsistentes (o motor VP-I vai reproduzir como está)
+Detalhes em docs/02-planilha-VPI.md §Fórmulas que parecem inconsistentes (etapa I1, 2026-12-03). Decisão padrão (como na
+T21): **manter como está**, salvo indicação da engenharia.
+- SI1 N160 — encurtamento elástico sem o momento do cabo superior (a VP-T inclui).
+- SI2 C170/C171 — perdas finais (1−%pi)·(1−(%pf−%pi)) em vez de (1−%pf).
+- SI3 C278 — pré-alongamento do domínio 2 com %pf (a VP-T usa %pi).
+- SI4 C188 — TX.s com h.v/10 (a VP-T usa h/10).
+- SI5 C262 × C282 — fyd·10 (4347,83) × 4347.
+- SI6 densidade 0,782 × 0,785 (igual à VP-T).
+- SI7 VRd2/Vc0 com largura `ba` no trecho moldado no local.
+- SI8 lajes de espessuras diferentes: moldado com a altura da maior laje (sem degrau).
+- SI9 J221 (σinf ELS-F ≥ −fctf·10): ✅ 2026-12-03 **não exigida** no otimizador (como E228/J228 da T); quem manda é a
+  faixa RI2 em C221. SI1–SI8: mantidas como estão.

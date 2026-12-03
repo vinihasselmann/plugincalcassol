@@ -96,3 +96,22 @@ Células da planilha T: docs/02-planilha-VPT.md.
 - **Observação (para a engenharia):** em T bw 25 leve (ex.: vão 6 m, LP15) a faixa RT2 pode não fechar: com 4 por
   camada e cordoalhas em pares, a protensão anda em degraus grandes (4 cordoalhas → C228 −27,7, acima de −32,8;
   menos não passa nas verificações). Mesmo comportamento decidido para a L (P7: não aceita) — relatado como NÃO PASSA.
+
+---
+
+# VP-I — regras do otimizador (respostas do usuário 2026-12-03, docs/09)
+Valem **só para a viga I**. As regras da VP-L e da VP-T acima **não mudam**.
+Células da planilha I (`referencias/VIGA 01 - VPI 50X90.xlsx`): docs/02-planilha-VPI.md (etapa I1).
+
+| # | Regra |
+|---|---|
+| RI1 | **Candidatas:** seção modelada + I do catálogo (`engine/catalogo_vpi.json`, só **formas 1, 3, 4 e 6**) com o **mesmo b** (mesa inferior), **qualquer forma**, da menor para a maior; a primeira aprovada vence (**pode reduzir**). Formas 2 e 5 (topo mais largo que a base) **não são usadas**; forma 7 (cavidade na mesa) fica **fora do automático** — se a modelada for forma 7, avisa e não dimensiona. Sem "I estendida". |
+| RI2 | **Faixa da tensão inferior perto de zero:** `−5 ≤ C221 ≤ +5` kgf/cm² (σinf ELS-D), com e sem protensão. E221 e J221 não exigidas (SI9, 2026-12-03). (L/T usam −fctf·10 ± 10 — não muda.) |
+| RI3 | Camadas compartilhadas cordoalhas + barras, limite pela largura da mesa inferior: 40 → 8/9/8; 50 → 10/11/10; **55 → 10/11/10**. |
+| RI4 | Paridade igual a R4/R5 (nunca 1 por camada; barras pares; cam 1 ≥ 2 barras). |
+| RI5 | Cordoalha inferior só Ø12,7; barras Ø por camada ∈ {10; 12,5; 16; 20; 25}. |
+| RI6 | Barras em ys **5 / 12 / 18** (como L/T, não os 4/8/15 do caso real); cordoalhas pela fórmula C147:C149; cabo superior 2Ø9,5 obrigatório com protensão (0 sem); barra superior 2Ø10. |
+| RI7 | **Aprovação:** verificações da planilha I (a listar na I1) + MRU/Msd ≥ 1,10 + RI2 + tetos `limites_taxas.I` (200 / 160 sem protensão / 40). A taxa passiva da planilha I (C339) **inclui o estribo**. |
+| RI8 | Escolha: mesma ordem lexicográfica da L/T; custo fora. |
+| RI9 | Entradas padrão da I: `b.capa` = 40 fixo (como a T); fck 50 / fckj 35 / fck.cp 40 / cob 2,5; SC-G1/G2/Q, parede e engaste = 0 (editáveis); PP das lajes = tabela da planilha I. Sem cargas pontuais. |
+| RI10 | Revit: nome do tipo novo a definir (I13 — ler a família I no PC da empresa). |

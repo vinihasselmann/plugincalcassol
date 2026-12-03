@@ -56,7 +56,12 @@ aprovação do projetista) o novo tipo → relatório/memorial.
   **T7a/T7b ✅** (opção C aprovada — docs/06 §T7): pilha nova `Core/Vigas/VPT/Leitura|Escrita` + `Revit/VPT/*`. **Botão único
   "Dimensionar vigas" = `DimensionarTodasCmd`: TODAS as vigas L e T (seleção ou modelo inteiro), janelas com abas L | T
   (`UI/Unificada/`), Aplicar grava as duas juntas** (docs/06 §Revisão 2026-11-27); config `mapeamento_parametros_vpt.json`
-  e `padroes_vpt.json`. 200 pytest + 300 xUnit. Próxima: **T7c** 🔶 (instalar com o Revit fechado + testar no modelo).
+  e `padroes_vpt.json`. 200 pytest + 300 xUnit. **T7c ✅** (testada no Revit pelo usuário 2026-12-03).
+  **Fase I (VP-I) iniciada 2026-12-03:** planilha `referencias/VIGA 01 - VPI 50X90.xlsx` (caso real I3-90x50; mesma cópia em
+  `planilha_mao/`). Plano, leitura inicial, geometria do catálogo I (formas 1–6 paramétricas, 59/63 áreas ok; forma 7 fora
+  dos 5 trechos da planilha) e dúvidas **I1–I13** em `docs/09-plano-VPI.md`. Respostas I1–I12 ✅ (regras **RI1–RI10** em docs/03:
+  faixa σinf −5…+5; só formas 1/3/4/6; b.capa 40; ys 5/12/18). **I0 ✅** `engine/catalogo_vpi.json` (38 seções) · **I1 ✅** `docs/02-planilha-VPI.md`
+  (diff com a T: motor próprio; suspeitas SI1–SI9 em docs/05). 241 pytest. Próxima: **I2** (motor Python VP-I + golden).
   Pendentes: conferência à mão com planilhas reais de T; T4 (comparar com calcvigas) no PC da empresa.
 - Trabalho em **dois computadores** (empresa e casa), sincronizados por git: registrar TUDO que for feito/decidido
   nos docs (CHANGELOG, docs/0x, CLAUDE.md) — nada pode ficar só na conversa. PC de casa: Excel 16 sim,
@@ -121,12 +126,14 @@ Paridade das regras: `tests/comparar_otimizador_app.py` (15/15 + 4 divergências
 - `docs/01-contexto-e-fluxo.md` — contexto de negócio
 - `docs/02-planilha-VPL.md` — mapeamento célula → variável, entradas, verificações
 - `docs/02-planilha-VPT.md` — idem para a viga T (etapa T1)
+- `docs/02-planilha-VPI.md` — idem para a viga I (etapa I1)
 - `docs/03-regras-de-dimensionamento.md` — regras + como o otimizador as aplica
 - `docs/04-catalogo-secoes.md` — catálogo e lógica de troca de seção
 - `docs/05-pendencias.md` — perguntas em aberto e fórmulas suspeitas
 - `docs/06-arquitetura-revit.md` — desenho do add-in
 - `docs/07-app-existente.md` — análise do app anterior (CassolPreCalc / calcvigas-main), respostas e decisões
 - `docs/08-plano-VPT.md` — plano de ataque da viga T (fases T0–T7, dúvidas, arquivos, andamento)
+- `docs/09-plano-VPI.md` — plano de ataque da viga I (fases I0–I7, geometria do catálogo I, dúvidas I1–I13)
 - `config/mapeamento_parametros.json` — parâmetros Revit ↔ EntradaVPL (conferidos no rvt-exemplo)
 - `PROMPTS.md` — roteiro de implementação passo a passo
 - `ferramentas/revit-mcp/README.md` — ponte MCP própria Claude ↔ Revit (instalação, ferramentas, segurança)

@@ -14,9 +14,9 @@ Como usar:
 | Fase | Etapas | Status |
 |---|---|---|
 | 1a VP-L | 0–7 | ✅ feitas (7: falta só o 🔶 teste em cópia do modelo + Ctrl+Z) |
-| **1b VP-T** | **T0–T7** | ▶ **em andamento** — T0 ✅ T1 ✅; respostas T1–T21 ✅; T0–T3 ✅ T5 ✅ T6 ✅ T7a ✅ T7b ✅ (botão único, abas L | T); próxima: **T7c** 🔶 (instalar com Revit fechado + testar); T4 no PC da empresa; conferência à mão pendente |
+| 1b VP-T | T0–T7 | ✅ T0–T3, T5, T6, T7 (T7c testada no Revit pelo usuário 2026-12-03); pendentes: T4 no PC da empresa; conferência à mão com planilhas reais de T |
 | Ferramenta | ponte MCP Revit | ✅ `ferramentas/revit-mcp` (própria; Fluxor proibido) — instalar em cada PC |
-| 1c VP-I | I0–I7 | aguardando planilha |
+| **1c VP-I** | **I0–I7** | ▶ **em andamento** — planilha recebida 2026-12-03; plano/leitura inicial em docs/09; respostas I1–I12 ✅ (RI1–RI10 em docs/03); I0 ✅ I1 ✅; próxima: **I2** (motor Python + golden) |
 | 1d VR (e U) | R0–R7 | aguardando planilha |
 | 2 Lajes | J0–J7 | aguardando planilha |
 | Memoriais | 8 | adiada (decisão 2026-11-26) — feita depois das lajes, para todas as tipologias |
@@ -332,6 +332,7 @@ numa vista 3D com L e T → "Dimensionar vigas" deve perguntar L ou T; (3) escol
 antes; (4) escolha T → V02 com par LA00|LA01 (LP20|LP26,5), desenho da seção T, dimensiona; (5) Aplicar numa cópia,
 conferir TAXA-CA/CP e o tipo novo (se trocou), log "… VPT.csv", Ctrl+Z desfaz tudo; (6) selecionar só uma T de borda
 (se houver) → pede a laje do outro lado.
+**T7c ✅ 2026-12-03:** testada no Revit pelo usuário ("deu certo para as T").
 
 ---
 
@@ -344,7 +345,8 @@ anteriores · X2 motor Python + golden 40 casos · X3 pendências/perguntas · X
 (calcvigas-main tem VR e lajes alveolares) · X5 otimizador · X6 porte C# · X7 Revit (encaixando na
 interface comum criada na T7).
 Particularidades já conhecidas:
-- **I**: 7 formas no catálogo (I1–I6, I17/I37/I47/I67); geometria detalhada ainda não transcrita (docs/04);
+- **I**: plano em **docs/09-plano-VPI.md** (planilha `referencias/VIGA 01 - VPI 50X90.xlsx`, caso real I3-90x50).
+  Geometria das formas 1–6 transcrita em docs/09 (59/63 áreas conferidas); forma 7 não cabe nos 5 trechos da planilha;
   pendência P12 (I5-135x60, base 40).
 - **R/U**: R adequáveis estão no JSON com `usar: false`; U8 (forma 8) 60/65/70 × 40.
 - **Lajes**: no Revit são **Piso** (não Quadro estrutural); vão e sobrecargas vêm da janela (docs/07 §8).

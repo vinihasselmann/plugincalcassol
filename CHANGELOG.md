@@ -1,5 +1,19 @@
 # Changelog
 
+## 2026-12-03 (T7c ✅; início da fase I)
+- T7c confirmada pelo usuário: botão único com abas L | T funcionando no Revit.
+- Planilha VP-I recebida: `referencias/VIGA 01 - VPI 50X90.xlsx` (caso real VIGA 01, I3-90x50; cópia idêntica em
+  `planilha_mao/`). Novo `docs/09-plano-VPI.md`: leitura inicial (1 aba, 2541 fórmulas, 122 nomes; seção em 5 trechos
+  bw/ba/bs × h.1…h.5; lajes dos dois lados sobre a mesa superior; vão único; cargas extras SC-G1/G2/Q; estribo na taxa
+  passiva C339), geometria paramétrica das formas I1–I6 (59/63 áreas do catálogo conferidas; divergências I1-80x50,
+  I5-120x50, I5-135x60), dúvidas I1–I13 e fases I0–I7. Nenhum código alterado.
+- Respostas I1–I12 (docs/09; regras **RI1–RI10** em docs/03 §VP-I): faixa σinf ELS-D **−5 ≤ C221 ≤ +5**; formas 2 e 5
+  fora, forma 7 fora do automático, candidatas = formas 1/3/4/6 de mesmo b (pode trocar de forma e reduzir); camadas como
+  L/T (b55 = b50); barras ys 5/12/18, Ø ≤ 25; b.capa 40; tetos 200/160/40; I1-80x50 = 0,277 m². Pendente: I3/I13 (Revit).
+- **I0** `engine/catalogo_vpi.json` (arquivo novo; 38 seções das formas 1/3/4/6 com bw/ba/bs/h1…h5) gerado por
+  `tests/gerar_catalogo_vpi.py`; `tests/test_vpi_catalogo.py` (41 testes). `catalogo_secoes.json` intocado. 241 pytest.
+- **I1** `docs/02-planilha-VPI.md` (mapeamento + diff com a VP-T); fórmulas suspeitas SI1–SI9 em docs/05.
+
 ## 2026-11-27 (um botão dimensiona L e T juntas — abas)
 - Regra esclarecida pelo usuário: intocáveis são os **motores de cálculo** da L; interface/integração podem ser unificadas
   sem mudar o resultado da L (CLAUDE.md, memória, docstring de `tests/test_vpl_intocavel.py`).

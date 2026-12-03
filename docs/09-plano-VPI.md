@@ -1,0 +1,140 @@
+# 09 — Plano de ataque: viga protendida I (VP-I)
+
+Criado em 2026-12-03 (PC de casa), logo após o usuário confirmar a **T7c ✅** (botão único com abas L | T testado no
+Revit). Ordem das tipologias (decisão 2026-11-26): T → **I** → R → lajes. Processo = o mesmo da VP-T (docs/08):
+mapear a planilha → motor Python célula a célula validado no Excel → golden → otimizador → porte C# → Revit.
+
+**Regras herdadas:** a VP-L (e agora também a VP-T) **não podem mudar**. A VP-I usa arquivos próprios
+(`engine/vpi_engine.py`, `engine/vpi_otimizador.py`, `Core/Vigas/VPI/*`, `config/*_vpi.json`, catálogo I em arquivo
+próprio). O `engine/catalogo_secoes.json` é travado (`tests/test_vpl_intocavel.py`) e **não** será editado.
+
+## Arquivos
+| # | Arquivo | Onde | Status |
+|---|---|---|---|
+| 1 | Planilha VP-I | `referencias/VIGA 01 - VPI 50X90.xlsx` | ✅ recebida 2026-12-03 |
+| 2 | Planilha VP-I preenchida à mão (obra real) | `planilha_mao/VIGA 01 - VPI 50X90.xlsx` | ✅ **é o mesmo arquivo** (hash idêntico) — a planilha recebida já é um caso real (VIGA 01, I3-90x50). Mais 1–2 casos reais ajudariam |
+| 3 | `calcvigas-main/` (app antigo) | raiz, só PC da empresa | para a fase I4 (opcional) |
+| 4 | Modelo Revit com vigas I | `rvt-exemplo/` (PC da empresa): 3 peças `I70-40x70cm` | para a I7 |
+| 5 | Catálogo das formas I | `referencias/render/05…11_*.png` + PDF/DWG | ✅ (geometria extraída abaixo) |
+
+## Leitura inicial da planilha (2026-12-03)
+- **Uma aba**, "Viga Protendida I": 345 linhas × 129 colunas, **2541 fórmulas** (1873 vivas, 668 mortas),
+  **122 nomes definidos** (7 com `#REF!`: `b.l`, `b.s`, `b.s1`, `bw.eq`, `fat.f`, `x.v1`, `x.v2` — só `x.v1/x.v2` são
+  usados, pelo bloco de cargas pontuais AP83:BB85, que **não chega a nenhuma saída**, como na T); 3 gráficos; 5 listas
+  de validação (CAA, LP de cada lado, Ø cordoalha M147:M149, Ø barra O242:O248 até 32, uso/ψ).
+  Análise de dependências: `python tests/mapear_planilha.py "referencias/VIGA 01 - VPI 50X90.xlsx" saida.json`.
+- **Geometria do pré-moldado — 5 trechos de baixo para cima** (C41:C48): mesa inferior `bw × h.1`, mísula `h.2`
+  (bw → ba), alma `ba × h.3`, mísula `h.4` (ba → bs), mesa superior `bs × h.5`; `h.p = Σh` (C49).
+  Áreas a.1…a.5 (C83:C87), CG e Ix por trecho; `ac` C88.
+  Caso do arquivo: bs 50, bw 50, ba 20, h 10/8/54/8/10 = **I3-90x50** (ac 2640 cm² = 0,264 m² ✓ catálogo).
+- **Lajes dos dois lados apoiadas na mesa superior** (como na T): LP.esq/LP.dir (linhas 63–64) com modelo, PP, capa
+  (`E = (capa+1)·25`), REV, ACD e vão próprio; apoio `be`/`bd` da tabela N62:Q68 (LP15 8 … LP50 25);
+  `bf = bs − be − bd` (C37) = moldado no local entre as pontas das lajes; `hs` = maior laje (C79);
+  `h = h.p + hs + capa` (C50: 90 + 20 + 10 = 120). Tabela de lajes igual à da T (**LP26,5 PP 370**).
+- **Capa colaborante** `b.capa` C52 = **entrada** (170 no caso real); H52 = máximo calculado pelo diagrama (221).
+  Na T fixamos 40 (RT/T11) — na I o valor do caso real é outro → pergunta I9.
+- **Vão único** C6 (9,5 m); engaste `eng.e`/`eng.d` C67/C68; parede `H.par` C76; cargas distribuídas extras
+  SC-G1/SC-G2/SC-Q (C56:C58, vazias no caso) — **novidade em relação à T**.
+- **Materiais**: fck 50 (C7), fckj 35, fck.cp 40, cob 2,5; `α.sec` C19 = 1,3 (tabela I26:I28: T 1,2 · I 1,3 · R 1,5).
+- **Protensão** (145–176): cordoalhas inferiores 3 camadas `C147 = cob+1+Ø/20`, +4, +8; cabo superior
+  `C152 = −(cob+1+Ø/20)`; Fat.Pi 0,95; perdas imediatas (pista 100 m, acomodação 6 mm), perdas finais `%pf` 0,21.
+  Caso real: 8 + 3 cordoalhas Ø12,7, cabo sup. 2Ø9,5.
+- **Barras passivas** (179–186): **ys 4 / 8 / 15** no caso (L/T usam 5/12/18 — pergunta I7), Ø até 32; barra
+  superior `C186 = −(cob+0,8+Ø/20)`, 2Ø10 no caso.
+- **Verificações**: ato da protensão J163/J164; montagem E200/E201 (limite σinf `C198 = 0`, como na T);
+  ELS-D E218:E221 e ELS-F J218:J221; ELU flexão domínios 2/3 (C302 = MRU/Msd, B304); cisalhamento (VRd2 B315,
+  Vc0, Asw, estribo com as mesas `c.est.abas` C331).
+- **Saídas**: TX.s C188, **taxa passiva C339 = TX.s + Tx.asw (estribo)**, taxa protendida C341 (= C155), área C343.
+  Conferir na I1 se a "taxa passiva" da L/T também soma o estribo (para o teto de 200 kg/m³ valer igual).
+- **Análogo da faixa R2**: σinf ELS-D `C221` × `H216 = −fctf·10`. **O caso real não fica na faixa**: C221 = −18,6
+  ("Excede" em E221) e H216 = −37,1 → pergunta I5.
+- Resultado do caso real: MRU/Msd 1,126 (domínio 2), TX.p 35,5, taxa passiva 141,6 kg/m³ — passa, exceto E221.
+
+## Catálogo I — geometria extraída das formas (2026-12-03)
+`b` do nome `I{forma}-{h}x{b}` = **largura da mesa inferior** (bw da planilha). Regra por forma (cm):
+
+| Forma | h | b | h.1 | h.2 | h.3 | h.4 | h.5 | ba (alma) | bs (mesa sup.) |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | 65–80 | 40/50 | 8 | 7 | 34 | 7 | h − 56 | b − 30 | b |
+| 2 | 90–110 | 40/50/60 | 10 | 10 | 53 | 7,5 | h − 80,5 | b − 25 | ba + 50 |
+| 3 | 90–105 | 40/50 | 10 | 8 | 54 | 8 | h − 80 | b − 30 | b |
+| 4 | 100–125 | 40/50 | 10 | 8 | 64 | 8 | h − 90 | b − 29 | b |
+| 5 | 115–135 | 40/50 | 15 | 10 | 73 | 7,5 | h − 105,5 | b − 25 | ba + 50 |
+| 6 | 120–140 | 50/55 | 10 | 10 | 75 | 10 | h − 105 | b − 39 | b |
+| 7 | 80/105/120/140 | 40/55 | — | — | — | — | — | — | — (mesa superior com **rebaixo/cavidade**; não cabe nos 5 trechos da planilha) |
+
+Conferência das áreas com o catálogo: **59 de 63 batem** (≤ 0,001 m²). Divergências:
+- `I1-80x50`: regra 0,277 × catálogo 0,273.
+- `I5-120x50`: regra 0,441 × catálogo 0,460.
+- `I5-135x60`: o desenho mostra mesa inferior **40** (alma 15, mesa sup. 65) e área 0,419 = regra para **135x40** →
+  nome errado na prancha (deveria ser I5-135x40?).
+- Desenhos com cotas atípicas que **não** mudam a área pela regra: I2-100x40 (mesa sup. "25 15 30"), I2-105x60
+  ("30 30 25"), I5-125x40 (alma "20" em cima e "15" em baixo), I5-130x50 ("25 25 30").
+- Nas imagens de render há linhas diagonais cruzando a Forma 2 (X) e outras — provavelmente o X da prancha inteira;
+  confirmar que a Forma 2 continua válida (pergunta I2).
+
+O catálogo da I entrará num arquivo **novo** (`engine/catalogo_vpi.json`) com bw/ba/bs/h.1…h.5 por seção.
+
+## Respostas do usuário (2026-12-03)
+| # | Resposta |
+|---|---|
+| I1 | (implícito) como a planilha: lajes LP dos dois lados apoiadas na mesa superior, `bf = bs − be − bd` |
+| I2 | **Formas 2 e 5 fora** (mesa superior mais larga que a base — "não considerar"). **Forma 7 fora do automático** (cavidade na mesa; se a modelada for forma 7, avisa e não dimensiona). **I1-80x50 = geometria do desenho (0,277 m²)** — o 0,273 da prancha é erro de texto. Com as formas 2 e 5 fora, as divergências I5-120x50 e I5-135x60 deixam de importar. **Candidatas: formas 1, 3, 4 e 6** (todas com topo = base). |
+| I3 / I13 | pendente — ler a família I no Revit (PC da empresa, ponte `cassol-revit`) |
+| I4 | **pode trocar de forma e pode reduzir** (candidatas de mesmo b, qualquer forma válida) |
+| I5 | **faixa da tensão inferior perto de zero: `−5 ≤ C221 ≤ +5` kgf/cm²** (σinf ELS-D) — diferente da L/T (que usam −fctf·10 ± 10). Assumido "com e sem protensão", como na L/T |
+| I6 | mesmo limite das anteriores: 40 → 8/9/8; 50 → 10/11/10; **55 → 10/11/10** (igual a 50, conservador) |
+| I7 | como na L/T: barras em ys **5 / 12 / 18**, Ø 10/12,5/16/20/25 (sem 32); cordoalha só Ø12,7; cabo superior 2Ø9,5 obrigatório com protensão; barra superior 2Ø10 (planilha I) |
+| I8 | tetos 200 / 160 sem protensão / 40 kg/m³ (`limites_taxas.I`) |
+| I9 | `b.capa` = **40 fixo**, como na T |
+| I10 | materiais padrão do caso real: fck 50 / fckj 35 / fck.cp 40 / cob 2,5 (editáveis) |
+| I11 | cargas extras SC-G1/SC-G2/SC-Q e parede = 0 por padrão, editáveis na janela de entradas |
+| I12 | engaste padrão 0 (apoiado), editável |
+
+## Dúvidas (perguntas originais — respostas acima)
+Sobre a peça
+- **I1** A I trabalha como a T: lajes LP dos dois lados **apoiadas em cima da mesa superior**, `bf = bs − be − bd`,
+  `h = h.p + maior laje + capa`? (é o que a planilha faz).
+- **I2** Geometria do catálogo pela tabela acima? Corrigir as 3 divergências (I1-80x50, I5-120x50, I5-135x60 → 135x40?).
+  A Forma 2 está cancelada (X no desenho)? A Forma 7 (mesa com cavidade) fica **fora** do dimensionamento automático?
+- **I3** O `b` do nome é a mesa inferior (`bw` da planilha) — confirmar. No Revit há `I70-40x70cm` no rvt-exemplo: qual
+  é o padrão de nome do tipo (h-bw x ?)?
+
+Regras (vale igual à L/T?)
+- **I4** Troca de seção: candidatas = seção modelada + I do catálogo de **mesmo b**? Pode mudar de forma (1→3→4…)? Ordem
+  da menor para a maior (por h, depois área)? Pode reduzir? Sem "I estendida"?
+- **I5** Faixa R2 `H216 − 10 ≤ C221 ≤ H216 + 10`, com e sem protensão? **O caso real VIGA 01 tem C221 = −18,6 e
+  H216 = −37,1 (fora da faixa, "Excede")** — a I segue outro critério (ex.: só C221 ≥ H216, ELS-F)?
+- **I6** Limite de cordoalhas/barras por camada, compartilhado, pela largura da **mesa inferior**: 40 → 8/9/8;
+  50 → 10/11/10; e para **55 e 60**?
+- **I7** Barras: ys **4/8/15** (planilha I) ou 5/12/18 (L/T)? Ø 10/12,5/16/20/25 (sem 32)? Barra superior 2Ø10?
+  Cabo superior obrigatório 2Ø9,5 com protensão? Cordoalha só Ø12,7?
+- **I8** Tetos 200 / 160 sem protensão / 40 kg/m³? (A taxa passiva da planilha I **inclui o estribo** — C339.)
+- **I9** `b.capa`: o caso real usa 170 (máx. calculado 221). Fixar um valor, usar o máximo da norma (H52) ou outra regra?
+- **I10** Materiais padrão da I: fck 50 / fckj 35 / fck.cp 40 / cob 2,5 (o caso real) — ou o padrão da L/T?
+- **I11** Cargas extras SC-G1/SC-G2/SC-Q (C56:C58) e parede `H.par`: padrão 0, editáveis na janela de entradas?
+- **I12** Engaste padrão 0, editável (como na T)?
+- **I13** Tipo novo no Revit: `I{h}-{b}x…cm-{marca}` (definir após ler a família no PC da empresa).
+
+## Fases
+| Fase | Entrega | Depende de |
+|---|---|---|
+| I0 Catálogo ✅ | `engine/catalogo_vpi.json` (38 seções, formas 1/3/4/6) gerado por `tests/gerar_catalogo_vpi.py`; `tests/test_vpi_catalogo.py` | I2 ✅ |
+| I1 Mapeamento ✅ | `docs/02-planilha-VPI.md` (entradas, cadeia de cálculo, verificações, nomes) + **diff com a VP-T** | arquivo 1 |
+| I2 Motor Python | `engine/vpi_engine.py` célula a célula; 40 casos no Excel → `tests/golden/vpi_*.json`; caso VIGA 01 idêntico | I1 |
+| I3 Pendências | fórmulas suspeitas em docs/05 §VP-I | I2 |
+| I4 Comparação app | (opcional, PC da empresa) | arquivo 3 |
+| I5 Otimizador Python | `engine/vpi_otimizador.py` + golden | I4–I8 respondidas |
+| I6 Porte C# | `Core/Vigas/VPI/*` (MotorVPI, OtimizadorVPI), paridade 1e-9 | I5 |
+| I7 Revit | leitura/gravação da I + **aba I** na janela unificada | arquivo 4, I3, I13 |
+
+## Registro de andamento
+- 2026-12-03 — T7c ✅ confirmada pelo usuário. Planilha VP-I recebida (caso real VIGA 01 I3-90x50, mesma em
+  `referencias/` e `planilha_mao/`). Leitura inicial, geometria do catálogo I (59/63 áreas conferidas), dúvidas I1–I13.
+  Próximo: respostas I1–I13 → **I1** (mapeamento completo) e I0 (catálogo).
+- 2026-12-03 — Respostas I1–I12 recebidas (tabela acima; regras RI1–RI10 em docs/03 §VP-I). Só I3/I13 (nome do tipo
+  no Revit) ficam para o PC da empresa. Próximo: **I1** (mapeamento) + **I0** (catálogo).
+- 2026-12-03 — **I0 ✅** `engine/catalogo_vpi.json` (38 seções; gerador + 41 testes; 241 pytest). **I1 ✅**
+  `docs/02-planilha-VPI.md`: entradas, cadeia de cálculo, verificações, diff com a VP-T (diagramas/tabelas iguais;
+  geometria, perdas, ELU flexão, cisalhamento e TX.s diferentes → motor próprio), suspeitas SI1–SI9 em docs/05.
+  Próximo: revisão do usuário → **I2** (motor Python + 40 casos no Excel + caso VIGA 01).
