@@ -27,3 +27,12 @@ rvt-exemplo/
 # --- Local
 .claude/settings.local.json
 *.log
+
+# --- Arquivos de trabalho que não vão para o GitHub (pedido do usuário, 2026-12-03)
+# temporários do Excel/Word (arquivo aberto)
+~$*
+# modelos e famílias do Revit
+*.rvt
+*.rfa
+# planilhas feitas à mão para conferência — ficam só no PC (as já versionadas continuam)
+planilha_mao/
