@@ -106,6 +106,8 @@
                                 <TextBox Style="{StaticResource Num}" Text="{Binding BCapa, UpdateSourceTrigger=PropertyChanged}"
                                          ToolTip="C31 (padrão da obra: 0) — largura da capa que trabalha junto com a viga (compressão no ELU e seção composta). Padrão da tipologia; ajuste por marca."/>
                             </StackPanel>
+                            <CheckBox Margin="0,8,0,0" Content="Testar viga sem protensão (se nada passar, aceitar só com barras)"
+                                      IsChecked="{Binding TestarSemProtensao}" ToolTip="Último recurso: só age se esta marca der NÃO PASSA. Testa só barras, sem exigir a σinf de montagem nem a faixa C143 = H140 ± 10. A solução sai marcada &quot;aprovada só com barras (viga leve)&quot;. Padrão = opção geral da Configuração do otimizador."/>
                             <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
                                 <CheckBox Content="Sobrescrever os padrões da obra nesta marca:" VerticalAlignment="Center" Margin="0,0,12,0"
                                           IsChecked="{Binding SobrescreverObra}"/>

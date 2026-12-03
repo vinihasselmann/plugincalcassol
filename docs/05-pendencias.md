@@ -42,7 +42,7 @@ Atualize este arquivo quando a engenharia responder. Marque com ✅ e a data.
 | I3/I13 (VP-I) | Família I lida no modelo real 30.352-01 (docs/09 §Família I no Revit) | ✅ 2026-12-03 |
 | I15 (VP-I) | Nome do tipo novo | ✅ 2026-12-03 — como L/T: **nome do tipo da família para a seção + `-{marca}`**. Varredura dos 69 tipos: `I{h}-{b}x{h}cm`, e `_MS{h.5}cm` na forma de mesa superior mais grossa quando 2 formas têm o mesmo h e b (I3-100/105, I4-120/125). Gravado em `catalogo_vpi.json` → `tipo_revit` (38/38 conferidos) |
 | I16 (VP-I) | Tipos I com EXTENSÃO DA ALMA ≠ 0 ou SEÇÃO SUPERIOR visível/altura > 0 | ✅ 2026-12-03 — avisa e não dimensiona (nenhum dos 69 tipos usa) |
-| T22 | VP-T bw 25 leve pode não fechar a faixa RT2 (degraus de protensão grandes — docs/03 §VP-T, golden `bw25_vao6`). Manter NÃO PASSA (como P7 da L) ou abrir exceção? | NÃO PASSA (igual à L) |
+| T22 | VP-T bw 25 leve pode não fechar a faixa RT2 (degraus de protensão grandes — docs/03 §VP-T, golden `bw25_vao6`). Manter NÃO PASSA (como P7 da L) ou abrir exceção? | ✅ 2026-12-03 — rodada 1 continua NÃO PASSA (P7); com a opção **"Testar viga sem protensão"** (último recurso, L e T) passa só com barras — docs/03 §Último recurso (`bw25_vao6` → T45/25x25 4Ø20; V08 → T45/25x40 2Ø20) |
 | # | Pergunta | Valor provisório no código |
 |---|---|---|
 | P12 | PDF/DWG: "I5-135x60" tem base cotada 40 — rótulo correto? | mantido como no desenho |

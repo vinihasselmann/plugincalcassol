@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-03 (opção "Testar viga sem protensão" — último recurso, L e T)
+- Caso V08 (viga T de rampa, 2,47 m): NÃO PASSA no plugin, passa à mão com 2Ø20. Regra nova (docs/03 §Último recurso):
+  rodada 1 = otimizador de sempre; só se não passar, rodada 2 só com barras, sem exigir σinf de montagem nem a faixa
+  C143/C228; resto exigido. Resultado "aprovada só com barras (viga leve)". Não vale para a I (convenção).
+- Código novo e separado: `engine/sem_protensao.py`, `Core/Vigas/SemProtensao/SemProtensao.cs`. Otimizadores/motores/
+  goldens L e T **intocados**. Telas: caixa geral (Configuração do otimizador, L e T) + caixa por marca (entradas L e T).
+  L: só `Revit/UI/VmEntradas.cs` e `VmDimensionamento.cs` (integração; hashes atualizados em `test_vpl_intocavel.py`).
+- Golden `tests/golden/sem_protensao.json` (+ `gerar_golden_sem_protensao.py`): 41 casos; quem passa hoje fica idêntico;
+  mudam só T `bw25_vao6` e `V08_rampa`. `tests/test_sem_protensao.py` + `SemProtensaoTests`. Fecha T22.
+
 ## 2026-12-03 (M2 — cargas pontuais nas vigas T e I, extensão do plugin)
 - `vpt_engine.py`/`vpi_engine.py` + `MotorVPT.cs`/`MotorVPI.cs`: até 2 pontuais (convenção da L: ELU 1,3·G1 + 1,4·(G2+Q),
   serviço G1+G2+ψ·Q, biapoiada, fora da montagem) somadas aos diagramas de 101 pontos e ao Vsd; sem pontuais o caminho é o

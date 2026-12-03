@@ -1,0 +1,6199 @@
+{
+ "L": [
+  {
+   "rotulo": "caso 00",
+   "entrada": {
+    "caa": "II",
+    "vao": 11.85,
+    "fck": 50,
+    "fckj": 35,
+    "fck_cp": 40,
+    "cob": 2.5,
+    "es": 210000,
+    "alfa_t": 1.5,
+    "bw": 40,
+    "bf": 20,
+    "b_capa": 0,
+    "h": 97,
+    "capa": 5,
+    "hs": 0,
+    "laje": "LP32",
+    "rev": 200,
+    "acd": 500,
+    "vao_laje": 7.3,
+    "pontuais": [
+     {
+      "x": 0.0,
+      "g1": 0.0,
+      "g2": 0.0,
+      "q": 0.0
+     },
+     {
+      "x": 0.0,
+      "g1": 0.0,
+      "g2": 0.0,
+      "q": 0.0
+     }
+    ],
+    "h_par": 0,
+    "uso": "residencial",
+    "cord": [
+     {
+      "n": 6,
+      "phi": 12.7
+     },
+     {
+      "n": 0,
+      "phi": 12.7
+     },
+     {
+      "n": 0,
+      "phi": 12.7
+     }
+    ],
+    "cord_sup": {
+     "n": 0,
+     "phi": 9.5
+    },
+    "fat_pi": 0.95,
+    "dpi": 0.2,
+    "dps": 0.1,
+    "fck_mt": 35,
+    "barras": [
+     {
+      "ys": 8,
+      "n": 2,
+      "phi": 16
+     },
+     {
+      "ys": 13,
+      "n": 2,
+      "phi": 12.5
+     },
+     {
+      "ys": 0,
+      "n": 0,
+      "phi": 0
+     }
+    ],
+    "barra_sup": {
+     "ys": 0,
+     "n": 0,
+     "phi": 12.5
+    },
+    "frete": 0
+   },
+   "rodada1": {
+    "passou": true,
+    "modo": "CP",
+    "secao": "L82/45x40",
+    "secao_original": "L97/60x40",
+    "mensagem": "reduzir seção para L82/45x40",
+    "secoes_testadas": [
+     "L77/40x40",
+     "L82/45x40"
+    ],
+    "avisos": [
+     "Seção modelada L97/60x40 não existe no catálogo L para laje LP32 com capa 5 cm (testada assim mesmo)",
+     "L82/45x40 é uma L estendida acima do catálogo (altura de 5 em 5 cm) — conferir a forma"
+    ],
+    "layout": {
+     "cord": [
+      4,
+      6,
+      0
+     ],
+     "barras": [
+      4,
+      0,
+      0
+     ],
+     "phi_barras": [
+      25.0,
+      10.0,
+      10.0
+     ]
+    },
+    "calc": {
+     "Msd": 125.71148784374999,
+     "MRU": 178.9848841806531,
+     "TX_passiva": 152.85538870133527,
+     "TX_prot": 33.896929133858265,
+     "checks": {
+      "ato_sup": true,
+      "ato_inf": true,
+      "montagem_sup": true,
+      "montagem_inf": true,
+      "elsd_sup": true,
+      "elsd_inf": false,
+      "elsf_sup": true,
+      "elsf_inf": false,
+      "elu_flexao": true,
+      "elu_biela": true,
+      "dominio": true
+     }
+    }
+   },
+   "com_opcao": {
+    "passou": true,
+    "modo": "CP",
+    "secao": "L82/45x40",
+    "secao_original": "L97/60x40",
+    "mensagem": "reduzir seção para L82/45x40",
+    "secoes_testadas": [
+     "L77/40x40",
+     "L82/45x40"
+    ],
+    "avisos": [
+     "Seção modelada L97/60x40 não existe no catálogo L para laje LP32 com capa 5 cm (testada assim mesmo)",
+     "L82/45x40 é uma L estendida acima do catálogo (altura de 5 em 5 cm) — conferir a forma"
+    ],
+    "layout": {
+     "cord": [
+      4,
+      6,
+      0
+     ],
+     "barras": [
+      4,
+      0,
+      0
+     ],
+     "phi_barras": [
+      25.0,
+      10.0,
+      10.0
+     ]
+    },
+    "calc": {
+     "Msd": 125.71148784374999,
+     "MRU": 178.9848841806531,
+     "TX_passiva": 152.85538870133527,
+     "TX_prot": 33.896929133858265,
+     "checks": {
+      "ato_sup": true,
+      "ato_inf": true,
+      "montagem_sup": true,
+      "montagem_inf": true,
+      "elsd_sup": true,
+      "elsd_inf": false,
+      "elsf_sup": true,
+      "elsf_inf": false,
+      "elu_flexao": true,
+      "elu_biela": true,
+      "dominio": true
+     }
+    }
+   }
+  },
+  {
+   "rotulo": "caso 01",
+   "entrada": {
+    "caa": "III",
+    "vao": 9.91,
+    "fck": 50,
+    "fckj": 35,
+    "fck_cp": 40,
+    "cob": 2.5,
+    "es": 210000,
+    "alfa_t": 1.5,
+    "bw": 40,
+    "bf": 20,
+    "b_capa": 0,
+    "h": 97,
+    "capa": 5,
+    "hs": 0,
+    "laje": "LP32",
+    "rev": 200,
+    "acd": 300,
+    "vao_laje": 5.5,
+    "pontuais": [
+     {
+      "x": 0.0,
+      "g1": 0.0,
+      "g2": 0.0,
+      "q": 0.0
+     },
+     {
+      "x": 0.0,
+      "g1": 0.0,
+      "g2": 0.0,
+      "q": 0.0
+     }
+    ],
+    "h_par": 0,
+    "uso": "residencial",
+    "cord": [
+     {
+      "n": 6,
+      "phi": 12.7
+     },
+     {
+      "n": 0,
+      "phi": 12.7
+     },
+     {
+      "n": 0,
+      "phi": 12.7
+     }
+    ],
+    "cord_sup": {
+     "n": 0,
+     "phi": 9.5
+    },
+    "fat_pi": 0.95,
+    "dpi": 0.2,
+    "dps": 0.1,
+    "fck_mt": 35,
+    "barras": [
+     {
+      "ys": 8,
+      "n": 2,
+      "phi": 16
+     },
+     {
+      "ys": 13,
+      "n": 2,
+      "phi": 12.5
+     },
+     {
+      "ys": 0,
+      "n": 0,
+      "phi": 0
+     }
+    ],
+    "barra_sup": {
+     "ys": 0,
+     "n": 0,
+     "phi": 12.5
+    },
+    "frete": 0
+   },
+   "rodada1": {
+    "passou": true,
+    "modo": "CP",
+    "secao": "L77/40x40",
+    "secao_original": "L97/60x40",
+    "mensagem": "reduzir seção para L77/40x40",
+    "secoes_testadas": [
+     "L77/40x40"
+    ],
+    "avisos": [
+     "Seção modelada L97/60x40 não existe no catálogo L para laje LP32 com capa 5 cm (testada assim mesmo)"
+    ],
+    "layout": {
+     "cord": [
+      4,
+      0,
+      0
+     ],
+     "barras": [
+      2,
+      0,
+      0
+     ],
+     "phi_barras": [
+      25.0,
+      10.0,
+      10.0
+     ]
+    },
+    "calc": {
+     "Msd": 58.48906155625,
+     "MRU": 68.73513800164797,
+     "TX_passiva": 128.04224959135854,
+     "TX_prot": 16.943333333333335,
+     "checks": {
+      "ato_sup": true,
+      "ato_inf": true,
+      "montagem_sup": true,
+      "montagem_inf": true,
+      "elsd_sup": true,
+      "elsd_inf": false,
+      "elsf_sup": true,
+      "elsf_inf": false,
+      "elu_flexao": true,
+      "elu_biela": true,
+      "dominio": true
+     }
+    }
+   },
+   "com_opcao": {
+    "passou": true,
+    "modo": "CP",
+    "secao": "L77/40x40",
+    "secao_original": "L97/60x40",
+    "mensagem": "reduzir seção para L77/40x40",
+    "secoes_testadas": [
+     "L77/40x40"
+    ],
+    "avisos": [
+     "Seção modelada L97/60x40 não existe no catálogo L para laje LP32 com capa 5 cm (testada assim mesmo)"
+    ],
+    "layout": {
+     "cord": [
+      4,
+      0,
+      0
+     ],
+     "barras": [
+      2,
+      0,
+      0
+     ],
+     "phi_barras": [
+      25.0,
+      10.0,
+      10.0
+     ]
+    },
+    "calc": {
+     "Msd": 58.48906155625,
+     "MRU": 68.73513800164797,
+     "TX_passiva": 128.04224959135854,
+     "TX_prot": 16.943333333333335,
+     "checks": {
+      "ato_sup": true,
+      "ato_inf": true,
+      "montagem_sup": true,
+      "montagem_inf": true,
+      "elsd_sup": true,
+      "elsd_inf": false,
+      "elsf_sup": true,
+      "elsf_inf": false,
+      "elu_flexao": true,
+      "elu_biela": true,
+      "dominio": true
+     }
+    }
+   }
+  },
+  {
+   "rotulo": "caso 02",
+   "entrada": {
+    "caa": "III",
+    "vao": 11.48,
+    "fck": 50,
+    "fckj": 35,
+    "fck_cp": 40,
+    "cob": 2.5,
+    "es": 210000,
+    "alfa_t": 1.5,
+    "bw": 40,
+    "bf": 20,
+    "b_capa": 0,
+    "h": 80,
+    "capa": 5,
+    "hs": 0,
+    "laje": "LP15",
+    "rev": 200,
+    "acd": 300,
+    "vao_laje": 8.0,
+    "pontuais": [
+     {
+      "x": 0.0,
+      "g1": 0.0,
+      "g2": 0.0,
+      "q": 0.0
+     },
+     {
+      "x": 0.0,
+      "g1": 0.0,
+      "g2": 0.0,
+      "q": 0.0
+     }
+    ],
+    "h_par": 0,
+    "uso": "comercial",
+    "cord": [
+     {
+      "n": 6,
+      "phi": 12.7
+     },
+     {
+      "n": 0,
+      "phi": 12.7
+     },
+     {
+      "n": 0,
+      "phi": 12.7
+     }
+    ],
+    "cord_sup": {
+     "n": 0,
+     "phi": 9.5
+    },
+    "fat_pi": 0.95,
+    "dpi": 0.2,
+    "dps": 0.1,
+    "fck_mt": 35,
+    "barras": [
+     {
+      "ys": 8,
+      "n": 2,
+      "phi": 16
+     },
+     {
+      "ys": 13,
+      "n": 2,
+      "phi": 12.5
+     },
+     {
+      "ys": 0,
+      "n": 0,
+      "phi": 0
+     }
+    ],
+    "barra_sup": {
+     "ys": 0,
+     "n": 0,
+     "phi": 12.5
+    },
+    "frete": 0
+   },
+   "rodada1": {
+    "passou": true,
+    "modo": "CP",
+    "secao": "L70/50x40",
+    "secao_original": "L80/60x40",
+    "mensagem": "reduzir seção para L70/50x40",
+    "secoes_testadas": [
+     "L60/40x40",
+     "L70/50x40"
+    ],
+    "avisos": [],
+    "layout": {
+     "cord": [
+      4,
+      7,
+      0
+     ],
+     "barras": [
+      4,
+      2,
+      0
+     ],
+     "phi_barras": [
+      25.0,
+      25.0,
+      10.0
+     ]
+    },
+    "calc": {
+     "Msd": 94.23013599999996,
+     "MRU": 166.20984965139772,
+     "TX_passiva": 185.9252025072492,
+     "TX_prot": 39.1,
+     "checks": {
+      "ato_sup": true,
+      "ato_inf": true,
+      "montagem_sup": true,
+      "montagem_inf": true,
+      "elsd_sup": true,
+      "elsd_inf": false,
+      "elsf_sup": true,
+      "elsf_inf": false,
+      "elu_flexao": true,
+      "elu_biela": true,
+      "dominio": true
+     }
+    }
+   },
+   "com_opcao": {
+    "passou": true,
+    "modo": "CP",
+    "secao": "L70/50x40",
+    "secao_original": "L80/60x40",
+    "mensagem": "reduzir seção para L70/50x40",
+    "secoes_testadas": [
+     "L60/40x40",
+     "L70/50x40"
+    ],
+    "avisos": [],
+    "layout": {
+     "cord": [
+      4,
+      7,
+      0
+     ],
+     "barras": [
+      4,
+      2,
+      0
+     ],
+     "phi_barras": [
+      25.0,
+      25.0,
+      10.0
+     ]
+    },
+    "calc": {
+     "Msd": 94.23013599999996,
+     "MRU": 166.20984965139772,
+     "TX_passiva": 185.9252025072492,
+     "TX_prot": 39.1,
+     "checks": {
+      "ato_sup": true,
+      "ato_inf": true,
+      "montagem_sup": true,
+      "montagem_inf": true,
+      "elsd_sup": true,
+      "elsd_inf": false,
+      "elsf_sup": true,
+      "elsf_inf": false,
+      "elu_flexao": true,
+      "elu_biela": true,
+      "dominio": true
+     }
+    }
+   }
+  },
+  {
+   "rotulo": "caso 03",
+   "entrada": {
+    "caa": "II",
+    "vao": 5.12,
+    "fck": 50,
+    "fckj": 35,
+    "fck_cp": 40,
+    "cob": 2.5,
+    "es": 210000,
+    "alfa_t": 1.5,
+    "bw": 40,
+    "bf": 20,
+    "b_capa": 0,
+    "h": 85,
+    "capa": 5,
+    "hs": 0,
+    "laje": "LP20",
+    "rev": 200,
+    "acd": 300,
+    "vao_laje": 5.3,
+    "pontuais": [
+     {
+      "x": 0.0,
+      "g1": 0.0,
+      "g2": 0.0,
+      "q": 0.0
+     },
+     {
+      "x": 0.0,
+      "g1": 0.0,
+      "g2": 0.0,
+      "q": 0.0
+     }
+    ],
+    "h_par": 0,
+    "uso": "residencial",
+    "cord": [
+     {
+      "n": 6,
+      "phi": 12.7
+     },
+     {
+      "n": 0,
+      "phi": 12.7
+     },
+     {
+      "n": 0,
+      "phi": 12.7
+     }
+    ],
+    "cord_sup": {
+     "n": 0,
+     "phi": 9.5
+    },
+    "fat_pi": 0.95,
+    "dpi": 0.2,
+    "dps": 0.1,
+    "fck_mt": 35,
+    "barras": [
+     {
+      "ys": 8,
+      "n": 2,
+      "phi": 16
+     },
+     {
+      "ys": 13,
+      "n": 2,
+      "phi": 12.5
+     },
+     {
+      "ys": 0,
+      "n": 0,
+      "phi": 0
+     }
+    ],
+    "barra_sup": {
+     "ys": 0,
+     "n": 0,
+     "phi": 12.5
+    },
+    "frete": 0
+   },
+   "rodada1": {
+    "passou": true,
+    "modo": "CA",
+    "secao": "L65/40x40",
+    "secao_original": "L85/60x40",
+    "mensagem": "reduzir seção para L65/40x40",
+    "secoes_testadas": [
+     "L65/40x40"
+    ],
+    "avisos": [],
+    "layout": {
+     "cord": [
+      0,
+      0,
+      0
+     ],
+     "barras": [
+      2,
+      0,
+      0
+     ],
+     "phi_barras": [
+      20.0,
+      10.0,
+      10.0
+     ]
+    },
+    "calc": {
+     "Msd": 13.41210624,
+     "MRU": 15.792725232996055,
+     "TX_passiva": 119.15622302999208,
+     "TX_prot": 0.0003686571428571429,
+     "checks": {
+      "ato_sup": true,
+      "ato_inf": true,
+      "montagem_sup": true,
+      "montagem_inf": true,
+      "elsd_sup": true,
+      "elsd_inf": false,
+      "elsf_sup": true,
+      "elsf_inf": true,
+      "elu_flexao": true,
+      "elu_biela": true,
+      "dominio": true
+     }
+    }
+   },
+   "com_opcao": {
+    "passou": true,
+    "modo": "CA",
+    "secao": "L65/40x40",
+    "secao_original": "L85/60x40",
+    "mensagem": "reduzir seção para L65/40x40",
+    "secoes_testadas": [
+     "L65/40x40"
+    ],
+    "avisos": [],
+    "layout": {
+     "cord": [
+      0,
+      0,
+      0
+     ],
+     "barras": [
+      2,
+      0,
+      0
+     ],
+     "phi_barras": [
+      20.0,
+      10.0,
+      10.0
+     ]
+    },
+    "calc": {
+     "Msd": 13.41210624,
+     "MRU": 15.792725232996055,
+     "TX_passiva": 119.15622302999208,
+     "TX_prot": 0.0003686571428571429,
+     "checks": {
+      "ato_sup": true,
+      "ato_inf": true,
+      "montagem_sup": true,
+      "montagem_inf": true,
+      "elsd_sup": true,
+      "elsd_inf": false,
+      "elsf_sup": true,
+      "elsf_inf": true,
+      "elu_flexao": true,
+      "elu_biela": true,
+      "dominio": true
+     }
+    }
+   }
+  },
+  {
+   "rotulo": "caso 04",
+   "entrada": {
+    "caa": "III",
+    "vao": 7.61,
+    "fck": 50,
+    "fckj": 35,
+    "fck_cp": 40,
+    "cob": 2.5,
+    "es": 210000,
+    "alfa_t": 1.5,
+    "bw": 40,
+    "bf": 20,
+    "b_capa": 0,
+    "h": 70,
+    "capa": 5,
+    "hs": 0,
+    "laje": "LP15",
+    "rev": 200,
+    "acd": 300,
+    "vao_laje": 7.6,
+    "pontuais": [
+     {
+      "x": 0.0,
+      "g1": 0.0,
+      "g2": 0.0,
+      "q": 0.0
+     },
+     {
+      "x": 0.0,
+      "g1": 0.0,
+      "g2": 0.0,
+      "q": 0.0
+     }
+    ],
+    "h_par": 0,
+    "uso": "comercial",
+    "cord": [
+     {
+      "n": 6,
+      "phi": 12.7
+     },
+     {
+      "n": 0,
+      "phi": 12.7
+     },
+     {
+      "n": 0,
+      "phi": 12.7
+     }
+    ],
+    "cord_sup": {
+     "n": 0,
+     "phi": 9.5
+    },
+    "fat_pi": 0.95,
+    "dpi": 0.2,
+    "dps": 0.1,
+    "fck_mt": 35,
+    "barras": [
+     {
+      "ys": 8,
+      "n": 2,
+      "phi": 16
+     },
+     {
+      "ys": 13,
+      "n": 2,
+      "phi": 12.5
+     },
+     {
+      "ys": 0,
+      "n": 0,
+      "phi": 0
+     }
+    ],
+    "barra_sup": {
+     "ys": 0,
+     "n": 0,
+     "phi": 12.5
+    },
+    "frete": 0
+   },
+   "rodada1": {
+    "passou": true,
+    "modo": "CP",
+    "secao": "L60/40x40",
+    "secao_original": "L70/50x40",
+    "mensagem": "reduzir seção para L60/40x40",
+    "secoes_testadas": [
+     "L60/40x40"
+    ],
+    "avisos": [],
+    "layout": {
+     "cord": [
+      4,
+      0,
+      0
+     ],
+     "barras": [
+      2,
+      0,
+      0
+     ],
+     "phi_barras": [
+      20.0,
+      10.0,
+      10.0
+     ]
+    },
+    "calc": {
+     "Msd": 38.67804378749999,
+     "MRU": 44.74231808794158,
+     "TX_passiva": 120.60432469007901,
+     "TX_prot": 19.823700000000002,
+     "checks": {
+      "ato_sup": true,
+      "ato_inf": true,
+      "montagem_sup": true,
+      "montagem_inf": true,
+      "elsd_sup": true,
+      "elsd_inf": false,
+      "elsf_sup": true,
+      "elsf_inf": false,
+      "elu_flexao": true,
+      "elu_biela": true,
+      "dominio": true
+     }
+    }
+   },
+   "com_opcao": {
+    "passou": true,
+    "modo": "CP",
+    "secao": "L60/40x40",
+    "secao_original": "L70/50x40",
+    "mensagem": "reduzir seção para L60/40x40",
+    "secoes_testadas": [
+     "L60/40x40"
+    ],
+    "avisos": [],
+    "layout": {
+     "cord": [
+      4,
+      0,
+      0
+     ],
+     "barras": [
+      2,
+      0,
+      0
+     ],
+     "phi_barras": [
+      20.0,
+      10.0,
+      10.0
+     ]
+    },
+    "calc": {
+     "Msd": 38.67804378749999,
+     "MRU": 44.74231808794158,
+     "TX_passiva": 120.60432469007901,
+     "TX_prot": 19.823700000000002,
+     "checks": {
+      "ato_sup": true,
+      "ato_inf": true,
+      "montagem_sup": true,
+      "montagem_inf": true,
+      "elsd_sup": true,
+      "elsd_inf": false,
+      "elsf_sup": true,
+      "elsf_inf": false,
+      "elu_flexao": true,
+      "elu_biela": true,
+      "dominio": true
+     }
+    }
+   }
+  },
+  {
+   "rotulo": "caso 05",
+   "entrada": {
+    "caa": "II",
+    "vao": 5.68,
+    "fck": 50,
+    "fckj": 35,
+    "fck_cp": 40,
+    "cob": 2.5,
+    "es": 210000,
+    "alfa_t": 1.5,
+    "bw": 40,
+    "bf": 20,
+    "b_capa": 0,
+    "h": 80,
+    "capa": 5,
+    "hs": 0,
+    "laje": "LP15",
+    "rev": 200,
+    "acd": 500,
+    "vao_laje": 7.0,
+    "pontuais": [
+     {
+      "x": 0.0,
+      "g1": 0.0,
+      "g2": 0.0,
+      "q": 0.0
+     },
+     {
+      "x": 0.0,
+      "g1": 0.0,
+      "g2": 0.0,
+      "q": 0.0
+     }
+    ],
+    "h_par": 0,
+    "uso": "comercial",
+    "cord": [
+     {
+      "n": 6,
+      "phi": 12.7
+     },
+     {
+      "n": 0,
+      "phi": 12.7
+     },
+     {
+      "n": 0,
+      "phi": 12.7
+     }
+    ],
+    "cord_sup": {
+     "n": 0,
+     "phi": 9.5
+    },
+    "fat_pi": 0.95,
+    "dpi": 0.2,
+    "dps": 0.1,
+    "fck_mt": 35,
+    "barras": [
+     {
+      "ys": 8,
+      "n": 2,
+      "phi": 16
+     },
+     {
+      "ys": 13,
+      "n": 2,
+      "phi": 12.5
+     },
+     {
+      "ys": 0,
+      "n": 0,
+      "phi": 0
+     }
+    ],
+    "barra_sup": {
+     "ys": 0,
+     "n": 0,
+     "phi": 12.5
+    },
+    "frete": 0
+   },
+   "rodada1": {
+    "passou": true,
+    "modo": "CA",
+    "secao": "L70/50x40",
+    "secao_original": "L80/60x40",
+    "mensagem": "reduzir seção para L70/50x40",
+    "secoes_testadas": [
+     "L60/40x40",
+     "L70/50x40"
+    ],
+    "avisos": [],
+    "layout": {
+     "cord": [
+      0,
+      0,
+      0
+     ],
+     "barras": [
+      2,
+      0,
+      0
+     ],
+     "phi_barras": [
+      25.0,
+      10.0,
+      10.0
+     ]
+    },
+    "calc": {
+     "Msd": 24.529505999999994,
+     "MRU": 27.352707159076385,
+     "TX_passiva": 121.70254018777035,
+     "TX_prot": 0.000322575,
+     "checks": {
+      "ato_sup": true,
+      "ato_inf": true,
+      "montagem_sup": true,
+      "montagem_inf": true,
+      "elsd_sup": true,
+      "elsd_inf": false,
+      "elsf_sup": true,
+      "elsf_inf": false,
+      "elu_flexao": true,
+      "elu_biela": true,
+      "dominio": true
+     }
+    }
+   },
+   "com_opcao": {
+    "passou": true,
+    "modo": "CA",
+    "secao": "L70/50x40",
+    "secao_original": "L80/60x40",
+    "mensagem": "reduzir seção para L70/50x40",
+    "secoes_testadas": [
+     "L60/40x40",
+     "L70/50x40"
+    ],
+    "avisos": [],
+    "layout": {
+     "cord": [
+      0,
+      0,
+      0
+     ],
+     "barras": [
+      2,
+      0,
+      0
+     ],
+     "phi_barras": [
+      25.0,
+      10.0,
+      10.0
+     ]
+    },
+    "calc": {
+     "Msd": 24.529505999999994,
+     "MRU": 27.352707159076385,
+     "TX_passiva": 121.70254018777035,
+     "TX_prot": 0.000322575,
+     "checks": {
+      "ato_sup": true,
+      "ato_inf": true,
+      "montagem_sup": true,
+      "montagem_inf": true,
+      "elsd_sup": true,
+      "elsd_inf": false,
+      "elsf_sup": true,
+      "elsf_inf": false,
+      "elu_flexao": true,
+      "elu_biela": true,
+      "dominio": true
+     }
+    }
+   }
+  },
+  {
+   "rotulo": "caso 06",
+   "entrada": {
+    "caa": "II",
+    "vao": 9.1,
+    "fck": 50,
+    "fckj": 35,
+    "fck_cp": 40,
+    "cob": 2.5,
+    "es": 210000,
+    "alfa_t": 1.5,
+    "bw": 40,
+    "bf": 20,
+    "b_capa": 0,
+    "h": 72,
+    "capa": 5,
+    "hs": 0,
+    "laje": "LP26,5",
+    "rev": 200,
+    "acd": 300,
+    "vao_laje": 5.4,
+    "pontuais": [
+     {
+      "x": 0.0,
+      "g1": 0.0,
+      "g2": 0.0,
+      "q": 0.0
+     },
+     {
+      "x": 0.0,
+      "g1": 0.0,
+      "g2": 0.0,
+      "q": 0.0
+     }
+    ],
+    "h_par": 0,
+    "uso": "comercial",
+    "cord": [
+     {
+      "n": 6,
+      "phi": 12.7
+     },
+     {
+      "n": 0,
+      "phi": 12.7
+     },
+     {
+      "n": 0,
+      "phi": 12.7
+     }
+    ],
+    "cord_sup": {
+     "n": 0,
+     "phi": 9.5
+    },
+    "fat_pi": 0.95,
+    "dpi": 0.2,
+    "dps": 0.1,
+    "fck_mt": 35,
+    "barras": [
+     {
+      "ys": 8,
+      "n": 2,
+      "phi": 16
+     },
+     {
+      "ys": 13,
+      "n": 2,
+      "phi": 12.5
+     },
+     {
+      "ys": 0,
+      "n": 0,
+      "phi": 0
+     }
+    ],
+    "barra_sup": {
+     "ys": 0,
+     "n": 0,
+     "phi": 12.5
+    },
+    "frete": 0
+   },
+   "rodada1": {
+    "passou": true,
+    "modo": "CP",
+    "secao": "L72/40x40",
+    "secao_original": "L72/40x40",
+    "mensagem": "",
+    "secoes_testadas": [
+     "L72/40x40"
+    ],
+    "avisos": [],
+    "layout": {
+     "cord": [
+      2,
+      2,
+      0
+     ],
+     "barras": [
+      6,
+      0,
+      0
+     ],
+     "phi_barras": [
+      10.0,
+      10.0,
+      10.0
+     ]
+    },
+    "calc": {
+     "Msd": 45.32191299999998,
+     "MRU": 50.21657232908183,
+     "TX_passiva": 111.84129632749948,
+     "TX_prot": 17.699732142857144,
+     "checks": {
+      "ato_sup": true,
+      "ato_inf": true,
+      "montagem_sup": true,
+      "montagem_inf": true,
+      "elsd_sup": true,
+      "elsd_inf": false,
+      "elsf_sup": true,
+      "elsf_inf": true,
+      "elu_flexao": true,
+      "elu_biela": true,
+      "dominio": true
+     }
+    }
+   },
+   "com_opcao": {
+    "passou": true,
+    "modo": "CP",
+    "secao": "L72/40x40",
+    "secao_original": "L72/40x40",
+    "mensagem": "",
+    "secoes_testadas": [
+     "L72/40x40"
+    ],
+    "avisos": [],
+    "layout": {
+     "cord": [
+      2,
+      2,
+      0
+     ],
+     "barras": [
+      6,
+      0,
+      0
+     ],
+     "phi_barras": [
+      10.0,
+      10.0,
+      10.0
+     ]
+    },
+    "calc": {
+     "Msd": 45.32191299999998,
+     "MRU": 50.21657232908183,
+     "TX_passiva": 111.84129632749948,
+     "TX_prot": 17.699732142857144,
+     "checks": {
+      "ato_sup": true,
+      "ato_inf": true,
+      "montagem_sup": true,
+      "montagem_inf": true,
+      "elsd_sup": true,
+      "elsd_inf": false,
+      "elsf_sup": true,
+      "elsf_inf": true,
+      "elu_flexao": true,
+      "elu_biela": true,
+      "dominio": true
+     }
+    }
+   }
+  },
+  {
+   "rotulo": "caso 07",
+   "entrada": {
+    "caa": "II",
+    "vao": 8.09,
+    "fck": 50,
+    "fckj": 35,
+    "fck_cp": 40,
+    "cob": 2.5,
+    "es": 210000,
+    "alfa_t": 1.5,
+    "bw": 40,
+    "bf": 20,
+    "b_capa": 0,
+    "h": 70,
+    "capa": 5,
+    "hs": 0,
+    "laje": "LP15",
+    "rev": 200,
+    "acd": 300,
+    "vao_laje": 9.2,
+    "pontuais": [
+     {
+      "x": 0.0,
+      "g1": 0.0,
+      "g2": 0.0,
+      "q": 0.0
+     },
+     {
+      "x": 0.0,
+      "g1": 0.0,
+      "g2": 0.0,
+      "q": 0.0
+     }
+    ],
+    "h_par": 0,
+    "uso": "residencial",
+    "cord": [
+     {
+      "n": 6,
+      "phi": 12.7
+     },
+     {
+      "n": 0,
+      "phi": 12.7
+     },
+     {
+      "n": 0,
+      "phi": 12.7
+     }
+    ],
+    "cord_sup": {
+     "n": 0,
+     "phi": 9.5
+    },
+    "fat_pi": 0.95,
+    "dpi": 0.2,
+    "dps": 0.1,
+    "fck_mt": 35,
+    "barras": [
+     {
+      "ys": 8,
+      "n": 2,
+      "phi": 16
+     },
+     {
+      "ys": 13,
+      "n": 2,
+      "phi": 12.5
+     },
+     {
+      "ys": 0,
+      "n": 0,
+      "phi": 0
+     }
+    ],
+    "barra_sup": {
+     "ys": 0,
+     "n": 0,
+     "phi": 12.5
+    },
+    "frete": 0
+   },
+   "rodada1": {
+    "passou": true,
+    "modo": "CP",
+    "secao": "L60/40x40",
+    "secao_original": "L70/50x40",
+    "mensagem": "reduzir seção para L60/40x40",
+    "secoes_testadas": [
+     "L60/40x40"
+    ],
+    "avisos": [],
+    "layout": {
+     "cord": [
+      6,
+      0,
+      0
+     ],
+     "barras": [
+      2,
+      0,
+      0
+     ],
+     "phi_barras": [
+      25.0,
+      10.0,
+      10.0
+     ]
+    },
+    "calc": {
+     "Msd": 51.793990137499996,
+     "MRU": 73.55519209890966,
+     "TX_passiva": 134.47641975108644,
+     "TX_prot": 27.5655,
+     "checks": {
+      "ato_sup": true,
+      "ato_inf": true,
+      "montagem_sup": true,
+      "montagem_inf": true,
+      "elsd_sup": true,
+      "elsd_inf": false,
+      "elsf_sup": true,
+      "elsf_inf": false,
+      "elu_flexao": true,
+      "elu_biela": true,
+      "dominio": true
+     }
+    }
+   },
+   "com_opcao": {
+    "passou": true,
+    "modo": "CP",
+    "secao": "L60/40x40",
+    "secao_original": "L70/50x40",
+    "mensagem": "reduzir seção para L60/40x40",
+    "secoes_testadas": [
+     "L60/40x40"
+    ],
+    "avisos": [],
+    "layout": {
+     "cord": [
+      6,
+      0,
+      0
+     ],
+     "barras": [
+      2,
+      0,
+      0
+     ],
+     "phi_barras": [
+      25.0,
+      10.0,
+      10.0
+     ]
+    },
+    "calc": {
+     "Msd": 51.793990137499996,
+     "MRU": 73.55519209890966,
+     "TX_passiva": 134.47641975108644,
+     "TX_prot": 27.5655,
+     "checks": {
+      "ato_sup": true,
+      "ato_inf": true,
+      "montagem_sup": true,
+      "montagem_inf": true,
+      "elsd_sup": true,
+      "elsd_inf": false,
+      "elsf_sup": true,
+      "elsf_inf": false,
+      "elu_flexao": true,
+      "elu_biela": true,
+      "dominio": true
+     }
+    }
+   }
+  },
+  {
+   "rotulo": "caso 08",
+   "entrada": {
+    "caa": "II",
+    "vao": 8.76,
+    "fck": 50,
+    "fckj": 35,
+    "fck_cp": 40,
+    "cob": 2.5,
+    "es": 210000,
+    "alfa_t": 1.5,
+    "bw": 40,
+    "bf": 20,
+    "b_capa": 0,
+    "h": 65,
+    "capa": 5,
+    "hs": 0,
+    "laje": "LP20",
+    "rev": 200,
+    "acd": 500,
+    "vao_laje": 7.1,
+    "pontuais": [
+     {
+      "x": 0.0,
+      "g1": 0.0,
+      "g2": 0.0,
+      "q": 0.0
+     },
+     {
+      "x": 0.0,
+      "g1": 0.0,
+      "g2": 0.0,
+      "q": 0.0
+     }
+    ],
+    "h_par": 0,
+    "uso": "comercial",
+    "cord": [
+     {
+      "n": 6,
+      "phi": 12.7
+     },
+     {
+      "n": 0,
+      "phi": 12.7
+     },
+     {
+      "n": 0,
+      "phi": 12.7
+     }
+    ],
+    "cord_sup": {
+     "n": 0,
+     "phi": 9.5
+    },
+    "fat_pi": 0.95,
+    "dpi": 0.2,
+    "dps": 0.1,
+    "fck_mt": 35,
+    "barras": [
+     {
+      "ys": 8,
+      "n": 2,
+      "phi": 16
+     },
+     {
+      "ys": 13,
+      "n": 2,
+      "phi": 12.5
+     },
+     {
+      "ys": 0,
+      "n": 0,
+      "phi": 0
+     }
+    ],
+    "barra_sup": {
+     "ys": 0,
+     "n": 0,
+     "phi": 12.5
+    },
+    "frete": 0
+   },
+   "rodada1": {
+    "passou": true,
+    "modo": "CP",
+    "secao": "L65/40x40",
+    "secao_original": "L65/40x40",
+    "mensagem": "",
+    "secoes_testadas": [
+     "L65/40x40"
+    ],
+    "avisos": [],
+    "layout": {
+     "cord": [
+      6,
+      0,
+      0
+     ],
+     "barras": [
+      2,
+      0,
+      0
+     ],
+     "phi_barras": [
+      25.0,
+      10.0,
+      10.0
+     ]
+    },
+    "calc": {
+     "Msd": 59.90664627000001,
+     "MRU": 68.93098485621287,
+     "TX_passiva": 132.36774213571346,
+     "TX_prot": 26.252857142857142,
+     "checks": {
+      "ato_sup": true,
+      "ato_inf": true,
+      "montagem_sup": true,
+      "montagem_inf": true,
+      "elsd_sup": true,
+      "elsd_inf": false,
+      "elsf_sup": true,
+      "elsf_inf": false,
+      "elu_flexao": true,
+      "elu_biela": true,
+      "dominio": true
+     }
+    }
+   },
+   "com_opcao": {
+    "passou": true,
+    "modo": "CP",
+    "secao": "L65/40x40",
+    "secao_original": "L65/40x40",
+    "mensagem": "",
+    "secoes_testadas": [
+     "L65/40x40"
+    ],
+    "avisos": [],
+    "layout": {
+     "cord": [
+      6,
+      0,
+      0
+     ],
+     "barras": [
+      2,
+      0,
+      0
+     ],
+     "phi_barras": [
+      25.0,
+      10.0,
+      10.0
+     ]
+    },
+    "calc": {
+     "Msd": 59.90664627000001,
+     "MRU": 68.93098485621287,
+     "TX_passiva": 132.36774213571346,
+     "TX_prot": 26.252857142857142,
+     "checks": {
+      "ato_sup": true,
+      "ato_inf": true,
+      "montagem_sup": true,
+      "montagem_inf": true,
+      "elsd_sup": true,
+      "elsd_inf": false,
+      "elsf_sup": true,
+      "elsf_inf": false,
+      "elu_flexao": true,
+      "elu_biela": true,
+      "dominio": true
+     }
+    }
+   }
+  },
+  {
+   "rotulo": "caso 09",
+   "entrada": {
+    "caa": "II",
+    "vao": 7.49,
+    "fck": 50,
+    "fckj": 35,
+    "fck_cp": 40,
+    "cob": 2.5,
+    "es": 210000,
+    "alfa_t": 1.5,
+    "bw": 40,
+    "bf": 20,
+    "b_capa": 0,
+    "h": 72,
+    "capa": 5,
+    "hs": 0,
+    "laje": "LP26,5",
+    "rev": 200,
+    "acd": 300,
+    "vao_laje": 9.8,
+    "pontuais": [
+     {
+      "x": 0.0,
+      "g1": 0.0,
+      "g2": 0.0,
+      "q": 0.0
+     },
+     {
+      "x": 0.0,
+      "g1": 0.0,
+      "g2": 0.0,
+      "q": 0.0
+     }
+    ],
+    "h_par": 0,
+    "uso": "residencial",
+    "cord": [
+     {
+      "n": 6,
+      "phi": 12.7
+     },
+     {
+      "n": 0,
+      "phi": 12.7
+     },
+     {
+      "n": 0,
+      "phi": 12.7
+     }
+    ],
+    "cord_sup": {
+     "n": 0,
+     "phi": 9.5
+    },
+    "fat_pi": 0.95,
+    "dpi": 0.2,
+    "dps": 0.1,
+    "fck_mt": 35,
+    "barras": [
+     {
+      "ys": 8,
+      "n": 2,
+      "phi": 16
+     },
+     {
+      "ys": 13,
+      "n": 2,
+      "phi": 12.5
+     },
+     {
+      "ys": 0,
+      "n": 0,
+      "phi": 0
+     }
+    ],
+    "barra_sup": {
+     "ys": 0,
+     "n": 0,
+     "phi": 12.5
+    },
+    "frete": 0
+   },
+   "rodada1": {
+    "passou": true,
+    "modo": "CP",
+    "secao": "L72/40x40",
+    "secao_original": "L72/40x40",
+    "mensagem": "",
+    "secoes_testadas": [
+     "L72/40x40"
+    ],
+    "avisos": [],
+    "layout": {
+     "cord": [
+      4,
+      0,
+      0
+     ],
+     "barras": [
+      2,
+      0,
+      0
+     ],
+     "phi_barras": [
+      25.0,
+      10.0,
+      10.0
+     ]
+    },
+    "calc": {
+     "Msd": 51.56160191000001,
+     "MRU": 63.58911325933709,
+     "TX_passiva": 129.73189511649716,
+     "TX_prot": 17.699732142857144,
+     "checks": {
+      "ato_sup": true,
+      "ato_inf": true,
+      "montagem_sup": true,
+      "montagem_inf": true,
+      "elsd_sup": true,
+      "elsd_inf": false,
+      "elsf_sup": true,
+      "elsf_inf": false,
+      "elu_flexao": true,
+      "elu_biela": true,
+      "dominio": true
+     }
+    }
+   },
+   "com_opcao": {
+    "passou": true,
+    "modo": "CP",
+    "secao": "L72/40x40",
+    "secao_original": "L72/40x40",
+    "mensagem": "",
+    "secoes_testadas": [
+     "L72/40x40"
+    ],
+    "avisos": [],
+    "layout": {
+     "cord": [
+      4,
+      0,
+      0
+     ],
+     "barras": [
+      2,
+      0,
+      0
+     ],
+     "phi_barras": [
+      25.0,
+      10.0,
+      10.0
+     ]
+    },
+    "calc": {
+     "Msd": 51.56160191000001,
+     "MRU": 63.58911325933709,
+     "TX_passiva": 129.73189511649716,
+     "TX_prot": 17.699732142857144,
+     "checks": {
+      "ato_sup": true,
+      "ato_inf": true,
+      "montagem_sup": true,
+      "montagem_inf": true,
+      "elsd_sup": true,
+      "elsd_inf": false,
+      "elsf_sup": true,
+      "elsf_inf": false,
+      "elu_flexao": true,
+      "elu_biela": true,
+      "dominio": true
+     }
+    }
+   }
+  },
+  {
+   "rotulo": "caso 10",
+   "entrada": {
+    "caa": "III",
+    "vao": 5.81,
+    "fck": 50,
+    "fckj": 35,
+    "fck_cp": 40,
+    "cob": 2.5,
+    "es": 210000,
+    "alfa_t": 1.5,
+    "bw": 40,
+    "bf": 20,
+    "b_capa": 0,
+    "h": 85,
+    "capa": 5,
+    "hs": 0,
+    "laje": "LP20",
+    "rev": 200,
+    "acd": 300,
+    "vao_laje": 7.3,
+    "pontuais": [
+     {
+      "x": 0.0,
+      "g1": 0.0,
+      "g2": 0.0,
+      "q": 0.0
+     },
+     {
+      "x": 0.0,
+      "g1": 0.0,
+      "g2": 0.0,
+      "q": 0.0
+     }
+    ],
+    "h_par": 0,
+    "uso": "residencial",
+    "cord": [
+     {
+      "n": 6,
+      "phi": 12.7
+     },
+     {
+      "n": 0,
+      "phi": 12.7
+     },
+     {
+      "n": 0,
+      "phi": 12.7
+     }
+    ],
+    "cord_sup": {
+     "n": 0,
+     "phi": 9.5
+    },
+    "fat_pi": 0.95,
+    "dpi": 0.2,
+    "dps": 0.1,
+    "fck_mt": 35,
+    "barras": [
+     {
+      "ys": 8,
+      "n": 2,
+      "phi": 16
+     },
+     {
+      "ys": 13,
+      "n": 2,
+      "phi": 12.5
+     },
+     {
+      "ys": 0,
+      "n": 0,
+      "phi": 0
+     }
+    ],
+    "barra_sup": {
+     "ys": 0,
+     "n": 0,
+     "phi": 12.5
+    },
+    "frete": 0
+   },
+   "rodada1": {
+    "passou": true,
+    "modo": "CA",
+    "secao": "L75/50x40",
+    "secao_original": "L85/60x40",
+    "mensagem": "reduzir seção para L75/50x40",
+    "secoes_testadas": [
+     "L65/40x40",
+     "L75/50x40"
+    ],
+    "avisos": [],
+    "layout": {
+     "cord": [
+      0,
+      0,
+      0
+     ],
+     "barras": [
+      2,
+      0,
+      0
+     ],
+     "phi_barras": [
+      25.0,
+      10.0,
+      10.0
+     ]
+    },
+    "calc": {
+     "Msd": 23.249724850625,
+     "MRU": 29.486611099159504,
+     "TX_passiva": 120.44220617338968,
+     "TX_prot": 0.00030967200000000004,
+     "checks": {
+      "ato_sup": true,
+      "ato_inf": true,
+      "montagem_sup": true,
+      "montagem_inf": true,
+      "elsd_sup": true,
+      "elsd_inf": false,
+      "elsf_sup": true,
+      "elsf_inf": false,
+      "elu_flexao": true,
+      "elu_biela": true,
+      "dominio": true
+     }
+    }
+   },
+   "com_opcao": {
+    "passou": true,
+    "modo": "CA",
+    "secao": "L75/50x40",
+    "secao_original": "L85/60x40",
+    "mensagem": "reduzir seção para L75/50x40",
+    "secoes_testadas": [
+     "L65/40x40",
+     "L75/50x40"
+    ],
+    "avisos": [],
+    "layout": {
+     "cord": [
+      0,
+      0,
+      0
+     ],
+     "barras": [
+      2,
+      0,
+      0
+     ],
+     "phi_barras": [
+      25.0,
+      10.0,
+      10.0
+     ]
+    },
+    "calc": {
+     "Msd": 23.249724850625,
+     "MRU": 29.486611099159504,
+     "TX_passiva": 120.44220617338968,
+     "TX_prot": 0.00030967200000000004,
+     "checks": {
+      "ato_sup": true,
+      "ato_inf": true,
+      "montagem_sup": true,
+      "montagem_inf": true,
+      "elsd_sup": true,
+      "elsd_inf": false,
+      "elsf_sup": true,
+      "elsf_inf": false,
+      "elu_flexao": true,
+      "elu_biela": true,
+      "dominio": true
+     }
+    }
+   }
+  },
+  {
+   "rotulo": "caso 11",
+   "entrada": {
+    "caa": "III",
+    "vao": 9.07,
+    "fck": 50,
+    "fckj": 35,
+    "fck_cp": 40,
+    "cob": 2.5,
+    "es": 210000,
+    "alfa_t": 1.5,
+    "bw": 40,
+    "bf": 20,
+    "b_capa": 0,
+    "h": 75,
+    "capa": 5,
+    "hs": 0,
+    "laje": "LP20",
+    "rev": 200,
+    "acd": 300,
+    "vao_laje": 7.1,
+    "pontuais": [
+     {
+      "x": 0.0,
+      "g1": 0.0,
+      "g2": 0.0,
+      "q": 0.0
+     },
+     {
+      "x": 0.0,
+      "g1": 0.0,
+      "g2": 0.0,
+      "q": 0.0
+     }
+    ],
+    "h_par": 0,
+    "uso": "residencial",
+    "cord": [
+     {
+      "n": 6,
+      "phi": 12.7
+     },
+     {
+      "n": 0,
+      "phi": 12.7
+     },
+     {
+      "n": 0,
+      "phi": 12.7
+     }
+    ],
+    "cord_sup": {
+     "n": 0,
+     "phi": 9.5
+    },
+    "fat_pi": 0.95,
+    "dpi": 0.2,
+    "dps": 0.1,
+    "fck_mt": 35,
+    "barras": [
+     {
+      "ys": 8,
+      "n": 2,
+      "phi": 16
+     },
+     {
+      "ys": 13,
+      "n": 2,
+      "phi": 12.5
+     },
+     {
+      "ys": 0,
+      "n": 0,
+      "phi": 0
+     }
+    ],
+    "barra_sup": {
+     "ys": 0,
+     "n": 0,
+     "phi": 12.5
+    },
+    "frete": 0
+   },
+   "rodada1": {
+    "passou": true,
+    "modo": "CP",
+    "secao": "L65/40x40",
+    "secao_original": "L75/50x40",
+    "mensagem": "reduzir seção para L65/40x40",
+    "secoes_testadas": [
+     "L65/40x40"
+    ],
+    "avisos": [],
+    "layout": {
+     "cord": [
+      6,
+      0,
+      0
+     ],
+     "barras": [
+      2,
+      0,
+      0
+     ],
+     "phi_barras": [
+      20.0,
+      10.0,
+      10.0
+     ]
+    },
+    "calc": {
+     "Msd": 54.00022282687501,
+     "MRU": 62.355749908626514,
+     "TX_passiva": 119.15622302999208,
+     "TX_prot": 26.252857142857142,
+     "checks": {
+      "ato_sup": true,
+      "ato_inf": true,
+      "montagem_sup": true,
+      "montagem_inf": true,
+      "elsd_sup": true,
+      "elsd_inf": false,
+      "elsf_sup": true,
+      "elsf_inf": false,
+      "elu_flexao": true,
+      "elu_biela": true,
+      "dominio": true
+     }
+    }
+   },
+   "com_opcao": {
+    "passou": true,
+    "modo": "CP",
+    "secao": "L65/40x40",
+    "secao_original": "L75/50x40",
+    "mensagem": "reduzir seção para L65/40x40",
+    "secoes_testadas": [
+     "L65/40x40"
+    ],
+    "avisos": [],
+    "layout": {
+     "cord": [
+      6,
+      0,
+      0
+     ],
+     "barras": [
+      2,
+      0,
+      0
+     ],
+     "phi_barras": [
+      20.0,
+      10.0,
+      10.0
+     ]
+    },
+    "calc": {
+     "Msd": 54.00022282687501,
+     "MRU": 62.355749908626514,
+     "TX_passiva": 119.15622302999208,
+     "TX_prot": 26.252857142857142,
+     "checks": {
+      "ato_sup": true,
+      "ato_inf": true,
+      "montagem_sup": true,
+      "montagem_inf": true,
+      "elsd_sup": true,
+      "elsd_inf": false,
+      "elsf_sup": true,
+      "elsf_inf": false,
+      "elu_flexao": true,
+      "elu_biela": true,
+      "dominio": true
+     }
+    }
+   }
+  },
+  {
+   "rotulo": "caso 12",
+   "entrada": {
+    "caa": "III",
+    "vao": 12.92,
+    "fck": 50,
+    "fckj": 35,
+    "fck_cp": 40,
+    "cob": 2.5,
+    "es": 210000,
+    "alfa_t": 1.5,
+    "bw": 40,
+    "bf": 20,
+    "b_capa": 0,
+    "h": 87,
+    "capa": 5,
+    "hs": 0,
+    "laje": "LP32",
+    "rev": 200,
+    "acd": 300,
+    "vao_laje": 6.3,
+    "pontuais": [
+     {
+      "x": 0.0,
+      "g1": 0.0,
+      "g2": 0.0,
+      "q": 0.0
+     },
+     {
+      "x": 0.0,
+      "g1": 0.0,
+      "g2": 0.0,
+      "q": 0.0
+     }
+    ],
+    "h_par": 0,
+    "uso": "residencial",
+    "cord": [
+     {
+      "n": 6,
+      "phi": 12.7
+     },
+     {
+      "n": 0,
+      "phi": 12.7
+     },
+     {
+      "n": 0,
+      "phi": 12.7
+     }
+    ],
+    "cord_sup": {
+     "n": 0,
+     "phi": 9.5
+    },
+    "fat_pi": 0.95,
+    "dpi": 0.2,
+    "dps": 0.1,
+    "fck_mt": 35,
+    "barras": [
+     {
+      "ys": 8,
+      "n": 2,
+      "phi": 16
+     },
+     {
+      "ys": 13,
+      "n": 2,
+      "phi": 12.5
+     },
+     {
+      "ys": 0,
+      "n": 0,
+      "phi": 0
+     }
+    ],
+    "barra_sup": {
+     "ys": 0,
+     "n": 0,
+     "phi": 12.5
+    },
+    "frete": 0
+   },
+   "rodada1": {
+    "passou": true,
+    "modo": "CP",
+    "secao": "L82/45x40",
+    "secao_original": "L87/50x40",
+    "mensagem": "reduzir seção para L82/45x40",
+    "secoes_testadas": [
+     "L77/40x40",
+     "L82/45x40"
+    ],
+    "avisos": [
+     "Seção modelada L87/50x40 não existe no catálogo L para laje LP32 com capa 5 cm (testada assim mesmo)",
+     "L82/45x40 é uma L estendida acima do catálogo (altura de 5 em 5 cm) — conferir a forma"
+    ],
+    "layout": {
+     "cord": [
+      6,
+      4,
+      0
+     ],
+     "barras": [
+      2,
+      2,
+      0
+     ],
+     "phi_barras": [
+      25.0,
+      16.0,
+      10.0
+     ]
+    },
+    "calc": {
+     "Msd": 112.92362302000001,
+     "MRU": 128.19983158185954,
+     "TX_passiva": 134.94181712649103,
+     "TX_prot": 33.896929133858265,
+     "checks": {
+      "ato_sup": true,
+      "ato_inf": true,
+      "montagem_sup": true,
+      "montagem_inf": true,
+      "elsd_sup": true,
+      "elsd_inf": false,
+      "elsf_sup": true,
+      "elsf_inf": false,
+      "elu_flexao": true,
+      "elu_biela": true,
+      "dominio": true
+     }
+    }
+   },
+   "com_opcao": {
+    "passou": true,
+    "modo": "CP",
+    "secao": "L82/45x40",
+    "secao_original": "L87/50x40",
+    "mensagem": "reduzir seção para L82/45x40",
+    "secoes_testadas": [
+     "L77/40x40",
+     "L82/45x40"
+    ],
+    "avisos": [
+     "Seção modelada L87/50x40 não existe no catálogo L para laje LP32 com capa 5 cm (testada assim mesmo)",
+     "L82/45x40 é uma L estendida acima do catálogo (altura de 5 em 5 cm) — conferir a forma"
+    ],
+    "layout": {
+     "cord": [
+      6,
+      4,
+      0
+     ],
+     "barras": [
+      2,
+      2,
+      0
+     ],
+     "phi_barras": [
+      25.0,
+      16.0,
+      10.0
+     ]
+    },
+    "calc": {
+     "Msd": 112.92362302000001,
+     "MRU": 128.19983158185954,
+     "TX_passiva": 134.94181712649103,
+     "TX_prot": 33.896929133858265,
+     "checks": {
+      "ato_sup": true,
+      "ato_inf": true,
+      "montagem_sup": true,
+      "montagem_inf": true,
+      "elsd_sup": true,
+      "elsd_inf": false,
+      "elsf_sup": true,
+      "elsf_inf": false,
+      "elu_flexao": true,
+      "elu_biela": true,
+      "dominio": true
+     }
+    }
+   }
+  },
+  {
+   "rotulo": "caso 13",
+   "entrada": {
+    "caa": "II",
+    "vao": 8.15,
+    "fck": 50,
+    "fckj": 35,
+    "fck_cp": 40,
+    "cob": 2.5,
+    "es": 210000,
+    "alfa_t": 1.5,
+    "bw": 40,
+    "bf": 20,
+    "b_capa": 0,
+    "h": 65,
+    "capa": 5,
+    "hs": 0,
+    "laje": "LP20",
+    "rev": 200,
+    "acd": 300,
+    "vao_laje": 5.2,
+    "pontuais": [
+     {
+      "x": 0.0,
+      "g1": 0.0,
+      "g2": 0.0,
+      "q": 0.0
+     },
+     {
+      "x": 0.0,
+      "g1": 0.0,
+      "g2": 0.0,
+      "q": 0.0
+     }
+    ],
+    "h_par": 0,
+    "uso": "residencial",
+    "cord": [
+     {
+      "n": 6,
+      "phi": 12.7
+     },
+     {
+      "n": 0,
+      "phi": 12.7
+     },
+     {
+      "n": 0,
+      "phi": 12.7
+     }
+    ],
+    "cord_sup": {
+     "n": 0,
+     "phi": 9.5
+    },
+    "fat_pi": 0.95,
+    "dpi": 0.2,
+    "dps": 0.1,
+    "fck_mt": 35,
+    "barras": [
+     {
+      "ys": 8,
+      "n": 2,
+      "phi": 16
+     },
+     {
+      "ys": 13,
+      "n": 2,
+      "phi": 12.5
+     },
+     {
+      "ys": 0,
+      "n": 0,
+      "phi": 0
+     }
+    ],
+    "barra_sup": {
+     "ys": 0,
+     "n": 0,
+     "phi": 12.5
+    },
+    "frete": 0
+   },
+   "rodada1": {
+    "passou": true,
+    "modo": "CP",
+    "secao": "L65/40x40",
+    "secao_original": "L65/40x40",
+    "mensagem": "",
+    "secoes_testadas": [
+     "L65/40x40"
+    ],
+    "avisos": [],
+    "layout": {
+     "cord": [
+      2,
+      0,
+      0
+     ],
+     "barras": [
+      2,
+      0,
+      0
+     ],
+     "phi_barras": [
+      25.0,
+      10.0,
+      10.0
+     ]
+    },
+    "calc": {
+     "Msd": 33.44954071875,
+     "MRU": 41.5261222335552,
+     "TX_passiva": 132.36774213571346,
+     "TX_prot": 11.50657142857143,
+     "checks": {
+      "ato_sup": true,
+      "ato_inf": true,
+      "montagem_sup": true,
+      "montagem_inf": true,
+      "elsd_sup": true,
+      "elsd_inf": false,
+      "elsf_sup": true,
+      "elsf_inf": false,
+      "elu_flexao": true,
+      "elu_biela": true,
+      "dominio": true
+     }
+    }
+   },
+   "com_opcao": {
+    "passou": true,
+    "modo": "CP",
+    "secao": "L65/40x40",
+    "secao_original": "L65/40x40",
+    "mensagem": "",
+    "secoes_testadas": [
+     "L65/40x40"
+    ],
+    "avisos": [],
+    "layout": {
+     "cord": [
+      2,
+      0,
+      0
+     ],
+     "barras": [
+      2,
+      0,
+      0
+     ],
+     "phi_barras": [
+      25.0,
+      10.0,
+      10.0
+     ]
+    },
+    "calc": {
+     "Msd": 33.44954071875,
+     "MRU": 41.5261222335552,
+     "TX_passiva": 132.36774213571346,
+     "TX_prot": 11.50657142857143,
+     "checks": {
+      "ato_sup": true,
+      "ato_inf": true,
+      "montagem_sup": true,
+      "montagem_inf": true,
+      "elsd_sup": true,
+      "elsd_inf": false,
+      "elsf_sup": true,
+      "elsf_inf": false,
+      "elu_flexao": true,
+      "elu_biela": true,
+      "dominio": true
+     }
+    }
+   }
+  },
+  {
+   "rotulo": "caso 14",
+   "entrada": {
+    "caa": "III",
+    "vao": 5.08,
+    "fck": 50,
+    "fckj": 35,
+    "fck_cp": 40,
+    "cob": 2.5,
+    "es": 210000,
+    "alfa_t": 1.5,
+    "bw": 40,
+    "bf": 20,
+    "b_capa": 0,
+    "h": 87,
+    "capa": 5,
+    "hs": 0,
+    "laje": "LP32",
+    "rev": 200,
+    "acd": 500,
+    "vao_laje": 9.2,
+    "pontuais": [
+     {
+      "x": 0.0,
+      "g1": 0.0,
+      "g2": 0.0,
+      "q": 0.0
+     },
+     {
+      "x": 0.0,
+      "g1": 0.0,
+      "g2": 0.0,
+      "q": 0.0
+     }
+    ],
+    "h_par": 0,
+    "uso": "residencial",
+    "cord": [
+     {
+      "n": 6,
+      "phi": 12.7
+     },
+     {
+      "n": 0,
+      "phi": 12.7
+     },
+     {
+      "n": 0,
+      "phi": 12.7
+     }
+    ],
+    "cord_sup": {
+     "n": 0,
+     "phi": 9.5
+    },
+    "fat_pi": 0.95,
+    "dpi": 0.2,
+    "dps": 0.1,
+    "fck_mt": 35,
+    "barras": [
+     {
+      "ys": 8,
+      "n": 2,
+      "phi": 16
+     },
+     {
+      "ys": 13,
+      "n": 2,
+      "phi": 12.5
+     },
+     {
+      "ys": 0,
+      "n": 0,
+      "phi": 0
+     }
+    ],
+    "barra_sup": {
+     "ys": 0,
+     "n": 0,
+     "phi": 12.5
+    },
+    "frete": 0
+   },
+   "rodada1": {
+    "passou": true,
+    "modo": "CA",
+    "secao": "L77/40x40",
+    "secao_original": "L87/50x40",
+    "mensagem": "reduzir seção para L77/40x40",
+    "secoes_testadas": [
+     "L77/40x40"
+    ],
+    "avisos": [
+     "Seção modelada L87/50x40 não existe no catálogo L para laje LP32 com capa 5 cm (testada assim mesmo)"
+    ],
+    "layout": {
+     "cord": [
+      0,
+      0,
+      0
+     ],
+     "barras": [
+      6,
+      0,
+      0
+     ],
+     "phi_barras": [
+      20.0,
+      10.0,
+      10.0
+     ]
+    },
+    "calc": {
+     "Msd": 28.213169379999997,
+     "MRU": 55.68214066474999,
+     "TX_passiva": 158.34217232670238,
+     "TX_prot": 0.0003308461538461539,
+     "checks": {
+      "ato_sup": true,
+      "ato_inf": true,
+      "montagem_sup": true,
+      "montagem_inf": true,
+      "elsd_sup": true,
+      "elsd_inf": false,
+      "elsf_sup": true,
+      "elsf_inf": false,
+      "elu_flexao": true,
+      "elu_biela": true,
+      "dominio": true
+     }
+    }
+   },
+   "com_opcao": {
+    "passou": true,
+    "modo": "CA",
+    "secao": "L77/40x40",
+    "secao_original": "L87/50x40",
+    "mensagem": "reduzir seção para L77/40x40",
+    "secoes_testadas": [
+     "L77/40x40"
+    ],
+    "avisos": [
+     "Seção modelada L87/50x40 não existe no catálogo L para laje LP32 com capa 5 cm (testada assim mesmo)"
+    ],
+    "layout": {
+     "cord": [
+      0,
+      0,
+      0
+     ],
+     "barras": [
+      6,
+      0,
+      0
+     ],
+     "phi_barras": [
+      20.0,
+      10.0,
+      10.0
+     ]
+    },
+    "calc": {
+     "Msd": 28.213169379999997,
+     "MRU": 55.68214066474999,
+     "TX_passiva": 158.34217232670238,
+     "TX_prot": 0.0003308461538461539,
+     "checks": {
+      "ato_sup": true,
+      "ato_inf": true,
+      "montagem_sup": true,
+      "montagem_inf": true,
+      "elsd_sup": true,
+      "elsd_inf": false,
+      "elsf_sup": true,
+      "elsf_inf": false,
+      "elu_flexao": true,
+      "elu_biela": true,
+      "dominio": true
+     }
+    }
+   }
+  },
+  {
+   "rotulo": "caso 15",
+   "entrada": {
+    "caa": "II",
+    "vao": 14,
+    "fck": 50,
+    "fckj": 35,
+    "fck_cp": 40,
+    "cob": 2.5,
+    "es": 210000,
+    "alfa_t": 1.5,
+    "bw": 40,
+    "bf": 20,
+    "b_capa": 0,
+    "h": 72,
+    "capa": 5,
+    "hs": 0,
+    "laje": "LP26,5",
+    "rev": 200,
+    "acd": 500,
+    "vao_laje": 10,
+    "pontuais": [
+     {
+      "x": 0.0,
+      "g1": 0.0,
+      "g2": 0.0,
+      "q": 0.0
+     },
+     {
+      "x": 0.0,
+      "g1": 0.0,
+      "g2": 0.0,
+      "q": 0.0
+     }
+    ],
+    "h_par": 0,
+    "uso": "comercial",
+    "cord": [
+     {
+      "n": 6,
+      "phi": 12.7
+     },
+     {
+      "n": 0,
+      "phi": 12.7
+     },
+     {
+      "n": 0,
+      "phi": 12.7
+     }
+    ],
+    "cord_sup": {
+     "n": 0,
+     "phi": 9.5
+    },
+    "fat_pi": 0.95,
+    "dpi": 0.2,
+    "dps": 0.1,
+    "fck_mt": 35,
+    "barras": [
+     {
+      "ys": 8,
+      "n": 2,
+      "phi": 16
+     },
+     {
+      "ys": 13,
+      "n": 2,
+      "phi": 12.5
+     },
+     {
+      "ys": 0,
+      "n": 0,
+      "phi": 0
+     }
+    ],
+    "barra_sup": {
+     "ys": 0,
+     "n": 0,
+     "phi": 12.5
+    },
+    "frete": 0
+   },
+   "rodada1": {
+    "passou": true,
+    "modo": "CP",
+    "secao": "L107/75x40",
+    "secao_original": "L72/40x40",
+    "mensagem": "aumentar seção para L107/75x40",
+    "secoes_testadas": [
+     "L72/40x40",
+     "L82/50x40",
+     "L87/55x40",
+     "L92/60x40",
+     "L97/65x40",
+     "L102/70x40",
+     "L107/75x40"
+    ],
+    "avisos": [
+     "L107/75x40 é uma L estendida acima do catálogo (altura de 5 em 5 cm) — conferir a forma"
+    ],
+    "layout": {
+     "cord": [
+      2,
+      7,
+      6
+     ],
+     "barras": [
+      6,
+      2,
+      0
+     ],
+     "phi_barras": [
+      25.0,
+      12.5,
+      10.0
+     ]
+    },
+    "calc": {
+     "Msd": 228.90349999999995,
+     "MRU": 338.7585977659043,
+     "TX_passiva": 149.7162177591243,
+     "TX_prot": 34.2876923076923,
+     "checks": {
+      "ato_sup": true,
+      "ato_inf": true,
+      "montagem_sup": true,
+      "montagem_inf": true,
+      "elsd_sup": true,
+      "elsd_inf": false,
+      "elsf_sup": true,
+      "elsf_inf": false,
+      "elu_flexao": true,
+      "elu_biela": true,
+      "dominio": true
+     }
+    }
+   },
+   "com_opcao": {
+    "passou": true,
+    "modo": "CP",
+    "secao": "L107/75x40",
+    "secao_original": "L72/40x40",
+    "mensagem": "aumentar seção para L107/75x40",
+    "secoes_testadas": [
+     "L72/40x40",
+     "L82/50x40",
+     "L87/55x40",
+     "L92/60x40",
+     "L97/65x40",
+     "L102/70x40",
+     "L107/75x40"
+    ],
+    "avisos": [
+     "L107/75x40 é uma L estendida acima do catálogo (altura de 5 em 5 cm) — conferir a forma"
+    ],
+    "layout": {
+     "cord": [
+      2,
+      7,
+      6
+     ],
+     "barras": [
+      6,
+      2,
+      0
+     ],
+     "phi_barras": [
+      25.0,
+      12.5,
+      10.0
+     ]
+    },
+    "calc": {
+     "Msd": 228.90349999999995,
+     "MRU": 338.7585977659043,
+     "TX_passiva": 149.7162177591243,
+     "TX_prot": 34.2876923076923,
+     "checks": {
+      "ato_sup": true,
+      "ato_inf": true,
+      "montagem_sup": true,
+      "montagem_inf": true,
+      "elsd_sup": true,
+      "elsd_inf": false,
+      "elsf_sup": true,
+      "elsf_inf": false,
+      "elu_flexao": true,
+      "elu_biela": true,
+      "dominio": true
+     }
+    }
+   }
+  },
+  {
+   "rotulo": "caso 16",
+   "entrada": {
+    "caa": "II",
+    "vao": 9,
+    "fck": 50,
+    "fckj": 35,
+    "fck_cp": 40,
+    "cob": 2.5,
+    "es": 210000,
+    "alfa_t": 1.5,
+    "bw": 40,
+    "bf": 20,
+    "b_capa": 0,
+    "h": 67,
+    "capa": 7,
+    "hs": 0,
+    "laje": "LP20",
+    "rev": 200,
+    "acd": 300,
+    "vao_laje": 7,
+    "pontuais": [
+     {
+      "x": 0.0,
+      "g1": 0.0,
+      "g2": 0.0,
+      "q": 0.0
+     },
+     {
+      "x": 0.0,
+      "g1": 0.0,
+      "g2": 0.0,
+      "q": 0.0
+     }
+    ],
+    "h_par": 0,
+    "uso": "comercial",
+    "cord": [
+     {
+      "n": 6,
+      "phi": 12.7
+     },
+     {
+      "n": 0,
+      "phi": 12.7
+     },
+     {
+      "n": 0,
+      "phi": 12.7
+     }
+    ],
+    "cord_sup": {
+     "n": 0,
+     "phi": 9.5
+    },
+    "fat_pi": 0.95,
+    "dpi": 0.2,
+    "dps": 0.1,
+    "fck_mt": 35,
+    "barras": [
+     {
+      "ys": 8,
+      "n": 2,
+      "phi": 16
+     },
+     {
+      "ys": 13,
+      "n": 2,
+      "phi": 12.5
+     },
+     {
+      "ys": 0,
+      "n": 0,
+      "phi": 0
+     }
+    ],
+    "barra_sup": {
+     "ys": 0,
+     "n": 0,
+     "phi": 12.5
+    },
+    "frete": 0
+   },
+   "rodada1": {
+    "passou": true,
+    "modo": "CP",
+    "secao": "L67/40x40",
+    "secao_original": "L67/40x40",
+    "mensagem": "",
+    "secoes_testadas": [
+     "L67/40x40"
+    ],
+    "avisos": [],
+    "layout": {
+     "cord": [
+      6,
+      0,
+      0
+     ],
+     "barras": [
+      2,
+      0,
+      0
+     ],
+     "phi_barras": [
+      16.0,
+      10.0,
+      10.0
+     ]
+    },
+    "calc": {
+     "Msd": 55.130625,
+     "MRU": 62.1298607885858,
+     "TX_passiva": 110.31754872804856,
+     "TX_prot": 25.762149532710282,
+     "checks": {
+      "ato_sup": true,
+      "ato_inf": true,
+      "montagem_sup": true,
+      "montagem_inf": true,
+      "elsd_sup": true,
+      "elsd_inf": false,
+      "elsf_sup": true,
+      "elsf_inf": false,
+      "elu_flexao": true,
+      "elu_biela": true,
+      "dominio": true
+     }
+    }
+   },
+   "com_opcao": {
+    "passou": true,
+    "modo": "CP",
+    "secao": "L67/40x40",
+    "secao_original": "L67/40x40",
+    "mensagem": "",
+    "secoes_testadas": [
+     "L67/40x40"
+    ],
+    "avisos": [],
+    "layout": {
+     "cord": [
+      6,
+      0,
+      0
+     ],
+     "barras": [
+      2,
+      0,
+      0
+     ],
+     "phi_barras": [
+      16.0,
+      10.0,
+      10.0
+     ]
+    },
+    "calc": {
+     "Msd": 55.130625,
+     "MRU": 62.1298607885858,
+     "TX_passiva": 110.31754872804856,
+     "TX_prot": 25.762149532710282,
+     "checks": {
+      "ato_sup": true,
+      "ato_inf": true,
+      "montagem_sup": true,
+      "montagem_inf": true,
+      "elsd_sup": true,
+      "elsd_inf": false,
+      "elsf_sup": true,
+      "elsf_inf": false,
+      "elu_flexao": true,
+      "elu_biela": true,
+      "dominio": true
+     }
+    }
+   }
+  },
+  {
+   "rotulo": "caso 17",
+   "entrada": {
+    "caa": "II",
+    "vao": 9.61,
+    "fck": 50,
+    "fckj": 35,
+    "fck_cp": 40,
+    "cob": 2.5,
+    "es": 210000,
+    "alfa_t": 1.5,
+    "bw": 40,
+    "bf": 20,
+    "b_capa": 0,
+    "h": 70,
+    "capa": 5,
+    "hs": 0,
+    "laje": "LP20",
+    "rev": 200,
+    "acd": 300,
+    "vao_laje": 7.5,
+    "pontuais": [
+     {
+      "x": 0.0,
+      "g1": 0.0,
+      "g2": 0.0,
+      "q": 0.0
+     },
+     {
+      "x": 0.0,
+      "g1": 0.0,
+      "g2": 0.0,
+      "q": 0.0
+     }
+    ],
+    "h_par": 0,
+    "uso": "comercial",
+    "cord": [
+     {
+      "n": 6,
+      "phi": 12.7
+     },
+     {
+      "n": 0,
+      "phi": 12.7
+     },
+     {
+      "n": 0,
+      "phi": 12.7
+     }
+    ],
+    "cord_sup": {
+     "n": 0,
+     "phi": 9.5
+    },
+    "fat_pi": 0.95,
+    "dpi": 0.2,
+    "dps": 0.1,
+    "fck_mt": 35,
+    "barras": [
+     {
+      "ys": 8,
+      "n": 2,
+      "phi": 16
+     },
+     {
+      "ys": 13,
+      "n": 2,
+      "phi": 12.5
+     },
+     {
+      "ys": 0,
+      "n": 0,
+      "phi": 0
+     }
+    ],
+    "barra_sup": {
+     "ys": 0,
+     "n": 0,
+     "phi": 12.5
+    },
+    "frete": 0
+   },
+   "rodada1": {
+    "passou": true,
+    "modo": "CP",
+    "secao": "L65/40x40",
+    "secao_original": "L70/45x40",
+    "mensagem": "reduzir seção para L65/40x40",
+    "secoes_testadas": [
+     "L65/40x40"
+    ],
+    "avisos": [
+     "Seção modelada L70/45x40 não existe no catálogo L para laje LP20 com capa 5 cm (testada assim mesmo)"
+    ],
+    "layout": {
+     "cord": [
+      4,
+      3,
+      0
+     ],
+     "barras": [
+      4,
+      0,
+      0
+     ],
+     "phi_barras": [
+      16.0,
+      10.0,
+      10.0
+     ]
+    },
+    "calc": {
+     "Msd": 63.593078859374984,
+     "MRU": 70.16459396414301,
+     "TX_passiva": 125.73262365150671,
+     "TX_prot": 29.93942857142857,
+     "checks": {
+      "ato_sup": true,
+      "ato_inf": true,
+      "montagem_sup": true,
+      "montagem_inf": true,
+      "elsd_sup": true,
+      "elsd_inf": false,
+      "elsf_sup": true,
+      "elsf_inf": false,
+      "elu_flexao": true,
+      "elu_biela": true,
+      "dominio": true
+     }
+    }
+   },
+   "com_opcao": {
+    "passou": true,
+    "modo": "CP",
+    "secao": "L65/40x40",
+    "secao_original": "L70/45x40",
+    "mensagem": "reduzir seção para L65/40x40",
+    "secoes_testadas": [
+     "L65/40x40"
+    ],
+    "avisos": [
+     "Seção modelada L70/45x40 não existe no catálogo L para laje LP20 com capa 5 cm (testada assim mesmo)"
+    ],
+    "layout": {
+     "cord": [
+      4,
+      3,
+      0
+     ],
+     "barras": [
+      4,
+      0,
+      0
+     ],
+     "phi_barras": [
+      16.0,
+      10.0,
+      10.0
+     ]
+    },
+    "calc": {
+     "Msd": 63.593078859374984,
+     "MRU": 70.16459396414301,
+     "TX_passiva": 125.73262365150671,
+     "TX_prot": 29.93942857142857,
+     "checks": {
+      "ato_sup": true,
+      "ato_inf": true,
+      "montagem_sup": true,
+      "montagem_inf": true,
+      "elsd_sup": true,
+      "elsd_inf": false,
+      "elsf_sup": true,
+      "elsf_inf": false,
+      "elu_flexao": true,
+      "elu_biela": true,
+      "dominio": true
+     }
+    }
+   }
+  },
+  {
+   "rotulo": "caso 18",
+   "entrada": {
+    "caa": "II",
+    "vao": 11,
+    "fck": 50,
+    "fckj": 35,
+    "fck_cp": 40,
+    "cob": 2.5,
+    "es": 210000,
+    "alfa_t": 1.5,
+    "bw": 40,
+    "bf": 20,
+    "b_capa": 0,
+    "h": 74,
+    "capa": 7,
+    "hs": 0,
+    "laje": "LP26,5",
+    "rev": 200,
+    "acd": 500,
+    "vao_laje": 8,
+    "pontuais": [
+     {
+      "x": 0.0,
+      "g1": 0.0,
+      "g2": 0.0,
+      "q": 0.0
+     },
+     {
+      "x": 0.0,
+      "g1": 0.0,
+      "g2": 0.0,
+      "q": 0.0
+     }
+    ],
+    "h_par": 0,
+    "uso": "comercial",
+    "cord": [
+     {
+      "n": 6,
+      "phi": 12.7
+     },
+     {
+      "n": 0,
+      "phi": 12.7
+     },
+     {
+      "n": 0,
+      "phi": 12.7
+     }
+    ],
+    "cord_sup": {
+     "n": 0,
+     "phi": 9.5
+    },
+    "fat_pi": 0.95,
+    "dpi": 0.2,
+    "dps": 0.1,
+    "fck_mt": 35,
+    "barras": [
+     {
+      "ys": 8,
+      "n": 2,
+      "phi": 16
+     },
+     {
+      "ys": 13,
+      "n": 2,
+      "phi": 12.5
+     },
+     {
+      "ys": 0,
+      "n": 0,
+      "phi": 0
+     }
+    ],
+    "barra_sup": {
+     "ys": 0,
+     "n": 0,
+     "phi": 12.5
+    },
+    "frete": 0
+   },
+   "rodada1": {
+    "passou": true,
+    "modo": "CP",
+    "secao": "L84/50x40",
+    "secao_original": "L74/40x40",
+    "mensagem": "aumentar seção para L84/50x40",
+    "secoes_testadas": [
+     "L74/40x40",
+     "L84/50x40"
+    ],
+    "avisos": [],
+    "layout": {
+     "cord": [
+      6,
+      3,
+      0
+     ],
+     "barras": [
+      2,
+      2,
+      0
+     ],
+     "phi_barras": [
+      20.0,
+      25.0,
+      10.0
+     ]
+    },
+    "calc": {
+     "Msd": 116.14487499999998,
+     "MRU": 130.68618017618275,
+     "TX_passiva": 136.81472920295505,
+     "TX_prot": 29.237462686567163,
+     "checks": {
+      "ato_sup": true,
+      "ato_inf": true,
+      "montagem_sup": true,
+      "montagem_inf": true,
+      "elsd_sup": true,
+      "elsd_inf": false,
+      "elsf_sup": true,
+      "elsf_inf": false,
+      "elu_flexao": true,
+      "elu_biela": true,
+      "dominio": true
+     }
+    }
+   },
+   "com_opcao": {
+    "passou": true,
+    "modo": "CP",
+    "secao": "L84/50x40",
+    "secao_original": "L74/40x40",
+    "mensagem": "aumentar seção para L84/50x40",
+    "secoes_testadas": [
+     "L74/40x40",
+     "L84/50x40"
+    ],
+    "avisos": [],
+    "layout": {
+     "cord": [
+      6,
+      3,
+      0
+     ],
+     "barras": [
+      2,
+      2,
+      0
+     ],
+     "phi_barras": [
+      20.0,
+      25.0,
+      10.0
+     ]
+    },
+    "calc": {
+     "Msd": 116.14487499999998,
+     "MRU": 130.68618017618275,
+     "TX_passiva": 136.81472920295505,
+     "TX_prot": 29.237462686567163,
+     "checks": {
+      "ato_sup": true,
+      "ato_inf": true,
+      "montagem_sup": true,
+      "montagem_inf": true,
+      "elsd_sup": true,
+      "elsd_inf": false,
+      "elsf_sup": true,
+      "elsf_inf": false,
+      "elu_flexao": true,
+      "elu_biela": true,
+      "dominio": true
+     }
+    }
+   }
+  },
+  {
+   "rotulo": "caso 19",
+   "entrada": {
+    "caa": "II",
+    "vao": 20,
+    "fck": 50,
+    "fckj": 35,
+    "fck_cp": 40,
+    "cob": 2.5,
+    "es": 210000,
+    "alfa_t": 1.5,
+    "bw": 40,
+    "bf": 20,
+    "b_capa": 0,
+    "h": 77,
+    "capa": 5,
+    "hs": 0,
+    "laje": "LP32",
+    "rev": 200,
+    "acd": 500,
+    "vao_laje": 10,
+    "pontuais": [
+     {
+      "x": 0.0,
+      "g1": 0.0,
+      "g2": 0.0,
+      "q": 0.0
+     },
+     {
+      "x": 0.0,
+      "g1": 0.0,
+      "g2": 0.0,
+      "q": 0.0
+     }
+    ],
+    "h_par": 0,
+    "uso": "comercial",
+    "cord": [
+     {
+      "n": 6,
+      "phi": 12.7
+     },
+     {
+      "n": 0,
+      "phi": 12.7
+     },
+     {
+      "n": 0,
+      "phi": 12.7
+     }
+    ],
+    "cord_sup": {
+     "n": 0,
+     "phi": 9.5
+    },
+    "fat_pi": 0.95,
+    "dpi": 0.2,
+    "dps": 0.1,
+    "fck_mt": 35,
+    "barras": [
+     {
+      "ys": 8,
+      "n": 2,
+      "phi": 16
+     },
+     {
+      "ys": 13,
+      "n": 2,
+      "phi": 12.5
+     },
+     {
+      "ys": 0,
+      "n": 0,
+      "phi": 0
+     }
+    ],
+    "barra_sup": {
+     "ys": 0,
+     "n": 0,
+     "phi": 12.5
+    },
+    "frete": 0
+   },
+   "rodada1": {
+    "passou": false,
+    "modo": "CP",
+    "secao": "L117/80x40",
+    "secao_original": "L77/40x40",
+    "mensagem": "Nenhuma seção cadastrada passou com taxa CA <= 200 e taxa CP <= 40, MRU/Msd >= 1.1 e H140 - 10 <= C143 <= H140 + 10.",
+    "secoes_testadas": [
+     "L77/40x40",
+     "L82/45x40",
+     "L87/50x40",
+     "L92/55x40",
+     "L97/60x40",
+     "L102/65x40",
+     "L107/70x40",
+     "L112/75x40",
+     "L117/80x40"
+    ],
+    "avisos": [
+     "Nenhuma seção cadastrada passou com taxa CA <= 200 e taxa CP <= 40, MRU/Msd >= 1.1 e H140 - 10 <= C143 <= H140 + 10."
+    ],
+    "layout": {
+     "cord": [
+      2,
+      3,
+      0
+     ],
+     "barras": [
+      6,
+      6,
+      8
+     ],
+     "phi_barras": [
+      25.0,
+      25.0,
+      25.0
+     ]
+    },
+    "calc": {
+     "Msd": 498.025,
+     "MRU": 478.08518763264647,
+     "TX_passiva": 319.39972772492644,
+     "TX_prot": 12.02771573604061,
+     "checks": {
+      "ato_sup": true,
+      "ato_inf": true,
+      "montagem_sup": false,
+      "montagem_inf": false,
+      "elsd_sup": false,
+      "elsd_inf": false,
+      "elsf_sup": false,
+      "elsf_inf": false,
+      "elu_flexao": false,
+      "elu_biela": true,
+      "dominio": true
+     }
+    }
+   },
+   "com_opcao": {
+    "passou": false,
+    "modo": "CP",
+    "secao": "L117/80x40",
+    "secao_original": "L77/40x40",
+    "mensagem": "Nenhuma seção cadastrada passou com taxa CA <= 200 e taxa CP <= 40, MRU/Msd >= 1.1 e H140 - 10 <= C143 <= H140 + 10.",
+    "secoes_testadas": [
+     "L77/40x40",
+     "L82/45x40",
+     "L87/50x40",
+     "L92/55x40",
+     "L97/60x40",
+     "L102/65x40",
+     "L107/70x40",
+     "L112/75x40",
+     "L117/80x40"
+    ],
+    "avisos": [
+     "Nenhuma seção cadastrada passou com taxa CA <= 200 e taxa CP <= 40, MRU/Msd >= 1.1 e H140 - 10 <= C143 <= H140 + 10."
+    ],
+    "layout": {
+     "cord": [
+      2,
+      3,
+      0
+     ],
+     "barras": [
+      6,
+      6,
+      8
+     ],
+     "phi_barras": [
+      25.0,
+      25.0,
+      25.0
+     ]
+    },
+    "calc": {
+     "Msd": 498.025,
+     "MRU": 478.08518763264647,
+     "TX_passiva": 319.39972772492644,
+     "TX_prot": 12.02771573604061,
+     "checks": {
+      "ato_sup": true,
+      "ato_inf": true,
+      "montagem_sup": false,
+      "montagem_inf": false,
+      "elsd_sup": false,
+      "elsd_inf": false,
+      "elsf_sup": false,
+      "elsf_inf": false,
+      "elu_flexao": false,
+      "elu_biela": true,
+      "dominio": true
+     }
+    }
+   }
+  }
+ ],
+ "T": [
+  {
+   "rotulo": "modelo_revit_V02_T45",
+   "entrada": {
+    "vao": 6.22,
+    "bw": 40,
+    "h1": 25,
+    "h3": 10,
+    "laje_e": "LP20",
+    "laje_d": "LP20",
+    "vao_laje_e": 7.5,
+    "vao_laje_d": 7.5,
+    "uso": "comercial"
+   },
+   "rodada1": {
+    "passou": true,
+    "modo": "CP",
+    "secao": "T45/25x40",
+    "secao_original": "T45/25x40",
+    "mensagem": "",
+    "secoes_testadas": [
+     "T45/25x40"
+    ],
+    "avisos": [],
+    "layout": {
+     "cord": [
+      6,
+      0,
+      0
+     ],
+     "barras": [
+      2,
+      0,
+      0
+     ],
+     "phi_barras": [
+      16.0,
+      10.0,
+      10.0
+     ]
+    },
+    "calc": {
+     "Msd": 55.022158874999995,
+     "MRU": 61.210941053412554,
+     "TX_passiva": 87.07363770424685,
+     "TX_prot": 22.97125,
+     "checks": {
+      "ato_sup": true,
+      "ato_inf": true,
+      "montagem_sup": true,
+      "montagem_inf": true,
+      "elsd_sup_capa": true,
+      "elsd_sup_pre": true,
+      "elsd_sup_pre_total": true,
+      "elsd_inf": false,
+      "elsf_sup_capa": true,
+      "elsf_sup_pre": true,
+      "elsf_sup_pre_total": true,
+      "elsf_inf": false,
+      "dominio": true,
+      "elu_flexao": true,
+      "elu_biela": true
+     }
+    }
+   },
+   "com_opcao": {
+    "passou": true,
+    "modo": "CP",
+    "secao": "T45/25x40",
+    "secao_original": "T45/25x40",
+    "mensagem": "",
+    "secoes_testadas": [
+     "T45/25x40"
+    ],
+    "avisos": [],
+    "layout": {
+     "cord": [
+      6,
+      0,
+      0
+     ],
+     "barras": [
+      2,
+      0,
+      0
+     ],
+     "phi_barras": [
+      16.0,
+      10.0,
+      10.0
+     ]
+    },
+    "calc": {
+     "Msd": 55.022158874999995,
+     "MRU": 61.210941053412554,
+     "TX_passiva": 87.07363770424685,
+     "TX_prot": 22.97125,
+     "checks": {
+      "ato_sup": true,
+      "ato_inf": true,
+      "montagem_sup": true,
+      "montagem_inf": true,
+      "elsd_sup_capa": true,
+      "elsd_sup_pre": true,
+      "elsd_sup_pre_total": true,
+      "elsd_inf": false,
+      "elsf_sup_capa": true,
+      "elsf_sup_pre": true,
+      "elsf_sup_pre_total": true,
+      "elsf_inf": false,
+      "dominio": true,
+      "elu_flexao": true,
+      "elu_biela": true
+     }
+    }
+   }
+  },
+  {
+   "rotulo": "exemplo_planilha",
+   "entrada": {},
+   "rodada1": {
+    "passou": true,
+    "modo": "CP",
+    "secao": "T60/35x40",
+    "secao_original": "T50/25x40",
+    "mensagem": "aumentar seção para T60/35x40",
+    "secoes_testadas": [
+     "T45/25x40",
+     "T50/25x40",
+     "T55/35x40",
+     "T55/25x40",
+     "T60/35x40"
+    ],
+    "avisos": [],
+    "layout": {
+     "cord": [
+      2,
+      9,
+      4
+     ],
+     "barras": [
+      6,
+      0,
+      0
+     ],
+     "phi_barras": [
+      16.0,
+      10.0,
+      10.0
+     ]
+    },
+    "calc": {
+     "Msd": 137.190291875,
+     "MRU": 198.50219343293656,
+     "TX_passiva": 94.75237444342144,
+     "TX_prot": 39.002250000000004,
+     "checks": {
+      "ato_sup": true,
+      "ato_inf": true,
+      "montagem_sup": true,
+      "montagem_inf": true,
+      "elsd_sup_capa": true,
+      "elsd_sup_pre": true,
+      "elsd_sup_pre_total": true,
+      "elsd_inf": false,
+      "elsf_sup_capa": true,
+      "elsf_sup_pre": true,
+      "elsf_sup_pre_total": true,
+      "elsf_inf": false,
+      "dominio": true,
+      "elu_flexao": true,
+      "elu_biela": true
+     }
+    }
+   },
+   "com_opcao": {
+    "passou": true,
+    "modo": "CP",
+    "secao": "T60/35x40",
+    "secao_original": "T50/25x40",
+    "mensagem": "aumentar seção para T60/35x40",
+    "secoes_testadas": [
+     "T45/25x40",
+     "T50/25x40",
+     "T55/35x40",
+     "T55/25x40",
+     "T60/35x40"
+    ],
+    "avisos": [],
+    "layout": {
+     "cord": [
+      2,
+      9,
+      4
+     ],
+     "barras": [
+      6,
+      0,
+      0
+     ],
+     "phi_barras": [
+      16.0,
+      10.0,
+      10.0
+     ]
+    },
+    "calc": {
+     "Msd": 137.190291875,
+     "MRU": 198.50219343293656,
+     "TX_passiva": 94.75237444342144,
+     "TX_prot": 39.002250000000004,
+     "checks": {
+      "ato_sup": true,
+      "ato_inf": true,
+      "montagem_sup": true,
+      "montagem_inf": true,
+      "elsd_sup_capa": true,
+      "elsd_sup_pre": true,
+      "elsd_sup_pre_total": true,
+      "elsd_inf": false,
+      "elsf_sup_capa": true,
+      "elsf_sup_pre": true,
+      "elsf_sup_pre_total": true,
+      "elsf_inf": false,
+      "dominio": true,
+      "elu_flexao": true,
+      "elu_biela": true
+     }
+    }
+   }
+  },
+  {
+   "rotulo": "bw25_vao6",
+   "entrada": {
+    "vao": 6.0,
+    "bw": 25,
+    "h1": 25,
+    "h3": 10,
+    "laje_e": "LP15",
+    "laje_d": "LP15",
+    "vao_laje_e": 5.0,
+    "vao_laje_d": 5.0,
+    "rev_e": 100,
+    "rev_d": 100,
+    "acd_e": 200,
+    "acd_d": 200
+   },
+   "rodada1": {
+    "passou": false,
+    "modo": "CP",
+    "secao": "T45/25x25",
+    "secao_original": "T45/25x25",
+    "mensagem": "Nenhuma seção T do catálogo (bw 25) passou com taxa CA <= 200 e taxa CP <= 40, MRU/Msd >= 1.1 e H223 - 10 <= C228 <= H223 + 10.",
+    "secoes_testadas": [
+     "T45/25x25",
+     "T50/25x25",
+     "T55/25x25"
+    ],
+    "avisos": [
+     "Nenhuma seção T do catálogo (bw 25) passou com taxa CA <= 200 e taxa CP <= 40, MRU/Msd >= 1.1 e H223 - 10 <= C228 <= H223 + 10.",
+     "Melhor tentativa reprova por: C228 -27.7 fora de H223 ± 10 (-42.8)"
+    ],
+    "layout": {
+     "cord": [
+      2,
+      2,
+      0
+     ],
+     "barras": [
+      2,
+      0,
+      0
+     ],
+     "phi_barras": [
+      10.0,
+      10.0,
+      10.0
+     ]
+    },
+    "calc": {
+     "Msd": 26.479912499999998,
+     "MRU": 34.75720583352036,
+     "TX_passiva": 87.28936616787017,
+     "TX_prot": 22.984,
+     "checks": {
+      "ato_sup": true,
+      "ato_inf": true,
+      "montagem_sup": true,
+      "montagem_inf": true,
+      "elsd_sup_capa": true,
+      "elsd_sup_pre": true,
+      "elsd_sup_pre_total": true,
+      "elsd_inf": false,
+      "elsf_sup_capa": true,
+      "elsf_sup_pre": true,
+      "elsf_sup_pre_total": true,
+      "elsf_inf": true,
+      "dominio": true,
+      "elu_flexao": true,
+      "elu_biela": true
+     }
+    }
+   },
+   "com_opcao": {
+    "passou": true,
+    "modo": "CA",
+    "secao": "T45/25x25",
+    "secao_original": "T45/25x25",
+    "mensagem": "aprovada só com barras (viga leve)",
+    "secoes_testadas": [
+     "T45/25x25"
+    ],
+    "avisos": [
+     "Testar viga sem protensão: nenhuma solução passou nas regras normais; T45/25x25 aprovada só com barras (último recurso) — não exigidos: σinf na montagem (montagem_inf), faixa C228 ± 10 em torno de H223. Conferir."
+    ],
+    "layout": {
+     "cord": [
+      0,
+      0,
+      0
+     ],
+     "barras": [
+      4,
+      0,
+      0
+     ],
+     "phi_barras": [
+      20.0,
+      10.0,
+      10.0
+     ]
+    },
+    "calc": {
+     "Msd": 26.479912499999998,
+     "MRU": 29.217875455334212,
+     "TX_passiva": 137.3271969837424,
+     "TX_prot": 0.00044880000000000007,
+     "checks": {
+      "ato_sup": true,
+      "ato_inf": true,
+      "montagem_sup": true,
+      "montagem_inf": false,
+      "elsd_sup_capa": true,
+      "elsd_sup_pre": true,
+      "elsd_sup_pre_total": true,
+      "elsd_inf": false,
+      "elsf_sup_capa": true,
+      "elsf_sup_pre": true,
+      "elsf_sup_pre_total": true,
+      "elsf_inf": false,
+      "dominio": true,
+      "elu_flexao": true,
+      "elu_biela": true
+     }
+    }
+   }
+  },
+  {
+   "rotulo": "bw25_vao12_nao_passa",
+   "entrada": {
+    "vao": 12.0,
+    "bw": 25,
+    "h1": 25,
+    "h3": 20,
+    "laje_e": "LP50",
+    "laje_d": "LP50",
+    "vao_laje_e": 12.0,
+    "vao_laje_d": 12.0,
+    "acd_e": 1000,
+    "acd_d": 1000
+   },
+   "rodada1": {
+    "passou": false,
+    "modo": "CP",
+    "secao": "T55/25x25",
+    "secao_original": "T55/25x25",
+    "mensagem": "Nenhuma seção T do catálogo (bw 25) passou com taxa CA <= 200 e taxa CP <= 40, MRU/Msd >= 1.1 e H223 - 10 <= C228 <= H223 + 10.",
+    "secoes_testadas": [
+     "T45/25x25",
+     "T50/25x25",
+     "T55/25x25"
+    ],
+    "avisos": [
+     "Nenhuma seção T do catálogo (bw 25) passou com taxa CA <= 200 e taxa CP <= 40, MRU/Msd >= 1.1 e H223 - 10 <= C228 <= H223 + 10.",
+     "Melhor tentativa reprova por: verificação montagem_sup da planilha; verificação montagem_inf da planilha; verificação elsd_sup_capa da planilha; verificação elsd_sup_pre_total da planilha; verificação elsf_sup_capa da planilha; verificação elsf_sup_pre_total da planilha; verificação elu_flexao da planilha; verificação elu_biela da planilha; verificação dominio da planilha; taxa passiva 377.4 > 200; MRU/Msd 0.299 < 1.1; C228 -1226.5 fora de H223 ± 10 (-42.8)"
+    ],
+    "layout": {
+     "cord": [
+      2,
+      3,
+      0
+     ],
+     "barras": [
+      2,
+      2,
+      4
+     ],
+     "phi_barras": [
+      25.0,
+      25.0,
+      25.0
+     ]
+    },
+    "calc": {
+     "Msd": 614.38725,
+     "MRU": 183.79201211364264,
+     "TX_passiva": 377.36902218751027,
+     "TX_prot": 19.953347368421053,
+     "checks": {
+      "ato_sup": true,
+      "ato_inf": true,
+      "montagem_sup": false,
+      "montagem_inf": false,
+      "elsd_sup_capa": false,
+      "elsd_sup_pre": true,
+      "elsd_sup_pre_total": false,
+      "elsd_inf": false,
+      "elsf_sup_capa": false,
+      "elsf_sup_pre": true,
+      "elsf_sup_pre_total": false,
+      "elsf_inf": false,
+      "dominio": false,
+      "elu_flexao": false,
+      "elu_biela": false
+     }
+    }
+   },
+   "com_opcao": {
+    "passou": false,
+    "modo": "CP",
+    "secao": "T55/25x25",
+    "secao_original": "T55/25x25",
+    "mensagem": "Nenhuma seção T do catálogo (bw 25) passou com taxa CA <= 200 e taxa CP <= 40, MRU/Msd >= 1.1 e H223 - 10 <= C228 <= H223 + 10.",
+    "secoes_testadas": [
+     "T45/25x25",
+     "T50/25x25",
+     "T55/25x25"
+    ],
+    "avisos": [
+     "Nenhuma seção T do catálogo (bw 25) passou com taxa CA <= 200 e taxa CP <= 40, MRU/Msd >= 1.1 e H223 - 10 <= C228 <= H223 + 10.",
+     "Melhor tentativa reprova por: verificação montagem_sup da planilha; verificação montagem_inf da planilha; verificação elsd_sup_capa da planilha; verificação elsd_sup_pre_total da planilha; verificação elsf_sup_capa da planilha; verificação elsf_sup_pre_total da planilha; verificação elu_flexao da planilha; verificação elu_biela da planilha; verificação dominio da planilha; taxa passiva 377.4 > 200; MRU/Msd 0.299 < 1.1; C228 -1226.5 fora de H223 ± 10 (-42.8)"
+    ],
+    "layout": {
+     "cord": [
+      2,
+      3,
+      0
+     ],
+     "barras": [
+      2,
+      2,
+      4
+     ],
+     "phi_barras": [
+      25.0,
+      25.0,
+      25.0
+     ]
+    },
+    "calc": {
+     "Msd": 614.38725,
+     "MRU": 183.79201211364264,
+     "TX_passiva": 377.36902218751027,
+     "TX_prot": 19.953347368421053,
+     "checks": {
+      "ato_sup": true,
+      "ato_inf": true,
+      "montagem_sup": false,
+      "montagem_inf": false,
+      "elsd_sup_capa": false,
+      "elsd_sup_pre": true,
+      "elsd_sup_pre_total": false,
+      "elsd_inf": false,
+      "elsf_sup_capa": false,
+      "elsf_sup_pre": true,
+      "elsf_sup_pre_total": false,
+      "elsf_inf": false,
+      "dominio": false,
+      "elu_flexao": false,
+      "elu_biela": false
+     }
+    }
+   }
+  },
+  {
+   "rotulo": "bw30_vao8",
+   "entrada": {
+    "vao": 8.0,
+    "bw": 30,
+    "h1": 35,
+    "h3": 10,
+    "laje_e": "LP20",
+    "laje_d": "LP26,5",
+    "vao_laje_e": 7.0,
+    "vao_laje_d": 9.0
+   },
+   "rodada1": {
+    "passou": true,
+    "modo": "CP",
+    "secao": "T55/35x30",
+    "secao_original": "T55/35x30",
+    "mensagem": "",
+    "secoes_testadas": [
+     "T45/25x30",
+     "T50/25x30",
+     "T55/35x30"
+    ],
+    "avisos": [],
+    "layout": {
+     "cord": [
+      2,
+      5,
+      3
+     ],
+     "barras": [
+      4,
+      2,
+      0
+     ],
+     "phi_barras": [
+      25.0,
+      10.0,
+      10.0
+     ]
+    },
+    "calc": {
+     "Msd": 98.66799999999999,
+     "MRU": 164.91449050520134,
+     "TX_passiva": 131.72286769316347,
+     "TX_prot": 33.11469230769231,
+     "checks": {
+      "ato_sup": true,
+      "ato_inf": true,
+      "montagem_sup": true,
+      "montagem_inf": true,
+      "elsd_sup_capa": true,
+      "elsd_sup_pre": true,
+      "elsd_sup_pre_total": true,
+      "elsd_inf": false,
+      "elsf_sup_capa": true,
+      "elsf_sup_pre": true,
+      "elsf_sup_pre_total": true,
+      "elsf_inf": false,
+      "dominio": true,
+      "elu_flexao": true,
+      "elu_biela": true
+     }
+    }
+   },
+   "com_opcao": {
+    "passou": true,
+    "modo": "CP",
+    "secao": "T55/35x30",
+    "secao_original": "T55/35x30",
+    "mensagem": "",
+    "secoes_testadas": [
+     "T45/25x30",
+     "T50/25x30",
+     "T55/35x30"
+    ],
+    "avisos": [],
+    "layout": {
+     "cord": [
+      2,
+      5,
+      3
+     ],
+     "barras": [
+      4,
+      2,
+      0
+     ],
+     "phi_barras": [
+      25.0,
+      10.0,
+      10.0
+     ]
+    },
+    "calc": {
+     "Msd": 98.66799999999999,
+     "MRU": 164.91449050520134,
+     "TX_passiva": 131.72286769316347,
+     "TX_prot": 33.11469230769231,
+     "checks": {
+      "ato_sup": true,
+      "ato_inf": true,
+      "montagem_sup": true,
+      "montagem_inf": true,
+      "elsd_sup_capa": true,
+      "elsd_sup_pre": true,
+      "elsd_sup_pre_total": true,
+      "elsd_inf": false,
+      "elsf_sup_capa": true,
+      "elsf_sup_pre": true,
+      "elsf_sup_pre_total": true,
+      "elsf_inf": false,
+      "dominio": true,
+      "elu_flexao": true,
+      "elu_biela": true
+     }
+    }
+   }
+  },
+  {
+   "rotulo": "bw30_vao10_capa7",
+   "entrada": {
+    "vao": 10.0,
+    "bw": 30,
+    "h1": 45,
+    "h3": 10,
+    "capa": 7,
+    "laje_e": "LP26,5",
+    "laje_d": "LP26,5",
+    "vao_laje_e": 9.0,
+    "vao_laje_d": 9.0
+   },
+   "rodada1": {
+    "passou": true,
+    "modo": "CP",
+    "secao": "T85/55x30",
+    "secao_original": "T65/45x30",
+    "mensagem": "aumentar seção para T85/55x30",
+    "secoes_testadas": [
+     "T45/25x30",
+     "T50/25x30",
+     "T55/35x30",
+     "T55/25x30",
+     "T60/35x30",
+     "T65/45x30",
+     "T65/35x30",
+     "T70/45x30",
+     "T75/55x30",
+     "T75/45x30",
+     "T80/55x30",
+     "T85/55x30"
+    ],
+    "avisos": [],
+    "layout": {
+     "cord": [
+      2,
+      7,
+      5
+     ],
+     "barras": [
+      4,
+      0,
+      0
+     ],
+     "phi_barras": [
+      25.0,
+      10.0,
+      10.0
+     ]
+    },
+    "calc": {
+     "Msd": 188.706875,
+     "MRU": 283.8653632073926,
+     "TX_passiva": 104.47913250582135,
+     "TX_prot": 32.97616901408451,
+     "checks": {
+      "ato_sup": true,
+      "ato_inf": true,
+      "montagem_sup": true,
+      "montagem_inf": true,
+      "elsd_sup_capa": true,
+      "elsd_sup_pre": true,
+      "elsd_sup_pre_total": true,
+      "elsd_inf": false,
+      "elsf_sup_capa": true,
+      "elsf_sup_pre": true,
+      "elsf_sup_pre_total": true,
+      "elsf_inf": false,
+      "dominio": true,
+      "elu_flexao": true,
+      "elu_biela": true
+     }
+    }
+   },
+   "com_opcao": {
+    "passou": true,
+    "modo": "CP",
+    "secao": "T85/55x30",
+    "secao_original": "T65/45x30",
+    "mensagem": "aumentar seção para T85/55x30",
+    "secoes_testadas": [
+     "T45/25x30",
+     "T50/25x30",
+     "T55/35x30",
+     "T55/25x30",
+     "T60/35x30",
+     "T65/45x30",
+     "T65/35x30",
+     "T70/45x30",
+     "T75/55x30",
+     "T75/45x30",
+     "T80/55x30",
+     "T85/55x30"
+    ],
+    "avisos": [],
+    "layout": {
+     "cord": [
+      2,
+      7,
+      5
+     ],
+     "barras": [
+      4,
+      0,
+      0
+     ],
+     "phi_barras": [
+      25.0,
+      10.0,
+      10.0
+     ]
+    },
+    "calc": {
+     "Msd": 188.706875,
+     "MRU": 283.8653632073926,
+     "TX_passiva": 104.47913250582135,
+     "TX_prot": 32.97616901408451,
+     "checks": {
+      "ato_sup": true,
+      "ato_inf": true,
+      "montagem_sup": true,
+      "montagem_inf": true,
+      "elsd_sup_capa": true,
+      "elsd_sup_pre": true,
+      "elsd_sup_pre_total": true,
+      "elsd_inf": false,
+      "elsf_sup_capa": true,
+      "elsf_sup_pre": true,
+      "elsf_sup_pre_total": true,
+      "elsf_inf": false,
+      "dominio": true,
+      "elu_flexao": true,
+      "elu_biela": true
+     }
+    }
+   }
+  },
+  {
+   "rotulo": "bw40_vao7_reduzir",
+   "entrada": {
+    "vao": 7.0,
+    "bw": 40,
+    "h1": 55,
+    "h3": 20,
+    "laje_e": "LP20",
+    "laje_d": "LP20",
+    "vao_laje_e": 6.0,
+    "vao_laje_d": 6.0,
+    "acd_e": 200,
+    "acd_d": 200
+   },
+   "rodada1": {
+    "passou": true,
+    "modo": "CP",
+    "secao": "T45/25x40",
+    "secao_original": "T85/55x40",
+    "mensagem": "reduzir seção para T45/25x40",
+    "secoes_testadas": [
+     "T45/25x40"
+    ],
+    "avisos": [],
+    "layout": {
+     "cord": [
+      4,
+      3,
+      0
+     ],
+     "barras": [
+      4,
+      0,
+      0
+     ],
+     "phi_barras": [
+      10.0,
+      10.0,
+      10.0
+     ]
+    },
+    "calc": {
+     "Msd": 52.203374999999994,
+     "MRU": 65.52345358417466,
+     "TX_passiva": 84.19646243233419,
+     "TX_prot": 26.197000000000003,
+     "checks": {
+      "ato_sup": true,
+      "ato_inf": true,
+      "montagem_sup": true,
+      "montagem_inf": true,
+      "elsd_sup_capa": true,
+      "elsd_sup_pre": true,
+      "elsd_sup_pre_total": true,
+      "elsd_inf": false,
+      "elsf_sup_capa": true,
+      "elsf_sup_pre": true,
+      "elsf_sup_pre_total": true,
+      "elsf_inf": false,
+      "dominio": true,
+      "elu_flexao": true,
+      "elu_biela": true
+     }
+    }
+   },
+   "com_opcao": {
+    "passou": true,
+    "modo": "CP",
+    "secao": "T45/25x40",
+    "secao_original": "T85/55x40",
+    "mensagem": "reduzir seção para T45/25x40",
+    "secoes_testadas": [
+     "T45/25x40"
+    ],
+    "avisos": [],
+    "layout": {
+     "cord": [
+      4,
+      3,
+      0
+     ],
+     "barras": [
+      4,
+      0,
+      0
+     ],
+     "phi_barras": [
+      10.0,
+      10.0,
+      10.0
+     ]
+    },
+    "calc": {
+     "Msd": 52.203374999999994,
+     "MRU": 65.52345358417466,
+     "TX_passiva": 84.19646243233419,
+     "TX_prot": 26.197000000000003,
+     "checks": {
+      "ato_sup": true,
+      "ato_inf": true,
+      "montagem_sup": true,
+      "montagem_inf": true,
+      "elsd_sup_capa": true,
+      "elsd_sup_pre": true,
+      "elsd_sup_pre_total": true,
+      "elsd_inf": false,
+      "elsf_sup_capa": true,
+      "elsf_sup_pre": true,
+      "elsf_sup_pre_total": true,
+      "elsf_inf": false,
+      "dominio": true,
+      "elu_flexao": true,
+      "elu_biela": true
+     }
+    }
+   }
+  },
+  {
+   "rotulo": "bw40_vao11",
+   "entrada": {
+    "vao": 11.0,
+    "bw": 40,
+    "h1": 45,
+    "h3": 15,
+    "laje_e": "LP32",
+    "laje_d": "LP32",
+    "vao_laje_e": 10.0,
+    "vao_laje_d": 10.0
+   },
+   "rodada1": {
+    "passou": true,
+    "modo": "CP",
+    "secao": "T85/65x40",
+    "secao_original": "T70/45x40",
+    "mensagem": "aumentar seção para T85/65x40",
+    "secoes_testadas": [
+     "T45/25x40",
+     "T50/25x40",
+     "T55/35x40",
+     "T55/25x40",
+     "T60/35x40",
+     "T65/45x40",
+     "T65/35x40",
+     "T70/45x40",
+     "T75/55x40",
+     "T75/45x40",
+     "T80/55x40",
+     "T85/65x40"
+    ],
+    "avisos": [],
+    "layout": {
+     "cord": [
+      4,
+      7,
+      8
+     ],
+     "barras": [
+      4,
+      2,
+      0
+     ],
+     "phi_barras": [
+      25.0,
+      20.0,
+      10.0
+     ]
+    },
+    "calc": {
+     "Msd": 254.36620000000005,
+     "MRU": 380.87934708299304,
+     "TX_passiva": 112.04459511143071,
+     "TX_prot": 38.9436,
+     "checks": {
+      "ato_sup": true,
+      "ato_inf": true,
+      "montagem_sup": true,
+      "montagem_inf": true,
+      "elsd_sup_capa": true,
+      "elsd_sup_pre": true,
+      "elsd_sup_pre_total": true,
+      "elsd_inf": false,
+      "elsf_sup_capa": true,
+      "elsf_sup_pre": true,
+      "elsf_sup_pre_total": true,
+      "elsf_inf": false,
+      "dominio": true,
+      "elu_flexao": true,
+      "elu_biela": true
+     }
+    }
+   },
+   "com_opcao": {
+    "passou": true,
+    "modo": "CP",
+    "secao": "T85/65x40",
+    "secao_original": "T70/45x40",
+    "mensagem": "aumentar seção para T85/65x40",
+    "secoes_testadas": [
+     "T45/25x40",
+     "T50/25x40",
+     "T55/35x40",
+     "T55/25x40",
+     "T60/35x40",
+     "T65/45x40",
+     "T65/35x40",
+     "T70/45x40",
+     "T75/55x40",
+     "T75/45x40",
+     "T80/55x40",
+     "T85/65x40"
+    ],
+    "avisos": [],
+    "layout": {
+     "cord": [
+      4,
+      7,
+      8
+     ],
+     "barras": [
+      4,
+      2,
+      0
+     ],
+     "phi_barras": [
+      25.0,
+      20.0,
+      10.0
+     ]
+    },
+    "calc": {
+     "Msd": 254.36620000000005,
+     "MRU": 380.87934708299304,
+     "TX_passiva": 112.04459511143071,
+     "TX_prot": 38.9436,
+     "checks": {
+      "ato_sup": true,
+      "ato_inf": true,
+      "montagem_sup": true,
+      "montagem_inf": true,
+      "elsd_sup_capa": true,
+      "elsd_sup_pre": true,
+      "elsd_sup_pre_total": true,
+      "elsd_inf": false,
+      "elsf_sup_capa": true,
+      "elsf_sup_pre": true,
+      "elsf_sup_pre_total": true,
+      "elsf_inf": false,
+      "dominio": true,
+      "elu_flexao": true,
+      "elu_biela": true
+     }
+    }
+   }
+  },
+  {
+   "rotulo": "bw40_vao12_CAA4",
+   "entrada": {
+    "caa": "IV",
+    "vao": 12.0,
+    "bw": 40,
+    "h1": 55,
+    "h3": 15,
+    "laje_e": "LP32",
+    "laje_d": "LP26,5",
+    "vao_laje_e": 10.0,
+    "vao_laje_d": 8.0
+   },
+   "rodada1": {
+    "passou": true,
+    "modo": "CP",
+    "secao": "T90/65x40",
+    "secao_original": "T80/55x40",
+    "mensagem": "aumentar seção para T90/65x40",
+    "secoes_testadas": [
+     "T45/25x40",
+     "T50/25x40",
+     "T55/35x40",
+     "T55/25x40",
+     "T60/35x40",
+     "T65/45x40",
+     "T65/35x40",
+     "T70/45x40",
+     "T75/55x40",
+     "T75/45x40",
+     "T80/55x40",
+     "T85/65x40",
+     "T85/55x40",
+     "T90/65x40"
+    ],
+    "avisos": [],
+    "layout": {
+     "cord": [
+      4,
+      9,
+      6
+     ],
+     "barras": [
+      4,
+      0,
+      2
+     ],
+     "phi_barras": [
+      25.0,
+      10.0,
+      16.0
+     ]
+    },
+    "calc": {
+     "Msd": 275.067,
+     "MRU": 394.11929228049456,
+     "TX_passiva": 93.79231026788212,
+     "TX_prot": 33.14348936170213,
+     "checks": {
+      "ato_sup": true,
+      "ato_inf": true,
+      "montagem_sup": true,
+      "montagem_inf": true,
+      "elsd_sup_capa": true,
+      "elsd_sup_pre": true,
+      "elsd_sup_pre_total": true,
+      "elsd_inf": false,
+      "elsf_sup_capa": true,
+      "elsf_sup_pre": true,
+      "elsf_sup_pre_total": true,
+      "elsf_inf": false,
+      "dominio": true,
+      "elu_flexao": true,
+      "elu_biela": true
+     }
+    }
+   },
+   "com_opcao": {
+    "passou": true,
+    "modo": "CP",
+    "secao": "T90/65x40",
+    "secao_original": "T80/55x40",
+    "mensagem": "aumentar seção para T90/65x40",
+    "secoes_testadas": [
+     "T45/25x40",
+     "T50/25x40",
+     "T55/35x40",
+     "T55/25x40",
+     "T60/35x40",
+     "T65/45x40",
+     "T65/35x40",
+     "T70/45x40",
+     "T75/55x40",
+     "T75/45x40",
+     "T80/55x40",
+     "T85/65x40",
+     "T85/55x40",
+     "T90/65x40"
+    ],
+    "avisos": [],
+    "layout": {
+     "cord": [
+      4,
+      9,
+      6
+     ],
+     "barras": [
+      4,
+      0,
+      2
+     ],
+     "phi_barras": [
+      25.0,
+      10.0,
+      16.0
+     ]
+    },
+    "calc": {
+     "Msd": 275.067,
+     "MRU": 394.11929228049456,
+     "TX_passiva": 93.79231026788212,
+     "TX_prot": 33.14348936170213,
+     "checks": {
+      "ato_sup": true,
+      "ato_inf": true,
+      "montagem_sup": true,
+      "montagem_inf": true,
+      "elsd_sup_capa": true,
+      "elsd_sup_pre": true,
+      "elsd_sup_pre_total": true,
+      "elsd_inf": false,
+      "elsf_sup_capa": true,
+      "elsf_sup_pre": true,
+      "elsf_sup_pre_total": true,
+      "elsf_inf": false,
+      "dominio": true,
+      "elu_flexao": true,
+      "elu_biela": true
+     }
+    }
+   }
+  },
+  {
+   "rotulo": "bw40_lajes_dif",
+   "entrada": {
+    "vao": 9.0,
+    "bw": 40,
+    "h1": 35,
+    "h3": 15,
+    "laje_e": "LP15",
+    "laje_d": "LP40",
+    "vao_laje_e": 5.0,
+    "vao_laje_d": 12.0
+   },
+   "rodada1": {
+    "passou": true,
+    "modo": "CP",
+    "secao": "T45/25x40",
+    "secao_original": "T60/35x40",
+    "mensagem": "reduzir seção para T45/25x40",
+    "secoes_testadas": [
+     "T45/25x40"
+    ],
+    "avisos": [],
+    "layout": {
+     "cord": [
+      2,
+      5,
+      8
+     ],
+     "barras": [
+      6,
+      4,
+      0
+     ],
+     "phi_barras": [
+      25.0,
+      10.0,
+      10.0
+     ]
+    },
+    "calc": {
+     "Msd": 145.445625,
+     "MRU": 249.5421485631071,
+     "TX_passiva": 119.41312362907094,
+     "TX_prot": 32.00184615384615,
+     "checks": {
+      "ato_sup": true,
+      "ato_inf": true,
+      "montagem_sup": true,
+      "montagem_inf": true,
+      "elsd_sup_capa": true,
+      "elsd_sup_pre": true,
+      "elsd_sup_pre_total": true,
+      "elsd_inf": false,
+      "elsf_sup_capa": true,
+      "elsf_sup_pre": true,
+      "elsf_sup_pre_total": true,
+      "elsf_inf": false,
+      "dominio": true,
+      "elu_flexao": true,
+      "elu_biela": true
+     }
+    }
+   },
+   "com_opcao": {
+    "passou": true,
+    "modo": "CP",
+    "secao": "T45/25x40",
+    "secao_original": "T60/35x40",
+    "mensagem": "reduzir seção para T45/25x40",
+    "secoes_testadas": [
+     "T45/25x40"
+    ],
+    "avisos": [],
+    "layout": {
+     "cord": [
+      2,
+      5,
+      8
+     ],
+     "barras": [
+      6,
+      4,
+      0
+     ],
+     "phi_barras": [
+      25.0,
+      10.0,
+      10.0
+     ]
+    },
+    "calc": {
+     "Msd": 145.445625,
+     "MRU": 249.5421485631071,
+     "TX_passiva": 119.41312362907094,
+     "TX_prot": 32.00184615384615,
+     "checks": {
+      "ato_sup": true,
+      "ato_inf": true,
+      "montagem_sup": true,
+      "montagem_inf": true,
+      "elsd_sup_capa": true,
+      "elsd_sup_pre": true,
+      "elsd_sup_pre_total": true,
+      "elsd_inf": false,
+      "elsf_sup_capa": true,
+      "elsf_sup_pre": true,
+      "elsf_sup_pre_total": true,
+      "elsf_inf": false,
+      "dominio": true,
+      "elu_flexao": true,
+      "elu_biela": true
+     }
+    }
+   }
+  },
+  {
+   "rotulo": "bw40_uma_laje_curta",
+   "entrada": {
+    "vao": 8.5,
+    "bw": 40,
+    "h1": 35,
+    "h3": 10,
+    "laje_e": "LP26,5",
+    "laje_d": "LP26,5",
+    "vao_laje_e": 10.0,
+    "vao_laje_d": 3.0
+   },
+   "rodada1": {
+    "passou": true,
+    "modo": "CP",
+    "secao": "T50/25x40",
+    "secao_original": "T55/35x40",
+    "mensagem": "reduzir seção para T50/25x40",
+    "secoes_testadas": [
+     "T45/25x40",
+     "T50/25x40"
+    ],
+    "avisos": [],
+    "layout": {
+     "cord": [
+      4,
+      9,
+      0
+     ],
+     "barras": [
+      4,
+      0,
+      0
+     ],
+     "phi_barras": [
+      25.0,
+      10.0,
+      10.0
+     ]
+    },
+    "calc": {
+     "Msd": 98.421659375,
+     "MRU": 177.7175108308907,
+     "TX_passiva": 124.89192851895062,
+     "TX_prot": 39.04414285714286,
+     "checks": {
+      "ato_sup": true,
+      "ato_inf": true,
+      "montagem_sup": true,
+      "montagem_inf": true,
+      "elsd_sup_capa": true,
+      "elsd_sup_pre": true,
+      "elsd_sup_pre_total": true,
+      "elsd_inf": false,
+      "elsf_sup_capa": true,
+      "elsf_sup_pre": true,
+      "elsf_sup_pre_total": true,
+      "elsf_inf": false,
+      "dominio": true,
+      "elu_flexao": true,
+      "elu_biela": true
+     }
+    }
+   },
+   "com_opcao": {
+    "passou": true,
+    "modo": "CP",
+    "secao": "T50/25x40",
+    "secao_original": "T55/35x40",
+    "mensagem": "reduzir seção para T50/25x40",
+    "secoes_testadas": [
+     "T45/25x40",
+     "T50/25x40"
+    ],
+    "avisos": [],
+    "layout": {
+     "cord": [
+      4,
+      9,
+      0
+     ],
+     "barras": [
+      4,
+      0,
+      0
+     ],
+     "phi_barras": [
+      25.0,
+      10.0,
+      10.0
+     ]
+    },
+    "calc": {
+     "Msd": 98.421659375,
+     "MRU": 177.7175108308907,
+     "TX_passiva": 124.89192851895062,
+     "TX_prot": 39.04414285714286,
+     "checks": {
+      "ato_sup": true,
+      "ato_inf": true,
+      "montagem_sup": true,
+      "montagem_inf": true,
+      "elsd_sup_capa": true,
+      "elsd_sup_pre": true,
+      "elsd_sup_pre_total": true,
+      "elsd_inf": false,
+      "elsf_sup_capa": true,
+      "elsf_sup_pre": true,
+      "elsf_sup_pre_total": true,
+      "elsf_inf": false,
+      "dominio": true,
+      "elu_flexao": true,
+      "elu_biela": true
+     }
+    }
+   }
+  },
+  {
+   "rotulo": "bw40_engaste_esq",
+   "entrada": {
+    "vao": 10.0,
+    "bw": 40,
+    "h1": 45,
+    "h3": 15,
+    "eng_e": 1,
+    "laje_e": "LP26,5",
+    "laje_d": "LP26,5",
+    "vao_laje_e": 9.0,
+    "vao_laje_d": 9.0
+   },
+   "rodada1": {
+    "passou": true,
+    "modo": "CP",
+    "secao": "T65/45x40",
+    "secao_original": "T70/45x40",
+    "mensagem": "reduzir seção para T65/45x40",
+    "secoes_testadas": [
+     "T45/25x40",
+     "T50/25x40",
+     "T55/35x40",
+     "T55/25x40",
+     "T60/35x40",
+     "T65/45x40"
+    ],
+    "avisos": [],
+    "layout": {
+     "cord": [
+      6,
+      7,
+      2
+     ],
+     "barras": [
+      2,
+      2,
+      4
+     ],
+     "phi_barras": [
+      25.0,
+      25.0,
+      25.0
+     ]
+    },
+    "calc": {
+     "Msd": 142.054528,
+     "MRU": 280.4393080024623,
+     "TX_passiva": 164.8573589320192,
+     "TX_prot": 39.00225,
+     "checks": {
+      "ato_sup": true,
+      "ato_inf": true,
+      "montagem_sup": true,
+      "montagem_inf": true,
+      "elsd_sup_capa": true,
+      "elsd_sup_pre": true,
+      "elsd_sup_pre_total": true,
+      "elsd_inf": false,
+      "elsf_sup_capa": true,
+      "elsf_sup_pre": true,
+      "elsf_sup_pre_total": true,
+      "elsf_inf": false,
+      "dominio": true,
+      "elu_flexao": true,
+      "elu_biela": true
+     }
+    }
+   },
+   "com_opcao": {
+    "passou": true,
+    "modo": "CP",
+    "secao": "T65/45x40",
+    "secao_original": "T70/45x40",
+    "mensagem": "reduzir seção para T65/45x40",
+    "secoes_testadas": [
+     "T45/25x40",
+     "T50/25x40",
+     "T55/35x40",
+     "T55/25x40",
+     "T60/35x40",
+     "T65/45x40"
+    ],
+    "avisos": [],
+    "layout": {
+     "cord": [
+      6,
+      7,
+      2
+     ],
+     "barras": [
+      2,
+      2,
+      4
+     ],
+     "phi_barras": [
+      25.0,
+      25.0,
+      25.0
+     ]
+    },
+    "calc": {
+     "Msd": 142.054528,
+     "MRU": 280.4393080024623,
+     "TX_passiva": 164.8573589320192,
+     "TX_prot": 39.00225,
+     "checks": {
+      "ato_sup": true,
+      "ato_inf": true,
+      "montagem_sup": true,
+      "montagem_inf": true,
+      "elsd_sup_capa": true,
+      "elsd_sup_pre": true,
+      "elsd_sup_pre_total": true,
+      "elsd_inf": false,
+      "elsf_sup_capa": true,
+      "elsf_sup_pre": true,
+      "elsf_sup_pre_total": true,
+      "elsf_inf": false,
+      "dominio": true,
+      "elu_flexao": true,
+      "elu_biela": true
+     }
+    }
+   }
+  },
+  {
+   "rotulo": "bw40_engaste_dois",
+   "entrada": {
+    "vao": 11.0,
+    "bw": 40,
+    "h1": 45,
+    "h3": 15,
+    "eng_e": 1,
+    "eng_d": 1,
+    "laje_e": "LP32",
+    "laje_d": "LP32",
+    "vao_laje_e": 9.0,
+    "vao_laje_d": 9.0
+   },
+   "rodada1": {
+    "passou": true,
+    "modo": "CP",
+    "secao": "T75/55x40",
+    "secao_original": "T70/45x40",
+    "mensagem": "aumentar seção para T75/55x40",
+    "secoes_testadas": [
+     "T45/25x40",
+     "T50/25x40",
+     "T55/35x40",
+     "T55/25x40",
+     "T60/35x40",
+     "T65/45x40",
+     "T65/35x40",
+     "T70/45x40",
+     "T75/55x40"
+    ],
+    "avisos": [],
+    "layout": {
+     "cord": [
+      6,
+      7,
+      3
+     ],
+     "barras": [
+      2,
+      2,
+      0
+     ],
+     "phi_barras": [
+      20.0,
+      12.5,
+      10.0
+     ]
+    },
+    "calc": {
+     "Msd": 163.46495,
+     "MRU": 253.5633724025113,
+     "TX_passiva": 83.43510294221998,
+     "TX_prot": 36.81916666666667,
+     "checks": {
+      "ato_sup": true,
+      "ato_inf": true,
+      "montagem_sup": true,
+      "montagem_inf": true,
+      "elsd_sup_capa": true,
+      "elsd_sup_pre": true,
+      "elsd_sup_pre_total": true,
+      "elsd_inf": false,
+      "elsf_sup_capa": true,
+      "elsf_sup_pre": true,
+      "elsf_sup_pre_total": true,
+      "elsf_inf": false,
+      "dominio": true,
+      "elu_flexao": true,
+      "elu_biela": true
+     }
+    }
+   },
+   "com_opcao": {
+    "passou": true,
+    "modo": "CP",
+    "secao": "T75/55x40",
+    "secao_original": "T70/45x40",
+    "mensagem": "aumentar seção para T75/55x40",
+    "secoes_testadas": [
+     "T45/25x40",
+     "T50/25x40",
+     "T55/35x40",
+     "T55/25x40",
+     "T60/35x40",
+     "T65/45x40",
+     "T65/35x40",
+     "T70/45x40",
+     "T75/55x40"
+    ],
+    "avisos": [],
+    "layout": {
+     "cord": [
+      6,
+      7,
+      3
+     ],
+     "barras": [
+      2,
+      2,
+      0
+     ],
+     "phi_barras": [
+      20.0,
+      12.5,
+      10.0
+     ]
+    },
+    "calc": {
+     "Msd": 163.46495,
+     "MRU": 253.5633724025113,
+     "TX_passiva": 83.43510294221998,
+     "TX_prot": 36.81916666666667,
+     "checks": {
+      "ato_sup": true,
+      "ato_inf": true,
+      "montagem_sup": true,
+      "montagem_inf": true,
+      "elsd_sup_capa": true,
+      "elsd_sup_pre": true,
+      "elsd_sup_pre_total": true,
+      "elsd_inf": false,
+      "elsf_sup_capa": true,
+      "elsf_sup_pre": true,
+      "elsf_sup_pre_total": true,
+      "elsf_inf": false,
+      "dominio": true,
+      "elu_flexao": true,
+      "elu_biela": true
+     }
+    }
+   }
+  },
+  {
+   "rotulo": "bw40_parede",
+   "entrada": {
+    "vao": 8.0,
+    "bw": 40,
+    "h1": 35,
+    "h3": 15,
+    "h_par": 3,
+    "laje_e": "LP20",
+    "laje_d": "LP20",
+    "vao_laje_e": 8.0,
+    "vao_laje_d": 8.0
+   },
+   "rodada1": {
+    "passou": true,
+    "modo": "CP",
+    "secao": "T55/35x40",
+    "secao_original": "T60/35x40",
+    "mensagem": "reduzir seção para T55/35x40",
+    "secoes_testadas": [
+     "T45/25x40",
+     "T50/25x40",
+     "T55/35x40"
+    ],
+    "avisos": [],
+    "layout": {
+     "cord": [
+      6,
+      5,
+      0
+     ],
+     "barras": [
+      2,
+      0,
+      0
+     ],
+     "phi_barras": [
+      20.0,
+      10.0,
+      10.0
+     ]
+    },
+    "calc": {
+     "Msd": 105.27199999999999,
+     "MRU": 119.82651007760327,
+     "TX_passiva": 85.59908255396688,
+     "TX_prot": 33.51428571428571,
+     "checks": {
+      "ato_sup": true,
+      "ato_inf": true,
+      "montagem_sup": true,
+      "montagem_inf": true,
+      "elsd_sup_capa": true,
+      "elsd_sup_pre": true,
+      "elsd_sup_pre_total": true,
+      "elsd_inf": false,
+      "elsf_sup_capa": true,
+      "elsf_sup_pre": true,
+      "elsf_sup_pre_total": true,
+      "elsf_inf": false,
+      "dominio": true,
+      "elu_flexao": true,
+      "elu_biela": true
+     }
+    }
+   },
+   "com_opcao": {
+    "passou": true,
+    "modo": "CP",
+    "secao": "T55/35x40",
+    "secao_original": "T60/35x40",
+    "mensagem": "reduzir seção para T55/35x40",
+    "secoes_testadas": [
+     "T45/25x40",
+     "T50/25x40",
+     "T55/35x40"
+    ],
+    "avisos": [],
+    "layout": {
+     "cord": [
+      6,
+      5,
+      0
+     ],
+     "barras": [
+      2,
+      0,
+      0
+     ],
+     "phi_barras": [
+      20.0,
+      10.0,
+      10.0
+     ]
+    },
+    "calc": {
+     "Msd": 105.27199999999999,
+     "MRU": 119.82651007760327,
+     "TX_passiva": 85.59908255396688,
+     "TX_prot": 33.51428571428571,
+     "checks": {
+      "ato_sup": true,
+      "ato_inf": true,
+      "montagem_sup": true,
+      "montagem_inf": true,
+      "elsd_sup_capa": true,
+      "elsd_sup_pre": true,
+      "elsd_sup_pre_total": true,
+      "elsd_inf": false,
+      "elsf_sup_capa": true,
+      "elsf_sup_pre": true,
+      "elsf_sup_pre_total": true,
+      "elsf_inf": false,
+      "dominio": true,
+      "elu_flexao": true,
+      "elu_biela": true
+     }
+    }
+   }
+  },
+  {
+   "rotulo": "bw40_garagem_capa10",
+   "entrada": {
+    "vao": 9.6,
+    "bw": 40,
+    "h1": 45,
+    "h3": 10,
+    "capa": 10,
+    "uso": "garagem",
+    "laje_e": "LP26,5",
+    "laje_d": "LP26,5",
+    "vao_laje_e": 8.0,
+    "vao_laje_d": 8.0,
+    "acd_e": 500,
+    "acd_d": 500
+   },
+   "rodada1": {
+    "passou": true,
+    "modo": "CP",
+    "secao": "T70/45x40",
+    "secao_original": "T65/45x40",
+    "mensagem": "aumentar seção para T70/45x40",
+    "secoes_testadas": [
+     "T45/25x40",
+     "T50/25x40",
+     "T55/35x40",
+     "T55/25x40",
+     "T60/35x40",
+     "T65/45x40",
+     "T65/35x40",
+     "T70/45x40"
+    ],
+    "avisos": [],
+    "layout": {
+     "cord": [
+      2,
+      9,
+      6
+     ],
+     "barras": [
+      6,
+      0,
+      0
+     ],
+     "phi_barras": [
+      20.0,
+      10.0,
+      10.0
+     ]
+    },
+    "calc": {
+     "Msd": 197.23392,
+     "MRU": 280.7743150523187,
+     "TX_passiva": 104.41474214651532,
+     "TX_prot": 38.96966666666666,
+     "checks": {
+      "ato_sup": true,
+      "ato_inf": true,
+      "montagem_sup": true,
+      "montagem_inf": true,
+      "elsd_sup_capa": true,
+      "elsd_sup_pre": true,
+      "elsd_sup_pre_total": true,
+      "elsd_inf": false,
+      "elsf_sup_capa": true,
+      "elsf_sup_pre": true,
+      "elsf_sup_pre_total": true,
+      "elsf_inf": false,
+      "dominio": true,
+      "elu_flexao": true,
+      "elu_biela": true
+     }
+    }
+   },
+   "com_opcao": {
+    "passou": true,
+    "modo": "CP",
+    "secao": "T70/45x40",
+    "secao_original": "T65/45x40",
+    "mensagem": "aumentar seção para T70/45x40",
+    "secoes_testadas": [
+     "T45/25x40",
+     "T50/25x40",
+     "T55/35x40",
+     "T55/25x40",
+     "T60/35x40",
+     "T65/45x40",
+     "T65/35x40",
+     "T70/45x40"
+    ],
+    "avisos": [],
+    "layout": {
+     "cord": [
+      2,
+      9,
+      6
+     ],
+     "barras": [
+      6,
+      0,
+      0
+     ],
+     "phi_barras": [
+      20.0,
+      10.0,
+      10.0
+     ]
+    },
+    "calc": {
+     "Msd": 197.23392,
+     "MRU": 280.7743150523187,
+     "TX_passiva": 104.41474214651532,
+     "TX_prot": 38.96966666666666,
+     "checks": {
+      "ato_sup": true,
+      "ato_inf": true,
+      "montagem_sup": true,
+      "montagem_inf": true,
+      "elsd_sup_capa": true,
+      "elsd_sup_pre": true,
+      "elsd_sup_pre_total": true,
+      "elsd_inf": false,
+      "elsf_sup_capa": true,
+      "elsf_sup_pre": true,
+      "elsf_sup_pre_total": true,
+      "elsf_inf": false,
+      "dominio": true,
+      "elu_flexao": true,
+      "elu_biela": true
+     }
+    }
+   }
+  },
+  {
+   "rotulo": "bw50_vao13",
+   "entrada": {
+    "vao": 13.0,
+    "bw": 50,
+    "h1": 55,
+    "h3": 15,
+    "laje_e": "LP40",
+    "laje_d": "LP40",
+    "vao_laje_e": 12.0,
+    "vao_laje_d": 12.0
+   },
+   "rodada1": {
+    "passou": false,
+    "modo": "CP",
+    "secao": "T95/65x50",
+    "secao_original": "T80/55x50",
+    "mensagem": "Nenhuma seção T do catálogo (bw 50) passou com taxa CA <= 200 e taxa CP <= 40, MRU/Msd >= 1.1 e H223 - 10 <= C228 <= H223 + 10.",
+    "secoes_testadas": [
+     "T65/45x50",
+     "T70/45x50",
+     "T75/55x50",
+     "T75/45x50",
+     "T80/55x50",
+     "T85/65x50",
+     "T85/55x50",
+     "T90/65x50",
+     "T95/65x50"
+    ],
+    "avisos": [
+     "Nenhuma seção T do catálogo (bw 50) passou com taxa CA <= 200 e taxa CP <= 40, MRU/Msd >= 1.1 e H223 - 10 <= C228 <= H223 + 10.",
+     "Melhor tentativa reprova por: verificação montagem_inf da planilha; verificação dominio da planilha; taxa passiva 229.2 > 200; C228 -209.2 fora de H223 ± 10 (-42.8)"
+    ],
+    "layout": {
+     "cord": [
+      2,
+      3,
+      0
+     ],
+     "barras": [
+      8,
+      8,
+      10
+     ],
+     "phi_barras": [
+      25.0,
+      25.0,
+      25.0
+     ]
+    },
+    "calc": {
+     "Msd": 455.67153125000004,
+     "MRU": 655.0924502640217,
+     "TX_passiva": 229.21258651444566,
+     "TX_prot": 8.2416,
+     "checks": {
+      "ato_sup": true,
+      "ato_inf": true,
+      "montagem_sup": true,
+      "montagem_inf": false,
+      "elsd_sup_capa": true,
+      "elsd_sup_pre": true,
+      "elsd_sup_pre_total": true,
+      "elsd_inf": false,
+      "elsf_sup_capa": true,
+      "elsf_sup_pre": true,
+      "elsf_sup_pre_total": true,
+      "elsf_inf": false,
+      "dominio": false,
+      "elu_flexao": true,
+      "elu_biela": true
+     }
+    }
+   },
+   "com_opcao": {
+    "passou": false,
+    "modo": "CP",
+    "secao": "T95/65x50",
+    "secao_original": "T80/55x50",
+    "mensagem": "Nenhuma seção T do catálogo (bw 50) passou com taxa CA <= 200 e taxa CP <= 40, MRU/Msd >= 1.1 e H223 - 10 <= C228 <= H223 + 10.",
+    "secoes_testadas": [
+     "T65/45x50",
+     "T70/45x50",
+     "T75/55x50",
+     "T75/45x50",
+     "T80/55x50",
+     "T85/65x50",
+     "T85/55x50",
+     "T90/65x50",
+     "T95/65x50"
+    ],
+    "avisos": [
+     "Nenhuma seção T do catálogo (bw 50) passou com taxa CA <= 200 e taxa CP <= 40, MRU/Msd >= 1.1 e H223 - 10 <= C228 <= H223 + 10.",
+     "Melhor tentativa reprova por: verificação montagem_inf da planilha; verificação dominio da planilha; taxa passiva 229.2 > 200; C228 -209.2 fora de H223 ± 10 (-42.8)"
+    ],
+    "layout": {
+     "cord": [
+      2,
+      3,
+      0
+     ],
+     "barras": [
+      8,
+      8,
+      10
+     ],
+     "phi_barras": [
+      25.0,
+      25.0,
+      25.0
+     ]
+    },
+    "calc": {
+     "Msd": 455.67153125000004,
+     "MRU": 655.0924502640217,
+     "TX_passiva": 229.21258651444566,
+     "TX_prot": 8.2416,
+     "checks": {
+      "ato_sup": true,
+      "ato_inf": true,
+      "montagem_sup": true,
+      "montagem_inf": false,
+      "elsd_sup_capa": true,
+      "elsd_sup_pre": true,
+      "elsd_sup_pre_total": true,
+      "elsd_inf": false,
+      "elsf_sup_capa": true,
+      "elsf_sup_pre": true,
+      "elsf_sup_pre_total": true,
+      "elsf_inf": false,
+      "dominio": false,
+      "elu_flexao": true,
+      "elu_biela": true
+     }
+    }
+   }
+  },
+  {
+   "rotulo": "bw50_vao14_pesado",
+   "entrada": {
+    "vao": 14.0,
+    "bw": 50,
+    "h1": 65,
+    "h3": 20,
+    "laje_e": "LP50",
+    "laje_d": "LP50",
+    "vao_laje_e": 14.0,
+    "vao_laje_d": 14.0,
+    "acd_e": 500,
+    "acd_d": 500
+   },
+   "rodada1": {
+    "passou": false,
+    "modo": "CP",
+    "secao": "T95/65x50",
+    "secao_original": "T95/65x50",
+    "mensagem": "Nenhuma seção T do catálogo (bw 50) passou com taxa CA <= 200 e taxa CP <= 40, MRU/Msd >= 1.1 e H223 - 10 <= C228 <= H223 + 10.",
+    "secoes_testadas": [
+     "T65/45x50",
+     "T70/45x50",
+     "T75/55x50",
+     "T75/45x50",
+     "T80/55x50",
+     "T85/65x50",
+     "T85/55x50",
+     "T90/65x50",
+     "T95/65x50"
+    ],
+    "avisos": [
+     "Nenhuma seção T do catálogo (bw 50) passou com taxa CA <= 200 e taxa CP <= 40, MRU/Msd >= 1.1 e H223 - 10 <= C228 <= H223 + 10.",
+     "Melhor tentativa reprova por: verificação montagem_sup da planilha; verificação montagem_inf da planilha; verificação elsd_sup_pre_total da planilha; verificação elsf_sup_pre_total da planilha; verificação elu_flexao da planilha; verificação dominio da planilha; taxa passiva 269.5 > 200; MRU/Msd 0.889 < 1.1; C228 -351.1 fora de H223 ± 10 (-42.8)"
+    ],
+    "layout": {
+     "cord": [
+      2,
+      3,
+      0
+     ],
+     "barras": [
+      8,
+      8,
+      10
+     ],
+     "phi_barras": [
+      25.0,
+      25.0,
+      25.0
+     ]
+    },
+    "calc": {
+     "Msd": 772.258375,
+     "MRU": 686.7945414353701,
+     "TX_passiva": 269.4741905398238,
+     "TX_prot": 8.2416,
+     "checks": {
+      "ato_sup": true,
+      "ato_inf": true,
+      "montagem_sup": false,
+      "montagem_inf": false,
+      "elsd_sup_capa": true,
+      "elsd_sup_pre": true,
+      "elsd_sup_pre_total": false,
+      "elsd_inf": false,
+      "elsf_sup_capa": true,
+      "elsf_sup_pre": true,
+      "elsf_sup_pre_total": false,
+      "elsf_inf": false,
+      "dominio": false,
+      "elu_flexao": false,
+      "elu_biela": true
+     }
+    }
+   },
+   "com_opcao": {
+    "passou": false,
+    "modo": "CP",
+    "secao": "T95/65x50",
+    "secao_original": "T95/65x50",
+    "mensagem": "Nenhuma seção T do catálogo (bw 50) passou com taxa CA <= 200 e taxa CP <= 40, MRU/Msd >= 1.1 e H223 - 10 <= C228 <= H223 + 10.",
+    "secoes_testadas": [
+     "T65/45x50",
+     "T70/45x50",
+     "T75/55x50",
+     "T75/45x50",
+     "T80/55x50",
+     "T85/65x50",
+     "T85/55x50",
+     "T90/65x50",
+     "T95/65x50"
+    ],
+    "avisos": [
+     "Nenhuma seção T do catálogo (bw 50) passou com taxa CA <= 200 e taxa CP <= 40, MRU/Msd >= 1.1 e H223 - 10 <= C228 <= H223 + 10.",
+     "Melhor tentativa reprova por: verificação montagem_sup da planilha; verificação montagem_inf da planilha; verificação elsd_sup_pre_total da planilha; verificação elsf_sup_pre_total da planilha; verificação elu_flexao da planilha; verificação dominio da planilha; taxa passiva 269.5 > 200; MRU/Msd 0.889 < 1.1; C228 -351.1 fora de H223 ± 10 (-42.8)"
+    ],
+    "layout": {
+     "cord": [
+      2,
+      3,
+      0
+     ],
+     "barras": [
+      8,
+      8,
+      10
+     ],
+     "phi_barras": [
+      25.0,
+      25.0,
+      25.0
+     ]
+    },
+    "calc": {
+     "Msd": 772.258375,
+     "MRU": 686.7945414353701,
+     "TX_passiva": 269.4741905398238,
+     "TX_prot": 8.2416,
+     "checks": {
+      "ato_sup": true,
+      "ato_inf": true,
+      "montagem_sup": false,
+      "montagem_inf": false,
+      "elsd_sup_capa": true,
+      "elsd_sup_pre": true,
+      "elsd_sup_pre_total": false,
+      "elsd_inf": false,
+      "elsf_sup_capa": true,
+      "elsf_sup_pre": true,
+      "elsf_sup_pre_total": false,
+      "elsf_inf": false,
+      "dominio": false,
+      "elu_flexao": false,
+      "elu_biela": true
+     }
+    }
+   }
+  },
+  {
+   "rotulo": "bw50_residencial",
+   "entrada": {
+    "vao": 9.0,
+    "bw": 50,
+    "h1": 45,
+    "h3": 10,
+    "uso": "residencial",
+    "laje_e": "LP20",
+    "laje_d": "LP26,5",
+    "vao_laje_e": 7.0,
+    "vao_laje_d": 7.0
+   },
+   "rodada1": {
+    "passou": true,
+    "modo": "CP",
+    "secao": "T65/45x50",
+    "secao_original": "T65/45x50",
+    "mensagem": "",
+    "secoes_testadas": [
+     "T65/45x50"
+    ],
+    "avisos": [],
+    "layout": {
+     "cord": [
+      8,
+      0,
+      0
+     ],
+     "barras": [
+      2,
+      2,
+      0
+     ],
+     "phi_barras": [
+      10.0,
+      25.0,
+      10.0
+     ]
+    },
+    "calc": {
+     "Msd": 119.707875,
+     "MRU": 133.53020761417037,
+     "TX_passiva": 76.64688558847314,
+     "TX_prot": 16.27064516129032,
+     "checks": {
+      "ato_sup": true,
+      "ato_inf": true,
+      "montagem_sup": true,
+      "montagem_inf": true,
+      "elsd_sup_capa": true,
+      "elsd_sup_pre": true,
+      "elsd_sup_pre_total": true,
+      "elsd_inf": false,
+      "elsf_sup_capa": true,
+      "elsf_sup_pre": true,
+      "elsf_sup_pre_total": true,
+      "elsf_inf": false,
+      "dominio": true,
+      "elu_flexao": true,
+      "elu_biela": true
+     }
+    }
+   },
+   "com_opcao": {
+    "passou": true,
+    "modo": "CP",
+    "secao": "T65/45x50",
+    "secao_original": "T65/45x50",
+    "mensagem": "",
+    "secoes_testadas": [
+     "T65/45x50"
+    ],
+    "avisos": [],
+    "layout": {
+     "cord": [
+      8,
+      0,
+      0
+     ],
+     "barras": [
+      2,
+      2,
+      0
+     ],
+     "phi_barras": [
+      10.0,
+      25.0,
+      10.0
+     ]
+    },
+    "calc": {
+     "Msd": 119.707875,
+     "MRU": 133.53020761417037,
+     "TX_passiva": 76.64688558847314,
+     "TX_prot": 16.27064516129032,
+     "checks": {
+      "ato_sup": true,
+      "ato_inf": true,
+      "montagem_sup": true,
+      "montagem_inf": true,
+      "elsd_sup_capa": true,
+      "elsd_sup_pre": true,
+      "elsd_sup_pre_total": true,
+      "elsd_inf": false,
+      "elsf_sup_capa": true,
+      "elsf_sup_pre": true,
+      "elsf_sup_pre_total": true,
+      "elsf_inf": false,
+      "dominio": true,
+      "elu_flexao": true,
+      "elu_biela": true
+     }
+    }
+   }
+  },
+  {
+   "rotulo": "modelada_fora_catalogo",
+   "entrada": {
+    "vao": 8.0,
+    "bw": 40,
+    "h1": 40,
+    "h3": 12,
+    "laje_e": "LP20",
+    "laje_d": "LP20",
+    "vao_laje_e": 7.0,
+    "vao_laje_d": 7.0
+   },
+   "rodada1": {
+    "passou": true,
+    "modo": "CP",
+    "secao": "T50/25x40",
+    "secao_original": "T62/40x40",
+    "mensagem": "reduzir seção para T50/25x40",
+    "secoes_testadas": [
+     "T45/25x40",
+     "T50/25x40"
+    ],
+    "avisos": [
+     "Seção modelada T62/40x40 não existe no catálogo T (testada assim mesmo)"
+    ],
+    "layout": {
+     "cord": [
+      4,
+      7,
+      0
+     ],
+     "barras": [
+      4,
+      0,
+      0
+     ],
+     "phi_barras": [
+      10.0,
+      10.0,
+      10.0
+     ]
+    },
+    "calc": {
+     "Msd": 86.912,
+     "MRU": 102.43783288775504,
+     "TX_passiva": 75.41550690321954,
+     "TX_prot": 33.51428571428571,
+     "checks": {
+      "ato_sup": true,
+      "ato_inf": true,
+      "montagem_sup": true,
+      "montagem_inf": true,
+      "elsd_sup_capa": true,
+      "elsd_sup_pre": true,
+      "elsd_sup_pre_total": true,
+      "elsd_inf": false,
+      "elsf_sup_capa": true,
+      "elsf_sup_pre": true,
+      "elsf_sup_pre_total": true,
+      "elsf_inf": false,
+      "dominio": true,
+      "elu_flexao": true,
+      "elu_biela": true
+     }
+    }
+   },
+   "com_opcao": {
+    "passou": true,
+    "modo": "CP",
+    "secao": "T50/25x40",
+    "secao_original": "T62/40x40",
+    "mensagem": "reduzir seção para T50/25x40",
+    "secoes_testadas": [
+     "T45/25x40",
+     "T50/25x40"
+    ],
+    "avisos": [
+     "Seção modelada T62/40x40 não existe no catálogo T (testada assim mesmo)"
+    ],
+    "layout": {
+     "cord": [
+      4,
+      7,
+      0
+     ],
+     "barras": [
+      4,
+      0,
+      0
+     ],
+     "phi_barras": [
+      10.0,
+      10.0,
+      10.0
+     ]
+    },
+    "calc": {
+     "Msd": 86.912,
+     "MRU": 102.43783288775504,
+     "TX_passiva": 75.41550690321954,
+     "TX_prot": 33.51428571428571,
+     "checks": {
+      "ato_sup": true,
+      "ato_inf": true,
+      "montagem_sup": true,
+      "montagem_inf": true,
+      "elsd_sup_capa": true,
+      "elsd_sup_pre": true,
+      "elsd_sup_pre_total": true,
+      "elsd_inf": false,
+      "elsf_sup_capa": true,
+      "elsf_sup_pre": true,
+      "elsf_sup_pre_total": true,
+      "elsf_inf": false,
+      "dominio": true,
+      "elu_flexao": true,
+      "elu_biela": true
+     }
+    }
+   }
+  },
+  {
+   "rotulo": "capa_invalida",
+   "entrada": {
+    "capa": 6
+   },
+   "rodada1": {
+    "passou": false,
+    "modo": "",
+    "secao": null,
+    "secao_original": "",
+    "mensagem": "Capa 6 cm inválida (use 5, 7, 10)",
+    "secoes_testadas": [],
+    "avisos": [
+     "Capa 6 cm inválida (use 5, 7, 10)"
+    ]
+   },
+   "com_opcao": {
+    "passou": false,
+    "modo": "",
+    "secao": null,
+    "secao_original": "",
+    "mensagem": "Capa 6 cm inválida (use 5, 7, 10)",
+    "secoes_testadas": [],
+    "avisos": [
+     "Capa 6 cm inválida (use 5, 7, 10)"
+    ]
+   }
+  },
+  {
+   "rotulo": "V08_rampa",
+   "entrada": {
+    "vao": 2.475,
+    "bw": 40,
+    "h1": 35,
+    "h3": 10,
+    "capa": 5,
+    "laje_e": "LP20",
+    "laje_d": "LP20",
+    "vao_laje_e": 7.8,
+    "vao_laje_d": 7.8,
+    "rev_e": 200,
+    "rev_d": 200,
+    "acd_e": 800,
+    "acd_d": 800,
+    "uso": "residencial"
+   },
+   "rodada1": {
+    "passou": false,
+    "modo": "CP",
+    "secao": "T45/25x40",
+    "secao_original": "T55/35x40",
+    "mensagem": "Nenhuma seção T do catálogo (bw 40) passou com taxa CA <= 200 e taxa CP <= 40, MRU/Msd >= 1.1 e H223 - 10 <= C228 <= H223 + 10.",
+    "secoes_testadas": [
+     "T45/25x40",
+     "T50/25x40",
+     "T55/35x40",
+     "T55/25x40",
+     "T60/35x40",
+     "T65/45x40",
+     "T65/35x40",
+     "T70/45x40",
+     "T75/55x40",
+     "T75/45x40",
+     "T80/55x40",
+     "T85/65x40",
+     "T85/55x40",
+     "T90/65x40",
+     "T95/65x40"
+    ],
+    "avisos": [
+     "Nenhuma seção T do catálogo (bw 40) passou com taxa CA <= 200 e taxa CP <= 40, MRU/Msd >= 1.1 e H223 - 10 <= C228 <= H223 + 10.",
+     "Melhor tentativa reprova por: C228 7.9 fora de H223 ± 10 (-42.8)"
+    ],
+    "layout": {
+     "cord": [
+      2,
+      0,
+      0
+     ],
+     "barras": [
+      2,
+      0,
+      0
+     ],
+     "phi_barras": [
+      25.0,
+      10.0,
+      10.0
+     ]
+    },
+    "calc": {
+     "Msd": 13.509759656250003,
+     "MRU": 41.99818683526998,
+     "TX_passiva": 106.032167620957,
+     "TX_prot": 10.06825,
+     "checks": {
+      "ato_sup": true,
+      "ato_inf": true,
+      "montagem_sup": true,
+      "montagem_inf": true,
+      "elsd_sup_capa": true,
+      "elsd_sup_pre": true,
+      "elsd_sup_pre_total": true,
+      "elsd_inf": true,
+      "elsf_sup_capa": true,
+      "elsf_sup_pre": true,
+      "elsf_sup_pre_total": true,
+      "elsf_inf": true,
+      "dominio": true,
+      "elu_flexao": true,
+      "elu_biela": true
+     }
+    }
+   },
+   "com_opcao": {
+    "passou": true,
+    "modo": "CA",
+    "secao": "T45/25x40",
+    "secao_original": "T55/35x40",
+    "mensagem": "aprovada só com barras (viga leve); reduzir seção para T45/25x40",
+    "secoes_testadas": [
+     "T45/25x40"
+    ],
+    "avisos": [
+     "Testar viga sem protensão: nenhuma solução passou nas regras normais; T45/25x40 aprovada só com barras (último recurso) — não exigidos: σinf na montagem (montagem_inf), faixa C228 ± 10 em torno de H223. Conferir."
+    ],
+    "layout": {
+     "cord": [
+      0,
+      0,
+      0
+     ],
+     "barras": [
+      2,
+      0,
+      0
+     ],
+     "phi_barras": [
+      20.0,
+      10.0,
+      10.0
+     ]
+    },
+    "calc": {
+     "Msd": 13.509759656250003,
+     "MRU": 16.181886156639816,
+     "TX_passiva": 94.47208840345081,
+     "TX_prot": 0.000322575,
+     "checks": {
+      "ato_sup": true,
+      "ato_inf": true,
+      "montagem_sup": true,
+      "montagem_inf": false,
+      "elsd_sup_capa": true,
+      "elsd_sup_pre": true,
+      "elsd_sup_pre_total": true,
+      "elsd_inf": false,
+      "elsf_sup_capa": true,
+      "elsf_sup_pre": true,
+      "elsf_sup_pre_total": true,
+      "elsf_inf": true,
+      "dominio": true,
+      "elu_flexao": true,
+      "elu_biela": true
+     }
+    }
+   }
+  }
+ ]
+}

@@ -69,6 +69,9 @@ aprovação do projetista) o novo tipo → relatório/memorial.
   Família I lida no modelo real 30.352-01 (docs/09); I15 (nome = tipo da família + marca) e I16 (bloqueio) ✅.
   **I7b ✅** botão único com **abas L | T | I** (`Revit/VPI/*`, `config/mapeamento_parametros_vpi.json`). 340 pytest + 430 xUnit.
   **I7c ✅** testada no Revit (V01 conferida contra planilha à mão 50X75 — diferenças só de capa/b.capa/ys).
+  **Opção "Testar viga sem protensão" ✅ (2026-12-03, L e T, não I):** último recurso só quando a rodada 1 dá NÃO PASSA
+  (só barras; sem exigir σinf montagem nem faixa) — código separado `engine/sem_protensao.py` + `Core/Vigas/SemProtensao/`;
+  otimizadores/goldens antigos intocados; caixa geral + por marca (docs/03 §Último recurso). Fecha T22 (V08 da rampa).
   **Melhorias M1–M3 ✅ (2026-12-03):** b.capa digitável em L/T/I (L com aprovação: EntradasMarca/VmEntradas, hashes
   atualizados); cargas distribuídas da I na janela; **cargas pontuais na T e I = extensão do plugin** (convenção da L,
   biapoiada; docs/02-planilha-VPT/VPI §Extensão). 348 pytest + 462 xUnit. Próxima: build + teste no Revit das melhorias.

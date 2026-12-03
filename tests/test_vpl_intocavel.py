@@ -47,8 +47,8 @@ HASHES = {
     "src/Cassol.Dimensionamento.Revit/UI/JanelaEntradas.xaml": "9b24d7470f377cc242a696e0be28ea4ce72f0ed3e316e551e65e81cad26047dd",
     "src/Cassol.Dimensionamento.Revit/UI/JanelaEntradas.xaml.cs": "c32f5a47718b183668de79091594d6e5736ae1d9852d27a926a622391b1b6fa8",
     "src/Cassol.Dimensionamento.Revit/UI/Mvvm.cs": "f2b7a1d64cb4b2fe8c5d2a029742f3a51a184eac6b8225e641a50f8ae0090f89",
-    "src/Cassol.Dimensionamento.Revit/UI/VmDimensionamento.cs": "1c029898f7296bca1e6ebe0b2f09c7358963e572305404074a5574515a1254a7",
-    "src/Cassol.Dimensionamento.Revit/UI/VmEntradas.cs": "9a3c7df850864c0e25172ecbc765142c7d373cf9dcbb4b662a4cfb43b3c82698",   # 2026-12-03 (M1, aprovado pelo usuário): + campo b.capa digitável por marca (padrão da obra 0 = resultado idêntico) — integração, não motor
+    "src/Cassol.Dimensionamento.Revit/UI/VmDimensionamento.cs": "e822883f3d40948dfebfbafe8582958a965e044c2459caf8d9e877415923443b",   # 2026-12-03 (opção "Testar viga sem protensão", opção C aprovada pelo usuário): + caixa por marca/geral e chamada via SemProtensaoL.DimensionarGrupo (desligada ou marca que passa = DimensionadorGrupo intocado) — integração, não motor
+    "src/Cassol.Dimensionamento.Revit/UI/VmEntradas.cs": "7519e3f9d64cb6b7477c8853c34a1b99121640225649dfc2aea7323c6629caab",   # 2026-12-03 (opção "Testar viga sem protensão", opção C aprovada pelo usuário): + caixa por marca/geral e chamada via SemProtensaoL.DimensionarGrupo (desligada ou marca que passa = DimensionadorGrupo intocado) — integração, não motor
     "src/Cassol.Dimensionamento.Core/Vigas/Leitura/AgrupadorVigas.cs": "df1285510360f524fe6b9e362a7d23571af144d0accece435b544738c4afef8a",
     "src/Cassol.Dimensionamento.Core/Vigas/Leitura/DadosLidos.cs": "58cd7c00df5ac36c2a313d959102d491b04026da14a79c3a00b93a47dac51c31",
     "src/Cassol.Dimensionamento.Core/Vigas/Leitura/DimensionadorGrupo.cs": "90a4e8e339368fa1a5132474125180d9c9de382b626768b7036153a4d6bf7ef3",

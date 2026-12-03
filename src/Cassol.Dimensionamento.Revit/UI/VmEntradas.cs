@@ -68,7 +68,7 @@ public sealed class VmLaje : Observavel
 public sealed class VmMarca : Observavel
 {
     private readonly VmEntradas _dono;
-    private bool _sobrescrever;
+    private bool _sobrescrever, _semProt = true;
     private string _caa = "II", _fck = "", _fckj = "", _fckCp = "", _vao = "", _hPar = "", _bCapa = "";
 
     public GrupoViga Grupo { get; }
@@ -79,8 +79,13 @@ public sealed class VmMarca : Observavel
     {
         _dono = dono;
         Grupo = grupo;
+        _semProt = dono.Config.TestarSemProtensao;
         Carregar(EditorEntradas.Inicial(grupo, dono.Obra(), dono.Padroes));
     }
+
+    /// <summary>"Testar viga sem protensão" nesta marca (2026-12-03, último recurso — só age se a marca der NÃO PASSA).
+    /// Vem da opção geral da Configuração do otimizador; pode ser trocada só nesta marca.</summary>
+    public bool TestarSemProtensao { get => _semProt; set { if (Definir(ref _semProt, value)) Alterada?.Invoke(this, EventArgs.Empty); } }
 
     /// <summary>A seção do modelo está completa (dá para editar e dimensionar).</summary>
     public bool Editavel => Grupo.EntradaBase is not null;
@@ -146,11 +151,13 @@ public sealed class VmMarca : Observavel
     public Action Instantaneo()
     {
         var c = (_sobrescrever, _caa, _fck, _fckj, _fckCp, _vao, _hPar, _bCapa);
+        var sp = _semProt;
         var pts = Pontuais.Select(p => (p.X, p.G1, p.G2, p.Q)).ToList();
         var ljs = Lajes.Select(l => (l.Modelo, l.VaoLajeCm, l.Rev, l.Acd, l.Uso)).ToList();
         return () =>
         {
             (_sobrescrever, _caa, _fck, _fckj, _fckCp, _vao, _hPar, _bCapa) = c;
+            _semProt = sp;
             for (int i = 0; i < pts.Count; i++) (Pontuais[i].X, Pontuais[i].G1, Pontuais[i].G2, Pontuais[i].Q) = pts[i];
             for (int i = 0; i < ljs.Count; i++)
                 (Lajes[i].Modelo, Lajes[i].VaoLajeCm, Lajes[i].Rev, Lajes[i].Acd, Lajes[i].Uso) = ljs[i];
@@ -240,6 +247,12 @@ public sealed class VmEntradas : Observavel
         _caa = o.Caa; _fck = Num.Txt(o.Fck); _fckj = Num.Txt(o.Fckj); _fckCp = Num.Txt(o.FckCp);
         foreach (var g in grupos) Marcas.Add(new VmMarca(this, g));
         foreach (var m in Marcas) m.Alterada += (_, _) => Avisar(nameof(Resumo));
+        // opção geral "Testar viga sem protensão" → copia para todas as marcas (cada uma pode ser trocada depois)
+        Config.PropertyChanged += (_, e) =>
+        {
+            if (e.PropertyName == nameof(VmConfig.TestarSemProtensao))
+                foreach (var m in Marcas) m.TestarSemProtensao = Config.TestarSemProtensao;
+        };
         _selecionada = Marcas.FirstOrDefault();
     }
 

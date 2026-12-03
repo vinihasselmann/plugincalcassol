@@ -66,7 +66,7 @@ public sealed class VmParT : Observavel
 public sealed class VmMarcaT : Observavel
 {
     private readonly VmEntradasT _dono;
-    private bool _sobrescrever;
+    private bool _sobrescrever, _semProt = true;
     private string _caa = "II", _fck = "", _fckj = "", _fckCp = "", _vao = "", _hPar = "", _engE = "", _engD = "", _bCapa = "";
 
     public GrupoVigaT Grupo { get; }
@@ -78,8 +78,13 @@ public sealed class VmMarcaT : Observavel
     {
         _dono = dono;
         Grupo = grupo;
+        _semProt = dono.Config.TestarSemProtensao;
         Carregar(EditorEntradasT.Inicial(grupo, dono.Obra(), dono.Obra0));
     }
+
+    /// <summary>"Testar viga sem protensão" nesta marca (2026-12-03, último recurso — só age se a marca der NÃO PASSA).
+    /// Vem da opção geral da Configuração do otimizador; pode ser trocada só nesta marca.</summary>
+    public bool TestarSemProtensao { get => _semProt; set { if (Definir(ref _semProt, value)) Alterada?.Invoke(this, EventArgs.Empty); } }
 
     public bool Editavel => Grupo.EntradaBase is not null;
     public string Rotulo => Grupo.Rotulo;
@@ -164,6 +169,7 @@ public sealed class VmMarcaT : Observavel
     {
         var c = (_sobrescrever, _caa, _fck, _fckj, _fckCp, _vao, _hPar, _engE, _engD);
         var bc = _bCapa;
+        var sp = _semProt;
         var ps = Pares.Select(p => (p.Capa, p.Uso, p.Esq.Modelo, p.Esq.VaoLajeCm, p.Esq.Rev, p.Esq.Acd,
                                     p.Dir.Modelo, p.Dir.VaoLajeCm, p.Dir.Rev, p.Dir.Acd)).ToList();
         var pts = Pontuais.Select(p => (p.X, p.G1, p.G2, p.Q)).ToList();
@@ -172,6 +178,7 @@ public sealed class VmMarcaT : Observavel
             for (int i = 0; i < pts.Count; i++) (Pontuais[i].X, Pontuais[i].G1, Pontuais[i].G2, Pontuais[i].Q) = pts[i];
             (_sobrescrever, _caa, _fck, _fckj, _fckCp, _vao, _hPar, _engE, _engD) = c;
             _bCapa = bc;
+            _semProt = sp;
             for (int i = 0; i < ps.Count; i++)
             {
                 var p = Pares[i]; var s = ps[i];
@@ -269,6 +276,10 @@ public sealed class VmConfigT : Observavel
     public Comando SalvarCmd { get; }
     public Comando RestaurarCmd { get; }
     public string Mensagem { get => _mensagem; private set => Definir(ref _mensagem, value); }
+    private bool _semProt = true;
+    /// <summary>Opção geral "Testar viga sem protensão" (2026-12-03): padrão das marcas; trocar aqui vale para todas.</summary>
+    public bool TestarSemProtensao { get => _semProt; set => Definir(ref _semProt, value); }
+
     public string TolFaixa { get => _tol; set => Definir(ref _tol, value); }
     public string MruMsdMin { get => _mru; set => Definir(ref _mru, value); }
 
@@ -337,6 +348,12 @@ public sealed class VmEntradasT : Observavel
         _caa = o.Caa; _fck = Num.Txt(o.Fck); _fckj = Num.Txt(o.Fckj); _fckCp = Num.Txt(o.FckCp);
         foreach (var g in grupos) Marcas.Add(new VmMarcaT(this, g));
         foreach (var m in Marcas) m.Alterada += (_, _) => Avisar(nameof(Resumo));
+        // opção geral "Testar viga sem protensão" → copia para todas as marcas (cada uma pode ser trocada depois)
+        Config.PropertyChanged += (_, e) =>
+        {
+            if (e.PropertyName == nameof(VmConfigT.TestarSemProtensao))
+                foreach (var m in Marcas) m.TestarSemProtensao = Config.TestarSemProtensao;
+        };
         _selecionada = Marcas.FirstOrDefault();
     }
 

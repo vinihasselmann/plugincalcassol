@@ -227,6 +227,10 @@ public sealed class VmConfig : Observavel
         Mensagem = "padrão da obra restaurado (clique Salvar para mantê-lo nas próximas vezes)";
     }
 
+    private bool _semProt = true;
+    /// <summary>Opção geral "Testar viga sem protensão" (2026-12-03): padrão das marcas; trocar aqui vale para todas.</summary>
+    public bool TestarSemProtensao { get => _semProt; set => Definir(ref _semProt, value); }
+
     public string TolC143 { get => _tol; set => Definir(ref _tol, value); }
     public string MruMsdMin { get => _mru; set => Definir(ref _mru, value); }
     public string LHMax { get => _hMax; set => Definir(ref _hMax, value); }
@@ -374,7 +378,9 @@ public sealed class VmDimensionamento : Observavel
                 var g = l.Grupo;
                 try
                 {
-                    var rg = await Task.Run(() => DimensionadorGrupo.Dimensionar(g, cfg), tok);
+                    // opção desligada ou marca que passa na rodada 1 → exatamente DimensionadorGrupo.Dimensionar (SemProtensao.cs)
+                    var sp = l.Marca.TestarSemProtensao;
+                    var rg = await Task.Run(() => Core.Vigas.SemProtensao.SemProtensaoL.DimensionarGrupo(g, cfg, sp), tok);
                     l.Definir(rg, cfg);
                 }
                 catch (OperationCanceledException) { ProgressoTexto = $"cancelado ({i}/{fila.Count})"; return; }

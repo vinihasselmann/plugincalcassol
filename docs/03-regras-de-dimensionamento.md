@@ -56,6 +56,24 @@ Só depois de esgotar também as L estendidas (R12).
 O resultado é "NÃO PASSA", acompanhado da melhor solução que passou só nas verificações da planilha
 (ou, na falta dela, da de maior MRU/Msd). A mensagem lista os critérios que faltaram.
 
+### Último recurso: "Testar viga sem protensão" (L e T — decisão do usuário 2026-12-03)
+Caso real: V08 (obra 30.352-01), viga T de rampa, vão 2,47 m, 1000 kgf/m² — à mão passa só com 2Ø20
+(`planilha_mao/VIGA 08 - VPT (teste de viga sem protensão)`), mas o otimizador dava NÃO PASSA: todo layout CA reprovava
+na σinf de montagem ≥ 0 (T20) e os com protensão ficavam acima da faixa RT2.
+- **Rodada 1 = otimizador de sempre, sem nenhuma mudança.** Só se ela der NÃO PASSA **e** a opção estiver ligada roda a
+  **rodada 2**: mesmas seções e ordem, só layouts **sem cordoalha**, mesma pontuação. Na rodada 2 deixam de ser exigidos
+  **só** `montagem_inf` (σinf na montagem) e a faixa da tensão inferior (L: C143 em H140 ± 10; T: C228 em H223 ± 10).
+  Continuam exigidas as outras verificações da planilha, MRU/Msd ≥ 1,10 e taxa CA ≤ teto sem protensão (160).
+- Solução da rodada 2 → mensagem **"aprovada só com barras (viga leve)"** + aviso dizendo o que não foi exigido.
+- Opção **C**: caixa geral na Configuração do otimizador de cada aba (padrão **ligada**; trocar vale para todas as marcas)
+  + caixa por marca na janela de entradas (vem da geral, pode ser trocada só naquela viga).
+- **Não vale para a I** (convenção: I sempre protendida; R futuramente sim).
+- Código **separado** dos otimizadores: `engine/sem_protensao.py` e `Core/Vigas/SemProtensao/SemProtensao.cs` (só chamam
+  as funções públicas; otimizadores, motores e goldens antigos da L e da T intocados). Na L mudaram só as telas
+  (`VmEntradas.cs`, `VmDimensionamento.cs` — hashes da trava atualizados com o motivo).
+- Garantia (golden `tests/golden/sem_protensao.json`, 20 casos L + 20 T + V08): todo caso que passa na rodada 1 fica
+  idêntico; mudam só `bw25_vao6` (T45/25x25 4Ø20) e V08 (T45/25x40 2Ø20) — `tests/test_sem_protensao.py`, `SemProtensaoTests`.
+
 ## Pontos de atenção (2026-11-26)
 - **Capa do modelo (P14, decidida):** o catálogo foi desenhado com capa 5 (hsup = laje + 5). As formas
   definem bw, bf e hinf; a altura usa a capa lida do piso. Ex.: LP26,5 (27 na planilha) com

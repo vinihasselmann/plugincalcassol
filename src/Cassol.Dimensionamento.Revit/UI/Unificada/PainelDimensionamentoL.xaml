@@ -111,6 +111,8 @@
                         <DataTemplate><CheckBox Content="{Binding Texto}" IsChecked="{Binding Selecionado}" Margin="0,0,10,0"/></DataTemplate>
                     </ItemsControl.ItemTemplate>
                 </ItemsControl>
+                <CheckBox Content="Testar viga sem protensão (todas as marcas)" IsChecked="{Binding TestarSemProtensao}"
+                          VerticalAlignment="Center" Margin="10,0,0,0" ToolTip="Último recurso: só age numa marca que daria NÃO PASSA. Testa só barras (sem cordoalhas) nas mesmas seções, sem exigir a σinf de montagem nem a faixa C143 = H140 ± 10; continuam exigidos as outras verificações, MRU/Msd e o teto de CA. Marcar/desmarcar aqui vale para TODAS as marcas da aba (cada marca pode ser trocada na janela de entradas)."/>
             </WrapPanel>
             </StackPanel>
         </Expander>

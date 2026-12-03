@@ -238,7 +238,9 @@ public sealed class VmDimensionamentoT : Observavel
                 var g = l.Grupo;
                 try
                 {
-                    var rg = await Task.Run(() => DimensionadorGrupoT.Dimensionar(g, cfg), tok);
+                    // opção desligada ou marca que passa na rodada 1 → exatamente DimensionadorGrupoT.Dimensionar (SemProtensao.cs)
+                    var sp = l.Marca.TestarSemProtensao;
+                    var rg = await Task.Run(() => Core.Vigas.SemProtensao.SemProtensaoT.DimensionarGrupo(g, cfg, sp), tok);
                     l.Definir(rg, cfg);
                 }
                 catch (OperationCanceledException) { ProgressoTexto = $"cancelado ({i}/{fila.Count})"; return; }
