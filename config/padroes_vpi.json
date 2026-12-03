@@ -1,0 +1,29 @@
+{
+  "_descricao": "Padrões da VP-I que não vêm do modelo Revit (etapa I7). CAA, fck, fckj, fck da capa, uso, revestimento e capa se ausente vêm de padroes_projeto.json (obra, comum às tipologias — arquivo travado, só leitura). Valores daqui = os da planilha VP-I (VIGA 01) e as decisões RI9/I14 (docs/03 §VP-I).",
+  "viga": {
+    "cob": { "valor": 2.5, "celula": "C10", "unidade": "cm", "obs": "planilha VP-I" },
+    "alfa_sec": { "valor": 1.3, "celula": "C19", "obs": "α.sec da I (tabela I26:I28)" },
+    "b_capa": { "valor": 40, "celula": "C52", "unidade": "cm", "obs": "I9/RI9: 40 fixo (a VIGA 01 usa 170)" },
+    "sc_g1": { "valor": 0, "celula": "C56", "unidade": "tf/m", "obs": "I11: editável na janela" },
+    "sc_g2": { "valor": 0, "celula": "C57", "unidade": "tf/m", "obs": "I11" },
+    "sc_q": { "valor": 0, "celula": "C58", "unidade": "tf/m", "obs": "I11" },
+    "eng_e": { "valor": 0, "celula": "C67", "obs": "I12: 0 = apoiado; editável na janela" },
+    "eng_d": { "valor": 0, "celula": "C68", "obs": "I12" },
+    "qm": { "valor": 0, "celula": "C115", "unidade": "tf/m", "obs": "acidental de montagem" },
+    "fat_pi": { "valor": 0.95, "celula": "C154" },
+    "fat_ps": { "valor": 0.55, "celula": "O152" },
+    "pf": { "valor": 0.21, "celula": "C173", "obs": "perdas finais" },
+    "pista": { "valor": 100, "celula": "N156", "unidade": "m" },
+    "acomodacao": { "valor": 6, "celula": "N157", "unidade": "mm" },
+    "fck_mt": { "valor": 35, "celula": "H197", "unidade": "MPa" },
+    "sinf_lim_mt": { "valor": 0, "celula": "C198" },
+    "sinf_lim_elsd": { "valor": 0, "celula": "C216" },
+    "n_ram": { "valor": 2, "celula": "C329" }
+  },
+  "limites_taxas": {
+    "_descricao": "Tetos da viga I (I14, usuário 2026-12-03: taxa protendida 50 kg/m³ só na I; L/T seguem 40). Vence o \"I\" de padroes_projeto.json (travado); o arquivo do usuário (%AppData%\\Cassol\\Dimensionamento\\limites_taxas.json), se mudar a I, vence este.",
+    "passiva_max": 200,
+    "passiva_max_sem_protensao": 160,
+    "protendida_max": 50
+  }
+}

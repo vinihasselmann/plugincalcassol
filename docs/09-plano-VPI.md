@@ -126,7 +126,7 @@ Regras (vale igual à L/T?)
 | I4 Comparação app | (opcional, PC da empresa) | arquivo 3 |
 | I5 Otimizador Python ✅ | `engine/vpi_otimizador.py` + golden | I4–I8 respondidas |
 | I6 Porte C# ✅ | `Core/Vigas/VPI/*` (MotorVPI, OtimizadorVPI), paridade 1e-9 | I5 |
-| I7 Revit | leitura/gravação da I + **aba I** na janela unificada | arquivo 4, I3, I13 |
+| I7 Revit (I7a ✅ Core; I7b/I7c pendentes) | leitura/gravação da I + **aba I** na janela unificada | arquivo 4, I3, I13 |
 
 ## Registro de andamento
 - 2026-12-03 — T7c ✅ confirmada pelo usuário. Planilha VP-I recebida (caso real VIGA 01 I3-90x50, mesma em
@@ -151,6 +151,10 @@ Regras (vale igual à L/T?)
   otimizador 23/23 com o golden; 0,6–2,8 s por viga (Python 18–78 s). Testes `MotorVPITests` + `OtimizadorVPITests`
   (112). **339 pytest + 412 xUnit.** Nenhum arquivo da L/T alterado (só o `.csproj` do Core ganhou o recurso).
   Próximo: **I7** (Revit — leitura da família I no PC da empresa, I3/I13; aba I na janela unificada).
+- 2026-12-03 — **I7a ✅** pilha Core da I (`Core/Vigas/VPI/Leitura|Escrita`, `config/padroes_vpi.json` com teto CP 50) —
+  detalhes em docs/06 §VP-I no Revit. VIGA 01 pelo fluxo da janela (padrões da obra) → I1-80x50, igual ao golden.
+  **339 pytest + 422 xUnit.** Próximo: **I7b** — precisa ler a família I num modelo (PC da empresa, ou modelo com vigas I
+  aberto aqui + ponte `cassol-revit`): parâmetros, nome do tipo (I13), como reconhecer a forma 7.
 
 ## Dúvida nova (2026-12-03, etapa I5)
 - **I14** Teto da taxa protendida da I = 40 kg/m³ (como L/T)? Com a faixa −5…+5, vários casos moderados só reprovam pela

@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-03 (etapa I7a — VP-I no Core, sem Revit)
+- `Core/Vigas/VPI/Leitura/` (LeituraI, EntradasMarcaI, ResultadoGrupoI) e `Escrita/PlanoGravacaoI.cs`: agrupamento por
+  marca, pares de lajes → pior caso, I de borda, forma 7 bloqueada, cargas extras SC-G1/G2/Q na janela, resumo da linha
+  (C221, forma), plano de gravação e log CSV próprio. Nome do tipo novo provisório `{seção}-{marca}` (I13 pendente).
+- `config/padroes_vpi.json` (novo): fixos da planilha I + tetos da I (CP 50); `PadroesVPI.LimitesEfetivos` respeita o
+  arquivo do usuário. `padroes_projeto.json` (travado) intocado.
+- `LeituraVPITests` (10). **339 pytest + 422 xUnit.** Próximo: I7b (Revit — ler a família I).
+
 ## 2026-12-03 (I14 + etapa I6 — porte C# da VP-I)
 - **I14:** teto da taxa protendida da viga I = **50 kg/m³** (L/T seguem 40). Golden do otimizador regenerado: 12 de 21
   casos válidos passam; VIGA 01 → reduz para I1-80x50 (6+9 Ø12,7, 4Ø25 + 2Ø20, C221 −3,9, CP 45,1).

@@ -184,3 +184,20 @@ Esclarecimento do usuário: a separação exigida é a dos **motores de cálculo
   um Ctrl+Z desfaz tudo; logs CSV continuam separados (L e VPT). Tetos de taxa: a aba T usa as mesmas linhas da aba L.
 - O roteador (pergunta L/T) foi removido. `DimensionarVigasCmd` (só L) e `DimensionarVigasTCmd` (só T) continuam no
   código, fora do botão.
+
+## VP-I no Revit (etapa I7) — mesma opção C da T
+- **I7a ✅ (2026-12-03, Core, sem Revit):** `Core/Vigas/VPI/Leitura/` — `LeituraI.cs` (VigaLidaI com a geometria da
+  planilha bs/bw/ba/h.1…h.5 + `MotivoBloqueio` p/ forma 7; CenarioI = par de lajes; GrupoVigaI com `Bloqueio`; PadroesVPI;
+  AgrupadorVigasI: moda do vão, tipo mais frequente, pares de lajes → pior caso, I de borda → lado manual; avisos de
+  geometria fora do catálogo e de mesa superior mais larga que a inferior), `EntradasMarcaI.cs` (EditorEntradasI — além
+  da T: cargas extras SC-G1/SC-G2/SC-Q, engaste, parede), `ResultadoGrupoI.cs` (DimensionadorGrupoI + ResumoResultadoI com
+  C221 e forma) e `Escrita/PlanoGravacaoI.cs` (log CSV próprio). Config nova `config/padroes_vpi.json` (fixos da planilha I
+  + **tetos da I: CP 50** — vencem o "I" de `padroes_projeto.json`, que é travado; se o projetista salvar um teto "I" no
+  arquivo do usuário, vale o dele: `PadroesVPI.LimitesEfetivos`). Testes `LeituraVPITests` (10).
+- **Nome do tipo novo — PROVISÓRIO:** `{seção do catálogo}-{marca}` (ex.: `I1-80x50-V01`) até ler a família I (I13); o
+  rvt-exemplo tem `I70-40x70cm`.
+- **I7b (falta — precisa do modelo com a família I):** `config/mapeamento_parametros_vpi.json` (parâmetros da família I →
+  bs/bw/ba/h.1…h.5, detecção da forma 7), LeitorVigasI, GravadorResultadosI, janelas da I (desenho da seção I com as duas
+  lajes), **aba I** em `UI/Unificada/` e "Aplicar" gravando L + T + I na mesma TransactionGroup; `.csproj` do Revit copia
+  `padroes_vpi.json`.
+- **I7c:** instalar com o Revit fechado e testar no modelo (como a T7c).
