@@ -1,0 +1,241 @@
+{
+  "Uuid": "8f2a1c10-4b3e-4a2f-9c1a-000000000009",
+  "IsCustomNode": false,
+  "Description": "",
+  "Name": "RenomearElementos",
+  "ElementResolver": {
+    "ResolutionMap": {}
+  },
+  "Inputs": [],
+  "Outputs": [],
+  "Nodes": [
+    {
+      "ConcreteType": "PythonNodeModels.PythonNode, PythonNodeModels",
+      "Code": "# Dynamo Python Script - Renomear tipos de Viga (L/T/R/I), Pilar-R e Laje (Piso)\n# IN[0]: bool -> RUN (executa a renomeacao). Se False, nada e feito.\n# IN[1]: bool -> DRY_RUN (True = so simula e mostra o que mudaria, sem gravar no projeto)\n#\n# Vigas - padrao: {Prefixo}{SECAO-Altura}-{Largura}x{Apoio}cm[-{Marca de tipo}]\n#   L: Largura = SECAO-Largura   | Apoio = SECAO-Altura - ASSENTO-Altura\n#   T: Largura = ALMA-Largura    | Apoio = SECAO-Altura - MESA SUPERIOR-Altura - ABA SUPERIOR-Altura\n#   R: Largura = SECAO-Largura   | Apoio = SECAO-Altura (sem assento)\n#   I: Largura = MESA INFERIOR-Largura | Apoio = SECAO-Altura (sem assento)\n#\n# Pilares - padrao: R-{SECAO-Largura}x{SECAO-Altura}cm[-{Marca de tipo}]\n#\n# Lajes (Piso) - padrao: {Marca de tipo}-LP{Espessura-padrão - 5} SC={LAJE-Sobrecarga}\n#   Ex: Espessura-padrão=25 -> 25-5=20 -> LP20\n#   So processa FloorTypes que tem os parametros LAJE-Sobrecarga e LAJE-Vão\n#   (identifica tipos de laje pre-moldada). Pisos sem esses parametros (ex:\n#   contrapiso, terreno) sao ignorados por completo.\n#\n# Em todos os casos: Marca de tipo = parametro nativo Type Mark; o nome vira\n# sempre o padrao calculado, independente do nome atual do tipo; e so processa\n# tipos que tenham pelo menos uma instancia colocada no projeto.\n#\n# Element.Name eh lido/gravado via reflexao (.NET PropertyInfo), pois no Revit 2025\n# (Dynamo 3 / CPython3) o acesso direto .Name falha com TypeError (property/binder ambiguo).\n#\n# get_double verifica o tipo de unidade (spec) de cada parametro double antes de\n# converter: comprimento vira cm; qualquer outra unidade real (ex: sobrecarga em\n# kgf/m2) converte para a unidade de exibicao configurada no proprio parametro;\n# parametros sem unidade (Number puro) ficam com o valor cru.\n\nimport clr\nclr.AddReference('RevitAPI')\nclr.AddReference('RevitServices')\nimport Autodesk.Revit.DB as DB\nfrom RevitServices.Persistence import DocumentManager\nfrom RevitServices.Transactions import TransactionManager\n\ndoc = DocumentManager.Instance.CurrentDBDocument\n\n_NAME_PROP = clr.GetClrType(DB.Element).GetProperty('Name')\n\n\ndef get_elem_name(el):\n    return _NAME_PROP.GetValue(el, None)\n\n\ndef set_elem_name(el, value):\n    _NAME_PROP.SetValue(el, value, None)\n\n\nRUN = IN[0]\nDRY_RUN = IN[1] if len(IN) > 1 else False\n\nP_SECAO_ALTURA = 'SEÇÃO-Altura'\n\nFAMILIES = [\n    {'category': 'viga', 'name': 'CASSOL-PREO-Viga-L', 'prefix': 'L', 'largura': 'SEÇÃO-Largura', 'apoio_params': ['ASSENTO-Altura']},\n    {'category': 'viga', 'name': 'CASSOL-PREO-Viga-T', 'prefix': 'T', 'largura': 'ALMA-Largura', 'apoio_params': ['MESA SUPERIOR-Altura', 'ABA SUPERIOR-Altura']},\n    {'category': 'viga', 'name': 'CASSOL-PREO-Viga-R', 'prefix': 'R', 'largura': 'SEÇÃO-Largura', 'apoio_params': []},\n    {'category': 'viga', 'name': 'CASSOL-PREO-Viga-I', 'prefix': 'I', 'largura': 'MESA INFERIOR-Largura', 'apoio_params': []},\n    {'category': 'pilar', 'name': 'CASSOL-PREO-Pilar-R', 'prefix': 'R', 'largura': 'SEÇÃO-Largura'},\n]\n\nP_ESPESSURA = 'Espessura-padrão'\nP_SOBRECARGA = 'LAJE-Sobrecarga'\nP_VAO = 'LAJE-Vão'\n\n\ndef fmt(v):\n    v = round(v, 2)\n    if v == int(v):\n        return str(int(v))\n    return ('%.2f' % v).rstrip('0').rstrip('.')\n\n\ndef get_double(fs, name):\n    p = fs.LookupParameter(name)\n    if p is None:\n        return None\n    if p.StorageType == DB.StorageType.Double:\n        try:\n            if p.Definition.GetDataType() == DB.SpecTypeId.Length:\n                return DB.UnitUtils.ConvertFromInternalUnits(p.AsDouble(), DB.UnitTypeId.Centimeters)\n        except Exception:\n            pass\n        try:\n            unit_id = p.GetUnitTypeId()\n            return DB.UnitUtils.ConvertFromInternalUnits(p.AsDouble(), unit_id)\n        except Exception:\n            pass\n        return p.AsDouble()\n    if p.StorageType == DB.StorageType.Integer:\n        return float(p.AsInteger())\n    return None\n\n\ndef get_marca(fs):\n    marca_param = fs.get_Parameter(DB.BuiltInParameter.ALL_MODEL_TYPE_MARK)\n    marca = marca_param.AsString() if marca_param else None\n    return marca.strip() if marca else ''\n\n\ndef compute_viga_name(fs, cfg):\n    altura = get_double(fs, P_SECAO_ALTURA)\n    largura = get_double(fs, cfg['largura'])\n\n    if altura is None or largura is None:\n        return None, 'parametro de secao ausente (SECAO-Altura / ' + cfg['largura'] + ')'\n\n    apoio = altura\n    for pname in cfg['apoio_params']:\n        v = get_double(fs, pname)\n        if v is None:\n            return None, 'parametro de apoio ausente (' + pname + ')'\n        apoio -= v\n\n    marca = get_marca(fs)\n\n    name = cfg['prefix'] + fmt(altura) + '-' + fmt(largura) + 'x' + fmt(apoio) + 'cm'\n    if marca:\n        name += '-' + marca\n    return name, None\n\n\ndef compute_pilar_name(fs, cfg):\n    altura = get_double(fs, P_SECAO_ALTURA)\n    largura = get_double(fs, cfg['largura'])\n\n    if altura is None or largura is None:\n        return None, 'parametro de secao ausente (SECAO-Altura / ' + cfg['largura'] + ')'\n\n    marca = get_marca(fs)\n\n    name = cfg['prefix'] + '-' + fmt(largura) + 'x' + fmt(altura) + 'cm'\n    if marca:\n        name += '-' + marca\n    return name, None\n\n\ndef compute_new_name(fs, cfg):\n    if cfg['category'] == 'viga':\n        return compute_viga_name(fs, cfg)\n    return compute_pilar_name(fs, cfg)\n\n\ndef compute_laje_name(ft):\n    espessura = get_double(ft, P_ESPESSURA)\n    sobrecarga = get_double(ft, P_SOBRECARGA)\n\n    if espessura is None or sobrecarga is None:\n        return None, 'parametro ausente (Espessura-padrão / LAJE-Sobrecarga)'\n\n    marca = get_marca(ft)\n    if not marca:\n        return None, 'Marca de tipo vazia'\n\n    lp = espessura - 5\n\n    name = marca + '-LP' + fmt(lp) + ' SC=' + fmt(sobrecarga)\n    return name, None\n\n\nresults = {'viga': {}, 'pilar': {}, 'laje': {}}\n\nif RUN:\n    if not DRY_RUN:\n        TransactionManager.Instance.EnsureInTransaction(doc)\n\n    used_type_ids = set()\n    for inst in DB.FilteredElementCollector(doc).OfClass(DB.FamilyInstance).WhereElementIsNotElementType():\n        used_type_ids.add(inst.GetTypeId().IntegerValue)\n\n    all_symbols = list(DB.FilteredElementCollector(doc).OfClass(DB.FamilySymbol))\n\n    for cfg in FAMILIES:\n        renamed = []\n        unchanged = []\n        skipped = []\n        errors = []\n\n        for fs in all_symbols:\n            fam_name = get_elem_name(fs.Family)\n            if fam_name != cfg['name']:\n                continue\n\n            if fs.Id.IntegerValue not in used_type_ids:\n                continue\n\n            old_name = get_elem_name(fs)\n\n            new_name, err = compute_new_name(fs, cfg)\n            if err:\n                errors.append(old_name + ': ' + err)\n                continue\n\n            if new_name == old_name:\n                unchanged.append(old_name)\n                continue\n\n            if DRY_RUN:\n                renamed.append(old_name + '  ->  ' + new_name)\n            else:\n                try:\n                    set_elem_name(fs, new_name)\n                    renamed.append(old_name + '  ->  ' + new_name)\n                except Exception as e:\n                    errors.append(old_name + ': erro ao renomear para ' + new_name + ' (' + str(e) + ')')\n\n        results[cfg['category']][cfg['prefix']] = {\n            'renamed': renamed,\n            'unchanged': unchanged,\n            'skipped': skipped,\n            'errors': errors,\n        }\n\n    floor_used_type_ids = set()\n    for inst in DB.FilteredElementCollector(doc).OfClass(DB.Floor).WhereElementIsNotElementType():\n        floor_used_type_ids.add(inst.GetTypeId().IntegerValue)\n\n    laje_renamed = []\n    laje_unchanged = []\n    laje_skipped = []\n    laje_errors = []\n\n    floor_collector = DB.FilteredElementCollector(doc).OfClass(DB.FloorType)\n    for ft in floor_collector:\n        if ft.LookupParameter(P_SOBRECARGA) is None or ft.LookupParameter(P_VAO) is None:\n            continue\n\n        if ft.Id.IntegerValue not in floor_used_type_ids:\n            continue\n\n        old_name = get_elem_name(ft)\n\n        new_name, err = compute_laje_name(ft)\n        if err:\n            laje_errors.append(old_name + ': ' + err)\n            continue\n\n        if new_name == old_name:\n            laje_unchanged.append(old_name)\n            continue\n\n        if DRY_RUN:\n            laje_renamed.append(old_name + '  ->  ' + new_name)\n        else:\n            try:\n                set_elem_name(ft, new_name)\n                laje_renamed.append(old_name + '  ->  ' + new_name)\n            except Exception as e:\n                laje_errors.append(old_name + ': erro ao renomear para ' + new_name + ' (' + str(e) + ')')\n\n    results['laje'] = {\n        'renamed': laje_renamed,\n        'unchanged': laje_unchanged,\n        'skipped': laje_skipped,\n        'errors': laje_errors,\n    }\n\n    if not DRY_RUN:\n        TransactionManager.Instance.TransactionTaskDone()\nelse:\n    results['info'] = 'RUN = False - nada foi executado'\n\nOUT = results",
+      "Engine": "CPython3",
+      "VariableInputPorts": true,
+      "Id": "c2b2c3d4000140008000000000000001",
+      "NodeType": "PythonScriptNode",
+      "Inputs": [
+        {
+          "Id": "c2b2c3d4000140008000000000000011",
+          "Name": "IN[0]",
+          "Description": "Input #0",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "c2b2c3d4000140008000000000000012",
+          "Name": "IN[1]",
+          "Description": "Input #1",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "c2b2c3d4000140008000000000000013",
+          "Name": "OUT",
+          "Description": "Result of the python script",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Executa um script Python incorporado."
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Input.BoolSelector, CoreNodeModels",
+      "Id": "c2b2c3d4000240008000000000000002",
+      "NodeType": "BooleanInputNode",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "c2b2c3d4000240008000000000000021",
+          "Name": "",
+          "Description": "Boolean value",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Permite a seleção entre True e False",
+      "InputValue": true
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Input.BoolSelector, CoreNodeModels",
+      "Id": "c2b2c3d4000340008000000000000003",
+      "NodeType": "BooleanInputNode",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "c2b2c3d4000340008000000000000031",
+          "Name": "",
+          "Description": "Boolean value",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Permite a seleção entre True e False",
+      "InputValue": false
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Watch, CoreNodeModels",
+      "WatchWidth": 200.0,
+      "WatchHeight": 200.0,
+      "Id": "c2b2c3d4000440008000000000000004",
+      "NodeType": "ExtensionNode",
+      "Inputs": [
+        {
+          "Id": "c2b2c3d4000440008000000000000041",
+          "Name": "",
+          "Description": "Node to show output value.",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "c2b2c3d4000440008000000000000042",
+          "Name": "",
+          "Description": "Output value of the node",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Visualizar a saída do nó"
+    }
+  ],
+  "Connectors": [
+    {
+      "Start": "c2b2c3d4000140008000000000000013",
+      "End": "c2b2c3d4000440008000000000000041",
+      "Id": "c2b2c3d4000540008000000000000053",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "c2b2c3d4000240008000000000000021",
+      "End": "c2b2c3d4000140008000000000000011",
+      "Id": "c2b2c3d4000540008000000000000051",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "c2b2c3d4000340008000000000000031",
+      "End": "c2b2c3d4000140008000000000000012",
+      "Id": "c2b2c3d4000540008000000000000052",
+      "IsHidden": "False"
+    }
+  ],
+  "Dependencies": [],
+  "NodeLibraryDependencies": [],
+  "EnableLegacyPolyCurveBehavior": true,
+  "Thumbnail": "",
+  "GraphDocumentationURL": null,
+  "ExtensionWorkspaceData": [
+    {
+      "ExtensionGuid": "28992e1d-abb9-417f-8b1b-05e053bee670",
+      "Name": "Properties",
+      "Version": "3.0",
+      "Data": {}
+    },
+    {
+      "ExtensionGuid": "DFBD9CC0-DB40-457A-939E-8C8555555A9D",
+      "Name": "Generative Design",
+      "Version": "8.2",
+      "Data": {}
+    }
+  ],
+  "Author": "",
+  "Linting": {
+    "activeLinter": "Nenhum",
+    "activeLinterId": "7b75fb44-43fd-4631-a878-29f4d5d8399a",
+    "warningCount": 0,
+    "errorCount": 0
+  },
+  "Bindings": [],
+  "View": {
+    "Dynamo": {
+      "ScaleFactor": 1.0,
+      "HasRunWithoutCrash": true,
+      "IsVisibleInDynamoLibrary": true,
+      "Version": "3.3.0.6316",
+      "RunType": "Manual",
+      "RunPeriod": "1000"
+    },
+    "Camera": {
+      "Name": "_Visualização do plano de fundo",
+      "EyeX": -17.0,
+      "EyeY": 24.0,
+      "EyeZ": 50.0,
+      "LookX": 12.0,
+      "LookY": -13.0,
+      "LookZ": -58.0,
+      "UpX": 0.0,
+      "UpY": 1.0,
+      "UpZ": 0.0
+    },
+    "ConnectorPins": [],
+    "NodeViews": [
+      {
+        "Id": "c2b2c3d4000140008000000000000001",
+        "Name": "Renomear Elementos",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 500.0,
+        "Y": 100.0
+      },
+      {
+        "Id": "c2b2c3d4000240008000000000000002",
+        "Name": "RUN",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 200.0,
+        "Y": 100.0
+      },
+      {
+        "Id": "c2b2c3d4000340008000000000000003",
+        "Name": "DRY_RUN",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 200.0,
+        "Y": 220.0
+      },
+      {
+        "Id": "c2b2c3d4000440008000000000000004",
+        "Name": "Watch",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 900.0,
+        "Y": 100.0
+      }
+    ],
+    "Annotations": [],
+    "X": 255.34544348517622,
+    "Y": 189.6013293004872,
+    "Zoom": 0.41299898049384776
+  }
+}

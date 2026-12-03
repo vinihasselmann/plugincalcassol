@@ -76,6 +76,10 @@ aprovação do projetista) o novo tipo → relatório/memorial.
   (RR1–RR8, golden 12 casos). **R3 ✅** `Core/Vigas/VPR/` (cópias C# da L +
   OtimizadorVPR; 40/40 Excel, 12/12 golden). **508 pytest + 564 xUnit.** **R4a/R4b ✅** (pilha Core +
   Revit, aba **R** nas janelas; 570 xUnit). Próxima: R4c (teste no Revit). Pendente do usuário: limite por camada bw 15/20/35/45 (RR8).
+  **Renumerar elementos (2026-12-03):** botão novo que substitui a rotina Dynamo `referencias/RenomearElementos.dyn` —
+  plano/decisões D1–D5 em `docs/11-renumerar.md`; N0/N1/N2 ✅ (`Core/Renumerar/Renumerador.cs`;
+  nomes = código original do .dyn em 108/108 casos do modelo real). **N3 ✅** (botão "Renumerar elementos", painel Modelo).
+  **N4 ✅** testado no Revit. 692 xUnit.
   **Opção "Testar viga sem protensão" ✅ (2026-12-03, L e T, não I):** último recurso só quando a rodada 1 dá NÃO PASSA
   (só barras; sem exigir σinf montagem nem faixa) — código separado `engine/sem_protensao.py` + `Core/Vigas/SemProtensao/`;
   otimizadores/goldens antigos intocados; caixa geral + por marca (docs/03 §Último recurso). Fecha T22 (V08 da rampa).
@@ -154,6 +158,7 @@ Paridade das regras: `tests/comparar_otimizador_app.py` (15/15 + 4 divergências
 - `docs/07-app-existente.md` — análise do app anterior (CassolPreCalc / calcvigas-main), respostas e decisões
 - `docs/08-plano-VPT.md` — plano de ataque da viga T (fases T0–T7, dúvidas, arquivos, andamento)
 - `docs/09-plano-VPI.md` — plano de ataque da viga I (fases I0–I7, geometria do catálogo I, dúvidas I1–I13)
+- `docs/11-renumerar.md` — botão "Renumerar elementos" (regras da rotina Dynamo, decisões D1–D5, fases N0–N4)
 - `docs/10-plano-VPR.md` — plano da viga R (motor da L, regras RR1–RR8, família R no Revit, fases R0–R4)
 - `config/mapeamento_parametros.json` — parâmetros Revit ↔ EntradaVPL (conferidos no rvt-exemplo)
 - `PROMPTS.md` — roteiro de implementação passo a passo

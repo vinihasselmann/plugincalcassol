@@ -1,5 +1,22 @@
 # Changelog
 
+## 2026-12-03 (Renumerar elementos — N3: janela e botão)
+- `Revit/Renumerar/`: leitor (tipos usados, get_double da rotina), gravador (Marca de tipo + nome numa TransactionGroup;
+  nomes em 2 passadas para trocas A↔B; log CSV), janela (filtros, marca editável, nome novo ao vivo, repetidos/erros em
+  vermelho, preencher marcas vazias / renumerar todas, Peças no modelo). `Comandos/RenumerarCmd` + botão "Renumerar
+  elementos" no painel "Modelo" da aba Cassol. D6 provisório: pisos com LAJE-Sobrecarga vazia escondidos (caixa mostra).
+
+## 2026-12-03 (Renumerar elementos — N2: prova contra a rotina)
+- `tests/gerar_golden_renumerar.py` executa o código ORIGINAL do nó Python do .dyn sobre os 18 tipos usados do 30.352-01
+  (lidos pela ponte, só leitura) + 5 variações cada → `tests/golden/renumerar_modelo.json` (108 casos);
+  `RenumeradorRotinaTests`: nome e erro do plugin idênticos 108/108. Parâmetro sem valor = 0 (como o AsDouble da rotina).
+
+## 2026-12-03 (Renumerar elementos — N0/N1)
+- `docs/11-renumerar.md`: regras da rotina Dynamo `RenomearElementos.dyn` (nome do tipo por família + Marca de tipo; lajes
+  `{marca}-LP{esp−5} SC={sobrecarga}`), decisões D1 (I mantém `_MS`), D2 (pilares = rotina), D3/D4 (marca automática V/P/LA),
+  D5 (nomes repetidos marcados antes de gravar).
+- `Core/Renumerar/Renumerador.cs` + `RenumeradorTests` (13): nomes, `Fmt` = round() do Python, conflitos, marca automática.
+
 ## 2026-12-03 (fase R — R4a/R4b: viga R no Revit, aba R)
 - Core `Vigas/VPR/Leitura|Escrita`: agrupamento por marca, entradas com caixas **Laje** e **Parede** desligadas por padrão
   (parede digitada; laje pré-preenchida com a detectada), dimensionamento da marca com a altura da maior L, linha da tabela,

@@ -65,6 +65,24 @@ public class App : IExternalApplication
             Image = Icones.Botao(16, "L"),
         };
         painel.AddItem(leitura);
+
+        // "Renumerar elementos" (2026-12-03, docs/11-renumerar.md) — substitui a rotina Dynamo RenomearElementos.dyn
+        var painelModelo = aplicacao.GetRibbonPanels(NomeAba).FirstOrDefault(p => p.Name == "Modelo")
+                           ?? aplicacao.CreateRibbonPanel(NomeAba, "Modelo");
+        var renumerar = new PushButtonData(
+            "Cassol.RenumerarElementos",
+            "Renumerar\nelementos",
+            typeof(App).Assembly.Location,
+            typeof(RenumerarCmd).FullName)
+        {
+            ToolTip = "Lista os tipos usados de vigas (L/T/R/I), pilares (R) e lajes (LP) com a Marca de tipo editável e o nome novo " +
+                      "(mesma regra da rotina Dynamo RenomearElementos). Renumerar grava marca e nome; um Ctrl+Z desfaz tudo.",
+            LongDescription = "Marcas automáticas: V (vigas), P (pilares), LA (lajes). Nomes repetidos são marcados antes de gravar. " +
+                              "Viga I mantém o sufixo _MS. Log CSV ao lado do .rvt.",
+            LargeImage = Icones.Botao(32, "#"),
+            Image = Icones.Botao(16, "#"),
+        };
+        painelModelo.AddItem(renumerar);
         return Result.Succeeded;
     }
 
