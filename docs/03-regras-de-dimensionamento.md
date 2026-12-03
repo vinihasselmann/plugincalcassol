@@ -82,6 +82,7 @@ Células da planilha T: docs/02-planilha-VPT.md.
 | RT8 | Escolha: mesma ordem lexicográfica da L (R10); custo fora. |
 | RT9 | Entradas fixas da T: `b.capa` = 40, `hc` = 0, engaste esq./dir. = 0 (editável na janela), σinf montagem ≥ 0 (C205), PP LP26,5 = 370 (tabela da planilha T). Sem cargas pontuais. |
 | RT10 | Revit: tipo novo `T{h}-{bw}x{hinf}cm-{marca}`, mesma Marca de tipo (como a L). |
+| RT11 | (M1/M2, 2026-12-03) `b.capa` digitável por marca (padrão 40); até 2 **cargas pontuais** como extensão do plugin (convenção da L, biapoiada — docs/02-planilha-VPT.md §Extensão). |
 
 ## VP-T — como o otimizador aplica (engine/vpt_otimizador.py, etapa T5, 2026-11-27)
 - **Ordem das candidatas (RT1):** mesmo bw, por **(h, área do pré-moldado, hinf)** — com h igual vem primeiro a de
@@ -114,7 +115,8 @@ Células da planilha I (`referencias/VIGA 01 - VPI 50X90.xlsx`): docs/02-planilh
 | RI7 | **Aprovação:** verificações da planilha I (docs/02-planilha-VPI.md §Verificações) + MRU/Msd ≥ 1,10 + RI2 + tetos da I **200 / 160 sem protensão / 50** (I14, 2026-12-03 — L e T continuam 40). A taxa passiva da planilha I (C339) **inclui o estribo**. |
 | RI8 | Escolha: mesma ordem lexicográfica da L/T; custo fora. |
 | RI9 | Entradas padrão da I: `b.capa` = 40 (digitável por marca desde M1, 2026-12-03 — vale para L/T/I: L 0, T 40, I 40); fck 50 / fckj 35 / fck.cp 40 / cob 2,5; SC-G1/G2/Q, parede e engaste = 0 (editáveis); PP das lajes = tabela da planilha I. Sem cargas pontuais. |
-| RI10 | Revit: nome do tipo novo a definir (I13 — ler a família I no PC da empresa). |
+| RI10 | Revit: tipo novo = nome do tipo da família para a seção (`tipo_revit`) + `-{marca}` (I15). |
+| RI11 | (M1/M2/M3, 2026-12-03) `b.capa` digitável por marca (padrão 40); cargas distribuídas SC-G1/G2/Q digitadas; até 2 **cargas pontuais** como extensão do plugin (convenção da L, biapoiada — docs/02-planilha-VPI.md §Extensão). |
 
 ## VP-I — como o otimizador aplica (engine/vpi_otimizador.py, etapa I5, 2026-12-03)
 - **Candidatas (RI1):** catálogo `engine/catalogo_vpi.json` com o mesmo b, qualquer forma (1/3/4/6), por **(h, área,

@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-03 (M2 — cargas pontuais nas vigas T e I, extensão do plugin)
+- `vpt_engine.py`/`vpi_engine.py` + `MotorVPT.cs`/`MotorVPI.cs`: até 2 pontuais (convenção da L: ELU 1,3·G1 + 1,4·(G2+Q),
+  serviço G1+G2+ψ·Q, biapoiada, fora da montagem) somadas aos diagramas de 101 pontos e ao Vsd; sem pontuais o caminho é o
+  antigo (goldens T/I idênticos). `CargaPontualT/I`, `Pontuais` nas entradas (Python e C#).
+- Testes `tests/test_pontuais_ti.py` (fórmulas fechadas), golden `tests/golden/pontuais_ti.json` + `gerar_golden_pontuais.py`,
+  `PontuaisTITests` e `EntradasPontuaisTITests`. Janela: tabela de pontuais nas abas T e I, setas na elevação, avisos.
+- 348 pytest + 462 xUnit; trava da L intacta.
+
 ## 2026-12-03 (M3 e M1 — cargas distribuídas da I e b.capa digitável)
 - M3: aba I com rótulos/tooltips das cargas distribuídas (SC-G1/G2/Q, ex.: telhado) e coluna na tabela.
 - M1: campo b.capa por marca nas abas L (padrão 0), T (40) e I (40), com referência do máximo da norma (T H47, I H52).

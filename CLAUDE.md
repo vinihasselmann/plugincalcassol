@@ -68,7 +68,10 @@ aprovação do projetista) o novo tipo → relatório/memorial.
   **I7a ✅** pilha Core da I (`Core/Vigas/VPI/Leitura|Escrita`, `config/padroes_vpi.json` — teto CP 50). **339 pytest + 422 xUnit.**
   Família I lida no modelo real 30.352-01 (docs/09); I15 (nome = tipo da família + marca) e I16 (bloqueio) ✅.
   **I7b ✅** botão único com **abas L | T | I** (`Revit/VPI/*`, `config/mapeamento_parametros_vpi.json`). 340 pytest + 430 xUnit.
-  Próxima: **I7c** 🔶 (instalar com o Revit fechado + testar no 30.352-01).
+  **I7c ✅** testada no Revit (V01 conferida contra planilha à mão 50X75 — diferenças só de capa/b.capa/ys).
+  **Melhorias M1–M3 ✅ (2026-12-03):** b.capa digitável em L/T/I (L com aprovação: EntradasMarca/VmEntradas, hashes
+  atualizados); cargas distribuídas da I na janela; **cargas pontuais na T e I = extensão do plugin** (convenção da L,
+  biapoiada; docs/02-planilha-VPT/VPI §Extensão). 348 pytest + 462 xUnit. Próxima: build + teste no Revit das melhorias.
   Pendentes: conferência à mão com planilhas reais de T; T4 (comparar com calcvigas) no PC da empresa.
 - Trabalho em **dois computadores** (empresa e casa), sincronizados por git: registrar TUDO que for feito/decidido
   nos docs (CHANGELOG, docs/0x, CLAUDE.md) — nada pode ficar só na conversa. PC de casa: Excel 16 sim,

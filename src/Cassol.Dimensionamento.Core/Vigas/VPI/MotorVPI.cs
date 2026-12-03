@@ -28,6 +28,40 @@ public static class MotorVPI
 
     private sealed record Diagrama(double[] MNeg, double[] MPos);
 
+    // ---- Cargas pontuais — EXTENSÃO NOSSA (M2, 2026-12-03; a planilha não calcula). Convenção da VP-L: ELU
+    // 1,3·G1 + 1,4·(G2 + Q); serviço G1 + G2 + ψ·Q; viga biapoiada; não entram na montagem. Sem pontuais este código
+    // não é chamado (resultado idêntico ao de antes). Porte bit a bit de _m_pontuais do Python.
+    private static List<CargaPontualI> Ativas(EntradaVPI e) =>
+        e.Pontuais.Where(p => p.G1 != 0 || p.G2 != 0 || p.Q != 0).ToList();
+
+    /// <summary>x de cada ponto do diagrama (V…DR), soma acumulada como no Excel.</summary>
+    private static double[] Xs(double vao)
+    {
+        var xs = new double[NPontos];
+        double x = 0.0;
+        for (int i = 0; i < NPontos; i++) { if (i > 0) x = x + vao / 100; xs[i] = x; }
+        return xs;
+    }
+
+    private static double[] MPontuais(double[] xs, double vao, IReadOnlyList<(double P, double A)> cargas)
+    {
+        var o = new double[xs.Length];
+        for (int i = 0; i < xs.Length; i++)
+        {
+            double x = xs[i], m = 0.0;
+            foreach (var (P, a) in cargas) m += x <= a ? P * (vao - a) * x / vao : P * a * (vao - x) / vao;
+            o[i] = m;
+        }
+        return o;
+    }
+
+    private static double MaxSoma(double[] a, double[] b)
+    {
+        double m = double.NegativeInfinity;
+        for (int i = 0; i < a.Length; i++) { double s = a[i] + b[i]; if (s > m) m = s; }
+        return m;
+    }
+
     private static readonly ConcurrentDictionary<(double, double, double, double, double, double, double), Diagrama> _cache = new();
 
     /// <summary>Linhas V…DR: m1 = r_iso·x − carga_iso·x²/2; m2 = −m_esq + r_esq2·x − fator·carga_hip·x².</summary>
@@ -210,8 +244,23 @@ public static class MotorVPI
         double Q113 = D(-m_e + m_d + 0.7 * (g3 + q) * P(vao, 2), vao);
         double Q114 = vao * (1.3 * g1 + 1.4 * g2) / 2;
         var dElu = CalcDiagrama(vao, m_e, Q112, 1.3 * g1 + 1.4 * g2, Q114, g3 + q, 0.7);
-        double Msd = dElu.MPos.Max();                                                  // N114
-        double Q116 = Math.Max(Q112, Q113) + Q114;                                     // Vsd
+        var pts = Ativas(e);                                                           // M2 (extensão)
+        double Msd, Q116;
+        if (pts.Count > 0)
+        {
+            var pd = pts.Select(p => (1.3 * p.G1 + 1.4 * (p.G2 + p.Q), p.X)).ToList();
+            Msd = MaxSoma(dElu.MPos, MPontuais(Xs(vao), vao, pd));
+            double RpE = 0, RpD = 0;
+            foreach (var (P, a) in pd) RpE += P * (vao - a) / vao;
+            foreach (var (P, a) in pd) RpD += P * a / vao;
+            Q116 = Math.Max(Q112 + RpE, Q113 + RpD) + Q114;                                 // Vsd com as pontuais
+            S("PONT_RE", RpE); S("PONT_RD", RpD);
+        }
+        else
+        {
+            Msd = dElu.MPos.Max();                                                     // N114
+            Q116 = Math.Max(Q112, Q113) + Q114;                                         // Vsd
+        }
         // informativos (fórmulas mortas da planilha): largura colaborante máxima da capa — referência do b.capa
         double soma109 = 0;
         foreach (var mn in dElu.MNeg) soma109 += mn == 0 ? vao / 100 : 0;
@@ -224,19 +273,22 @@ public static class MotorVPI
 
         // ---------------- ELS (CQP 124–128, CF 130–134, CR 136–140)
         double g12 = g1 + g2;                                                          // D125/D131/D137
-        (double Max, double Ne, double Nd, double Re2, double Re1) Els(double cargaHip)
+        (double Max, double Ne, double Nd, double Re2, double Re1) Els(double cargaHip, double psi)
         {
             double n_e = Engaste(e.EngE, e.EngD, cargaHip, vao);
             double n_d = Engaste(e.EngD, e.EngE, cargaHip, vao);
             double r_e2 = D(n_e - n_d + cargaHip * P(vao, 2) / 2, vao);               // Q125
             double r_e1 = vao * g12 / 2;                                              // Q127
             var dg = CalcDiagrama(vao, n_e, r_e2, g12, r_e1, cargaHip, 0.5);
+            if (pts.Count > 0)   // M2: G1 + G2 + ψ·Q, biapoiada
+                return (MaxSoma(dg.MPos, MPontuais(Xs(vao), vao, pts.Select(p => (p.G1 + p.G2 + p.Q * psi, p.X)).ToList())),
+                        n_e, n_d, r_e2, r_e1);
             return (dg.MPos.Max(), n_e, n_d, r_e2, r_e1);
         }
         double D126 = g3 + q * psi2, D132 = g3 + q * psi1, D138 = g3 + q;
-        var cqp = Els(D126);
-        var cf = Els(D132);
-        var cr = Els(D138);
+        var cqp = Els(D126, psi2);
+        var cf = Els(D132, psi1);
+        var cr = Els(D138, 1.0);
         double D128 = cqp.Max * 1000 * 100, D134 = cf.Max * 1000 * 100, D140 = cr.Max * 1000 * 100;
         S("D125", g12); S("D126", D126); S("D132", D132); S("D138", D138);
         S("N125", cqp.Ne); S("N126", cqp.Nd); S("Q125", cqp.Re2); S("Q127", cqp.Re1); S("N127", cqp.Max);

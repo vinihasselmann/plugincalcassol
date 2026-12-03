@@ -227,3 +227,12 @@ idênticas podem ser **copiadas** (não importadas de vpl_engine, para a VP-L fi
 - `#NUM!` (raiz negativa na mísula, C273/C292) vira `ValueError` no motor (no Python daria número complexo).
 - Testes: `tests/test_vpt.py` (golden Excel, regressão do motor, exemplo da planilha, regra de subtração,
   independência da VP-L, LP26,5 = 370).
+
+## Extensão do plugin: cargas pontuais (M2, 2026-12-03 — NÃO está na planilha)
+A planilha tem o bloco "CARGAS PONTUAIS" quebrado (#REF!) e ele não chega ao Msd/Vsd. Por decisão do usuário o motor
+calcula até 2 cargas pontuais (x em m; G1, G2, Q em tf) com a convenção da VP-L: ELU **1,3·G1 + 1,4·(G2 + Q)**; serviço
+**G1 + G2 + ψ·Q** (CQP ψ2, CF ψ1, CR 1); momento de **viga biapoiada** P·(L−a)·x/L | P·a·(L−x)/L somado ao M+ de cada um dos
+101 pontos dos diagramas (Msd e momentos de serviço); reações P·(L−a)/L e P·a/L somadas a R.E2/R.D2 no Vsd; **não entram
+na montagem**. Com engaste > 0 o efeito das pontuais continua biapoiado (aviso na janela). Sem pontuais o código não é
+executado (goldens idênticos). Conferência: `tests/test_pontuais_ti.py` (carga central ΔM = P·L/4, ΔV = P/2) e golden
+`tests/golden/pontuais_ti.json` (paridade C#).

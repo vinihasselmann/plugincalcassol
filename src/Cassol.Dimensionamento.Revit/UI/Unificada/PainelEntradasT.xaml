@@ -123,6 +123,37 @@
                         </StackPanel>
                     </GroupBox>
 
+                    <GroupBox Header="Cargas pontuais sobre a viga (até 2; vazio = sem carga) — extensão do plugin, a planilha não calcula">
+                        <DataGrid ItemsSource="{Binding Pontuais}" AutoGenerateColumns="False" CanUserAddRows="False"
+                                  CanUserDeleteRows="False" CanUserSortColumns="False" HeadersVisibility="Column"
+                                  GridLinesVisibility="Horizontal" HorizontalGridLinesBrush="#E3E6EA" RowHeight="26"
+                                  BorderBrush="#D0D4DA" Background="White" HorizontalAlignment="Left">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="" Binding="{Binding Nome, Mode=OneWay}" IsReadOnly="True" Width="36"/>
+                                <DataGridTemplateColumn Header="x (m)" Width="80">
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate><TextBox Text="{Binding X, UpdateSourceTrigger=PropertyChanged}" HorizontalContentAlignment="Right"/></DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+                                <DataGridTemplateColumn Header="G1 (tf)" Width="80">
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate><TextBox Text="{Binding G1, UpdateSourceTrigger=PropertyChanged}" HorizontalContentAlignment="Right"/></DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+                                <DataGridTemplateColumn Header="G2 (tf)" Width="80">
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate><TextBox Text="{Binding G2, UpdateSourceTrigger=PropertyChanged}" HorizontalContentAlignment="Right"/></DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+                                <DataGridTemplateColumn Header="Q (tf)" Width="80">
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate><TextBox Text="{Binding Q, UpdateSourceTrigger=PropertyChanged}" HorizontalContentAlignment="Right"/></DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </GroupBox>
+
                     <GroupBox Header="Lajes apoiadas nos dois lados (cada par é um cenário; vale o pior caso)">
                         <ItemsControl ItemsSource="{Binding Pares}">
                             <ItemsControl.ItemTemplate>

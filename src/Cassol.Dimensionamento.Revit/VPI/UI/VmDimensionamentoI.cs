@@ -47,7 +47,8 @@ public sealed class VmLinhaI : Observavel
     public string HPar { get => Marca.HPar; set => Marca.HPar = value; }
     public string Lajes => string.Join(", ", Marca.Pares.Select(p => $"{p.Esq.Modelo}|{p.Dir.Modelo} ×{p.NPecas}"));
     public IEnumerable<string> ModelosLaje => Marca.Pares.SelectMany(p => new[] { p.Esq.Modelo, p.Dir.Modelo }).Where(m => m.Length > 0);
-    public string Cargas => string.Join(" | ", Marca.Pares.Select(p => $"{p.Esq.Rev}+{p.Esq.Acd} / {p.Dir.Rev}+{p.Dir.Acd}")) + " kgf/m²";
+    public string Cargas => string.Join(" | ", Marca.Pares.Select(p => $"{p.Esq.Rev}+{p.Esq.Acd} / {p.Dir.Rev}+{p.Dir.Acd}")) + " kgf/m²" +
+                            (Marca.Pontuais.Count(p => p.Ativa) is int np and > 0 ? $" · {np} pontual(is)" : "");
     /// <summary>SC-G1/SC-G2/SC-Q (C56:C58) — cargas distribuídas sobre a viga (ex.: telhado); "—" se todas 0.</summary>
     public string CargasDistribuidas
     {
@@ -105,7 +106,8 @@ public sealed class VmLinhaI : Observavel
                $"capa {T(e.Capa)} b.capa {T(e.BCapa)} cm · esq. {e.LajeE} vão {T(e.VaoLajeE)} m rev {T(e.RevE)} acd {T(e.AcdE)} · " +
                $"dir. {e.LajeD} vão {T(e.VaoLajeD)} m rev {T(e.RevD)} acd {T(e.AcdD)} · {e.Uso} · CAA {e.Caa} fck {T(e.Fck)} " +
                $"fckj {T(e.Fckj)} fck capa {T(e.FckCp)} · engaste {T(e.EngE)}/{T(e.EngD)} · parede {T(e.HPar)} m · " +
-               $"SC-G1/G2/Q {T(e.ScG1)}/{T(e.ScG2)}/{T(e.ScQ)} tf/m";
+               $"SC-G1/G2/Q {T(e.ScG1)}/{T(e.ScG2)}/{T(e.ScQ)} tf/m" +
+               string.Concat(e.Pontuais.Where(p => p.Ativa).Select((p, i) => $" · P{i + 1} x {T(p.X)} m G1/G2/Q {T(p.G1)}/{T(p.G2)}/{T(p.Q)} tf"));
     }
 
     private ResumoResultadoI Inicial() =>

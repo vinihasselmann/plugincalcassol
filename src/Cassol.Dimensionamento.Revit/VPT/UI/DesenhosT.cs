@@ -131,6 +131,22 @@ public sealed class DesenhoElevacaoT : DesenhoBase
         }
 
         dc.DrawRectangle(Concreto, Contorno, new Rect(X(0), ySup, vao * esc, hVigaPx));
+
+        // cargas pontuais (M2 — extensão)
+        foreach (var p in m.Pontuais.Where(p => p.Ativa))
+        {
+            var c = p.Carga();
+            if (c.X <= 0 || c.X >= vao) continue;
+            double x = X(c.X), yTopo = yCargas - 46;
+            var pen = new Pen(Carga, 2.2);
+            dc.DrawLine(pen, new Point(x, yTopo), new Point(x, ySup - 2));
+            dc.DrawLine(pen, new Point(x - 5, ySup - 9), new Point(x, ySup - 2));
+            dc.DrawLine(pen, new Point(x + 5, ySup - 9), new Point(x, ySup - 2));
+            var rot = Txt($"{p.Nome}: G1 {Num.Txt(c.G1)} · G2 {Num.Txt(c.G2)} · Q {Num.Txt(c.Q)} tf (x = {Num.Txt(c.X)} m)", 10, Carga, true);
+            double xr = x + rot.Width + 8 > ActualWidth ? x - rot.Width - 4 : x + 4;
+            dc.DrawRectangle(Brushes.White, null, new Rect(xr - 2, yTopo - rot.Height, rot.Width + 4, rot.Height));
+            dc.DrawText(rot, new Point(xr, yTopo - rot.Height));
+        }
         Escrever(dc, $"{m.Rotulo} — T pré-moldada h {Num.Txt(m.Hp ?? 0)} cm", new Point(X(vao / 2), (ySup + yInf) / 2), 10.5, centro: true, negrito: true);
         double engE = Num.LerOuZero(m.EngE), engD = Num.LerOuZero(m.EngD);
         foreach (var (xa, eng) in new[] { (0.0, engE), (vao, engD) })

@@ -48,6 +48,8 @@ public sealed record EntradasMarcaI
     public double ScQ { get; init; }
     /// <summary>b.capa (C52, cm) — digitável por marca (M1, 2026-12-03); padrão 40 (RI9).</summary>
     public double BCapa { get; init; } = 40;
+    /// <summary>Até 2 cargas pontuais (x em m; G1/G2/Q em tf) — M2, extensão nossa (a planilha não calcula).</summary>
+    public CargaPontualI[] Pontuais { get; init; } = { new(), new() };
     public IReadOnlyList<EntradasParI> Pares { get; init; } = Array.Empty<EntradasParI>();
 }
 
@@ -92,8 +94,11 @@ public static class EditorEntradasI
             VaoCm = Math.Round((b?.Vao ?? 0) * 100, 2), HPar = b?.HPar ?? 0, EngE = b?.EngE ?? 0, EngD = b?.EngD ?? 0,
             ScG1 = b?.ScG1 ?? 0, ScG2 = b?.ScG2 ?? 0, ScQ = b?.ScQ ?? 0, BCapa = b?.BCapa ?? 40,
             Pares = pares,
+            Pontuais = new[] { Copia(b?.Pontuais, 0), Copia(b?.Pontuais, 1) },
         };
     }
+
+    private static CargaPontualI Copia(CargaPontualI[]? p, int i) => p is not null && i < p.Length ? p[i] with { } : new CargaPontualI();
 
     /// <summary>"Usar a mesma laje do outro lado" (peça de borda): copia o lado detectado para o lado manual.</summary>
     public static EntradasParI CopiarOutroLado(EntradasParI p) =>
@@ -115,6 +120,13 @@ public static class EditorEntradasI
         if (m.EngE < 0 || m.EngE > 1 || m.EngD < 0 || m.EngD > 1) e.Add("engaste entre 0 (apoiado) e 1 (engastado)");
         if (m.ScG1 < 0 || m.ScG2 < 0 || m.ScQ < 0) e.Add("cargas distribuídas (SC-G1/SC-G2/SC-Q) não podem ser negativas");
         if (m.BCapa <= 0) e.Add("b.capa precisa ser > 0");
+        for (int i = 0; i < m.Pontuais.Length; i++)
+        {
+            var p = m.Pontuais[i];
+            if (p.G1 < 0 || p.G2 < 0 || p.Q < 0) e.Add($"carga pontual {i + 1}: valores negativos");
+            if (p.Ativa && (p.X <= 0 || p.X >= m.VaoCm / 100.0))
+                e.Add($"carga pontual {i + 1}: x = {F(p.X)} m fora do vão (0 < x < {F(m.VaoCm / 100.0)} m)");
+        }
         if (m.Pares.Count == 0) e.Add("nenhum par de lajes para dimensionar");
         foreach (var p in m.Pares)
         {
@@ -144,6 +156,7 @@ public static class EditorEntradasI
         {
             Caa = o.Caa, Fck = o.Fck, Fckj = o.Fckj, FckCp = o.FckCp, Vao = m.VaoCm / 100.0, HPar = m.HPar,
             EngE = m.EngE, EngD = m.EngD, ScG1 = m.ScG1, ScG2 = m.ScG2, ScQ = m.ScQ, BCapa = m.BCapa,
+            Pontuais = new[] { Copia(m.Pontuais, 0), Copia(m.Pontuais, 1) },
         };
         var cenarios = new List<CenarioI>();
         foreach (var p in m.Pares)
@@ -156,6 +169,12 @@ public static class EditorEntradasI
             };
             var orig = g.Cenarios.FirstOrDefault(c => c.Rotulo == p.Rotulo);
             var avisos = new List<string>(orig?.Avisos ?? Array.Empty<string>());
+            if (m.Pontuais.Any(x => x.Ativa))
+            {
+                avisos.Add("cargas pontuais: extensão do plugin (a planilha VP-I não calcula) — conferir");
+                if (m.EngE > 0 || m.EngD > 0)
+                    avisos.Add("cargas pontuais calculadas como viga biapoiada (a marca tem engaste > 0)");
+            }
             foreach (var (l, lado) in new[] { (p.Esq, "esquerda"), (p.Dir, "direita") })
                 if (l.Manual) avisos.Add($"{p.Rotulo}: laje do lado {lado} informada à mão ({l.Modelo})");
             LajeLida Lida(EntradasLadoI l, LajeLida? det) =>

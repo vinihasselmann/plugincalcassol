@@ -226,3 +226,7 @@ Decisões (respostas 1–5):
   `b_capa: 40` explícito, resultados idênticos). Referência "máx. da norma" ao lado do campo: T = H47, I = H52 (DT109
   implementado no motor I — informativo, validado no Excel com tolerância de 1 ponto do diagrama, como DT118/H47 da T).
   Testes `BCapaEditavelTests` (3). 340 pytest + 433 xUnit. Próxima: **M2** (pontuais na T e I).
+- **M2 ✅** cargas pontuais na T e na I (extensão — docs/02-planilha-VPT/VPI §Extensão): motores Python e C# (sem pontuais =
+  bit a bit igual; goldens antigos intactos), golden `tests/golden/pontuais_ti.json` (24 casos do motor + 4 do otimizador,
+  paridade C# 1e-9), entradas (validação de x, avisos "extensão" e "biapoiada com engaste"), tabela de pontuais nas abas T
+  e I, setas no desenho. 348 pytest + 462 xUnit. Próximo: build + teste no Revit (M1/M2/M3).

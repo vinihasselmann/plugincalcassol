@@ -85,6 +85,35 @@ class CamadaBarraT:
     phi: float = 0.0
 
 
+# ----------------------------------------------------------------------------
+# Cargas pontuais — EXTENSÃO NOSSA (M2, usuário 2026-12-03; a planilha VP-T tem o bloco quebrado e ele não chega ao
+# Msd/Vsd). Convenção da VP-L: ELU 1,3·G1 + 1,4·(G2 + Q); serviço G1 + G2 + ψ·Q. Viga BIAPOIADA (com engaste > 0 o
+# efeito das pontuais continua biapoiado — aviso na leitura). Somadas ao M+ dos diagramas de 101 pontos e às reações
+# (Vsd). Não entram na montagem. Sem pontuais o cálculo é o mesmo de antes, bit a bit (este código nem é chamado).
+# ----------------------------------------------------------------------------
+@dataclass
+class CargaPontualT:
+    x: float = 0.0     # m (posição a partir do apoio esquerdo)
+    g1: float = 0.0    # tf (permanente — ELU ×1,3)
+    g2: float = 0.0    # tf (permanente — ELU ×1,4)
+    q: float = 0.0     # tf (acidental — ELU ×1,4; serviço ×ψ)
+
+
+def _pontuais_ativas(e):
+    return [p for p in e.pontuais if p.g1 != 0 or p.g2 != 0 or p.q != 0]
+
+
+def _m_pontuais(xs, vao, cargas):
+    """Momento de viga biapoiada das cargas [(P, a)] em cada x do diagrama."""
+    out = []
+    for x in xs:
+        m = 0.0
+        for P, a in cargas:
+            m += P * (vao - a) * x / vao if x <= a else P * a * (vao - x) / vao
+        out.append(m)
+    return out
+
+
 @dataclass
 class EntradaVPT:
     caa: str = "II"              # C5
@@ -129,6 +158,7 @@ class EntradaVPT:
     sinf_lim_elsd: float = 0     # C223 kgf/cm²
     n_ram: float = 2             # C334
     frete: float = 0             # C354
+    pontuais: List[CargaPontualT] = field(default_factory=lambda: [CargaPontualT(), CargaPontualT()])   # M2 (extensão)
 
 
 def _ulps(x: float) -> int:
@@ -314,9 +344,20 @@ def calcular(e: EntradaVPT) -> dict:
     Q122 = (-m_e + m_d + 0.7 * (g3 + q) * vao ** 2) / vao       # R.D2
     Q123 = vao * (1.3 * g1 + 1.4 * g2) / 2                      # R.E1
     Q124 = vao * (1.3 * g1 + 1.4 * g2) / 2                      # R.D1
-    _, _, _, mneg, mpos = _diagrama(vao, m_e, Q121, 1.3 * g1 + 1.4 * g2, Q123, g3 + q, 0.7)
-    Msd = max(mpos)                                              # N123
-    Q125 = max(Q121, Q122) + Q123                                # Vsd
+    xs, _, _, mneg, mpos = _diagrama(vao, m_e, Q121, 1.3 * g1 + 1.4 * g2, Q123, g3 + q, 0.7)
+    pts = _pontuais_ativas(e)                                    # M2 (extensão)
+    if pts:
+        pd = [(1.3 * p.g1 + 1.4 * (p.g2 + p.q), p.x) for p in pts]
+        Msd = max(a + b for a, b in zip(mpos, _m_pontuais(xs, vao, pd)))
+    else:
+        Msd = max(mpos)                                          # N123
+    if pts:
+        RpE = sum(P * (vao - a) / vao for P, a in pd)
+        RpD = sum(P * a / vao for P, a in pd)
+        Q125 = max(Q121 + RpE, Q122 + RpD) + Q123                # Vsd com as pontuais (M2)
+        R.update(PONT_RE=RpE, PONT_RD=RpD)
+    else:
+        Q125 = max(Q121, Q122) + Q123                            # Vsd
     DT118 = sum(vao / 100 if mn == 0 else 0 for mn in mneg) * 20 + bf
     H47 = math.floor(DT118) if DT118 >= 0 else math.ceil(DT118)  # ROUNDDOWN(…,0)
     R.update(N118=N118, N119=N119, N121=m_e, N122=m_d, Q121=Q121, Q122=Q122, Q123=Q123, Q124=Q124,
@@ -324,7 +365,7 @@ def calcular(e: EntradaVPT) -> dict:
              G75=Q121 + Q123, G76=Q122 + Q124)
 
     # ---------------- ELS (CQP 131–135, CF 137–141, CR 143–147)
-    def _els(carga_hip):
+    def _els(carga_hip, psi=1.0):
         g12 = g1 + g2                                            # D132/D138/D144
         n_e = (0 if e.eng_e == 0 else (e.eng_e * carga_hip * vao ** 2 / 8 if e.eng_d == 0
                                        else e.eng_e * carga_hip * vao ** 2 / 12))
@@ -332,15 +373,17 @@ def calcular(e: EntradaVPT) -> dict:
                                        else e.eng_d * carga_hip * vao ** 2 / 12))
         r_e2 = (n_e - n_d + carga_hip * vao ** 2 / 2) / vao      # Q132
         r_e1 = vao * g12 / 2                                     # Q134
-        _, _, _, _, mp = _diagrama(vao, n_e, r_e2, g12, r_e1, carga_hip, 0.5)
+        xs_, _, _, _, mp = _diagrama(vao, n_e, r_e2, g12, r_e1, carga_hip, 0.5)
+        if pts:                                                  # M2: G1 + G2 + ψ·Q, biapoiada
+            mp = [a + b for a, b in zip(mp, _m_pontuais(xs_, vao, [(p.g1 + p.g2 + p.q * psi, p.x) for p in pts]))]
         return max(mp), n_e, n_d, r_e2, r_e1
 
     D133 = g3 + q * psi2
     D139 = g3 + q * psi1
     D145 = g3 + q
-    N134, N132, N133, Q132, Q134 = _els(D133)
-    N140, N138, N139, Q138, Q140 = _els(D139)
-    N146, N144, N145, Q144, Q146 = _els(D145)
+    N134, N132, N133, Q132, Q134 = _els(D133, psi2)
+    N140, N138, N139, Q138, Q140 = _els(D139, psi1)
+    N146, N144, N145, Q144, Q146 = _els(D145, 1.0)
     D135, D141, D147 = N134 * 1000 * 100, N140 * 1000 * 100, N146 * 1000 * 100
     R.update(D132=g1 + g2, D133=D133, D139=D139, D145=D145, N132=N132, N133=N133, Q132=Q132, Q134=Q134,
              N134=N134, N138=N138, N139=N139, Q138=Q138, Q140=Q140, N140=N140, N144=N144, N145=N145,

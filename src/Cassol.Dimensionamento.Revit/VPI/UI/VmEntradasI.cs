@@ -71,6 +71,8 @@ public sealed class VmMarcaI : Observavel
 
     public GrupoVigaI Grupo { get; }
     public ObservableCollection<VmParI> Pares { get; } = new();
+    /// <summary>Até 2 cargas pontuais (M2 — extensão). Reaproveita a linha editável da L (VmPontual) só na tela.</summary>
+    public ObservableCollection<VmPontual> Pontuais { get; } = new();
 
     public VmMarcaI(VmEntradasI dono, GrupoVigaI grupo)
     {
@@ -147,11 +149,20 @@ public sealed class VmMarcaI : Observavel
     {
         foreach (var p in Pares) Desligar(p);
         Pares.Clear();
+        foreach (var p in Pontuais) p.PropertyChanged -= Filho;
+        Pontuais.Clear();
         _sobrescrever = m.SobrescreverObra;
         _caa = m.Caa; _fck = Num.Txt(m.Fck); _fckj = Num.Txt(m.Fckj); _fckCp = Num.Txt(m.FckCp);
         _vao = m.VaoCm > 0 ? Num.Txt(m.VaoCm) : ""; _hPar = Num.Txt(m.HPar); _engE = Num.Txt(m.EngE); _engD = Num.Txt(m.EngD);
         _scG1 = Num.Txt(m.ScG1); _scG2 = Num.Txt(m.ScG2); _scQ = Num.Txt(m.ScQ); _bCapa = Num.Txt(m.BCapa);
         foreach (var p in m.Pares) { var v = VmParI.De(p); Ligar(v); Pares.Add(v); }
+        for (int i = 0; i < m.Pontuais.Length; i++)
+        {
+            var c = m.Pontuais[i];
+            var v = VmPontual.De($"P{i + 1}", new Core.Vigas.VPL.CargaPontual { X = c.X, G1 = c.G1, G2 = c.G2, Q = c.Q });
+            v.PropertyChanged += Filho;
+            Pontuais.Add(v);
+        }
         Avisar(string.Empty);
     }
 
@@ -165,8 +176,10 @@ public sealed class VmMarcaI : Observavel
         var sc = (_scG1, _scG2, _scQ, _bCapa);
         var ps = Pares.Select(p => (p.Capa, p.Uso, p.Esq.Modelo, p.Esq.VaoLajeCm, p.Esq.Rev, p.Esq.Acd,
                                     p.Dir.Modelo, p.Dir.VaoLajeCm, p.Dir.Rev, p.Dir.Acd)).ToList();
+        var pts = Pontuais.Select(p => (p.X, p.G1, p.G2, p.Q)).ToList();
         return () =>
         {
+            for (int i = 0; i < pts.Count; i++) (Pontuais[i].X, Pontuais[i].G1, Pontuais[i].G2, Pontuais[i].Q) = pts[i];
             (_sobrescrever, _caa, _fck, _fckj, _fckCp, _vao, _hPar, _engE, _engD) = c;
             (_scG1, _scG2, _scQ, _bCapa) = sc;
             for (int i = 0; i < ps.Count; i++)
@@ -196,6 +209,7 @@ public sealed class VmMarcaI : Observavel
         VaoCm = Num.TryLer(VaoCm, out var v) ? v : 0, HPar = Num.LerOuZero(HPar), EngE = Num.LerOuZero(EngE), EngD = Num.LerOuZero(EngD),
         ScG1 = Num.LerOuZero(ScG1), ScG2 = Num.LerOuZero(ScG2), ScQ = Num.LerOuZero(ScQ), BCapa = Num.TryLer(BCapa, out var bc) ? bc : 0,
         Pares = Pares.Select(p => p.Entradas()).ToList(),
+        Pontuais = Pontuais.Select(p => p.Carga()).Select(c => new CargaPontualI(c.X, c.G1, c.G2, c.Q)).ToArray(),
     };
 
     public IReadOnlyList<string> Erros
@@ -213,6 +227,8 @@ public sealed class VmMarcaI : Observavel
             if (!string.IsNullOrWhiteSpace(VaoCm)) N1("vão", VaoCm);
             N1("parede", HPar, true); N1("engaste esq.", EngE, true); N1("engaste dir.", EngD, true);
             N1("SC-G1", ScG1, true); N1("SC-G2", ScG2, true); N1("SC-Q", ScQ, true); N1("b.capa", BCapa);
+            foreach (var p in Pontuais)
+            { N1($"{p.Nome} x", p.X, true); N1($"{p.Nome} G1", p.G1, true); N1($"{p.Nome} G2", p.G2, true); N1($"{p.Nome} Q", p.Q, true); }
             foreach (var p in Pares)
             {
                 N1($"{p.Rotulo} capa", p.Capa);

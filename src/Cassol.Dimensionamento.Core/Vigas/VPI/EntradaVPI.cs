@@ -9,6 +9,18 @@ public sealed record CamadaCordI
     public CamadaCordI(double n, double phi) { N = n; Phi = phi; }
 }
 
+/// <summary>Carga pontual (M2, extensão): x em m a partir do apoio esquerdo; G1, G2, Q em tf.</summary>
+public sealed record CargaPontualI
+{
+    public double X { get; init; }
+    public double G1 { get; init; }
+    public double G2 { get; init; }
+    public double Q { get; init; }
+    public CargaPontualI() { }
+    public CargaPontualI(double x, double g1, double g2, double q) { X = x; G1 = g1; G2 = g2; Q = q; }
+    public bool Ativa => G1 != 0 || G2 != 0 || Q != 0;
+}
+
 /// <summary>Camada de barras (ys cm, nº, Ø mm).</summary>
 public sealed record CamadaBarraI
 {
@@ -72,4 +84,6 @@ public sealed record EntradaVPI
     public double SinfLimMt { get; init; } = 0;       // C198
     public double SinfLimElsd { get; init; } = 0;     // C216
     public double NRam { get; init; } = 2;            // C329
+    /// <summary>Até 2 cargas pontuais (M2 — extensão nossa; a planilha não calcula). Vazias = sem carga.</summary>
+    public CargaPontualI[] Pontuais { get; init; } = { new(), new() };
 }
