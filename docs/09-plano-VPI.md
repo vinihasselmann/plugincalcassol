@@ -123,6 +123,10 @@ Modelo real `30.352-01 - MODELO - ORC.rvt` (`Downloads\projetobase\projetobase\p
 - Instância: `PEÇA-Comprimento` (947,46 na V01 — vão, como L/T), `PEÇA-Altura Total` 115 (= 90 + 25), `PEÇA-Largura Preo` 50.
 - Lajes do modelo: `LA02-LP20 SC=1000` (capa **5**, vão 780 — a mesma laje da VIGA 01, mas a planilha à mão usou capa
   **10**), `LA01-LP26.5 SC=2000` (capa 7), `LA03-LP20 SC=500` (capa 5). O plugin usa a capa do modelo.
+- **Varredura dos 69 tipos (I15):** todos os não-`_BA` batem com uma seção do catálogo; os 38 do catálogo existem na
+  família. Regra de nome: `I{h}-{b}x{h}cm`; com 2 formas no mesmo h e b, a de mesa superior mais grossa leva `_MS{h.5}cm`
+  (I3-100x40/50 `_MS20`, I3-105x40/50 `_MS25`, I4-120x40/50 `_MS30`, I4-125x40/50 `_MS35`). Tipo novo = esse nome +
+  `-{marca}` (como L/T) — campo `tipo_revit` do `catalogo_vpi.json`. Nenhum tipo usa EXTENSÃO DA ALMA ou SEÇÃO SUPERIOR.
 - Taxas já gravadas à mão: V01 145 / 36 (planilha VIGA 01: 141,6 → 145 e 35,5 → 36 — mesmo arredondamento do plugin).
 
 ## Dúvidas (perguntas originais — respostas acima)

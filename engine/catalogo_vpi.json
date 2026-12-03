@@ -1,6 +1,6 @@
 {
  "_fonte": "engine/catalogo_secoes.json['I'] + desenhos das formas (referencias/render/06…11) — docs/09 §Catálogo I",
- "_convencao": "cm; area em m² (calculada pela geometria). Nome I{forma}-{h}x{b}; b = bw = mesa inferior. Trechos de baixo para cima: bw×h1, mísula h2 (bw→ba), alma ba×h3, mísula h4 (ba→bs), bs×h5 (células C41:C48 da planilha VP-I).",
+ "_convencao": "cm; area em m² (calculada pela geometria). Nome I{forma}-{h}x{b}; b = bw = mesa inferior. Trechos de baixo para cima: bw×h1, mísula h2 (bw→ba), alma ba×h3, mísula h4 (ba→bs), bs×h5 (células C41:C48 da planilha VP-I). tipo_revit = nome do tipo na família CASSOL-PREO-Viga-I.",
  "_excluidas": {
   "FORMA 2": "mesa superior mais larga que a base — não considerar (usuário 2026-12-03)",
   "FORMA 5": "mesa superior mais larga que a base — não considerar (usuário 2026-12-03)",
@@ -21,7 +21,8 @@
    "h4": 7,
    "h5": 9,
    "area": 0.137,
-   "area_prancha": 0.137
+   "area_prancha": 0.137,
+   "tipo_revit": "I65-40x65cm"
   },
   {
    "nome": "I1-65x50",
@@ -37,7 +38,8 @@
    "h4": 7,
    "h5": 9,
    "area": 0.202,
-   "area_prancha": 0.202
+   "area_prancha": 0.202,
+   "tipo_revit": "I65-50x65cm"
   },
   {
    "nome": "I1-70x40",
@@ -53,7 +55,8 @@
    "h4": 7,
    "h5": 14,
    "area": 0.157,
-   "area_prancha": 0.157
+   "area_prancha": 0.157,
+   "tipo_revit": "I70-40x70cm"
   },
   {
    "nome": "I1-70x50",
@@ -69,7 +72,8 @@
    "h4": 7,
    "h5": 14,
    "area": 0.227,
-   "area_prancha": 0.227
+   "area_prancha": 0.227,
+   "tipo_revit": "I70-50x70cm"
   },
   {
    "nome": "I1-75x40",
@@ -85,7 +89,8 @@
    "h4": 7,
    "h5": 19,
    "area": 0.177,
-   "area_prancha": 0.177
+   "area_prancha": 0.177,
+   "tipo_revit": "I75-40x75cm"
   },
   {
    "nome": "I1-75x50",
@@ -101,7 +106,8 @@
    "h4": 7,
    "h5": 19,
    "area": 0.252,
-   "area_prancha": 0.252
+   "area_prancha": 0.252,
+   "tipo_revit": "I75-50x75cm"
   },
   {
    "nome": "I1-80x40",
@@ -117,7 +123,8 @@
    "h4": 7,
    "h5": 24,
    "area": 0.197,
-   "area_prancha": 0.197
+   "area_prancha": 0.197,
+   "tipo_revit": "I80-40x80cm"
   },
   {
    "nome": "I1-80x50",
@@ -134,6 +141,7 @@
    "h5": 24,
    "area": 0.277,
    "area_prancha": 0.273,
+   "tipo_revit": "I80-50x80cm",
    "obs": "prancha diz 0,273 m²; vale a geometria do desenho (usuário 2026-12-03)"
   },
   {
@@ -150,7 +158,8 @@
    "h4": 8,
    "h5": 10,
    "area": 0.174,
-   "area_prancha": 0.174
+   "area_prancha": 0.174,
+   "tipo_revit": "I90-40x90cm"
   },
   {
    "nome": "I3-90x50",
@@ -166,7 +175,8 @@
    "h4": 8,
    "h5": 10,
    "area": 0.264,
-   "area_prancha": 0.264
+   "area_prancha": 0.264,
+   "tipo_revit": "I90-50x90cm"
   },
   {
    "nome": "I3-95x40",
@@ -182,7 +192,8 @@
    "h4": 8,
    "h5": 15,
    "area": 0.194,
-   "area_prancha": 0.194
+   "area_prancha": 0.194,
+   "tipo_revit": "I95-40x95cm"
   },
   {
    "nome": "I3-95x50",
@@ -198,7 +209,8 @@
    "h4": 8,
    "h5": 15,
    "area": 0.289,
-   "area_prancha": 0.289
+   "area_prancha": 0.289,
+   "tipo_revit": "I95-50x95cm"
   },
   {
    "nome": "I3-100x40",
@@ -214,7 +226,8 @@
    "h4": 8,
    "h5": 20,
    "area": 0.214,
-   "area_prancha": 0.214
+   "area_prancha": 0.214,
+   "tipo_revit": "I100-40x100cm_MS20cm"
   },
   {
    "nome": "I3-100x50",
@@ -230,7 +243,8 @@
    "h4": 8,
    "h5": 20,
    "area": 0.314,
-   "area_prancha": 0.314
+   "area_prancha": 0.314,
+   "tipo_revit": "I100-50x100cm_MS20cm"
   },
   {
    "nome": "I3-105x40",
@@ -246,7 +260,8 @@
    "h4": 8,
    "h5": 25,
    "area": 0.234,
-   "area_prancha": 0.234
+   "area_prancha": 0.234,
+   "tipo_revit": "I105-40x105cm_MS25cm"
   },
   {
    "nome": "I3-105x50",
@@ -262,7 +277,8 @@
    "h4": 8,
    "h5": 25,
    "area": 0.339,
-   "area_prancha": 0.339
+   "area_prancha": 0.339,
+   "tipo_revit": "I105-50x105cm_MS25cm"
   },
   {
    "nome": "I4-100x40",
@@ -278,7 +294,8 @@
    "h4": 8,
    "h5": 10,
    "area": 0.1912,
-   "area_prancha": 0.191
+   "area_prancha": 0.191,
+   "tipo_revit": "I100-40x100cm"
   },
   {
    "nome": "I4-100x50",
@@ -294,7 +311,8 @@
    "h4": 8,
    "h5": 10,
    "area": 0.2912,
-   "area_prancha": 0.291
+   "area_prancha": 0.291,
+   "tipo_revit": "I100-50x100cm"
   },
   {
    "nome": "I4-105x40",
@@ -310,7 +328,8 @@
    "h4": 8,
    "h5": 15,
    "area": 0.2112,
-   "area_prancha": 0.211
+   "area_prancha": 0.211,
+   "tipo_revit": "I105-40x105cm"
   },
   {
    "nome": "I4-105x50",
@@ -326,7 +345,8 @@
    "h4": 8,
    "h5": 15,
    "area": 0.3162,
-   "area_prancha": 0.316
+   "area_prancha": 0.316,
+   "tipo_revit": "I105-50x105cm"
   },
   {
    "nome": "I4-110x40",
@@ -342,7 +362,8 @@
    "h4": 8,
    "h5": 20,
    "area": 0.2312,
-   "area_prancha": 0.231
+   "area_prancha": 0.231,
+   "tipo_revit": "I110-40x110cm"
   },
   {
    "nome": "I4-110x50",
@@ -358,7 +379,8 @@
    "h4": 8,
    "h5": 20,
    "area": 0.3412,
-   "area_prancha": 0.341
+   "area_prancha": 0.341,
+   "tipo_revit": "I110-50x110cm"
   },
   {
    "nome": "I4-115x40",
@@ -374,7 +396,8 @@
    "h4": 8,
    "h5": 25,
    "area": 0.2512,
-   "area_prancha": 0.251
+   "area_prancha": 0.251,
+   "tipo_revit": "I115-40x115cm"
   },
   {
    "nome": "I4-115x50",
@@ -390,7 +413,8 @@
    "h4": 8,
    "h5": 25,
    "area": 0.3662,
-   "area_prancha": 0.366
+   "area_prancha": 0.366,
+   "tipo_revit": "I115-50x115cm"
   },
   {
    "nome": "I4-120x40",
@@ -406,7 +430,8 @@
    "h4": 8,
    "h5": 30,
    "area": 0.2712,
-   "area_prancha": 0.271
+   "area_prancha": 0.271,
+   "tipo_revit": "I120-40x120cm_MS30cm"
   },
   {
    "nome": "I4-120x50",
@@ -422,7 +447,8 @@
    "h4": 8,
    "h5": 30,
    "area": 0.3912,
-   "area_prancha": 0.391
+   "area_prancha": 0.391,
+   "tipo_revit": "I120-50x120cm_MS30cm"
   },
   {
    "nome": "I4-125x40",
@@ -438,7 +464,8 @@
    "h4": 8,
    "h5": 35,
    "area": 0.2912,
-   "area_prancha": 0.291
+   "area_prancha": 0.291,
+   "tipo_revit": "I125-40x125cm_MS35cm"
   },
   {
    "nome": "I4-125x50",
@@ -454,7 +481,8 @@
    "h4": 8,
    "h5": 35,
    "area": 0.4162,
-   "area_prancha": 0.416
+   "area_prancha": 0.416,
+   "tipo_revit": "I125-50x125cm_MS35cm"
   },
   {
    "nome": "I6-120x50",
@@ -470,7 +498,8 @@
    "h4": 10,
    "h5": 15,
    "area": 0.2685,
-   "area_prancha": 0.268
+   "area_prancha": 0.268,
+   "tipo_revit": "I120-50x120cm"
   },
   {
    "nome": "I6-120x55",
@@ -486,7 +515,8 @@
    "h4": 10,
    "h5": 15,
    "area": 0.3285,
-   "area_prancha": 0.328
+   "area_prancha": 0.328,
+   "tipo_revit": "I120-55x120cm"
   },
   {
    "nome": "I6-125x50",
@@ -502,7 +532,8 @@
    "h4": 10,
    "h5": 20,
    "area": 0.2935,
-   "area_prancha": 0.293
+   "area_prancha": 0.293,
+   "tipo_revit": "I125-50x125cm"
   },
   {
    "nome": "I6-125x55",
@@ -518,7 +549,8 @@
    "h4": 10,
    "h5": 20,
    "area": 0.356,
-   "area_prancha": 0.356
+   "area_prancha": 0.356,
+   "tipo_revit": "I125-55x125cm"
   },
   {
    "nome": "I6-130x50",
@@ -534,7 +566,8 @@
    "h4": 10,
    "h5": 25,
    "area": 0.3185,
-   "area_prancha": 0.318
+   "area_prancha": 0.318,
+   "tipo_revit": "I130-50x130cm"
   },
   {
    "nome": "I6-130x55",
@@ -550,7 +583,8 @@
    "h4": 10,
    "h5": 25,
    "area": 0.3835,
-   "area_prancha": 0.383
+   "area_prancha": 0.383,
+   "tipo_revit": "I130-55x130cm"
   },
   {
    "nome": "I6-135x50",
@@ -566,7 +600,8 @@
    "h4": 10,
    "h5": 30,
    "area": 0.3435,
-   "area_prancha": 0.343
+   "area_prancha": 0.343,
+   "tipo_revit": "I135-50x135cm"
   },
   {
    "nome": "I6-135x55",
@@ -582,7 +617,8 @@
    "h4": 10,
    "h5": 30,
    "area": 0.411,
-   "area_prancha": 0.411
+   "area_prancha": 0.411,
+   "tipo_revit": "I135-55x135cm"
   },
   {
    "nome": "I6-140x50",
@@ -598,7 +634,8 @@
    "h4": 10,
    "h5": 35,
    "area": 0.3685,
-   "area_prancha": 0.368
+   "area_prancha": 0.368,
+   "tipo_revit": "I140-50x140cm"
   },
   {
    "nome": "I6-140x55",
@@ -614,7 +651,8 @@
    "h4": 10,
    "h5": 35,
    "area": 0.4385,
-   "area_prancha": 0.438
+   "area_prancha": 0.438,
+   "tipo_revit": "I140-55x140cm"
   }
  ]
 }

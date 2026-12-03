@@ -4,6 +4,9 @@
 - Ponte `cassol-revit` no modelo real 30.352-01: família `CASSOL-PREO-Viga-I` (69 tipos, 104 peças I), parâmetros →
   planilha VP-I, padrão de nome `I{h}-{b}x{h}cm[_BA|_MS][-marca]`, lajes LP20/LP26,5 — docs/09 §Família I no Revit.
   Dúvidas novas I15 (nome do tipo novo) e I16 (bloqueio de tipos com extensão/seção superior).
+- **I15 ✅** varredura dos 69 tipos: tipo novo = nome da família para a seção + `-{marca}` (ex.: I1-80x50 →
+  `I80-50x80cm-V01`; I3-100x50 → `I100-50x100cm_MS20cm-V01`). `catalogo_vpi.json` ganhou `tipo_revit` (38/38
+  conferidos com a geometria da família); `PlanoGravacaoI.NomeTipo` usa esse campo. 340 pytest + 430 xUnit.
 
 ## 2026-12-03 (etapa I7a — VP-I no Core, sem Revit)
 - `Core/Vigas/VPI/Leitura/` (LeituraI, EntradasMarcaI, ResultadoGrupoI) e `Escrita/PlanoGravacaoI.cs`: agrupamento por

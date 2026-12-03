@@ -40,11 +40,18 @@ public static class PlanoGravacaoI
     private static readonly CultureInfo Inv = CultureInfo.InvariantCulture;
 
     /// <summary>
-    /// Nome do tipo novo. PROVISÓRIO até ler a família I no Revit (I13): "{seção do catálogo}-{marca}",
-    /// ex.: "I1-80x50-V01". Os tipos do rvt-exemplo seguem outro padrão ("I70-40x70cm") — ajustar na I7b.
+    /// Nome do tipo novo (I15, 2026-12-03 — como L/T): o nome do tipo da família CASSOL-PREO-Viga-I para a seção
+    /// (catálogo, campo tipo_revit: "I{h}-{b}x{h}cm" ou "…_MS{h5}cm") + "-{marca}". Ex.: I1-80x50 → "I80-50x80cm-V01".
+    /// Seção fora do catálogo (sem tipo_revit) → "I{h}-{b}x{h}cm-{marca}".
     /// </summary>
-    public static string NomeTipo(SecaoI secao, string marca) =>
-        secao.Nome + (AgrupadorVigas.MarcaVazia(marca) ? "" : $"-{marca.Trim()}");
+    public static string NomeTipo(SecaoI secao, string marca)
+    {
+        string baseNome = secao.TipoRevit.Length > 0 ? secao.TipoRevit
+            : $"I{G(secao.H)}-{G(secao.Bw)}x{G(secao.H)}cm";
+        return baseNome + (AgrupadorVigas.MarcaVazia(marca) ? "" : $"-{marca.Trim()}");
+    }
+
+    private static string G(double v) => Math.Round(v, 2).ToString("0.##", Inv);
 
     /// <summary>Plano da marca; null se o pior caso não passou (só linhas PASSA são gravadas).</summary>
     public static AlteracaoMarcaI? Montar(GrupoVigaI g, ResultadoGrupoI rg)

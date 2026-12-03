@@ -29,6 +29,17 @@ EXCLUIDAS = {
 }
 AREA_CORRIGIDA = {"I1-80x50": "prancha diz 0,273 m²; vale a geometria do desenho (usuário 2026-12-03)"}
 
+# Nome do tipo na família Revit CASSOL-PREO-Viga-I (varredura dos 69 tipos do modelo 30.352-01, 2026-12-03 —
+# docs/09 §Família I no Revit): "I{h}-{b}x{h}cm"; quando duas formas têm o mesmo h e b, a de mesa superior mais
+# grossa leva "_MS{h5}cm" (a família também usa _MS nas I4-120x40 e I4-125x40). Tipo novo do plugin = este + "-{marca}".
+COM_SUFIXO_MS = {"I3-100x40", "I3-100x50", "I3-105x40", "I3-105x50",
+                 "I4-120x40", "I4-120x50", "I4-125x40", "I4-125x50"}
+
+
+def tipo_revit(sec):
+    base = f"I{sec['h']:g}-{sec['b']:g}x{sec['h']:g}cm"
+    return base + (f"_MS{sec['h5']:g}cm" if sec["nome"] in COM_SUFIXO_MS else "")
+
 
 def area_cm2(s):
     return (s["bw"] * s["h1"] + (s["bw"] + s["ba"]) / 2 * s["h2"] + s["ba"] * s["h3"]
@@ -52,6 +63,7 @@ def gerar():
         a = area_cm2(sec) / 1e4
         sec["area"] = round(a, 4)
         sec["area_prancha"] = s["area"]
+        sec["tipo_revit"] = tipo_revit(sec)
         if s["nome"] in AREA_CORRIGIDA:
             sec["obs"] = AREA_CORRIGIDA[s["nome"]]
         secoes.append(sec)
@@ -59,7 +71,7 @@ def gerar():
         "_fonte": "engine/catalogo_secoes.json['I'] + desenhos das formas (referencias/render/06…11) — docs/09 §Catálogo I",
         "_convencao": "cm; area em m² (calculada pela geometria). Nome I{forma}-{h}x{b}; b = bw = mesa inferior. "
                       "Trechos de baixo para cima: bw×h1, mísula h2 (bw→ba), alma ba×h3, mísula h4 (ba→bs), bs×h5 "
-                      "(células C41:C48 da planilha VP-I).",
+                      "(células C41:C48 da planilha VP-I). tipo_revit = nome do tipo na família CASSOL-PREO-Viga-I.",
         "_excluidas": EXCLUIDAS,
         "I": secoes,
     }

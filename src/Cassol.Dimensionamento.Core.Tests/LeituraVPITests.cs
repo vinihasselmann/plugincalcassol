@@ -164,16 +164,38 @@ public class LeituraVPITests
             Assert.Equal(0, plano.TaxaCA % 5);
             Assert.Equal(Math.Floor(plano.TaxaCP), plano.TaxaCP);
             Assert.Equal(plano.Hp, plano.H1 + plano.H2 + plano.H3 + plano.H4 + plano.H5);
-            if (plano.TrocaSecao) Assert.Equal($"{plano.SecaoDepois}-V01", plano.NomeTipoNovo);
+            if (plano.TrocaSecao) Assert.EndsWith("cm-V01", plano.NomeTipoNovo);
         }
         else Assert.Null(plano);
     }
 
+    [Theory]
+    [InlineData("I1-80x50", "I80-50x80cm-V01")]
+    [InlineData("I3-90x50", "I90-50x90cm-V01")]
+    [InlineData("I4-100x50", "I100-50x100cm-V01")]          // mesmo h e b da I3: a família dá o nome simples à I4…
+    [InlineData("I3-100x50", "I100-50x100cm_MS20cm-V01")]   // …e _MS{h5} à I3 (varredura do modelo 30.352-01)
+    [InlineData("I6-120x50", "I120-50x120cm-V01")]
+    [InlineData("I4-120x50", "I120-50x120cm_MS30cm-V01")]
+    [InlineData("I4-125x40", "I125-40x125cm_MS35cm-V01")]
+    public void Nome_do_tipo_I_como_na_familia(string secao, string esperado)
+    {
+        var s = OtimizadorVPI.CatalogoI.First(x => x.Nome == secao);
+        Assert.Equal(esperado, PlanoGravacaoI.NomeTipo(s, "V01"));
+    }
+
     [Fact]
-    public void Nome_do_tipo_I_provisorio()
+    public void Nome_do_tipo_sem_marca_e_fora_do_catalogo()
     {
         var s = OtimizadorVPI.CatalogoI.First(x => x.Nome == "I1-80x50");
-        Assert.Equal("I1-80x50-V01", PlanoGravacaoI.NomeTipo(s, "V01"));
-        Assert.Equal("I1-80x50", PlanoGravacaoI.NomeTipo(s, "0"));
+        Assert.Equal("I80-50x80cm", PlanoGravacaoI.NomeTipo(s, "0"));
+        var mod = OtimizadorVPI.SecaoDaEntrada(new EntradaVPI { Ba = 12, H5 = 15 });
+        Assert.Equal("I95-50x95cm-V09", PlanoGravacaoI.NomeTipo(mod, "V09"));
+    }
+
+    [Fact]
+    public void Todas_as_secoes_do_catalogo_tem_tipo_da_familia()
+    {
+        Assert.All(OtimizadorVPI.CatalogoI, s => Assert.StartsWith($"I{s.H:0}-{s.Bw:0}x{s.H:0}cm", s.TipoRevit));
+        Assert.Equal(38, OtimizadorVPI.CatalogoI.Select(s => s.TipoRevit).Distinct().Count());
     }
 }

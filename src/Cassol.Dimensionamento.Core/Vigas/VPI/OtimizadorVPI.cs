@@ -33,9 +33,10 @@ public sealed record ConfigOtimizadorI
     public bool Paralelo { get; init; } = true;
 }
 
-/// <summary>Seção I candidata. Tipo: "catalogo" | "modelada" (fora do catálogo).</summary>
+/// <summary>Seção I candidata. Tipo: "catalogo" | "modelada" (fora do catálogo). TipoRevit = nome do tipo na família
+/// CASSOL-PREO-Viga-I (catálogo; "" na modelada).</summary>
 public sealed record SecaoI(string Nome, string Forma, double Bs, double Bw, double Ba, double H1, double H2, double H3,
-                            double H4, double H5, double H, double Area, string Tipo = "catalogo")
+                            double H4, double H5, double H, double Area, string Tipo = "catalogo", string TipoRevit = "")
 {
     public (double, double, double, double, double, double, double, double) Geometria => (Bs, Bw, Ba, H1, H2, H3, H4, H5);
 }
@@ -96,7 +97,8 @@ public static class OtimizadorVPI
             s.GetProperty("bs").GetDouble(), s.GetProperty("bw").GetDouble(), s.GetProperty("ba").GetDouble(),
             s.GetProperty("h1").GetDouble(), s.GetProperty("h2").GetDouble(), s.GetProperty("h3").GetDouble(),
             s.GetProperty("h4").GetDouble(), s.GetProperty("h5").GetDouble(),
-            s.GetProperty("h").GetDouble(), s.GetProperty("area").GetDouble())).ToList();
+            s.GetProperty("h").GetDouble(), s.GetProperty("area").GetDouble(), "catalogo",
+            s.TryGetProperty("tipo_revit", out var tr) ? tr.GetString() ?? "" : "")).ToList();
     }
 
     private static double AreaPre(double bs, double bw, double ba, double h1, double h2, double h3, double h4, double h5) =>
