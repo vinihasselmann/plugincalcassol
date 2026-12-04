@@ -37,6 +37,7 @@ Erros da rotina (o tipo fica como está): parâmetro de seção/apoio ausente; l
 - Tipo sem peças `R-50x40cm-P02` existe: se outro pilar 50x40 receber P02, o nome colide → a janela marca (D5).
 
 | D6 | ✅ **confirmado pelo usuário 2026-12-03.** Pisos com LAJE-Sobrecarga **vazia** (in loco, terreno) ficam **escondidos** por padrão; a caixa "Mostrar pisos com LAJE-Sobrecarga vazia (como a rotina)" os traz de volta. |
+| D7 | ✅ **usuário, 2026-12-04** — laje: **LP = Espessura-padrão − capa REAL** (camada de capeamento do tipo; capa 5 ou 7…). A rotina subtraía 5 fixo: LA01 (26,5 + capa 7 = 33,5) virava "LP28.5"; agora "LP26.5". Sem camada de capa lida → 5 (como a rotina; os 108 casos do golden seguem iguais). `Renumerador.CapaLaje` + `LeitorRenumerar` (camadas via `LeitorLajes.Camadas`). |
 
 ## Fases
 | Etapa | Entrega | Estado |

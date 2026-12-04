@@ -44,6 +44,13 @@ public class RenumeradorTests
         var p = T(5, "CASSOL-PREO-Pilar-R", CategoriaElemento.Pilar, "R", "x", "", ("SEÇÃO-Altura", 50), ("SEÇÃO-Largura", 40));
         Assert.Equal("R-40x50cm-P03", Renumerador.Nome(p, "P03").Nome);
         Assert.Equal("LA02-LP20 SC=1000", Renumerador.Nome(Laje(6, "Laje 25", "", 25, 1000), "LA02").Nome);
+        // D7 (2026-12-04): LP = espessura − capa REAL. LA01 do 30.352-01: 26,5 + capa 7 = 33,5 → LP26.5 (a rotina dava LP28.5)
+        var la01 = T(7, "Piso", CategoriaElemento.Laje, "LP", "LA01-LP28.5 SC=2000", "LA01",
+                     ("Espessura-padrão", 33.5), ("LAJE-Sobrecarga", 2000), (Renumerador.CapaLaje, 7));
+        Assert.Equal("LA01-LP26.5 SC=2000", Renumerador.Nome(la01, "LA01").Nome);
+        var capa5 = T(8, "Piso", CategoriaElemento.Laje, "LP", "x", "LA02",
+                      ("Espessura-padrão", 25), ("LAJE-Sobrecarga", 1000), (Renumerador.CapaLaje, 5));
+        Assert.Equal("LA02-LP20 SC=1000", Renumerador.Nome(capa5, "LA02").Nome);
     }
 
     [Fact]

@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-04 (Renumerar D7 — LP com a capa real)
+- Nome das lajes: LP = Espessura-padrão − camada de capeamento do tipo (a rotina usava 5 fixo: LA01 capa 7 → "LP28.5",
+  agora "LP26.5"). Sem capa lida → 5 (golden da rotina inalterado). Teste em RenumeradorTests. 775 xUnit.
+
 ## 2026-12-04 (ícones dos botões)
 - 6 ícones do Claude Design (`referencias/cassol-dimensionamento-icones-v2/`, fora do git) embutidos no add-in se a pasta
   existir; `Icones.Para` com fallback para o ícone de letras. docs/13-icones-prompt.md.

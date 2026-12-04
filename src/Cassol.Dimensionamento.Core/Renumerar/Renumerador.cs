@@ -40,6 +40,11 @@ public static class Renumerador
 {
     public const string SecaoAltura = "SEÇÃO-Altura";
     public const string Espessura = "Espessura-padrão";
+    /// <summary>Pseudo-parâmetro: espessura da camada de capeamento do tipo de piso (cm), lida pelo LeitorRenumerar.
+    /// D7 (usuário, 2026-12-04): LP = Espessura-padrão − capa REAL (5 ou 7…); a rotina subtraía 5 fixo (LA01 capa 7 → "LP28.5").</summary>
+    public const string CapaLaje = "(camada de capeamento)";
+    /// <summary>Capa da rotina (usada quando a camada não é lida).</summary>
+    public const double CapaRotina = 5;
     public const string Sobrecarga = "LAJE-Sobrecarga";
     public const string VaoLaje = "LAJE-Vão";
     public const string MesaSupAltura = "MESA SUPERIOR-Altura";
@@ -86,7 +91,7 @@ public static class Renumerador
             if (t.P(Espessura) is not double esp || t.P(Sobrecarga) is not double sc)
                 return (null, "parametro ausente (Espessura-padrão / LAJE-Sobrecarga)");
             if (marca.Length == 0) return (null, "Marca de tipo vazia");
-            return ($"{marca}-LP{Fmt(esp - 5)} SC={Fmt(sc)}", null);
+            return ($"{marca}-LP{Fmt(esp - (t.P(CapaLaje) ?? CapaRotina))} SC={Fmt(sc)}", null);     // D7
         }
         var f = Familias.FirstOrDefault(x => x.Nome == t.Familia);
         if (f is null) return (null, $"família {t.Familia} não tratada");

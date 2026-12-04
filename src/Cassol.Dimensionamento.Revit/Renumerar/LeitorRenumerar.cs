@@ -69,7 +69,10 @@ public static class LeitorRenumerar
             {
                 Id = ft.Id.Value, Familia = Renumerador.FamiliaPiso, Categoria = CategoriaElemento.Laje, Modelo = "LP", NomeAtual = ft.Name,
                 Marca = Marca(ft), NPecas = inst.Count, Instancias = inst, SobrecargaVazia = !psc.HasValue,
-                Parametros = Renumerador.ParametrosLaje.ToDictionary(n => n, n => GetDouble(ft, n)),
+                Parametros = Renumerador.ParametrosLaje.ToDictionary(n => n, n => GetDouble(ft, n))
+                    .Append(new KeyValuePair<string, double?>(Renumerador.CapaLaje,
+                                                              LajeAlveolar.LeitorLajes.Camadas(doc, ft).Capa))   // D7: capa real
+                    .ToDictionary(kv => kv.Key, kv => kv.Value),
             });
         }
         ocupados[Renumerador.FamiliaPiso] = tiposPiso.Where(t => !noLista.Contains(t.Id.Value)).Select(t => t.Name).ToHashSet();
