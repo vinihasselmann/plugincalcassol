@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-03 (fechamentos)
+- R4c ✅ (aba R testada no Revit pelo usuário), T4 ✅ (comparação com o app antigo feita pelo usuário),
+  Renumerar D6 ✅ confirmado (pisos com LAJE-Sobrecarga vazia escondidos por padrão; caixa os mostra).
+
 ## 2026-12-03 (Renumerar elementos — N3: janela e botão)
 - `Revit/Renumerar/`: leitor (tipos usados, get_double da rotina), gravador (Marca de tipo + nome numa TransactionGroup;
   nomes em 2 passadas para trocas A↔B; log CSV), janela (filtros, marca editável, nome novo ao vivo, repetidos/erros em

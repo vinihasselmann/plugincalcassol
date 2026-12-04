@@ -14,10 +14,11 @@ Como usar:
 | Fase | Etapas | Status |
 |---|---|---|
 | 1a VP-L | 0–7 | ✅ feitas (7: falta só o 🔶 teste em cópia do modelo + Ctrl+Z) |
-| 1b VP-T | T0–T7 | ✅ T0–T3, T5, T6, T7 (T7c testada no Revit pelo usuário 2026-12-03); pendentes: T4 no PC da empresa; conferência à mão com planilhas reais de T |
+| 1b VP-T | T0–T7 | ✅ T0–T7 (T7c testada no Revit 2026-12-03; T4 feita pelo usuário 2026-12-03); pendente: conferência à mão com planilhas reais de T |
 | Ferramenta | ponte MCP Revit | ✅ `ferramentas/revit-mcp` (própria; Fluxor proibido) — instalar em cada PC |
 | 1c VP-I | I0–I7 | ✅ I0–I7 (abas L/T/I, testada no Revit); melhorias M1–M3 ✅; "Testar viga sem protensão" (L/T) ✅; "Peças no modelo" ✅ |
-| **1d VP-R** | **R0–R4c** | ▶ **R0–R4b ✅ (2026-12-03)**, motor = cópia do motor da L (docs/10); **falta R4c: teste do usuário no Revit** (instalar com o Revit fechado) + commit da R4 |
+| 1d VP-R | R0–R4c | ✅ R0–R4c (2026-12-03), motor = cópia do motor da L (docs/10) |
+| Renumerar | N0–N4 | ✅ (2026-12-03, docs/11; D6 confirmado) |
 | 1d U | — | futuro (R/U adequáveis no catálogo com `usar: false`; U8 60/65/70 × 40) |
 | 2 Lajes | J0–J7 | aguardando planilha |
 | Memoriais | 8 | adiada (decisão 2026-11-26) — feita depois das lajes, para todas as tipologias |
@@ -377,13 +378,8 @@ DEPOIS de dimensionada (só vigas L; se a R precisar de mais, fica a dela); cama
 | R3 | porte C# `Core/Vigas/VPR/` (cópias da L + OtimizadorVPR) — 40/40 Excel, 12/12 golden | ✅ |
 | R4a | Core `Vigas/VPR/Leitura|Escrita` (agrupamento, entradas com caixas, AlturaMaiorL, linha, plano de gravação) | ✅ |
 | R4b | Revit `VPR/` + aba **R** nas janelas unificadas (R dimensionada depois da L; Aplicar L+T+I+R) | ✅ |
-| R4c | 🔶 teste do usuário no Revit (V10/V11 do 30.352-01), depois commit | pendente |
+| R4c | teste do usuário no Revit (V10/V11 do 30.352-01) | ✅ 2026-12-03 |
 
-Prompt para retomar a R4c:
-```
-Leia CLAUDE.md, docs/10-plano-VPR.md e PROMPTS.md (Fase 1d). Com o Revit fechado, rode .\build.ps1. Depois,
-no Revit, teste a aba R (V10/V11), confira altura igualada à maior L, parede ligada/desligada e o Aplicar.
-```
 Melhorias possíveis depois: desenhos da seção/elevação na aba R.
 
 ---

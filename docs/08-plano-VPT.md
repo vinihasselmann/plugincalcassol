@@ -212,3 +212,4 @@ genérico. Cada motor continua separado e fiel à sua planilha.
   viga T (`planilha_mao/`); T4 (comparar com calcvigas-main) no PC da empresa; no PC da empresa rodar
   `.venv\Scripts\python -m pip install -r requirements.txt` e `ferramentas\revit-mcp\instalar.ps1` (Revit fechado). Depois: fase I.
 - 2026-12-03 — **T7c ✅** testada no Revit pelo usuário. Fase I iniciada (docs/09-plano-VPI.md).
+- 2026-12-03 — **T4 ✅** comparação com o app antigo feita pelo usuário (informado no chat, sem divergências relatadas).

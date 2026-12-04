@@ -75,7 +75,7 @@ aprovação do projetista) o novo tipo → relatório/memorial.
   cord. na camada 2) — 40 casos no Excel (planilha da L), 0 diferenças; V11 à mão idêntica. **R2 ✅** `engine/vpr_otimizador.py`
   (RR1–RR8, golden 12 casos). **R3 ✅** `Core/Vigas/VPR/` (cópias C# da L +
   OtimizadorVPR; 40/40 Excel, 12/12 golden). **508 pytest + 564 xUnit.** **R4a/R4b ✅** (pilha Core +
-  Revit, aba **R** nas janelas; 570 xUnit). Próxima: R4c (teste no Revit). Pendente do usuário: limite por camada bw 15/20/35/45 (RR8).
+  Revit, aba **R** nas janelas; 570 xUnit). **R4c ✅** testada no Revit (2026-12-03). RR8 confirmada.
   **Renumerar elementos (2026-12-03):** botão novo que substitui a rotina Dynamo `referencias/RenomearElementos.dyn` —
   plano/decisões D1–D5 em `docs/11-renumerar.md`; N0/N1/N2 ✅ (`Core/Renumerar/Renumerador.cs`;
   nomes = código original do .dyn em 108/108 casos do modelo real). **N3 ✅** (botão "Renumerar elementos", painel Modelo).
@@ -86,7 +86,8 @@ aprovação do projetista) o novo tipo → relatório/memorial.
   **Melhorias M1–M3 ✅ (2026-12-03):** b.capa digitável em L/T/I (L com aprovação: EntradasMarca/VmEntradas, hashes
   atualizados); cargas distribuídas da I na janela; **cargas pontuais na T e I = extensão do plugin** (convenção da L,
   biapoiada; docs/02-planilha-VPT/VPI §Extensão). 348 pytest + 462 xUnit. Próxima: build + teste no Revit das melhorias.
-  Pendentes: conferência à mão com planilhas reais de T; T4 (comparar com calcvigas) no PC da empresa.
+  **T4 ✅** (comparação com o app antigo, feita pelo usuário 2026-12-03). Renumerar **D6 ✅** confirmado.
+  Pendentes de vigas: conferência à mão com planilhas reais de T; P12 (rótulo I5-135x60); D4 do Renumerar (provisório).
 - Trabalho em **dois computadores** (empresa e casa), sincronizados por git: registrar TUDO que for feito/decidido
   nos docs (CHANGELOG, docs/0x, CLAUDE.md) — nada pode ficar só na conversa. PC de casa: Excel 16 sim,
   LibreOffice não; `rvt-exemplo/`, `calcvigas-main/`, `CassolPreCalc/` existem só no PC da empresa.

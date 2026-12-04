@@ -36,7 +36,7 @@ Erros da rotina (o tipo fica como está): parâmetro de seção/apoio ausente; l
 - Marca V02 em dois tipos I (I95-40x95 e I90-50x90): nomes diferentes, sem conflito — a janela só avisa.
 - Tipo sem peças `R-50x40cm-P02` existe: se outro pilar 50x40 receber P02, o nome colide → a janela marca (D5).
 
-| D6 | (provisório — usuário não respondeu; adotada a recomendação) Pisos com LAJE-Sobrecarga **vazia** (in loco, terreno) ficam **escondidos** por padrão; a caixa "Mostrar pisos com LAJE-Sobrecarga vazia (como a rotina)" os traz de volta. |
+| D6 | ✅ **confirmado pelo usuário 2026-12-03.** Pisos com LAJE-Sobrecarga **vazia** (in loco, terreno) ficam **escondidos** por padrão; a caixa "Mostrar pisos com LAJE-Sobrecarga vazia (como a rotina)" os traz de volta. |
 
 ## Fases
 | Etapa | Entrega | Estado |
