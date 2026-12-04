@@ -1,0 +1,30 @@
+﻿CASSOL DIMENSIONAMENTO - add-in para Revit 2025
+================================================
+
+INSTALAR
+  1. Feche o Revit.
+  2. Descompacte este ZIP inteiro numa pasta qualquer (ex.: Downloads).
+  3. Dê duplo clique em  Instalar.bat
+  4. Abra o Revit 2025 -> aba "Cassol". Na primeira vez o Revit avisa que o
+     add-in não é assinado: escolha "Sempre carregar".
+
+  Não precisa de administrador: instala só para o usuário do Windows atual, em
+  %AppData%\Autodesk\Revit\Addins\2025\
+  Cada usuário do Windows que for usar o plugin precisa rodar o Instalar.bat.
+
+ATUALIZAR
+  Rode o Instalar.bat do pacote novo (com o Revit fechado). A versão anterior
+  é substituída; as configurações pessoais (%AppData%\Cassol\Dimensionamento)
+  são mantidas.
+
+DESINSTALAR
+  Duplo clique em  Desinstalar.bat  (com o Revit fechado).
+
+PROBLEMAS
+  - "o Revit está aberto": feche todas as janelas do Revit e rode de novo.
+  - A aba "Cassol" não aparece: confira se existe
+    %AppData%\Autodesk\Revit\Addins\2025\Cassol.Dimensionamento.addin
+  - O Windows bloqueou o .bat ("O Windows protegeu o computador"):
+    "Mais informações" -> "Executar assim mesmo".
+
+A versão deste pacote está em versao.txt.

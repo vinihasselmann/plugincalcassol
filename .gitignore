@@ -38,3 +38,6 @@ rvt-exemplo/
 planilha_mao/
 # ícones do Claude Design (pedido do usuário, 2026-12-04) — embutidos no build a partir daqui, se a pasta existir
 referencias/cassol-dimensionamento-icones-v2/
+
+# pacote de instalação gerado (ferramentas/instalador/gerar-instalador.ps1)
+dist/

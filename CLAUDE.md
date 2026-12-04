@@ -190,6 +190,7 @@ Paridade das regras: `tests/comparar_otimizador_app.py` (15/15 + 4 divergências
 - `docs/12-plano-lajes.md` — plano das lajes LP (fase 2: leitura da planilha, identificação no Revit, dúvidas J1–J12)
 - `docs/15-memoriais.md` — etapa 8, memoriais (decisões ME1–ME4, células por tipologia, validação no Excel, fases ME0–ME5)
 - `docs/14-compatibilizar-assento.md` — feature "Compatibilizar altura do assento" (decisões CA1–CA6, fases CA0–CA4)
+- `docs/16-instalador.md` — etapa 10, pacote de instalação para outros PCs (`ferramentas/instalador/`)
 - `docs/10-plano-VPR.md` — plano da viga R (motor da L, regras RR1–RR8, família R no Revit, fases R0–R4)
 - `config/mapeamento_parametros.json` — parâmetros Revit ↔ EntradaVPL (conferidos no rvt-exemplo)
 - `PROMPTS.md` — roteiro de implementação passo a passo

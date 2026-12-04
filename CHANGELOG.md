@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-04 (etapa 10 — instalador para outros PCs)
+- `ferramentas/instalador/gerar-instalador.ps1` → `dist\CassolDimensionamento-<versão>-<data>.zip` (build Release + testes);
+  no PC de destino: descompactar e duplo clique em `Instalar.bat` (por usuário, sem admin; recusa com o Revit aberto;
+  `Desinstalar.bat`). Testado: instalação idêntica ao build (hash) e desinstalação. docs/16-instalador.md.
+
 ## 2026-12-04 (memoriais — nomes ME6)
 - Arquivos: `VIGA XX - VPX YYXZZ.xlsx` (ex. `VIGA 01 - VPI 50X90.xlsx`) e `LAJE XX - LPXX SCXXXX LMÁX=XX,XXM.xlsx`
   (ex. `LAJE 01 - LP26,5 SC2000 LMÁX=07,80M.xlsx`). `Memoriais.NomeArquivoViga/NomeArquivoLaje`. 799 xUnit.
