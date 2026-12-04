@@ -152,3 +152,16 @@ Células da planilha I (`referencias/VIGA 01 - VPI 50X90.xlsx`): docs/02-planilh
 - **I14 (2026-12-03):** com teto CP 40, 8 de 21 casos válidos do golden passavam; vários moderados reprovavam só pela taxa
   CP (43–49). O usuário fixou **50 kg/m³ só na I** → 12 de 21 passam. Os que seguem reprovando (vãos 14–22 m com
   LP32–LP50) estouram a capacidade do catálogo (MRU/Msd, σinf). Desempenho C# (I6): 0,6–2,8 s por viga.
+
+## Laje LP — regras RJ (etapa J3, 2026-12-04; respostas do usuário em docs/12-plano-lajes.md)
+Cálculo = `engine/lp_engine.py` (réplica da planilha de laje, docs/02-planilha-LP.md); escolha/sugestão =
+`engine/lp_otimizador.py` (J5).
+| # | Regra |
+|---|---|
+| RJ1 | **Grupo = Marca de tipo** do piso (LAxx). Laje = Piso cujo tipo tem `Modelo` LPxx e `LAJE-Sobrecarga`/`LAJE-Vão` preenchidos (como o Renumerar, D6). |
+| RJ2 | **Vão de cálculo = maior comprimento de peça** entre apoios de vigas, medido no modelo (docs/12 §Vão de cálculo); trechos que terminam sem viga são **ignorados**. Marca = maior vão entre os pisos dela. |
+| RJ3 | Entradas: SC = `LAJE-Sobrecarga` (total), capa = camada de capeamento do tipo, LP = `Modelo`. Por metro de largura. |
+| RJ4 | **Configurações de cordoalhas = só as 3 da planilha por LP** (padrão Cassol; nunca outras). LP15 com a lógica da planilha (copiada). |
+| RJ5 | Passa → grava `LAJE-Número de Cabos` e `LAJE-Diâmetro dos Cabos` (e o `LAJE-Vão` medido, com aprovação). |
+| RJ6 | **Não passa → 1º perguntar** se quer aumentar a LP: sugere a **próxima LP mais espessa que passa** + o **assento das vigas** que a recebem (espessura da LP nova + capa). Se recusar → continuidade → alvéolos preenchidos (**standby**, J13/J14 — planilhas da Cassol no PC da empresa); por ora fica NÃO PASSA com aviso. |
+| RJ7 | Botão próprio **"Dimensionar lajes"** (separado das vigas). |

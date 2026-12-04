@@ -1,0 +1,114 @@
+"""
+Otimizador / decisão da laje LP (etapa J5, 2026-12-04) — regras RJ1–RJ7 (docs/03 §Laje LP), sobre o motor
+engine/lp_engine.py. Arquivo PRÓPRIO (nada das vigas).
+
+Por Marca de tipo (RJ1):
+  1. vão de cálculo = MAIOR vão entre os pisos da marca (RJ2; cada vão já vem medido no modelo — J7);
+  2. verifica a LP modelada com as 3 configurações da planilha (RJ4) → passa: número e Ø dos cabos (RJ5);
+  3. não passa → motivo (momento / cortante / vão máximo) e SUGESTÃO (RJ6): a próxima LP mais espessa que passa
+     + o assento das vigas que a recebem (espessura da LP + capa). Quem decide é o projetista (pergunta na janela);
+     continuidade e alvéolos preenchidos ficam em standby (J13/J14) → aviso.
+"""
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+from typing import List, Optional, Sequence
+
+from lp_engine import ORDEM_LP, TABELAS, EntradaLP, calcular, normalizar_lp
+
+AVISO_STANDBY = ("continuidade e concretagem de alvéolos ainda não calculadas pelo plugin (aguardando as planilhas "
+                 "da Cassol) — verificar à mão se não for aumentar a LP")
+
+
+def espessura(lp: str) -> float:
+    """'LP26,5' → 26.5 (espessura do painel, cm)."""
+    return float(normalizar_lp(lp)[2:].replace(",", "."))
+
+
+def assento(lp: str, capa: float) -> float:
+    """Altura do assento das vigas que recebem a laje = espessura da LP + capa (P19 das vigas: ASSENTO-Altura = laje + capa)."""
+    return espessura(lp) + capa
+
+
+@dataclass
+class ResultadoLP:
+    marca: str
+    lp: str                          # LP modelada (normalizada)
+    vao: float                       # vão de cálculo (m) = maior da marca
+    sc: float
+    capa: float
+    passou: bool
+    escolha: str                     # texto da planilha ("7 x 12,7mm" ou "NÃO PASSA")
+    n_cabos: Optional[int]
+    diametro: Optional[float]
+    q: float
+    msd: float
+    vsd: float
+    motivos: List[str] = field(default_factory=list)     # por que não passa (com a MAIOR configuração testada)
+    sugestao_lp: Optional[str] = None
+    sugestao_escolha: Optional[str] = None
+    sugestao_n_cabos: Optional[int] = None
+    sugestao_diametro: Optional[float] = None
+    assento_atual: float = 0.0       # espessura da LP modelada + capa
+    assento_sugerido: Optional[float] = None
+    avisos: List[str] = field(default_factory=list)
+    vaos: List[float] = field(default_factory=list)      # vãos dos pisos da marca (m)
+
+    @property
+    def mensagem(self) -> str:
+        if self.passou:
+            return f"{self.lp}: {self.escolha}"
+        if self.sugestao_lp:
+            return (f"{self.lp} NÃO PASSA ({', '.join(self.motivos)}) — sugestão: {self.sugestao_lp} {self.sugestao_escolha}, "
+                    f"assento das vigas {self.assento_atual:g} → {self.assento_sugerido:g} cm")
+        return f"{self.lp} NÃO PASSA ({', '.join(self.motivos)}) — nenhuma LP mais espessa passa"
+
+
+def _motivos(lp: str, e: EntradaLP, det: dict) -> List[str]:
+    """Qual verificação falha com a MAIOR configuração testada (informativo; a escolha é a da planilha)."""
+    t = TABELAS[lp]
+    maior = t.configs[min(t.testadas)]     # tabela da maior para a menor: menor índice testado = maior configuração
+    m = []
+    if det["msd"] > maior.m_max:
+        m.append(f"momento {det['msd']:.0f} > {maior.m_max:.0f} kgf·m/m ({maior.texto})")
+    if det["vsd"] > maior.v_max:
+        m.append(f"cortante {det['vsd']:.0f} > {maior.v_max:.0f} kgf/m ({maior.texto})")
+    if lp != "LP15" and e.vao > t.vao_max:
+        m.append(f"vão {e.vao:g} > máximo {t.vao_max:g} m")
+    return m or ["combinação das verificações"]
+
+
+def dimensionar_marca(marca: str, modelo: str, sc: float, capa: float, vaos: Sequence[float]) -> ResultadoLP:
+    """vaos = vão (m) de cada piso da marca, medido no modelo. Vale o maior (RJ2)."""
+    lp = normalizar_lp(modelo)
+    if lp not in TABELAS:
+        raise KeyError(f"{marca}: LP desconhecida {modelo!r}")
+    if not vaos:
+        raise ValueError(f"{marca}: nenhum vão")
+    vao = max(vaos)
+    e = EntradaLP(sc=sc, vao=vao, capa=capa)
+    r = calcular(e)["lps"]
+    det = r[lp]
+    res = ResultadoLP(marca=marca, lp=lp, vao=vao, sc=sc, capa=capa, passou=det["passou"], escolha=det["escolha"],
+                      n_cabos=det["n_cabos"], diametro=det["diametro"], q=det["q"], msd=det["msd"], vsd=det["vsd"],
+                      assento_atual=assento(lp, capa), vaos=sorted(vaos, reverse=True))
+    if res.passou:
+        return res
+    res.motivos = _motivos(lp, e, det)
+    for outra in ORDEM_LP[ORDEM_LP.index(lp) + 1:]:
+        if r[outra]["passou"]:
+            res.sugestao_lp = outra
+            res.sugestao_escolha = r[outra]["escolha"]
+            res.sugestao_n_cabos = r[outra]["n_cabos"]
+            res.sugestao_diametro = r[outra]["diametro"]
+            res.assento_sugerido = assento(outra, capa)
+            break
+    res.avisos.append(AVISO_STANDBY)
+    if res.sugestao_lp is None:
+        res.avisos.append("nenhuma LP mais espessa passa com este vão e sobrecarga")
+    return res
+
+
+if __name__ == "__main__":
+    for m, lp, sc, capa in [("LA03", "LP20", 500, 5), ("LA02", "LP20", 1000, 5), ("LA01", "LP26.5", 2000, 7)]:
+        print(m, dimensionar_marca(m, lp, sc, capa, [7.8, 5.876, 4.737]).mensagem)

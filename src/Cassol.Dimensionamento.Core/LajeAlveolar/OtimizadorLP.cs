@@ -1,0 +1,106 @@
+using System.Globalization;
+
+namespace Cassol.Dimensionamento.Core.LajeAlveolar;
+
+/// <summary>Resultado de uma Marca de tipo de laje (porte de lp_otimizador.ResultadoLP).</summary>
+public sealed class ResultadoMarcaLP
+{
+    public required string Marca { get; init; }
+    public required string Lp { get; init; }
+    public double Vao { get; init; }
+    public double Sc { get; init; }
+    public double Capa { get; init; }
+    public bool Passou { get; init; }
+    public required string Escolha { get; init; }
+    public int? NCabos { get; init; }
+    public double? Diametro { get; init; }
+    public double Q { get; init; }
+    public double Msd { get; init; }
+    public double Vsd { get; init; }
+    public List<string> Motivos { get; } = new();
+    public string? SugestaoLp { get; internal set; }
+    public string? SugestaoEscolha { get; internal set; }
+    public int? SugestaoNCabos { get; internal set; }
+    public double? SugestaoDiametro { get; internal set; }
+    public double AssentoAtual { get; init; }
+    public double? AssentoSugerido { get; internal set; }
+    public List<string> Avisos { get; } = new();
+    public required IReadOnlyList<double> Vaos { get; init; }
+
+    public string Mensagem =>
+        Passou ? $"{Lp}: {Escolha}"
+        : SugestaoLp is not null
+            ? $"{Lp} NÃO PASSA ({string.Join(", ", Motivos)}) — sugestão: {SugestaoLp} {SugestaoEscolha}, " +
+              $"assento das vigas {OtimizadorLP.G(AssentoAtual)} → {OtimizadorLP.G(AssentoSugerido!.Value)} cm"
+            : $"{Lp} NÃO PASSA ({string.Join(", ", Motivos)}) — nenhuma LP mais espessa passa";
+}
+
+/// <summary>
+/// Otimizador / decisão da laje LP (etapa J6) — porte de engine/lp_otimizador.py (golden tests/golden/otimizador_lp_casos.json).
+/// Regras RJ1–RJ7 (docs/03 §Laje LP): maior vão da marca; 3 configurações da planilha; não passa → motivo + sugestão da
+/// próxima LP mais espessa que passa + assento das vigas (LP + capa); continuidade/alvéolos em standby (aviso).
+/// </summary>
+public static class OtimizadorLP
+{
+    public const string AvisoStandby =
+        "continuidade e concretagem de alvéolos ainda não calculadas pelo plugin (aguardando as planilhas da Cassol) — " +
+        "verificar à mão se não for aumentar a LP";
+
+    /// <summary>Python f"{x:g}" (6 algarismos significativos, sem zeros à direita).</summary>
+    internal static string G(double x) => x.ToString("G6", CultureInfo.InvariantCulture);
+
+    /// <summary>Python f"{x:.0f}" (meio para par, como o Python em valores binários exatos).</summary>
+    internal static string F0(double x) => Math.Round(x, MidpointRounding.ToEven).ToString("F0", CultureInfo.InvariantCulture);
+
+    /// <summary>'LP26,5' → 26.5 (cm).</summary>
+    public static double Espessura(string lp) =>
+        double.Parse(MotorLP.NormalizarLp(lp)[2..].Replace(',', '.'), CultureInfo.InvariantCulture);
+
+    /// <summary>Assento das vigas que recebem a laje = espessura da LP + capa.</summary>
+    public static double Assento(string lp, double capa) => Espessura(lp) + capa;
+
+    private static List<string> MotivosDe(string lp, EntradaLP e, ResultadoLinhaLP det)
+    {
+        var t = MotorLP.Tabelas[lp];
+        var maior = t.Configs[t.Testadas.Min()];      // tabela da maior para a menor
+        var m = new List<string>();
+        if (det.Msd > maior.MMax) m.Add($"momento {F0(det.Msd)} > {F0(maior.MMax)} kgf·m/m ({maior.Texto})");
+        if (det.Vsd > maior.VMax) m.Add($"cortante {F0(det.Vsd)} > {F0(maior.VMax)} kgf/m ({maior.Texto})");
+        if (lp != "LP15" && e.Vao > t.VaoMax) m.Add($"vão {G(e.Vao)} > máximo {G(t.VaoMax)} m");
+        if (m.Count == 0) m.Add("combinação das verificações");
+        return m;
+    }
+
+    /// <summary>vaos = vão (m) de cada piso da marca, medido no modelo. Vale o maior (RJ2).</summary>
+    public static ResultadoMarcaLP DimensionarMarca(string marca, string modelo, double sc, double capa, IReadOnlyCollection<double> vaos)
+    {
+        string lp = MotorLP.NormalizarLp(modelo);
+        if (!MotorLP.Tabelas.ContainsKey(lp)) throw new KeyNotFoundException($"{marca}: LP desconhecida '{modelo}'");
+        if (vaos.Count == 0) throw new ArgumentException($"{marca}: nenhum vão");
+        double vao = vaos.Max();
+        var e = new EntradaLP(sc, vao, capa);
+        var r = MotorLP.Calcular(e);
+        var det = r[lp];
+        var res = new ResultadoMarcaLP
+        {
+            Marca = marca, Lp = lp, Vao = vao, Sc = sc, Capa = capa, Passou = det.Passou, Escolha = det.Escolha,
+            NCabos = det.NCabos, Diametro = det.Diametro, Q = det.Q, Msd = det.Msd, Vsd = det.Vsd,
+            AssentoAtual = Assento(lp, capa), Vaos = vaos.OrderByDescending(v => v).ToList(),
+        };
+        if (res.Passou) return res;
+        res.Motivos.AddRange(MotivosDe(lp, e, det));
+        foreach (var outra in MotorLP.OrdemLp.Skip(MotorLP.OrdemLp.ToList().IndexOf(lp) + 1))
+        {
+            if (!r[outra].Passou) continue;
+            res.SugestaoLp = outra;
+            res.SugestaoEscolha = r[outra].Escolha;
+            res.SugestaoNCabos = r[outra].NCabos;
+            res.SugestaoDiametro = r[outra].Diametro;
+            res.AssentoSugerido = Assento(outra, capa);
+            break;
+        }
+        res.Avisos.Add(AvisoStandby);
+        if (res.SugestaoLp is null) res.Avisos.Add("nenhuma LP mais espessa passa com este vão e sobrecarga");
+        return res;
+    }
+}

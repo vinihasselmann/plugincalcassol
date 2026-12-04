@@ -73,6 +73,11 @@ Detalhes em docs/02-planilha-VPT.md §"Fórmulas que parecem inconsistentes".
 | C323 | Vc0 com a área `ac − bw·yp` em vez de bw·d. |
 | C337 | estribo da mesa com 3,35 cm²/m fixo. |
 
+## Planilha de laje LP — suspeitas SJ1–SJ6
+Detalhes e decisões em docs/02-planilha-LP.md §Suspeitas (etapa J1, 2026-12-04): SJ1 (só 3 configurações) e SJ2 (LP15)
+= **regras** (copiar como está); SJ3/SJ4 (continuidade/alvéolos) **standby**; SJ5 (tabelas fixas capa 5/fck 30) e SJ6
+(capa + 1 cm) reproduzidas como estão. J13/J14 (alvéolos, continuidade) aguardam as planilhas do PC da empresa.
+
 ## Observação de aritmética (não é pendência de engenharia)
 - O Excel zera `a − b` quando a e b distam ≤ 7 ULPs (medido no Excel 16, 2026-11-27). O motor VP-T reproduz isso no
   diagrama de momentos (apoio); só DT118/H47 (informativos) dependem disso — docs/02-planilha-VPT.md §Motor e validação.

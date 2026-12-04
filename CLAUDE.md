@@ -87,6 +87,20 @@ aprovação do projetista) o novo tipo → relatório/memorial.
   atualizados); cargas distribuídas da I na janela; **cargas pontuais na T e I = extensão do plugin** (convenção da L,
   biapoiada; docs/02-planilha-VPT/VPI §Extensão). 348 pytest + 462 xUnit. Próxima: build + teste no Revit das melhorias.
   **T4 ✅** (comparação com o app antigo, feita pelo usuário 2026-12-03). Renumerar **D6 ✅** confirmado.
+  **Fase 2 (lajes LP) iniciada 2026-12-03:** planilha `referencias/LAJE 01 - LP26,5 SC2000 LMÁX=07,80M.xlsx` (verificação por
+  tabela, por metro de largura). J0 ✅ plano/decisões em `docs/12-plano-lajes.md` (vão = maior trecho livre entre vigas
+  na altura da laje, um piso por área; botão próprio "Dimensionar lajes"; grava `LAJE-Número de Cabos`/`LAJE-Diâmetro dos
+  Cabos`; alvéolos e continuidade em **standby**). **J1 ✅** `docs/02-planilha-LP.md`. **J2 ✅** `engine/lp_engine.py` (40 casos no Excel 16: 0 diferenças, erro 0;
+  golden `tests/golden/lp_casos.json`). **J3 ✅** regras RJ1–RJ7 (docs/03 §Laje LP). **J5 ✅** `engine/lp_otimizador.py` (maior vão da marca, escolha, sugestão de LP +
+  assento; golden `otimizador_lp_casos.json`, 20 casos). J4 (calcvigas) no PC da empresa. **J6 ✅** `Core/LajeAlveolar/` (MotorLP/OtimizadorLP bit a bit; namespace
+  `LajeAlveolar` — `Lajes` colide com os motores T/I). **589 pytest + 761 xUnit.**
+  **J7a (código ✅)** vão geométrico: `Core/LajeAlveolar/VaoGeometrico.cs` + `Revit/LajeAlveolar/LeitorLajes.cs` + botão
+  "Diagnóstico lajes" (painel Lajes, só leitura). 769 xUnit. J7a testada no Revit 2026-12-04 (trechos isolados
+  descartados; piso inclinado avisado). **J7b (código ✅)** botão "Dimensionar lajes" (janela + gravação dos cabos;
+  J17 troca de LP aceita altera o próprio tipo, J18 LAJE-Vão opcional,
+  J19 SC editada grava LAJE-Sobrecarga). 772 xUnit. Ícones: `referencias/cassol-dimensionamento-icones-v2/` (fora do git; embutidos se a pasta
+  existir, senão letras — copiar a pasta à mão no outro PC); prompt em `docs/13-icones-prompt.md`.
+  Próxima: 🔶 teste da J7b no Revit.
   Pendentes de vigas: conferência à mão com planilhas reais de T; P12 (rótulo I5-135x60); D4 do Renumerar (provisório).
 - Trabalho em **dois computadores** (empresa e casa), sincronizados por git: registrar TUDO que for feito/decidido
   nos docs (CHANGELOG, docs/0x, CLAUDE.md) — nada pode ficar só na conversa. PC de casa: Excel 16 sim,
@@ -160,6 +174,8 @@ Paridade das regras: `tests/comparar_otimizador_app.py` (15/15 + 4 divergências
 - `docs/08-plano-VPT.md` — plano de ataque da viga T (fases T0–T7, dúvidas, arquivos, andamento)
 - `docs/09-plano-VPI.md` — plano de ataque da viga I (fases I0–I7, geometria do catálogo I, dúvidas I1–I13)
 - `docs/11-renumerar.md` — botão "Renumerar elementos" (regras da rotina Dynamo, decisões D1–D5, fases N0–N4)
+- `docs/02-planilha-LP.md` — mapeamento da planilha de laje LP (etapa J1: J3:J8, tabelas, LP15 como está)
+- `docs/12-plano-lajes.md` — plano das lajes LP (fase 2: leitura da planilha, identificação no Revit, dúvidas J1–J12)
 - `docs/10-plano-VPR.md` — plano da viga R (motor da L, regras RR1–RR8, família R no Revit, fases R0–R4)
 - `config/mapeamento_parametros.json` — parâmetros Revit ↔ EntradaVPL (conferidos no rvt-exemplo)
 - `PROMPTS.md` — roteiro de implementação passo a passo

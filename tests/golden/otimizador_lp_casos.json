@@ -1,0 +1,818 @@
+[
+ {
+  "nome": "LA03 modelo",
+  "entrada": {
+   "marca": "LA03",
+   "modelo": "LP20",
+   "sc": 500,
+   "capa": 5,
+   "vaos": [
+    7.8,
+    5.876,
+    4.737
+   ]
+  },
+  "saida": {
+   "marca": "LA03",
+   "lp": "LP20",
+   "vao": 7.8,
+   "sc": 500,
+   "capa": 5,
+   "passou": true,
+   "escolha": "5 x 12,7mm",
+   "n_cabos": 5,
+   "diametro": 12.7,
+   "q": 935.0,
+   "msd": 7110.674999999999,
+   "vsd": 3646.5,
+   "motivos": [],
+   "sugestao_lp": null,
+   "sugestao_escolha": null,
+   "sugestao_n_cabos": null,
+   "sugestao_diametro": null,
+   "assento_atual": 25.0,
+   "assento_sugerido": null,
+   "avisos": [],
+   "vaos": [
+    7.8,
+    5.876,
+    4.737
+   ],
+   "mensagem": "LP20: 5 x 12,7mm"
+  }
+ },
+ {
+  "nome": "LA02 mercado",
+  "entrada": {
+   "marca": "LA02",
+   "modelo": "LP20",
+   "sc": 1000,
+   "capa": 5,
+   "vaos": [
+    7.8,
+    7.8,
+    5.876
+   ]
+  },
+  "saida": {
+   "marca": "LA02",
+   "lp": "LP20",
+   "vao": 7.8,
+   "sc": 1000,
+   "capa": 5,
+   "passou": true,
+   "escolha": "7 x 12,7mm",
+   "n_cabos": 7,
+   "diametro": 12.7,
+   "q": 1435.0,
+   "msd": 10913.175,
+   "vsd": 5596.5,
+   "motivos": [],
+   "sugestao_lp": null,
+   "sugestao_escolha": null,
+   "sugestao_n_cabos": null,
+   "sugestao_diametro": null,
+   "assento_atual": 25.0,
+   "assento_sugerido": null,
+   "avisos": [],
+   "vaos": [
+    7.8,
+    7.8,
+    5.876
+   ],
+   "mensagem": "LP20: 7 x 12,7mm"
+  }
+ },
+ {
+  "nome": "LA01 cortante → LP32",
+  "entrada": {
+   "marca": "LA01",
+   "modelo": "LP26.5",
+   "sc": 2000,
+   "capa": 7,
+   "vaos": [
+    7.8
+   ]
+  },
+  "saida": {
+   "marca": "LA01",
+   "lp": "LP26,5",
+   "vao": 7.8,
+   "sc": 2000,
+   "capa": 7,
+   "passou": false,
+   "escolha": "NÃO PASSA",
+   "n_cabos": null,
+   "diametro": null,
+   "q": 2570.0,
+   "msd": 19544.85,
+   "vsd": 10023.0,
+   "motivos": [
+    "cortante 10023 > 7879 kgf/m (10 x 12,7mm)"
+   ],
+   "sugestao_lp": "LP32",
+   "sugestao_escolha": "11 x 12,7mm",
+   "sugestao_n_cabos": 11,
+   "sugestao_diametro": 12.7,
+   "assento_atual": 33.5,
+   "assento_sugerido": 39.0,
+   "avisos": [
+    "continuidade e concretagem de alvéolos ainda não calculadas pelo plugin (aguardando as planilhas da Cassol) — verificar à mão se não for aumentar a LP"
+   ],
+   "vaos": [
+    7.8
+   ],
+   "mensagem": "LP26,5 NÃO PASSA (cortante 10023 > 7879 kgf/m (10 x 12,7mm)) — sugestão: LP32 11 x 12,7mm, assento das vigas 33.5 → 39 cm"
+  }
+ },
+ {
+  "nome": "LP15 leve",
+  "entrada": {
+   "marca": "LA10",
+   "modelo": "LP15",
+   "sc": 300,
+   "capa": 5,
+   "vaos": [
+    5.0
+   ]
+  },
+  "saida": {
+   "marca": "LA10",
+   "lp": "LP15",
+   "vao": 5.0,
+   "sc": 300,
+   "capa": 5,
+   "passou": true,
+   "escolha": "7 x 9,5mm",
+   "n_cabos": 7,
+   "diametro": 9.5,
+   "q": 695.0,
+   "msd": 2171.875,
+   "vsd": 1737.5,
+   "motivos": [],
+   "sugestao_lp": null,
+   "sugestao_escolha": null,
+   "sugestao_n_cabos": null,
+   "sugestao_diametro": null,
+   "assento_atual": 20.0,
+   "assento_sugerido": null,
+   "avisos": [],
+   "vaos": [
+    5.0
+   ],
+   "mensagem": "LP15: 7 x 9,5mm"
+  }
+ },
+ {
+  "nome": "LP15 momento entre 7x9,5 e 9x9,5",
+  "entrada": {
+   "marca": "LA11",
+   "modelo": "LP15",
+   "sc": 500,
+   "capa": 5,
+   "vaos": [
+    7.0
+   ]
+  },
+  "saida": {
+   "marca": "LA11",
+   "lp": "LP15",
+   "vao": 7.0,
+   "sc": 500,
+   "capa": 5,
+   "passou": true,
+   "escolha": "9 x 9,5mm",
+   "n_cabos": 9,
+   "diametro": 9.5,
+   "q": 895.0,
+   "msd": 5481.875,
+   "vsd": 3132.5,
+   "motivos": [],
+   "sugestao_lp": null,
+   "sugestao_escolha": null,
+   "sugestao_n_cabos": null,
+   "sugestao_diametro": null,
+   "assento_atual": 20.0,
+   "assento_sugerido": null,
+   "avisos": [],
+   "vaos": [
+    7.0
+   ],
+   "mensagem": "LP15: 9 x 9,5mm"
+  }
+ },
+ {
+  "nome": "LP15 vão 10 (planilha não confere)",
+  "entrada": {
+   "marca": "LA12",
+   "modelo": "LP15",
+   "sc": 100,
+   "capa": 0,
+   "vaos": [
+    10.0
+   ]
+  },
+  "saida": {
+   "marca": "LA12",
+   "lp": "LP15",
+   "vao": 10.0,
+   "sc": 100,
+   "capa": 0,
+   "passou": true,
+   "escolha": "7 x 9,5mm",
+   "n_cabos": 7,
+   "diametro": 9.5,
+   "q": 370.0,
+   "msd": 4625.0,
+   "vsd": 1850.0,
+   "motivos": [],
+   "sugestao_lp": null,
+   "sugestao_escolha": null,
+   "sugestao_n_cabos": null,
+   "sugestao_diametro": null,
+   "assento_atual": 15.0,
+   "assento_sugerido": null,
+   "avisos": [],
+   "vaos": [
+    10.0
+   ],
+   "mensagem": "LP15: 7 x 9,5mm"
+  }
+ },
+ {
+  "nome": "LP20 vão 12,5 > máx → LP26,5",
+  "entrada": {
+   "marca": "LA13",
+   "modelo": "LP20",
+   "sc": 50,
+   "capa": 5,
+   "vaos": [
+    12.5
+   ]
+  },
+  "saida": {
+   "marca": "LA13",
+   "lp": "LP20",
+   "vao": 12.5,
+   "sc": 50,
+   "capa": 5,
+   "passou": false,
+   "escolha": "NÃO PASSA",
+   "n_cabos": null,
+   "diametro": null,
+   "q": 485.0,
+   "msd": 9472.65625,
+   "vsd": 3031.25,
+   "motivos": [
+    "vão 12.5 > máximo 12 m"
+   ],
+   "sugestao_lp": "LP26,5",
+   "sugestao_escolha": "6 x 12,7mm",
+   "sugestao_n_cabos": 6,
+   "sugestao_diametro": 12.7,
+   "assento_atual": 25.0,
+   "assento_sugerido": 31.5,
+   "avisos": [
+    "continuidade e concretagem de alvéolos ainda não calculadas pelo plugin (aguardando as planilhas da Cassol) — verificar à mão se não for aumentar a LP"
+   ],
+   "vaos": [
+    12.5
+   ],
+   "mensagem": "LP20 NÃO PASSA (vão 12.5 > máximo 12 m) — sugestão: LP26,5 6 x 12,7mm, assento das vigas 25 → 31.5 cm"
+  }
+ },
+ {
+  "nome": "LP20 vão 12 exato",
+  "entrada": {
+   "marca": "LA14",
+   "modelo": "LP20",
+   "sc": 50,
+   "capa": 5,
+   "vaos": [
+    12.0,
+    11.0
+   ]
+  },
+  "saida": {
+   "marca": "LA14",
+   "lp": "LP20",
+   "vao": 12.0,
+   "sc": 50,
+   "capa": 5,
+   "passou": true,
+   "escolha": "5 x 12,7mm",
+   "n_cabos": 5,
+   "diametro": 12.7,
+   "q": 485.0,
+   "msd": 8730.0,
+   "vsd": 2910.0,
+   "motivos": [],
+   "sugestao_lp": null,
+   "sugestao_escolha": null,
+   "sugestao_n_cabos": null,
+   "sugestao_diametro": null,
+   "assento_atual": 25.0,
+   "assento_sugerido": null,
+   "avisos": [],
+   "vaos": [
+    12.0,
+    11.0
+   ],
+   "mensagem": "LP20: 5 x 12,7mm"
+  }
+ },
+ {
+  "nome": "LP26,5 vão 15,5 → LP32",
+  "entrada": {
+   "marca": "LA15",
+   "modelo": "LP26,5",
+   "sc": 100,
+   "capa": 5,
+   "vaos": [
+    15.5
+   ]
+  },
+  "saida": {
+   "marca": "LA15",
+   "lp": "LP26,5",
+   "vao": 15.5,
+   "sc": 100,
+   "capa": 5,
+   "passou": false,
+   "escolha": "NÃO PASSA",
+   "n_cabos": null,
+   "diametro": null,
+   "q": 620.0,
+   "msd": 18619.375,
+   "vsd": 4805.0,
+   "motivos": [
+    "vão 15.5 > máximo 15 m"
+   ],
+   "sugestao_lp": "LP32",
+   "sugestao_escolha": "9 x 12,7mm",
+   "sugestao_n_cabos": 9,
+   "sugestao_diametro": 12.7,
+   "assento_atual": 31.5,
+   "assento_sugerido": 37.0,
+   "avisos": [
+    "continuidade e concretagem de alvéolos ainda não calculadas pelo plugin (aguardando as planilhas da Cassol) — verificar à mão se não for aumentar a LP"
+   ],
+   "vaos": [
+    15.5
+   ],
+   "mensagem": "LP26,5 NÃO PASSA (vão 15.5 > máximo 15 m) — sugestão: LP32 9 x 12,7mm, assento das vigas 31.5 → 37 cm"
+  }
+ },
+ {
+  "nome": "LP32 só 3 configs (9x12,7)",
+  "entrada": {
+   "marca": "LA16",
+   "modelo": "LP32",
+   "sc": 96.25,
+   "capa": 5,
+   "vaos": [
+    16.0
+   ]
+  },
+  "saida": {
+   "marca": "LA16",
+   "lp": "LP32",
+   "vao": 16.0,
+   "sc": 96.25,
+   "capa": 5,
+   "passou": true,
+   "escolha": "9 x 12,7mm",
+   "n_cabos": 9,
+   "diametro": 12.7,
+   "q": 656.25,
+   "msd": 21000.0,
+   "vsd": 5250.0,
+   "motivos": [],
+   "sugestao_lp": null,
+   "sugestao_escolha": null,
+   "sugestao_n_cabos": null,
+   "sugestao_diametro": null,
+   "assento_atual": 37.0,
+   "assento_sugerido": null,
+   "avisos": [],
+   "vaos": [
+    16.0
+   ],
+   "mensagem": "LP32: 9 x 12,7mm"
+  }
+ },
+ {
+  "nome": "LP32 pesada: nada passa",
+  "entrada": {
+   "marca": "LA17",
+   "modelo": "LP32",
+   "sc": 3000,
+   "capa": 5,
+   "vaos": [
+    9.0
+   ]
+  },
+  "saida": {
+   "marca": "LA17",
+   "lp": "LP32",
+   "vao": 9.0,
+   "sc": 3000,
+   "capa": 5,
+   "passou": false,
+   "escolha": "NÃO PASSA",
+   "n_cabos": null,
+   "diametro": null,
+   "q": 3560.0,
+   "msd": 36045.0,
+   "vsd": 16020.0,
+   "motivos": [
+    "momento 36045 > 29890 kgf·m/m (11 x 12,7mm)",
+    "cortante 16020 > 10192 kgf/m (11 x 12,7mm)"
+   ],
+   "sugestao_lp": null,
+   "sugestao_escolha": null,
+   "sugestao_n_cabos": null,
+   "sugestao_diametro": null,
+   "assento_atual": 37.0,
+   "assento_sugerido": null,
+   "avisos": [
+    "continuidade e concretagem de alvéolos ainda não calculadas pelo plugin (aguardando as planilhas da Cassol) — verificar à mão se não for aumentar a LP",
+    "nenhuma LP mais espessa passa com este vão e sobrecarga"
+   ],
+   "vaos": [
+    9.0
+   ],
+   "mensagem": "LP32 NÃO PASSA (momento 36045 > 29890 kgf·m/m (11 x 12,7mm), cortante 16020 > 10192 kgf/m (11 x 12,7mm)) — nenhuma LP mais espessa passa"
+  }
+ },
+ {
+  "nome": "LP40 vão 17,5: nada passa",
+  "entrada": {
+   "marca": "LA18",
+   "modelo": "LP40",
+   "sc": 100,
+   "capa": 5,
+   "vaos": [
+    17.5
+   ]
+  },
+  "saida": {
+   "marca": "LA18",
+   "lp": "LP40",
+   "vao": 17.5,
+   "sc": 100,
+   "capa": 5,
+   "passou": false,
+   "escolha": "NÃO PASSA",
+   "n_cabos": null,
+   "diametro": null,
+   "q": 720.0,
+   "msd": 27562.5,
+   "vsd": 6300.0,
+   "motivos": [
+    "vão 17.5 > máximo 17 m"
+   ],
+   "sugestao_lp": null,
+   "sugestao_escolha": null,
+   "sugestao_n_cabos": null,
+   "sugestao_diametro": null,
+   "assento_atual": 45.0,
+   "assento_sugerido": null,
+   "avisos": [
+    "continuidade e concretagem de alvéolos ainda não calculadas pelo plugin (aguardando as planilhas da Cassol) — verificar à mão se não for aumentar a LP",
+    "nenhuma LP mais espessa passa com este vão e sobrecarga"
+   ],
+   "vaos": [
+    17.5
+   ],
+   "mensagem": "LP40 NÃO PASSA (vão 17.5 > máximo 17 m) — nenhuma LP mais espessa passa"
+  }
+ },
+ {
+  "nome": "LP50 pesada: nada passa",
+  "entrada": {
+   "marca": "LA19",
+   "modelo": "LP50",
+   "sc": 5000,
+   "capa": 10,
+   "vaos": [
+    12.0
+   ]
+  },
+  "saida": {
+   "marca": "LA19",
+   "lp": "LP50",
+   "vao": 12.0,
+   "sc": 5000,
+   "capa": 10,
+   "passou": false,
+   "escolha": "NÃO PASSA",
+   "n_cabos": null,
+   "diametro": null,
+   "q": 5925.0,
+   "msd": 106650.0,
+   "vsd": 35550.0,
+   "motivos": [
+    "momento 106650 > 55820 kgf·m/m (14 x 12,7mm)",
+    "cortante 35550 > 14697 kgf/m (14 x 12,7mm)"
+   ],
+   "sugestao_lp": null,
+   "sugestao_escolha": null,
+   "sugestao_n_cabos": null,
+   "sugestao_diametro": null,
+   "assento_atual": 60.0,
+   "assento_sugerido": null,
+   "avisos": [
+    "continuidade e concretagem de alvéolos ainda não calculadas pelo plugin (aguardando as planilhas da Cassol) — verificar à mão se não for aumentar a LP",
+    "nenhuma LP mais espessa passa com este vão e sobrecarga"
+   ],
+   "vaos": [
+    12.0
+   ],
+   "mensagem": "LP50 NÃO PASSA (momento 106650 > 55820 kgf·m/m (14 x 12,7mm), cortante 35550 > 14697 kgf/m (14 x 12,7mm)) — nenhuma LP mais espessa passa"
+  }
+ },
+ {
+  "nome": "capa 10 SC 1500 LP26,5",
+  "entrada": {
+   "marca": "LA20",
+   "modelo": "LP26,5",
+   "sc": 1500,
+   "capa": 10,
+   "vaos": [
+    9.0
+   ]
+  },
+  "saida": {
+   "marca": "LA20",
+   "lp": "LP26,5",
+   "vao": 9.0,
+   "sc": 1500,
+   "capa": 10,
+   "passou": false,
+   "escolha": "NÃO PASSA",
+   "n_cabos": null,
+   "diametro": null,
+   "q": 2145.0,
+   "msd": 21718.125,
+   "vsd": 9652.5,
+   "motivos": [
+    "cortante 9652 > 7879 kgf/m (10 x 12,7mm)"
+   ],
+   "sugestao_lp": "LP32",
+   "sugestao_escolha": "11 x 12,7mm",
+   "sugestao_n_cabos": 11,
+   "sugestao_diametro": 12.7,
+   "assento_atual": 36.5,
+   "assento_sugerido": 42.0,
+   "avisos": [
+    "continuidade e concretagem de alvéolos ainda não calculadas pelo plugin (aguardando as planilhas da Cassol) — verificar à mão se não for aumentar a LP"
+   ],
+   "vaos": [
+    9.0
+   ],
+   "mensagem": "LP26,5 NÃO PASSA (cortante 9652 > 7879 kgf/m (10 x 12,7mm)) — sugestão: LP32 11 x 12,7mm, assento das vigas 36.5 → 42 cm"
+  }
+ },
+ {
+  "nome": "SC 0 LP20",
+  "entrada": {
+   "marca": "LA21",
+   "modelo": "LP20",
+   "sc": 0,
+   "capa": 5,
+   "vaos": [
+    8.0
+   ]
+  },
+  "saida": {
+   "marca": "LA21",
+   "lp": "LP20",
+   "vao": 8.0,
+   "sc": 0,
+   "capa": 5,
+   "passou": true,
+   "escolha": "7 x 9,5mm",
+   "n_cabos": 7,
+   "diametro": 9.5,
+   "q": 435.0,
+   "msd": 3480.0,
+   "vsd": 1740.0,
+   "motivos": [],
+   "sugestao_lp": null,
+   "sugestao_escolha": null,
+   "sugestao_n_cabos": null,
+   "sugestao_diametro": null,
+   "assento_atual": 25.0,
+   "assento_sugerido": null,
+   "avisos": [],
+   "vaos": [
+    8.0
+   ],
+   "mensagem": "LP20: 7 x 9,5mm"
+  }
+ },
+ {
+  "nome": "maior vão vale (3 pisos)",
+  "entrada": {
+   "marca": "LA22",
+   "modelo": "LP20",
+   "sc": 400,
+   "capa": 5,
+   "vaos": [
+    6.0,
+    9.6,
+    7.2
+   ]
+  },
+  "saida": {
+   "marca": "LA22",
+   "lp": "LP20",
+   "vao": 9.6,
+   "sc": 400,
+   "capa": 5,
+   "passou": true,
+   "escolha": "7 x 12,7mm",
+   "n_cabos": 7,
+   "diametro": 12.7,
+   "q": 835.0,
+   "msd": 9619.199999999999,
+   "vsd": 4008.0,
+   "motivos": [],
+   "sugestao_lp": null,
+   "sugestao_escolha": null,
+   "sugestao_n_cabos": null,
+   "sugestao_diametro": null,
+   "assento_atual": 25.0,
+   "assento_sugerido": null,
+   "avisos": [],
+   "vaos": [
+    9.6,
+    7.2,
+    6.0
+   ],
+   "mensagem": "LP20: 7 x 12,7mm"
+  }
+ },
+ {
+  "nome": "garagem 400 LP26,5 vão 11",
+  "entrada": {
+   "marca": "LA23",
+   "modelo": "LP26,5",
+   "sc": 400,
+   "capa": 5,
+   "vaos": [
+    11.0
+   ]
+  },
+  "saida": {
+   "marca": "LA23",
+   "lp": "LP26,5",
+   "vao": 11.0,
+   "sc": 400,
+   "capa": 5,
+   "passou": true,
+   "escolha": "8 x 12,7mm",
+   "n_cabos": 8,
+   "diametro": 12.7,
+   "q": 920.0,
+   "msd": 13915.0,
+   "vsd": 5060.0,
+   "motivos": [],
+   "sugestao_lp": null,
+   "sugestao_escolha": null,
+   "sugestao_n_cabos": null,
+   "sugestao_diametro": null,
+   "assento_atual": 31.5,
+   "assento_sugerido": null,
+   "avisos": [],
+   "vaos": [
+    11.0
+   ],
+   "mensagem": "LP26,5: 8 x 12,7mm"
+  }
+ },
+ {
+  "nome": "LP40 SC 2000 vão 10",
+  "entrada": {
+   "marca": "LA24",
+   "modelo": "LP40",
+   "sc": 2000,
+   "capa": 5,
+   "vaos": [
+    10.0
+   ]
+  },
+  "saida": {
+   "marca": "LA24",
+   "lp": "LP40",
+   "vao": 10.0,
+   "sc": 2000,
+   "capa": 5,
+   "passou": false,
+   "escolha": "NÃO PASSA",
+   "n_cabos": null,
+   "diametro": null,
+   "q": 2620.0,
+   "msd": 32750.0,
+   "vsd": 13100.0,
+   "motivos": [
+    "cortante 13100 > 12514 kgf/m (14 x 12,7mm)"
+   ],
+   "sugestao_lp": "LP50",
+   "sugestao_escolha": "13 x 12,7mm",
+   "sugestao_n_cabos": 13,
+   "sugestao_diametro": 12.7,
+   "assento_atual": 45.0,
+   "assento_sugerido": 55.0,
+   "avisos": [
+    "continuidade e concretagem de alvéolos ainda não calculadas pelo plugin (aguardando as planilhas da Cassol) — verificar à mão se não for aumentar a LP"
+   ],
+   "vaos": [
+    10.0
+   ],
+   "mensagem": "LP40 NÃO PASSA (cortante 13100 > 12514 kgf/m (14 x 12,7mm)) — sugestão: LP50 13 x 12,7mm, assento das vigas 45 → 55 cm"
+  }
+ },
+ {
+  "nome": "LP20 SC 800 capa 7",
+  "entrada": {
+   "marca": "LA25",
+   "modelo": "LP20",
+   "sc": 800,
+   "capa": 7,
+   "vaos": [
+    7.2
+   ]
+  },
+  "saida": {
+   "marca": "LA25",
+   "lp": "LP20",
+   "vao": 7.2,
+   "sc": 800,
+   "capa": 7,
+   "passou": true,
+   "escolha": "5 x 12,7mm",
+   "n_cabos": 5,
+   "diametro": 12.7,
+   "q": 1285.0,
+   "msd": 8326.800000000001,
+   "vsd": 4626.0,
+   "motivos": [],
+   "sugestao_lp": null,
+   "sugestao_escolha": null,
+   "sugestao_n_cabos": null,
+   "sugestao_diametro": null,
+   "assento_atual": 27.0,
+   "assento_sugerido": null,
+   "avisos": [],
+   "vaos": [
+    7.2
+   ],
+   "mensagem": "LP20: 5 x 12,7mm"
+  }
+ },
+ {
+  "nome": "LP50 vão 16 SC 1000",
+  "entrada": {
+   "marca": "LA26",
+   "modelo": "LP50",
+   "sc": 1000,
+   "capa": 5,
+   "vaos": [
+    16.0
+   ]
+  },
+  "saida": {
+   "marca": "LA26",
+   "lp": "LP50",
+   "vao": 16.0,
+   "sc": 1000,
+   "capa": 5,
+   "passou": false,
+   "escolha": "NÃO PASSA",
+   "n_cabos": null,
+   "diametro": null,
+   "q": 1800.0,
+   "msd": 57600.0,
+   "vsd": 14400.0,
+   "motivos": [
+    "momento 57600 > 55820 kgf·m/m (14 x 12,7mm)"
+   ],
+   "sugestao_lp": null,
+   "sugestao_escolha": null,
+   "sugestao_n_cabos": null,
+   "sugestao_diametro": null,
+   "assento_atual": 55.0,
+   "assento_sugerido": null,
+   "avisos": [
+    "continuidade e concretagem de alvéolos ainda não calculadas pelo plugin (aguardando as planilhas da Cassol) — verificar à mão se não for aumentar a LP",
+    "nenhuma LP mais espessa passa com este vão e sobrecarga"
+   ],
+   "vaos": [
+    16.0
+   ],
+   "mensagem": "LP50 NÃO PASSA (momento 57600 > 55820 kgf·m/m (14 x 12,7mm)) — nenhuma LP mais espessa passa"
+  }
+ }
+]

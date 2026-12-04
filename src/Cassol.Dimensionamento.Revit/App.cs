@@ -34,8 +34,8 @@ public class App : IExternalApplication
         {
             ToolTip = "Dimensiona todas as vigas pré-moldadas Cassol (VP-L e VP-T) da seleção — ou do modelo inteiro, se nada estiver selecionado. Abas L e T; Aplicar grava as duas juntas.",
             LongDescription = $"Cassol Dimensionamento v{Versao}",
-            LargeImage = Icones.Botao(32, "VP"),
-            Image = Icones.Botao(16, "V"),
+            LargeImage = Icones.Para("dimensionar-vigas", 32, "VP"),
+            Image = Icones.Para("dimensionar-vigas", 16, "V"),
         };
         painel.AddItem(dados);
 
@@ -49,8 +49,8 @@ public class App : IExternalApplication
             LongDescription = "Verifica se cada parâmetro de mapeamento_parametros.json existe, se é de instância ou de tipo, " +
                               "o tipo de armazenamento, a unidade e o valor convertido; detecta os pisos apoiados em cada lado da viga " +
                               "e lê a capa das camadas do piso.",
-            LargeImage = Icones.Botao(32, "?"),
-            Image = Icones.Botao(16, "?"),
+            LargeImage = Icones.Para("conferir-parametros", 32, "?"),
+            Image = Icones.Para("conferir-parametros", 16, "?"),
         };
         painel.AddItem(conferir);
 
@@ -61,8 +61,8 @@ public class App : IExternalApplication
             typeof(DiagnosticoLeituraCmd).FullName)
         {
             ToolTip = "Lê as vigas VP-L (seleção ou vista ativa), agrupa por Marca de tipo e mostra seção, vão de cálculo, lajes e avisos. Só leitura.",
-            LargeImage = Icones.Botao(32, "L"),
-            Image = Icones.Botao(16, "L"),
+            LargeImage = Icones.Para("diagnostico-leitura", 32, "L"),
+            Image = Icones.Para("diagnostico-leitura", 16, "L"),
         };
         painel.AddItem(leitura);
 
@@ -79,10 +79,40 @@ public class App : IExternalApplication
                       "(mesma regra da rotina Dynamo RenomearElementos). Renumerar grava marca e nome; um Ctrl+Z desfaz tudo.",
             LongDescription = "Marcas automáticas: V (vigas), P (pilares), LA (lajes). Nomes repetidos são marcados antes de gravar. " +
                               "Viga I mantém o sufixo _MS. Log CSV ao lado do .rvt.",
-            LargeImage = Icones.Botao(32, "#"),
-            Image = Icones.Botao(16, "#"),
+            LargeImage = Icones.Para("renumerar-elementos", 32, "#"),
+            Image = Icones.Para("renumerar-elementos", 16, "#"),
         };
         painelModelo.AddItem(renumerar);
+
+        // Lajes LP (fase 2, docs/12-plano-lajes.md) — J7a: diagnóstico do vão geométrico (só leitura)
+        var painelLajes = aplicacao.GetRibbonPanels(NomeAba).FirstOrDefault(p => p.Name == "Lajes")
+                          ?? aplicacao.CreateRibbonPanel(NomeAba, "Lajes");
+        var dimLajes = new PushButtonData(
+            "Cassol.DimensionarLajes",
+            "Dimensionar\nlajes",
+            typeof(App).Assembly.Location,
+            typeof(DimensionarLajesCmd).FullName)
+        {
+            ToolTip = "Dimensiona as lajes alveolares LP (seleção de pisos ou modelo inteiro): vão medido entre as vigas, cabos pela " +
+                      "tabela da planilha de laje e gravação de LAJE-Número de Cabos / LAJE-Diâmetro dos Cabos nos tipos de piso.",
+            LongDescription = "Não passa: mostra o motivo e sugere a próxima LP que passa + o assento das vigas (a troca é feita por você " +
+                              "no modelo). Continuidade e alvéolos preenchidos: em breve. Um Ctrl+Z desfaz a gravação; log CSV ao lado do .rvt.",
+            LargeImage = Icones.Para("dimensionar-lajes", 32, "LP"),
+            Image = Icones.Para("dimensionar-lajes", 16, "LP"),
+        };
+        painelLajes.AddItem(dimLajes);
+        var diagLajes = new PushButtonData(
+            "Cassol.DiagnosticoLajes",
+            "Diagnóstico\nlajes",
+            typeof(App).Assembly.Location,
+            typeof(DiagnosticoLajesCmd).FullName)
+        {
+            ToolTip = "Mede o vão de cálculo de cada laje LP (piso com Modelo LPxx) na geometria — maior comprimento de peça entre " +
+                      "vigas na altura da laje — e mostra o resultado por Marca de tipo. Seleção de pisos ou modelo inteiro. Só leitura.",
+            LargeImage = Icones.Para("diagnostico-lajes", 32, "LP"),
+            Image = Icones.Para("diagnostico-lajes", 16, "LP"),
+        };
+        painelLajes.AddItem(diagLajes);
         return Result.Succeeded;
     }
 

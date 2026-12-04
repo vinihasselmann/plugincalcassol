@@ -20,7 +20,7 @@ Como usar:
 | 1d VP-R | R0–R4c | ✅ R0–R4c (2026-12-03), motor = cópia do motor da L (docs/10) |
 | Renumerar | N0–N4 | ✅ (2026-12-03, docs/11; D6 confirmado) |
 | 1d U | — | futuro (R/U adequáveis no catálogo com `usar: false`; U8 60/65/70 × 40) |
-| 2 Lajes | J0–J7 | aguardando planilha |
+| 2 Lajes | J0–J7 | ▶ J0 ✅ (docs/12-plano-lajes.md), J1 ✅ (docs/02-planilha-LP.md), J2 ✅ (engine/lp_engine.py, 40 casos Excel = 0 dif.), J3 ✅ (RJ1–RJ7), J5 ✅ (lp_otimizador.py, golden 20), J6 ✅ (Core/LajeAlveolar, bit a bit), J7a ✅ (diagnóstico do vão, testado no Revit), J7b código ✅ (botão Dimensionar lajes; 🔶 testar); J4 no PC da empresa; alvéolos/continuidade em standby; próxima J7b |
 | Memoriais | 8 | adiada (decisão 2026-11-26) — feita depois das lajes, para todas as tipologias |
 | Validação / distribuição | 9–10 | depois dos memoriais |
 | 3 Pilares | — | futuro |

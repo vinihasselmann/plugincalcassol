@@ -1,5 +1,56 @@
 # Changelog
 
+## 2026-12-04 (ícones dos botões)
+- 6 ícones do Claude Design (`referencias/cassol-dimensionamento-icones-v2/`, fora do git) embutidos no add-in se a pasta
+  existir; `Icones.Para` com fallback para o ícone de letras. docs/13-icones-prompt.md.
+
+## 2026-12-04 (J7b — decisões J17/J19 após o 1º teste)
+- "Aumentar LP?" aceito altera o próprio tipo do piso (camada Estrutura + Modelo + cabos da sugestão); assento das vigas
+  só aviso; nome refeito pelo Renumerar. SC editada grava `LAJE-Sobrecarga`. `PlanoGravacaoLP` com `MarcaParaGravar`;
+  log mais claro ("caixa Gravar desmarcada", "troca de LP não aceita"). 775 xUnit.
+
+## 2026-12-04 (J7b — botão Dimensionar lajes)
+- `Comandos/DimensionarLajesCmd`, `LajeAlveolar/JanelaLajes`, `VmLajes`, `GravadorLajes` + `Core/LajeAlveolar/PlanoGravacaoLP`
+  (`PlanoGravacaoLPTests`): janela por marca (vão/SC/capa editáveis, resultado ao vivo, sugestão de LP + assento),
+  gravação de LAJE-Número/Diâmetro dos Cabos (e LAJE-Vão opcional) numa TransactionGroup, log CSV. 772 xUnit.
+- `docs/13-icones-prompt.md`: prompt para o Claude Design criar os ícones dos 6 botões.
+
+## 2026-12-04 (J7a testada no Revit)
+- Vão geométrico: trecho só vale com ≥ 3 linhas (descarta linhas que passam em pilar/junta); piso inclinado → aviso;
+  relatório mostra os tipos de viga nas pontas de cada comprimento. Testado no 30.352-01: LA01 790 (NÃO PASSA, coerente),
+  LA02 790 → 7×12,7, LA03 800 → 5×12,7. 770 xUnit.
+
+## 2026-12-04 (Fase 2 — lajes LP: J7a, diagnóstico do vão)
+- `Core/LajeAlveolar/VaoGeometrico.cs`: vão = maior trecho livre entre duas vigas de apoio (direção dominante), varredura
+  a cada 25 cm; `VaoGeometricoTests` (8: mercado sintético 780/588/474, girado 30°, piso até a face, borda sem viga,
+  furo, vão maior em parte do piso, viga de outra direção, sem vigas).
+- `Revit/LajeAlveolar/LeitorLajes.cs` + `Comandos/DiagnosticoLajesCmd.cs`: botão "Diagnóstico lajes" (novo painel Lajes):
+  contorno do sketch, vigas cortadas no meio da LP, vão por piso e por marca + OtimizadorLP. Só leitura. 769 xUnit.
+
+## 2026-12-04 (Fase 2 — lajes LP: J6)
+- `src/Cassol.Dimensionamento.Core/LajeAlveolar/` (`MotorLP`, `OtimizadorLP`): porte C# do motor e do otimizador da laje —
+  bit a bit com o Excel/Python (40 casos) e igual ao golden do otimizador (20 casos, mensagens idênticas: formatação
+  `:g`/`:.0f` do Python). `LajeLPTests` (69). Namespace `LajeAlveolar` (`Lajes` colidiria com os motores T/I, intocados).
+  589 pytest + 761 xUnit.
+
+## 2026-12-04 (Fase 2 — lajes LP: J3 e J5)
+- docs/03 §Laje LP: regras RJ1–RJ7 (marca, maior vão, só 3 configurações, gravação, sugestão de LP + assento, standby).
+- `engine/lp_otimizador.py` (`dimensionar_marca`): maior vão, escolha da planilha, motivo da reprovação, sugestão da
+  próxima LP que passa + assento das vigas; golden `tests/golden/otimizador_lp_casos.json` (20 casos);
+  `tests/test_lp_otimizador.py`. 589 pytest.
+
+## 2026-12-04 (Fase 2 — lajes LP: J2)
+- `engine/lp_engine.py` (motor próprio, réplica da Plan1: q/M/V e escolha J3:J8, LP15 como está) + `verificar()` com
+  sugestão de LP. `tests/validar_excel_lp.py`: 40 casos no Excel 16 → 0 diferenças, erro 0; golden
+  `tests/golden/lp_casos.json`; `tests/test_lp.py` (53). 561 pytest.
+
+## 2026-12-04 (Fase 2 — lajes LP: J0 e J1)
+- `docs/12-plano-lajes.md`: plano, respostas J1–J16 (J13/J14 em standby), achados no 30.352-01 (pisos por área; vão 780 =
+  800 entre eixos − 20 da solidarização; parâmetros `LAJE-Número/Diâmetro dos Cabos`, `ALVEOLO-*`), algoritmo do vão
+  geométrico. Tabelas por metro de largura (prova: LA02/LA03 dão os cabos do modelo).
+- `docs/02-planilha-LP.md` (J1): entradas L3/L4/L5, tabelas de PP/vão máximo/cordoalhas, cálculo q/M/V, escolha J3:J8
+  (LP15 com lógica própria, copiada), 57 fórmulas vivas / 73 mortas, suspeitas SJ1–SJ6 (também em docs/05).
+
 ## 2026-12-03 (viga R: largura refeita na altura da maior L)
 - RR5: ao igualar a altura à da maior L, a largura é refeita do bw mínimo (antes ficava a estrutural) — Python e C#.
   Golden regenerado: pontual R35x70 → R20x70; parede30_vao10_alvo90 R25x90 → R20x90; laje_ligada_LP20 R25x75 → R20x75.

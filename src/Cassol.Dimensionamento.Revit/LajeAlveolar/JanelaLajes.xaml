@@ -1,0 +1,112 @@
+<!-- Dimensionar lajes (J7b, docs/12-plano-lajes.md): uma linha por Marca de tipo de laje LP. -->
+<Window x:Class="Cassol.Dimensionamento.Revit.LajeAlveolar.JanelaLajes"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Cassol — Dimensionar lajes" Width="1280" Height="720" MinWidth="900" MinHeight="460"
+        WindowStartupLocation="CenterOwner" FontFamily="Segoe UI" FontSize="12" Background="#F4F5F7">
+    <Window.Resources>
+        <Style x:Key="Botao" TargetType="Button">
+            <Setter Property="Height" Value="28"/>
+            <Setter Property="MinWidth" Value="100"/>
+            <Setter Property="Padding" Value="10,0"/>
+            <Setter Property="Margin" Value="8,0,0,0"/>
+        </Style>
+        <Style x:Key="Edit" TargetType="TextBox">
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Background" Value="#FFFDF2"/>
+            <Setter Property="Padding" Value="3,2"/>
+            <Setter Property="HorizontalContentAlignment" Value="Right"/>
+        </Style>
+    </Window.Resources>
+    <DockPanel Margin="12">
+        <TextBlock DockPanel.Dock="Top" Margin="0,0,0,8" Foreground="#555" TextWrapping="Wrap">
+            <Run Text="{Binding Origem, Mode=OneWay}"/>
+            <Run Text=" — vão de cálculo = maior comprimento de peça entre vigas, medido na geometria (editável). Tabela da planilha de laje, por metro de largura; só as 3 configurações de cabos da planilha."/>
+        </TextBlock>
+
+        <!-- rodapé -->
+        <DockPanel DockPanel.Dock="Bottom" Margin="0,8,0,0">
+            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                <CheckBox Content="Gravar também o vão de cálculo em LAJE-Vão" IsChecked="{Binding GravarVao}" VerticalAlignment="Center" Margin="0,0,8,0"
+                          ToolTip="Padrão: não. As vigas usam o LAJE-Vão como vão da laje apoiada (carga)."/>
+                <Button Style="{StaticResource Botao}" Content="Pisos no modelo" Click="Pisos_Click"
+                        ToolTip="Seleciona no Revit os pisos da marca selecionada e enquadra a vista (Esc volta)."/>
+                <Button Style="{StaticResource Botao}" Content="{Binding TextoAplicar}" FontWeight="SemiBold" Click="Aplicar_Click"
+                        ToolTip="Grava LAJE-Número de Cabos e LAJE-Diâmetro dos Cabos nos tipos de piso das marcas marcadas (um Ctrl+Z desfaz tudo; log CSV ao lado do .rvt)."/>
+                <Button Style="{StaticResource Botao}" Content="Fechar" IsCancel="True" Click="Fechar_Click"/>
+            </StackPanel>
+            <TextBlock Text="{Binding Resumo}" FontWeight="SemiBold" VerticalAlignment="Center"/>
+        </DockPanel>
+
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*" MinHeight="140"/>
+                <RowDefinition Height="6"/>
+                <RowDefinition Height="230" MinHeight="80"/>
+            </Grid.RowDefinitions>
+            <DataGrid ItemsSource="{Binding Marcas}" SelectedItem="{Binding Selecionada}" AutoGenerateColumns="False"
+                      CanUserAddRows="False" CanUserDeleteRows="False" CanUserSortColumns="False" HeadersVisibility="Column"
+                      GridLinesVisibility="Horizontal" HorizontalGridLinesBrush="#E3E6EA" RowHeight="28" BorderBrush="#D0D4DA"
+                      Background="White" SelectionMode="Single">
+                <DataGrid.RowStyle>
+                    <Style TargetType="DataGridRow">
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding Estado}" Value="passa"><Setter Property="Background" Value="#E3F1E4"/></DataTrigger>
+                            <DataTrigger Binding="{Binding Estado}" Value="nao"><Setter Property="Background" Value="#FCEFD9"/></DataTrigger>
+                            <DataTrigger Binding="{Binding Estado}" Value="erro"><Setter Property="Background" Value="#F9D6D3"/></DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </DataGrid.RowStyle>
+                <DataGrid.Columns>
+                    <DataGridTemplateColumn Header="Gravar" Width="50">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <CheckBox IsChecked="{Binding Gravar, UpdateSourceTrigger=PropertyChanged}" IsEnabled="{Binding Passou}"
+                                          HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                    <DataGridTextColumn Header="Marca" Binding="{Binding Rotulo, Mode=OneWay}" IsReadOnly="True" Width="60"/>
+                    <DataGridTextColumn Header="LP" Binding="{Binding Lp, Mode=OneWay}" IsReadOnly="True" Width="56"/>
+                    <DataGridTextColumn Header="Pisos" Binding="{Binding NPisos, Mode=OneWay}" IsReadOnly="True" Width="44"/>
+                    <DataGridTemplateColumn Header="SC (kgf/m²)" Width="80">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate><TextBox Style="{StaticResource Edit}" Text="{Binding Sc, UpdateSourceTrigger=PropertyChanged}"/></DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                    <DataGridTemplateColumn Header="Capa (cm)" Width="66">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate><TextBox Style="{StaticResource Edit}" Text="{Binding Capa, UpdateSourceTrigger=PropertyChanged}"/></DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                    <DataGridTextColumn Header="Vão medido" Binding="{Binding VaoMedido, Mode=OneWay}" IsReadOnly="True" Width="76"/>
+                    <DataGridTextColumn Header="LAJE-Vão" Binding="{Binding LajeVao, Mode=OneWay}" IsReadOnly="True" Width="64"/>
+                    <DataGridTemplateColumn Header="Vão cálculo (cm)" Width="96">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate><TextBox Style="{StaticResource Edit}" Text="{Binding VaoCm, UpdateSourceTrigger=PropertyChanged}"/></DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                    <DataGridTextColumn Header="Cabos atuais" Binding="{Binding CabosAtuais, Mode=OneWay}" IsReadOnly="True" Width="86"/>
+                    <DataGridTextColumn Header="Resultado" Binding="{Binding ResultadoTexto, Mode=OneWay}" IsReadOnly="True" Width="96" FontWeight="SemiBold"/>
+                    <DataGridTextColumn Header="Por que não passa" Binding="{Binding Motivo, Mode=OneWay}" IsReadOnly="True" Width="220"/>
+                    <DataGridTemplateColumn Header="Aumentar LP?" Width="*">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <CheckBox IsChecked="{Binding AceitarTroca, UpdateSourceTrigger=PropertyChanged}" IsEnabled="{Binding TemSugestao}"
+                                          VerticalAlignment="Center"
+                                          ToolTip="Aplicar altera o próprio tipo do piso: camada estrutural e Modelo = LP sugerida, cabos da sugestão. O assento das vigas NÃO é alterado (ajuste no modelo) e o nome do tipo é refeito pelo Renumerar.">
+                                    <TextBlock Text="{Binding Sugestao}" TextTrimming="CharacterEllipsis"/>
+                                </CheckBox>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                </DataGrid.Columns>
+            </DataGrid>
+            <GridSplitter Grid.Row="1" HorizontalAlignment="Stretch" Background="#E3E6EA"/>
+            <GroupBox Grid.Row="2" Header="Detalhes da marca selecionada (pisos, comprimentos medidos e vigas nas pontas)" Background="White">
+                <TextBox Text="{Binding Selecionada.Detalhes, Mode=OneWay}" IsReadOnly="True" BorderThickness="0" FontFamily="Consolas" FontSize="11.5"
+                         VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto" TextWrapping="NoWrap"/>
+            </GroupBox>
+        </Grid>
+    </DockPanel>
+</Window>
