@@ -98,8 +98,8 @@ aprovação do projetista) o novo tipo → relatório/memorial.
   "Diagnóstico lajes" (painel Lajes, só leitura). 769 xUnit. J7a testada no Revit 2026-12-04 (trechos isolados
   descartados; piso inclinado avisado). **J7b (código ✅)** botão "Dimensionar lajes" (janela + gravação dos cabos;
   J17 troca de LP aceita altera o próprio tipo, J18 LAJE-Vão opcional,
-  J19 SC editada grava LAJE-Sobrecarga). 772 xUnit. Ícones: `referencias/cassol-dimensionamento-icones-v2/` (fora do git; embutidos se a pasta
-  existir, senão letras — copiar a pasta à mão no outro PC); prompt em `docs/13-icones-prompt.md`.
+  J19 SC editada grava LAJE-Sobrecarga). 772 xUnit. Ícones: `referencias/cassol-dimensionamento-icones-v2/` (no git desde 2026-12-04; embutidos se a pasta
+  existir, senão letras); prompt em `docs/13-icones-prompt.md`.
   **J7b ✅ testada no Revit.** Renumerar D7 (LP = espessura − capa real). Commits 8850db7, 08dca30.
   **▶ Onde paramos (2026-12-04): docs/12-plano-lajes.md §Onde paramos** — próxima feature: **"Compatibilizar altura do
   assento"** das vigas quando a LP muda (botão nas vigas e/ou passo no Dimensionar lajes), docs/14 (CA1–CA6 + CA-a…c decididas: L mantém h total, nome via Renumerar, ajusta nos dois sentidos); **CA0–CA3 código ✅** (`Core/Compatibilizar/`, `Revit/Compatibilizar/`, botão "Compatibilizar assento", gancho no Dimensionar lajes; 788 xUnit) · CA4 ✅ testada · **CA7** (SOLIDARIZAÇÃO-Largura = bw da T / ba da I, no Dimensionar vigas e no Compatibilizar) ✅ testada no Revit (2026-12-04); J13/J14 em standby; J4 resolvido.
@@ -107,8 +107,8 @@ aprovação do projetista) o novo tipo → relatório/memorial.
   "Exportar memorial" nas janelas + botão "Gerar memoriais"; validação no Excel 200/200, 0 dif.) → 🔶 ME5 teste do usuário.
   A planilha LP de `referencias/` é recurso embutido (precisa estar no git). 589 pytest + 799 xUnit.
   Pendentes de vigas: conferência à mão com planilhas reais de T; P12 (rótulo I5-135x60).  D4 do Renumerar ✅ confirmado (2026-12-04).
-  **▶ Para o PC da empresa (2026-12-04, fim do dia no PC de casa):** (1) `git pull`; copiar à mão a pasta de ícones
-  `referencias/cassol-dimensionamento-icones-v2/` (fora do git; sem ela os botões usam letras); `.\build.ps1`.
+  **▶ Para o PC da empresa (2026-12-04, fim do dia no PC de casa):** (1) `git pull` (os ícones
+  `referencias/cassol-dimensionamento-icones-v2/` agora vêm pelo git); `.\build.ps1`.
   (2) **ME5** — testar memoriais: "Exportar memorial" (vigas e lajes) e "Gerar memoriais"; abrir 2 de cada tipologia no
   Excel, conferir aba "Plugin" e `Resumo memoriais.xlsx`; nomes ME6 (laje já no formato `LAJE XX - LPXX SCXXXX LMÁX=XX,XXM`).
   (3) **Instalador** (etapa 10, docs/16-instalador.md): `.\ferramentas\instalador\gerar-instalador.ps1` gera

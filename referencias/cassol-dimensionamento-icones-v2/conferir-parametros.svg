@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+<defs>
+<linearGradient id="orF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F8C766"/><stop offset="1" stop-color="#EA9C1C"/></linearGradient>
+<linearGradient id="orT" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FCE2A8"/><stop offset="1" stop-color="#F8CB72"/></linearGradient>
+<linearGradient id="orS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D88C12"/><stop offset="1" stop-color="#BC760B"/></linearGradient>
+<linearGradient id="coF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F1F3F5"/><stop offset="1" stop-color="#CDD2D7"/></linearGradient>
+<linearGradient id="coT" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#EEF0F2"/></linearGradient>
+<linearGradient id="coS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B9BFC5"/><stop offset="1" stop-color="#A3AAB1"/></linearGradient>
+<linearGradient id="hole" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9AA1A8"/><stop offset="0.55" stop-color="#E4E7EA"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient>
+<radialGradient id="strand" cx="0.38" cy="0.35" r="0.7"><stop offset="0" stop-color="#8E959C"/><stop offset="1" stop-color="#2B2F34"/></radialGradient>
+<linearGradient id="badge" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6B83F"/><stop offset="1" stop-color="#DA8A10"/></linearGradient>
+<radialGradient id="glass" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stop-color="#FFF3D6"/><stop offset="0.45" stop-color="#F8C766"/><stop offset="1" stop-color="#E4931A"/></radialGradient>
+<linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7C838A"/><stop offset="1" stop-color="#2E3237"/></linearGradient>
+<linearGradient id="handle" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5D646B"/><stop offset="0.5" stop-color="#3A3F45"/><stop offset="1" stop-color="#23272B"/></linearGradient>
+</defs>
+<g transform="translate(-4 -6) scale(0.78)"><polygon points="30,15 36,9 36,35 30,41" fill="url(#coS)" stroke="#3A3F45" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon points="45,41 51,35 51,51 45,57" fill="url(#coS)" stroke="#3A3F45" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon points="12,15 30,15 36,9 18,9" fill="url(#coT)" stroke="#3A3F45" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon points="30,41 45,41 51,35 36,35" fill="url(#coT)" stroke="#3A3F45" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon points="12,15 30,15 30,41 45,41 45,57 12,57" fill="url(#coF)" stroke="#3A3F45" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="13.6" y1="16.6" x2="28.4" y2="16.6" stroke="#FFFFFF" stroke-width="1.2" opacity="0.55" stroke-linecap="round"/>
+<circle cx="18.5" cy="51" r="2.9" fill="url(#strand)"/><circle cx="17.63" cy="50.072" r="0.812" fill="#FFFFFF" opacity="0.55"/>
+<circle cx="28.5" cy="51" r="2.9" fill="url(#strand)"/><circle cx="27.63" cy="50.072" r="0.812" fill="#FFFFFF" opacity="0.55"/>
+<circle cx="38.5" cy="51" r="2.9" fill="url(#strand)"/><circle cx="37.63" cy="50.072" r="0.812" fill="#FFFFFF" opacity="0.55"/></g>
+<circle cx="45" cy="45" r="15.7" fill="#FFFFFF"/>
+<circle cx="45" cy="45" r="13.5" fill="url(#badge)" stroke="#3A3F45" stroke-width="1.6"/>
+<path d="M35.0 44 A10.5 10.5 0 0 1 46 34.7" fill="none" stroke="#FFFFFF" stroke-width="1.4" opacity="0.6" stroke-linecap="round"/>
+<polyline points="38.8,45.4 43.4,50 51.6,40.4" fill="none" stroke="#2B2F34" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

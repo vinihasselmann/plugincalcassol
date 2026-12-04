@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-04 (ícones no git)
+- `referencias/cassol-dimensionamento-icones-v2/` saiu do `.gitignore` (pedido do usuário): o build em qualquer PC já embute os ícones.
+
 ## 2026-12-04 (etapa 10 — instalador para outros PCs)
 - `ferramentas/instalador/gerar-instalador.ps1` → `dist\CassolDimensionamento-<versão>-<data>.zip` (build Release + testes);
   no PC de destino: descompactar e duplo clique em `Instalar.bat` (por usuário, sem admin; recusa com o Revit aberto;

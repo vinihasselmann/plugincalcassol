@@ -19,7 +19,7 @@ Criado 2026-12-04 (PC de casa), a pedido do usuário: distribuir o add-in para o
 Saída: `dist\CassolDimensionamento-<versão>-<data>.zip` (`dist/` fora do git). Conteúdo:
 `arquivos\` (DLLs, PDBs, JSONs, `.addin`), `Instalar.bat`, `Desinstalar.bat`, `instalar.ps1`, `desinstalar.ps1`,
 `LEIA-ME.txt`, `versao.txt` (versão de `src/Directory.Build.props`, data, commit, se tem ícones).
-- **Gerar no PC que tem a pasta de ícones** (`referencias/cassol-dimensionamento-icones-v2/`, fora do git); sem ela os
+- Ícones: `referencias/cassol-dimensionamento-icones-v2/` (no git desde 2026-12-04); se a pasta faltar, os
   botões saem com letras (o script avisa).
 - Gerar a partir de um commit limpo: senão `versao.txt` registra "com alterações locais não commitadas".
 - Subir a versão: `<Version>` em `src/Directory.Build.props` (hoje 0.1.0).

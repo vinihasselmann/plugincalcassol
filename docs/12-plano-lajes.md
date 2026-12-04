@@ -56,7 +56,7 @@ Commits `8850db7` e `08dca30` (no GitHub). **589 pytest + 775 xUnit.**
 **Retomar amanhã (fluxo normal):**
 1. 🔶 conferir no Revit: Renumerar da LA01 → "LA01-LP26.5 SC=2000"; ícones dos 6 botões.
 2. ⏸ J13/J14 (continuidade e alvéolos preenchidos) — trazer as planilhas do PC da empresa; J4 (comparar com o
-   calcvigas-main) no PC da empresa; copiar `referencias/cassol-dimensionamento-icones-v2/` para lá (fora do git).
+   calcvigas-main) no PC da empresa; os ícones `referencias/cassol-dimensionamento-icones-v2/` vêm pelo git (desde 2026-12-04).
 3. **Feature nova — "Compatibilizar altura do assento"** — decisões CA1–CA6 e plano em **docs/14-compatibilizar-assento.md** (texto abaixo = ideias originais). J4 resolvido (usuário 2026-12-04); J13/J14 standby. Prefixo **CA**:
    quando a LP de uma laje aumenta ou diminui (troca aceita no "Dimensionar lajes" ou feita à mão), ajustar
    **automaticamente** o assento das vigas que a recebem para **espessura da LP + capa**. Onde entra: um **botão no

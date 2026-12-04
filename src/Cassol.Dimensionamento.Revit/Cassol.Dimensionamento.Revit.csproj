@@ -35,8 +35,8 @@
     <None Include="..\..\config\mapeamento_parametros_vpr.json" Link="mapeamento_parametros_vpr.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
-  <!-- Ícones dos botões (Claude Design, 2026-12-04): embutidos direto de referencias/ — a pasta NÃO vai para o GitHub
-       (.gitignore, pedido do usuário). Sem a pasta, o build segue e Icones.cs usa o ícone desenhado (letras). -->
+  <!-- Ícones dos botões (Claude Design, 2026-12-04): embutidos direto de referencias/ — a pasta está no git desde 2026-12-04
+       (pedido do usuário). Sem a pasta, o build segue e Icones.cs usa o ícone desenhado (letras). -->
   <ItemGroup Condition="Exists('..\..\referencias\cassol-dimensionamento-icones-v2')">
     <EmbeddedResource Include="..\..\referencias\cassol-dimensionamento-icones-v2\*_16.png;..\..\referencias\cassol-dimensionamento-icones-v2\*_32.png"
                       LogicalName="Cassol.Icones.%(Filename)%(Extension)" />
