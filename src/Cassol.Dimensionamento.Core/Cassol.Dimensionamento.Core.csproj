@@ -13,6 +13,11 @@
     <!-- Catálogo da viga I (arquivo próprio — etapa I0): engine/catalogo_vpi.json -->
     <EmbeddedResource Include="..\..\engine\catalogo_vpi.json"
                       LogicalName="Cassol.Dimensionamento.Core.catalogo_vpi.json" Link="Catalogo\catalogo_vpi.json" />
+    <!-- Memoriais (etapa 8, docs/15): as planilhas Cassol originais como modelo -->
+    <EmbeddedResource Include="..\..\referencias\VIGA_00 - VPL_00X00.xlsx" LogicalName="Cassol.Dimensionamento.Core.modelo_vpl.xlsx" Link="Memorial\modelo_vpl.xlsx" />
+    <EmbeddedResource Include="..\..\referencias\VIGA 00 - VPT 00X00.xlsx" LogicalName="Cassol.Dimensionamento.Core.modelo_vpt.xlsx" Link="Memorial\modelo_vpt.xlsx" />
+    <EmbeddedResource Include="..\..\referencias\VIGA 01 - VPI 50X90.xlsx" LogicalName="Cassol.Dimensionamento.Core.modelo_vpi.xlsx" Link="Memorial\modelo_vpi.xlsx" />
+    <EmbeddedResource Include="..\..\referencias\LAJE 01 - LP26,5 SC2000 LMÁX=07,80M.xlsx" LogicalName="Cassol.Dimensionamento.Core.modelo_lp.xlsx" Link="Memorial\modelo_lp.xlsx" />
   </ItemGroup>
 
   <ItemGroup>

@@ -20,6 +20,7 @@
       "h2": { "campo": "EntradaVPT.h2 (mísula, só leitura na família)", "celula": "C40", "parametro": "ABA SUPERIOR-Altura", "nivel": "tipo", "unidade_revit": "cm", "exemplo": "10" },
       "hc": { "campo": "(conferência; cálculo usa 0 — RT9)", "celula": "C42", "parametro": "EXTENSÃO DA ALMA-Altura", "nivel": "tipo", "unidade_revit": "cm", "exemplo": "0" },
       "solidarizacao": { "campo": "(conferência ≈ maior laje + capa)", "parametro": "SOLIDARIZAÇÃO-Altura", "nivel": "tipo", "unidade_revit": "cm", "exemplo": "25" },
+      "solidarizacao_largura": { "campo": "(CA7: deve ser = ALMA-Largura; o Aplicar e a compatibilização ajustam)", "parametro": "SOLIDARIZAÇÃO-Largura", "nivel": "tipo", "unidade_revit": "cm", "exemplo": "40" },
       "vao": { "campo": "EntradaVPT.vao", "celula": "C6", "parametro": "PEÇA-Comprimento", "nivel": "instancia", "unidade_revit": "cm", "exemplo": "622,46" }
     },
     "saidas": {

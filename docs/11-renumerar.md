@@ -26,7 +26,7 @@ Erros da rotina (o tipo fica como está): parâmetro de seção/apoio ausente; l
 | D1 | **Viga I mantém o sufixo `_MS{h5}cm`** (diferente da rotina, que o apagava; vale a regra I15 do plugin). Também o `_BA{bs}cm`, se existir. O sufixo é recalculado com MESA SUPERIOR-Altura / -Largura. |
 | D2 | Pilares: exatamente como a rotina (só `CASSOL-PREO-Pilar-R`). |
 | D3 | Marca automática: prefixos **V** (todas as vigas L/T/I/R numa numeração só, como no modelo: V01 I, V05 L, V08 T, V10 R), **P** (pilares), **LA** (lajes); 2 dígitos (V01…V99, depois V100). |
-| D4 | (provisório, confirmar no teste) Marca automática preenche **só as vazias** por padrão (próximo número livre); opção "renumerar tudo" (do 01, em ordem modelo L→T→I→R, depois h, bw). Só preenche a coluna; grava apenas no "Renumerar". |
+| D4 | ✅ **confirmado pelo usuário 2026-12-04.** Marca automática preenche **só as vazias** por padrão (próximo número livre); opção "renumerar tudo" (do 01, em ordem modelo L→T→I→R, depois h, bw). Só preenche a coluna; grava apenas no "Renumerar". |
 | D5 | Antes de gravar, a janela marca **nomes repetidos** (dois tipos dariam o mesmo nome → o Revit recusa) e lajes sem marca. |
 
 ## Achados da N2 (modelo 30.352-01)

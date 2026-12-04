@@ -92,6 +92,10 @@ public static class GravadorResultadosT
                 }
 
                 foreach (var d in destinos) { DefinirTaxa(d, pCA, a.TaxaCA, a.Marca); DefinirTaxa(d, pCP, a.TaxaCP, a.Marca); }
+                // CA7 (usuário 2026-12-04): SOLIDARIZAÇÃO-Largura = bw, sempre
+                if (mapa.Campo("viga", "solidarizacao_largura") is { } pSolL)
+                    foreach (var d in destinos)
+                        if (SolidarizacaoLargura.Ajustar(d, pSolL, a.Bw) is { } msg) avisos.Add($"{a.Marca}: {msg}");
 
                 if (t.Commit() != TransactionStatus.Committed)
                     throw new InvalidOperationException($"{a.Marca}: o Revit não aceitou as alterações ({string.Join("; ", coletor.Erros)})");

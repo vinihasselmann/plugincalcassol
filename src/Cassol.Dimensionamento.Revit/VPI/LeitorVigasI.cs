@@ -102,7 +102,7 @@ public static class LeitorVigasI
         {
             Id = viga.Id.Value, Marca = T("marca_tipo"), NomeTipo = viga.Symbol?.Name ?? T("nome_tipo"),
             Bs = bs, Bw = bw, Ba = ba, H1 = h1, H2 = h2, H3 = h3, H4 = h4, H5 = h5,
-            SolidarizacaoAltura = N("solidarizacao"), ComprimentoCm = N("vao"),
+            SolidarizacaoAltura = N("solidarizacao"), SolidarizacaoLargura = N("solidarizacao_largura"), ComprimentoCm = N("vao"),
             LajeEsquerda = Laje(det.Esquerda.Piso), LajeDireita = Laje(det.Direita.Piso),
             StatusPisos = det.Status, MensagemPisos = det.Mensagem,
             MotivoBloqueio = bloq.Count == 0 ? null

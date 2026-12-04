@@ -48,6 +48,30 @@ V = 9 828 > 7 879); **LP32 → 11 × 12,7mm**; LP40/50 → 11 × 12,7mm.
 Ler pisos LP → agrupar por marca → pior caso (maior vão) → escolher cordoalhas na LP modelada → se NÃO PASSA,
 sugerir a próxima LP que passa (com aviso: muda o assento das vigas) → gravar (com aprovação) → log/relatório.
 
+## ▶ Onde paramos (fim da sessão 2026-12-04) e próximos passos
+**Feito e testado no Revit (30.352-01):** J0–J7b — "Diagnóstico lajes" e "Dimensionar lajes" (vão geométrico, cabos,
+troca de LP no próprio tipo — J17 —, SC editada — J19), ícones novos, Renumerar D7 (LP = espessura − capa real).
+Commits `8850db7` e `08dca30` (no GitHub). **589 pytest + 775 xUnit.**
+
+**Retomar amanhã (fluxo normal):**
+1. 🔶 conferir no Revit: Renumerar da LA01 → "LA01-LP26.5 SC=2000"; ícones dos 6 botões.
+2. ⏸ J13/J14 (continuidade e alvéolos preenchidos) — trazer as planilhas do PC da empresa; J4 (comparar com o
+   calcvigas-main) no PC da empresa; copiar `referencias/cassol-dimensionamento-icones-v2/` para lá (fora do git).
+3. **Feature nova — "Compatibilizar altura do assento"** — decisões CA1–CA6 e plano em **docs/14-compatibilizar-assento.md** (texto abaixo = ideias originais). J4 resolvido (usuário 2026-12-04); J13/J14 standby. Prefixo **CA**:
+   quando a LP de uma laje aumenta ou diminui (troca aceita no "Dimensionar lajes" ou feita à mão), ajustar
+   **automaticamente** o assento das vigas que a recebem para **espessura da LP + capa**. Onde entra: um **botão no
+   dimensionamento de vigas** e/ou **um passo a mais no "Dimensionar lajes"** (logo após aceitar a troca de LP).
+   Ideias para o plano (confirmar com o usuário antes de codificar):
+   - achar as vigas de apoio de cada laje: já temos (`LeitorLajes` → vigas de apoio do vão geométrico; e a detecção
+     viga ↔ piso da leitura das vigas);
+   - o que muda em cada tipologia: **L** → `ASSENTO-Altura` (e o nome `L{h}-{bw}x{h−assento}cm-{marca}`: hinf muda);
+     **I** → `SOLIDARIZAÇÃO-Altura`? **T** → mesa/apoio da laje? **R** → nada (sem laje)? — conferir as famílias no modelo;
+   - mudar o assento muda a seção → as vigas precisam ser **redimensionadas** (L/T/I) depois — encadear com o
+     "Dimensionar vigas"? tipo novo por marca (como a gravação das vigas) ou alterar o tipo atual (como a J17)?
+   - vigas com lajes diferentes dos dois lados (T/I) e vigas que recebem lajes de marcas diferentes (pior caso);
+   - **regra inviolável:** nada do motor/otimizador/catálogo da L muda — a compatibilização é integração Revit (arquivos
+     próprios, ex. `Revit/Compatibilizar/`).
+
 ## Fases (mesmo processo das vigas)
 | Etapa | Entrega | Estado |
 |---|---|---|

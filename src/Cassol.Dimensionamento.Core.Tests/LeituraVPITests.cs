@@ -17,6 +17,16 @@ public class LeituraVPITests
     private static readonly LajeLida LD = new() { Id = 2, Marca = "LA02", Modelo = "LP20", VaoLajeCm = 780, SobrecargaTotal = 1000, CapaCm = 10, EstruturaCm = 20 };
     private static readonly LajeLida L32 = new() { Id = 3, Marca = "LA03", Modelo = "LP32", VaoLajeCm = 900, SobrecargaTotal = 700, CapaCm = 10, EstruturaCm = 32 };
 
+    [Fact]
+    public void Largura_da_solidarizacao_diferente_do_ba_avisa()   // CA7 (docs/14)
+    {
+        var v = Viga(1, LE, LD);
+        var ok = Assert.Single(AgrupadorVigasI.Agrupar(new[] { v with { SolidarizacaoLargura = v.Ba } }, Obra, Pi));
+        Assert.DoesNotContain(ok.Avisos, a => a.Contains("SOLIDARIZAÇÃO-Largura"));
+        var ruim = Assert.Single(AgrupadorVigasI.Agrupar(new[] { v with { SolidarizacaoLargura = v.Ba + 5 } }, Obra, Pi));
+        Assert.Contains(ruim.Avisos, a => a.Contains("SOLIDARIZAÇÃO-Largura") && a.Contains("ba (alma)"));
+    }
+
     private static VigaLidaI Viga(long id, LajeLida? e, LajeLida? d, double comp = 950) => new()
     {
         Id = id, Marca = "V01", NomeTipo = "I90-50x50cm", Bs = 50, Bw = 50, Ba = 20, H1 = 10, H2 = 8, H3 = 54, H4 = 8, H5 = 10,

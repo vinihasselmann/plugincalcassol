@@ -28,6 +28,7 @@
       "secao_sup_altura": { "campo": "(I16: > 0 → não dimensiona)", "parametro": "SEÇÃO SUPERIOR-Altura", "nivel": "tipo", "unidade_revit": "cm", "exemplo": "0" },
       "secao_sup_visivel": { "campo": "(I16: Sim → não dimensiona)", "parametro": "SEÇÃO SUPERIOR-Visibilidade", "nivel": "tipo", "exemplo": "Não" },
       "solidarizacao": { "campo": "(conferência ≈ maior laje + capa)", "parametro": "SOLIDARIZAÇÃO-Altura", "nivel": "tipo", "unidade_revit": "cm", "exemplo": "25" },
+      "solidarizacao_largura": { "campo": "(CA7: deve ser = ALMA-Largura (ba); o Aplicar e a compatibilização ajustam)", "parametro": "SOLIDARIZAÇÃO-Largura", "nivel": "tipo", "unidade_revit": "cm", "exemplo": "20" },
       "vao": { "campo": "EntradaVPI.vao", "celula": "C6", "parametro": "PEÇA-Comprimento", "nivel": "instancia", "unidade_revit": "cm", "exemplo": "947,46" }
     },
     "saidas": {

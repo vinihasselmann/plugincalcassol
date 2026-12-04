@@ -54,8 +54,8 @@
                         ToolTip="Grava no modelo as linhas marcadas das abas (L, T e I): taxas e, se a seção mudou, o tipo novo. Um Ctrl+Z desfaz tudo.">
                     <TextBlock><Run Text="Aplicar ("/><Run Text="{Binding NAplicar, Mode=OneWay}"/><Run Text=")"/></TextBlock>
                 </Button>
-                <Button Style="{StaticResource Botao}" Content="Exportar memorial" IsEnabled="False"
-                        ToolTip="Memorial = planilha preenchida por marca — etapa 8 (ainda não implementada)."/>
+                <Button Style="{StaticResource Botao}" Content="Exportar memorial" Click="Memorial_Click"
+                        ToolTip="Memorial = a planilha Cassol da tipologia preenchida com a solução de cada marca dimensionada (L, T, I, R) + Resumo memoriais.xlsx. Abra no Excel: as fórmulas recalculam ao abrir."/>
                 <Button Style="{StaticResource Botao}" Content="Fechar" IsCancel="True"/>
             </StackPanel>
             <ProgressBar Width="200" Height="14" Value="{Binding Progresso, Mode=OneWay}" Margin="0,0,10,0" VerticalAlignment="Center"/>

@@ -152,7 +152,7 @@ public class DimensionarTodasCmd : IExternalCommand
             tg.Assimilate();
             return new ResultadoGravacaoTodas(true, gl, gt, "", gi, gr);
         };
-        var jD = new JanelaDimensionamentoTodas(vm);
+        var jD = new JanelaDimensionamentoTodas(vm) { Obra = doc.Title, CaminhoModelo = doc.PathName };
         new WindowInteropHelper(jD).Owner = dono;
         jD.Loaded += async (_, _) => await vm.Dimensionar();
         // "Peças no modelo" (2026-12-03, opção B): seleciona, esconde a janela, enquadra a vista e espera Esc. Só seleção — não grava nada.

@@ -12,6 +12,9 @@ public partial class JanelaLajes : Window
     public Func<IReadOnlyList<GravacaoTipoLP>, IReadOnlyList<LinhaLogLaje>, ResultadoGravacaoLajes>? Gravador { get; set; }
     /// <summary>Seleciona/enquadra os pisos no Revit (fornecido pelo comando).</summary>
     public Action<IReadOnlyList<long>, string>? MostrarPisos { get; set; }
+    /// <summary>Nome da obra e caminho do .rvt (fornecidos pelo comando) — memoriais (docs/15).</summary>
+    public string Obra { get; set; } = "";
+    public string CaminhoModelo { get; set; } = "";
 
     public JanelaLajes(VmLajes vm)
     {
@@ -63,6 +66,9 @@ public partial class JanelaLajes : Window
                         Title, MessageBoxButton.OK, MessageBoxImage.Information);
         DialogResult = true;
     }
+
+    private void Memorial_Click(object sender, RoutedEventArgs e) =>
+        Memorial.ExportadorMemoriais.Exportar(this, ign => Memorial.MontadorMemoriais.DeLajes(_vm, Obra, ign), Obra, CaminhoModelo);
 
     private void Fechar_Click(object sender, RoutedEventArgs e) => Close();
 }

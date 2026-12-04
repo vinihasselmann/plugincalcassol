@@ -39,6 +39,22 @@ public class App : IExternalApplication
         };
         painel.AddItem(dados);
 
+        // "Compatibilizar assento" (2026-12-04, docs/14-compatibilizar-assento.md)
+        var compat = new PushButtonData(
+            "Cassol.CompatibilizarAssento",
+            "Compatibilizar\nassento",
+            typeof(App).Assembly.Location,
+            typeof(CompatibilizarAssentoCmd).FullName)
+        {
+            ToolTip = "Ajusta ASSENTO-Altura (L) e SOLIDARIZAÇÃO-Altura (T e I) dos tipos de viga para a laje apoiada: camada estrutural da LP + capa " +
+                      "(maior lado / pior peça). Seleção ou modelo inteiro. Depois, opcionalmente, redimensiona as vigas alteradas.",
+            LongDescription = "L mantém a altura total (o hinf muda). Altera o próprio tipo; o nome é refeito pelo Renumerar. " +
+                              "Um Ctrl+Z desfaz; log CSV ao lado do .rvt.",
+            LargeImage = Icones.Para("compatibilizar-assento", 32, "CA"),
+            Image = Icones.Para("compatibilizar-assento", 16, "CA"),
+        };
+        painel.AddItem(compat);
+
         var conferir = new PushButtonData(
             "Cassol.ConferirParametros",
             "Conferir\nparâmetros",
@@ -113,6 +129,24 @@ public class App : IExternalApplication
             Image = Icones.Para("diagnostico-lajes", 16, "LP"),
         };
         painelLajes.AddItem(diagLajes);
+
+        // Memoriais (etapa 8, docs/15-memoriais.md) — também há "Exportar memorial" nas janelas de vigas e lajes
+        var painelMem = aplicacao.GetRibbonPanels(NomeAba).FirstOrDefault(p => p.Name == "Memoriais")
+                        ?? aplicacao.CreateRibbonPanel(NomeAba, "Memoriais");
+        var gerarMem = new PushButtonData(
+            "Cassol.GerarMemoriais",
+            "Gerar\nmemoriais",
+            typeof(App).Assembly.Location,
+            typeof(GerarMemoriaisCmd).FullName)
+        {
+            ToolTip = "Dimensiona as vigas L/T/I/R e as lajes LP (seleção ou modelo inteiro) com as ENTRADAS PADRÃO e gera, por marca, a planilha " +
+                      "Cassol da tipologia preenchida com a solução + Resumo memoriais.xlsx. Não grava nada no modelo.",
+            LongDescription = "Para usar entradas editadas (cargas, capa, vão…), use \"Exportar memorial\" dentro do Dimensionar vigas / Dimensionar lajes. " +
+                              "Abra os memoriais no Excel: as fórmulas recalculam ao abrir.",
+            LargeImage = Icones.Para("gerar-memoriais", 32, "ME"),
+            Image = Icones.Para("gerar-memoriais", 16, "ME"),
+        };
+        painelMem.AddItem(gerarMem);
         return Result.Succeeded;
     }
 

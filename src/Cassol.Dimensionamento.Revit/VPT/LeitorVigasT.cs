@@ -88,7 +88,7 @@ public static class LeitorVigasT
         return new VigaLidaT
         {
             Id = viga.Id.Value, Marca = T("marca_tipo"), NomeTipo = viga.Symbol?.Name ?? T("nome_tipo"),
-            Hp = N("hp"), Bw = bw, H3 = N("h3"), H2 = N("h2"), Hc = N("hc"), SolidarizacaoAltura = N("solidarizacao"),
+            Hp = N("hp"), Bw = bw, H3 = N("h3"), H2 = N("h2"), Hc = N("hc"), SolidarizacaoAltura = N("solidarizacao"), SolidarizacaoLargura = N("solidarizacao_largura"),
             ComprimentoCm = N("vao"),
             LajeEsquerda = Laje(det.Esquerda.Piso), LajeDireita = Laje(det.Direita.Piso),
             StatusPisos = det.Status, MensagemPisos = det.Mensagem,

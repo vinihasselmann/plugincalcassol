@@ -20,6 +20,8 @@ public sealed record VigaLidaT
     public double? H2 { get; init; }                 // ABA SUPERIOR-Altura (mísula)
     public double? Hc { get; init; }                 // EXTENSÃO DA ALMA-Altura
     public double? SolidarizacaoAltura { get; init; }
+    /// <summary>SOLIDARIZAÇÃO-Largura — deve ser = ALMA-Largura (bw) (usuário 2026-12-04, docs/14 §CA7).</summary>
+    public double? SolidarizacaoLargura { get; init; }
     public double? ComprimentoCm { get; init; }      // PEÇA-Comprimento
     public LajeLida? LajeEsquerda { get; init; }
     public LajeLida? LajeDireita { get; init; }
@@ -155,6 +157,8 @@ public static class AgrupadorVigasT
             avisos.Add($"tipo {secao.NomeTipo}: mísula (ABA SUPERIOR-Altura) {F(m)} ≠ 10 cm do catálogo T — conferir a forma");
         if (secao.Hc is double hc && Math.Abs(hc) > Tol)
             avisos.Add($"tipo {secao.NomeTipo}: EXTENSÃO DA ALMA-Altura {F(hc)} ≠ 0 — o cálculo usa 0 (RT9)");
+        if (secao.SolidarizacaoLargura is double sl && secao.Bw is double bwS && Math.Abs(sl - bwS) > Tol)   // CA7
+            avisos.Add($"tipo {secao.NomeTipo}: SOLIDARIZAÇÃO-Largura {F(sl)} ≠ bw {F(bwS)} cm — ajustada para o bw ao gravar a marca (Aplicar) ou no Compatibilizar assento");
 
         var comps = inst.Where(v => v.ComprimentoCm is > 0).Select(v => v.ComprimentoCm!.Value).ToList();
         double? vao = Moda(comps, out var hist, out var faixas);

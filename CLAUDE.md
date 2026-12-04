@@ -100,8 +100,20 @@ aprovação do projetista) o novo tipo → relatório/memorial.
   J17 troca de LP aceita altera o próprio tipo, J18 LAJE-Vão opcional,
   J19 SC editada grava LAJE-Sobrecarga). 772 xUnit. Ícones: `referencias/cassol-dimensionamento-icones-v2/` (fora do git; embutidos se a pasta
   existir, senão letras — copiar a pasta à mão no outro PC); prompt em `docs/13-icones-prompt.md`.
-  Próxima: 🔶 teste da J7b no Revit.
-  Pendentes de vigas: conferência à mão com planilhas reais de T; P12 (rótulo I5-135x60); D4 do Renumerar (provisório).
+  **J7b ✅ testada no Revit.** Renumerar D7 (LP = espessura − capa real). Commits 8850db7, 08dca30.
+  **▶ Onde paramos (2026-12-04): docs/12-plano-lajes.md §Onde paramos** — próxima feature: **"Compatibilizar altura do
+  assento"** das vigas quando a LP muda (botão nas vigas e/ou passo no Dimensionar lajes), docs/14 (CA1–CA6 + CA-a…c decididas: L mantém h total, nome via Renumerar, ajusta nos dois sentidos); **CA0–CA3 código ✅** (`Core/Compatibilizar/`, `Revit/Compatibilizar/`, botão "Compatibilizar assento", gancho no Dimensionar lajes; 788 xUnit) · CA4 ✅ testada · **CA7** (SOLIDARIZAÇÃO-Largura = bw da T / ba da I, no Dimensionar vigas e no Compatibilizar) ✅ testada no Revit (2026-12-04); J13/J14 em standby; J4 resolvido.
+  **Etapa 8 — memoriais (2026-12-04): docs/15-memoriais.md.** ME0–ME4 código ✅ (planilha Cassol preenchida por marca, L/T/I/R/LP,
+  "Exportar memorial" nas janelas + botão "Gerar memoriais"; validação no Excel 200/200, 0 dif.) → 🔶 ME5 teste do usuário.
+  A planilha LP de `referencias/` é recurso embutido (precisa estar no git). 589 pytest + 799 xUnit.
+  Pendentes de vigas: conferência à mão com planilhas reais de T; P12 (rótulo I5-135x60).  D4 do Renumerar ✅ confirmado (2026-12-04).
+  **▶ Para o PC da empresa (2026-12-04, fim do dia no PC de casa):** (1) `git pull`; copiar à mão a pasta de ícones
+  `referencias/cassol-dimensionamento-icones-v2/` (fora do git; sem ela os botões usam letras); `.\build.ps1`.
+  (2) **ME5** — testar memoriais: "Exportar memorial" (vigas e lajes) e "Gerar memoriais"; abrir 2 de cada tipologia no
+  Excel, conferir aba "Plugin" e `Resumo memoriais.xlsx`; nomes ME6 (laje já no formato `LAJE XX - LPXX SCXXXX LMÁX=XX,XXM`).
+  (3) **Instalador** (etapa 10, docs/16-instalador.md): `.\ferramentas\instalador\gerar-instalador.ps1` gera
+  `dist\CassolDimensionamento-<versão>.zip`; nos outros PCs: descompactar e dar duplo clique em `Instalar.bat`.
+  (4) J13/J14 (continuidade/alvéolos) seguem em standby — trazer as planilhas da empresa quando for retomar.
 - Trabalho em **dois computadores** (empresa e casa), sincronizados por git: registrar TUDO que for feito/decidido
   nos docs (CHANGELOG, docs/0x, CLAUDE.md) — nada pode ficar só na conversa. PC de casa: Excel 16 sim,
   LibreOffice não; `rvt-exemplo/`, `calcvigas-main/`, `CassolPreCalc/` existem só no PC da empresa.
@@ -176,6 +188,8 @@ Paridade das regras: `tests/comparar_otimizador_app.py` (15/15 + 4 divergências
 - `docs/11-renumerar.md` — botão "Renumerar elementos" (regras da rotina Dynamo, decisões D1–D5, fases N0–N4)
 - `docs/02-planilha-LP.md` — mapeamento da planilha de laje LP (etapa J1: J3:J8, tabelas, LP15 como está)
 - `docs/12-plano-lajes.md` — plano das lajes LP (fase 2: leitura da planilha, identificação no Revit, dúvidas J1–J12)
+- `docs/15-memoriais.md` — etapa 8, memoriais (decisões ME1–ME4, células por tipologia, validação no Excel, fases ME0–ME5)
+- `docs/14-compatibilizar-assento.md` — feature "Compatibilizar altura do assento" (decisões CA1–CA6, fases CA0–CA4)
 - `docs/10-plano-VPR.md` — plano da viga R (motor da L, regras RR1–RR8, família R no Revit, fases R0–R4)
 - `config/mapeamento_parametros.json` — parâmetros Revit ↔ EntradaVPL (conferidos no rvt-exemplo)
 - `PROMPTS.md` — roteiro de implementação passo a passo

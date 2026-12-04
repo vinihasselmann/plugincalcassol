@@ -8,6 +8,10 @@ public partial class JanelaDimensionamentoTodas : Window
 {
     private readonly VmTodas _vm;
 
+    /// <summary>Nome da obra e caminho do .rvt (fornecidos pelo comando) — memoriais (docs/15).</summary>
+    public string Obra { get; set; } = "";
+    public string CaminhoModelo { get; set; } = "";
+
     public JanelaDimensionamentoTodas(VmTodas vm)
     {
         InitializeComponent();
@@ -80,6 +84,12 @@ public partial class JanelaDimensionamentoTodas : Window
                   (avisos.Count > 0 ? "\n\nAvisos:\n" + string.Join("\n", avisos.Take(15).Select(x => "• " + x)) +
                                       (avisos.Count > 15 ? $"\n… e mais {avisos.Count - 15} no log" : "") : "");
         MessageBox.Show(this, msg, Title, MessageBoxButton.OK, avisos.Count > 0 ? MessageBoxImage.Warning : MessageBoxImage.Information);
+    }
+
+    private void Memorial_Click(object sender, RoutedEventArgs e)
+    {
+        if (_vm.Ocupado) return;
+        Memorial.ExportadorMemoriais.Exportar(this, ign => Memorial.MontadorMemoriais.DeVigas(_vm, Obra, ign), Obra, CaminhoModelo);
     }
 
     private void Entradas_Click(object sender, RoutedEventArgs e)

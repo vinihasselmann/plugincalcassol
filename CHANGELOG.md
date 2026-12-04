@@ -1,5 +1,41 @@
 # Changelog
 
+## 2026-12-04 (memoriais — nomes ME6)
+- Arquivos: `VIGA XX - VPX YYXZZ.xlsx` (ex. `VIGA 01 - VPI 50X90.xlsx`) e `LAJE XX - LPXX SCXXXX LMÁX=XX,XXM.xlsx`
+  (ex. `LAJE 01 - LP26,5 SC2000 LMÁX=07,80M.xlsx`). `Memoriais.NomeArquivoViga/NomeArquivoLaje`. 799 xUnit.
+
+## 2026-12-04 (Etapa 8 — memoriais, ME0–ME4 código)
+- Decisões ME1–ME4 (docs/15-memoriais.md): memorial = planilha Cassol preenchida; botão nas janelas + botão próprio; L/T/I/R/LP;
+  resumo geral.
+- Core `Memorial/PlanilhaXlsx.cs` (xlsx sem biblioteca: troca células, aba nova, fullCalcOnLoad, xlsx do zero) e
+  `Memorial/Memoriais.cs` (células = as dos validadores; aba "Plugin"; resumo); planilhas de `referencias/` embutidas.
+  Validação `tests/validar_memorial.py` no Excel 16: 200 memoriais, 23.520 células, 0 diferenças (5e-15).
+- Revit: "Exportar memorial" nas janelas de vigas e lajes; botão "Gerar memoriais" (painel Memoriais). 589 pytest + 799 xUnit.
+  🔶 testar no Revit/Excel (ME5).
+
+## 2026-12-04 (CA4 ✅ + CA7 — largura da solidarização = alma)
+- Compatibilizar assento testado no Revit pelo usuário ("funcionou").
+- CA7: `SOLIDARIZAÇÃO-Largura` = bw (T) / ba (I) sempre. Leitura T/I lê o campo novo `solidarizacao_largura`
+  (mapeamentos da T e da I) e avisa nas entradas; `GravadorResultadosT/I` ajustam a largura nos tipos gravados
+  (`Revit/Leitura/SolidarizacaoLargura.cs`); a compatibilização confere/grava a largura junto (colunas novas, log com
+  `solid_largura_antes/depois`). L/R e motores intocados. 589 pytest + 792 xUnit. ✅ testada no Revit (usuário).
+- Observação: `OtimizadorVPLTests.Pior_caso_do_golden_roda_em_menos_de_1_s` (tempo de relógio) falha às vezes logo após o
+  build, por carga da máquina; passa ao repetir. Não é regressão.
+
+## 2026-12-04 (Compatibilizar altura do assento — CA0–CA3, código)
+- Decisões CA1–CA6 e CA-a…c (docs/14-compatibilizar-assento.md); D4 do Renumerar confirmado; J4 resolvido; J13/J14 standby.
+- Core `Core/Compatibilizar/Compatibilizador.cs` (altura = estrutura da LP + capa; maior lado; pior peça do tipo; L mantém
+  h total e valida o hinf; ajusta nos dois sentidos) + `CompatibilizadorTests` (13).
+- Revit `Revit/Compatibilizar/` (leitor com o DetectorPisos inalterado, janela, gravador no próprio tipo, log
+  "… Cassol assento.csv") + botão **"Compatibilizar assento"** no painel Vigas (`CompatibilizarAssentoCmd`). Depois de
+  aplicar, opção de abrir o "Dimensionar vigas" com as peças alteradas. Gancho no "Dimensionar lajes": troca de LP gravada
+  → pergunta e abre a compatibilização só das vigas que apoiam esses pisos. Nenhum motor/leitor/gravador existente alterado
+  (só App.cs e DimensionarLajesCmd ganharam o botão/gancho). 589 pytest + 788 xUnit. 🔶 testar no Revit (CA4).
+
+## 2026-12-04 (fim da sessão)
+- J7b testada no Revit. Registro do ponto de parada e da próxima feature ("Compatibilizar altura do assento") em
+  docs/12-plano-lajes.md §Onde paramos; CLAUDE.md e PROMPTS.md atualizados.
+
 ## 2026-12-04 (Renumerar D7 — LP com a capa real)
 - Nome das lajes: LP = Espessura-padrão − camada de capeamento do tipo (a rotina usava 5 fixo: LA01 capa 7 → "LP28.5",
   agora "LP26.5"). Sem capa lida → 5 (golden da rotina inalterado). Teste em RenumeradorTests. 775 xUnit.

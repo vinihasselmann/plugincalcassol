@@ -35,7 +35,18 @@ public class DimensionarLajesCmd : IExternalCommand
         }
 
         var vm = new VmLajes(marcas, sel.Count > 0 ? $"{sel.Count} elemento(s) selecionado(s)" : "Modelo inteiro");
-        var j = new JanelaLajes(vm) { Gravador = (plano, log) => GravadorLajes.Gravar(doc, plano, log) };
+        var lpTrocada = new HashSet<long>();   // tipos de piso com troca de LP gravada (J17) → passo "Compatibilizar assento" (docs/14, CA1)
+        var j = new JanelaLajes(vm)
+        {
+            Gravador = (plano, log) =>
+            {
+                var r = GravadorLajes.Gravar(doc, plano, log);
+                if (r.Ok) foreach (var g in plano.Where(g => g.Muda && g.LpNova is not null)) lpTrocada.Add(g.TipoId);
+                return r;
+            },
+            Obra = doc.Title,
+            CaminhoModelo = doc.PathName,
+        };
         j.MostrarPisos = (ids, rotulo) =>
         {
             var lista = ids.Select(i => new ElementId(i)).Where(id => doc.GetElement(id) is not null).ToList();
@@ -53,6 +64,19 @@ public class DimensionarLajesCmd : IExternalCommand
         };
         new WindowInteropHelper(j).Owner = uiapp.MainWindowHandle;
         j.ShowDialog();
+
+        if (lpTrocada.Count > 0)
+        {
+            var td = new TaskDialog(Titulo)
+            {
+                MainInstruction = "A LP de uma ou mais lajes mudou.",
+                MainContent = "Compatibilizar agora a altura do assento (L) / solidarização (T e I) das vigas que apoiam essas lajes?",
+                CommonButtons = TaskDialogCommonButtons.Yes | TaskDialogCommonButtons.No,
+                DefaultButton = TaskDialogResult.Yes,
+            };
+            if (td.Show() == TaskDialogResult.Yes)
+                return FluxoCompatibilizar.Executar(dados, usarSelecao: false, tiposPisoAlterados: lpTrocada, ref mensagem, elementos);
+        }
         return Result.Succeeded;
     }
 }

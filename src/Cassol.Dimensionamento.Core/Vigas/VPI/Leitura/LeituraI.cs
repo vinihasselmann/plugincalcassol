@@ -24,6 +24,8 @@ public sealed record VigaLidaI
     public double? H4 { get; init; }                 // C47 mísula superior
     public double? H5 { get; init; }                 // C48 mesa superior
     public double? SolidarizacaoAltura { get; init; }
+    /// <summary>SOLIDARIZAÇÃO-Largura — deve ser = ALMA-Largura (ba) (usuário 2026-12-04, docs/14 §CA7).</summary>
+    public double? SolidarizacaoLargura { get; init; }
     public double? ComprimentoCm { get; init; }      // PEÇA-Comprimento
     public LajeLida? LajeEsquerda { get; init; }
     public LajeLida? LajeDireita { get; init; }
@@ -189,6 +191,8 @@ public static class AgrupadorVigasI
         if (faltando.Count > 0) avisos.Add($"tipo {secao.NomeTipo}: geometria incompleta ({string.Join(", ", faltando)})");
         if (secao.Bs is double bsv && secao.Bw is double bwv && bsv > bwv + Tol)
             avisos.Add($"tipo {secao.NomeTipo}: mesa superior ({F(bsv)}) mais larga que a inferior ({F(bwv)}) — formas 2/5 não são usadas; testada como modelada");
+        if (secao.SolidarizacaoLargura is double sl && secao.Ba is double baS && Math.Abs(sl - baS) > Tol)   // CA7
+            avisos.Add($"tipo {secao.NomeTipo}: SOLIDARIZAÇÃO-Largura {F(sl)} ≠ ba (alma) {F(baS)} cm — ajustada para o ba ao gravar a marca (Aplicar) ou no Compatibilizar assento");
 
         var comps = inst.Where(v => v.ComprimentoCm is > 0).Select(v => v.ComprimentoCm!.Value).ToList();
         double? vao = Moda(comps, out var hist, out var faixas);

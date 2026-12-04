@@ -23,6 +23,16 @@ public class LeituraVPTTests
     };
 
     [Fact]
+    public void Largura_da_solidarizacao_diferente_do_bw_avisa()   // CA7 (docs/14)
+    {
+        var ok = Assert.Single(AgrupadorVigasT.Agrupar(new[] { Viga(1, LA01, LA00) with { SolidarizacaoLargura = 40 } }, Obra, Pt));
+        Assert.DoesNotContain(ok.Avisos, a => a.Contains("SOLIDARIZAÇÃO-Largura"));
+        var ruim = Assert.Single(AgrupadorVigasT.Agrupar(new[] { Viga(1, LA01, LA00) with { SolidarizacaoLargura = 30 } }, Obra, Pt));
+        Assert.Contains(ruim.Avisos, a => a.Contains("SOLIDARIZAÇÃO-Largura 30 ≠ bw 40"));
+        Assert.True(ruim.Pronto);
+    }
+
+    [Fact]
     public void Padroes_da_T_lidos_do_arquivo()
     {
         Assert.Equal(3, Pt.Fixos.Cob);          // planilha T (a L usa 2,5)
