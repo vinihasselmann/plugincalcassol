@@ -219,7 +219,7 @@ public sealed class VmConfigR : Observavel
     public (ConfigOtimizadorR? Cfg, string Erro) Montar()
     {
         if (!Num.TryLer(MruMsdMin, out var mru) || mru <= 0) return (null, "Configuração: MRU/Msd mín. inválido");
-        if (!Num.TryLer(BwMin, out var bw) || bw < 15 || bw > 50 || bw % 5 != 0) return (null, "Configuração: bw mín. da R entre 15 e 50, de 5 em 5");
+        if (!Num.TryLer(BwMin, out var bw) || bw < 20 || bw > 50 || bw % 5 != 0) return (null, "Configuração: bw mín. da R entre 20 e 50, de 5 em 5");
         if (!Num.TryLer(HMin, out var h) || h < 30 || h > 120 || h % 5 != 0) return (null, "Configuração: h mín. da R entre 30 e 120, de 5 em 5");
         var phis = Phis.Where(p => p.Selecionado).Select(p => p.Phi).ToArray();
         if (phis.Length == 0) return (null, "Configuração: escolha ao menos um Ø de barra");

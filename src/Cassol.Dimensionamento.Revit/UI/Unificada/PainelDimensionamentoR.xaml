@@ -99,7 +99,7 @@
             <WrapPanel Orientation="Horizontal">
                 <TextBlock Style="{StaticResource Rot}" Text="bw mín. (cm)"/>
                 <TextBox Style="{StaticResource Num}" Text="{Binding BwMin, UpdateSourceTrigger=PropertyChanged}"
-                         ToolTip="RR1: menor largura testada (15 a 50, de 5 em 5). Protensão só com bw ≥ 25 (RR3)."/>
+                         ToolTip="RR1: menor largura testada (20 a 50, de 5 em 5). Protensão só com bw ≥ 25 (RR3)."/>
                 <TextBlock Style="{StaticResource Rot}" Text="h mín. (cm)"/>
                 <TextBox Style="{StaticResource Num}" Text="{Binding HMin, UpdateSourceTrigger=PropertyChanged}"
                          ToolTip="RR1: menor altura testada (30 a 120, de 5 em 5). A altura final é igualada à da maior L do projeto (RR5)."/>

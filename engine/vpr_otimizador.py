@@ -3,7 +3,7 @@ Otimizador de seção e armadura — viga R (VP-R), fase R2 (2026-12-03). Arquiv
 da L (a L não pode mudar — usuário); a geração de layouts e a pontuação são CÓPIAS das regras da L (docs/03), com as
 regras da R (docs/10-plano-VPR.md):
 
-  RR1 Seções bw ≥ 15 e h ≥ 30, de 5 em 5 cm (até bw_max/h_max), por área crescente (empate: menor bw); a 1ª que passa
+  RR1 Seções bw ≥ 20 e h ≥ 30, de 5 em 5 cm (até bw_max/h_max), por área crescente (empate: menor bw); a 1ª que passa
       define bw e h estrutural.
   RR2 Em cada seção: 1º SÓ BARRAS com as regras do "Testar sem protensão" (sem montagem_inf e sem a faixa C143);
       só se nenhuma passar, COM PROTENSÃO (regras normais da L, faixa H140 ± 10).
@@ -11,7 +11,8 @@ regras da R (docs/10-plano-VPR.md):
   RR4 Aprovação: verificações da planilha (Config.checks da L), MRU/Msd ≥ 1,10, taxa CA ≤ 160 só barras; com protensão
       CA ≤ 200 e CP ≤ 40.
   RR5 Altura final = altura da maior viga L do projeto (h_alvo, depois de dimensionada); se a R precisar de mais, fica a
-      dela (aviso). Armaduras refeitas na seção final (bw estrutural × h final); se não passar nela, bw sobe de 5 em 5.
+      dela (aviso). Na altura da maior L a seção é refeita do bw mínimo, de 5 em 5 (a 1ª que passa; 2026-12-03 —
+      antes ficava presa ao bw estrutural).
   RR7 Sem protensão: 0,01 cordoalha na camada 2 (planilha à mão; tudo zero quebra a planilha). Barras ys 5/12/18,
       Ø 10–25, pares, cam 1 ≥ 2; superior 2Ø10; com protensão Ø12,7 + 2Ø9,5 sup.
   RR8 Limite por camada (cordoalhas + barras): 15/20 → 2/2/2; 25 → 4/5/4; 30/35 → 6/7/6; 40/45 → 8/9/8; 50 → 10/11/10.
@@ -45,7 +46,7 @@ class ConfigR:
     taxa_passiva_max: float = 200.0
     taxa_passiva_max_sem_protensao: float = 160.0
     taxa_protendida_max: float = 40.0
-    bw_min: float = 15.0
+    bw_min: float = 20.0  # 2026-12-03: bw mínimo da R = 20 (usuário; antes 15)
     bw_max: float = 50.0
     h_min: float = 30.0
     h_max: float = 120.0
@@ -325,7 +326,7 @@ def dimensionar_r(base: EntradaVPR, cfg: Optional[ConfigR] = None, h_alvo: Optio
     final, tf = sec_e, t
     if h_alvo is not None and h_alvo > sec_e.h:          # RR5: iguala à maior L
         final, tf = None, None
-        bw = sec_e.bw
+        bw = cfg.bw_min   # 2026-12-03 (usuário): na altura da maior L a largura é refeita do bw mínimo
         while bw <= cfg.bw_max + 1e-9:
             s = SecaoR(bw, h_alvo)
             res.secoes_testadas.append(s.nome)
@@ -341,7 +342,7 @@ def dimensionar_r(base: EntradaVPR, cfg: Optional[ConfigR] = None, h_alvo: Optio
             res.passou = True
             return res
         if final.bw != sec_e.bw:
-            res.avisos.append(f"com h {h_alvo:g} (maior L) a largura precisou subir de {sec_e.bw:g} para {final.bw:g}")
+            res.avisos.append(f"com h {h_alvo:g} (maior L) a largura ficou {final.bw:g} (estrutural {sec_e.nome})")
     elif h_alvo is not None and h_alvo < sec_e.h:
         res.avisos.append(f"a R precisa de h {sec_e.h:g} > altura da maior L ({h_alvo:g}) — mantida a altura da R")
 

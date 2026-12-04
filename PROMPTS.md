@@ -365,7 +365,7 @@ Planilha `referencias/VIGA XX - VAR 00X00.xls` = concreto armado NBR 6118, **nã
 (bf = bw, laje "0", capa 0, 0,01 cordoalha na camada 2 quando sem protensão — tudo zero quebra a planilha).
 **A L não pode mudar de forma alguma** → tudo da R é **cópia** (motor, porte C#), com testes que garantem fórmulas idênticas.
 
-Regras RR1–RR8 (docs/10): bw ≥ 15, h ≥ 30, passo 5, por área; em cada seção 1º só barras (sem montagem_inf e sem faixa C143),
+Regras RR1–RR8 (docs/10): bw ≥ 20 (era 15 até 2026-12-03), h ≥ 30, passo 5, por área; em cada seção 1º só barras (sem montagem_inf e sem faixa C143),
 senão com protensão (só bw ≥ 25, regras normais da L); MRU/Msd ≥ 1,10; CA ≤ 160 só barras (tetos "R"); altura final = maior L
 DEPOIS de dimensionada (só vigas L; se a R precisar de mais, fica a dela); camadas 15/20 → 2/2/2, 25 → 4/5/4, 30/35 → 6/7/6,
 40/45 → 8/9/8, 50 → 10/11/10.
@@ -380,7 +380,7 @@ DEPOIS de dimensionada (só vigas L; se a R precisar de mais, fica a dela); cama
 | R4b | Revit `VPR/` + aba **R** nas janelas unificadas (R dimensionada depois da L; Aplicar L+T+I+R) | ✅ |
 | R4c | teste do usuário no Revit (V10/V11 do 30.352-01) | ✅ 2026-12-03 |
 
-Melhorias possíveis depois: desenhos da seção/elevação na aba R.
+| R5 | desenhos da seção/elevação na aba R (`VPR/UI/DesenhosR.cs`) | ✅ código; 🔶 teste no Revit |
 
 ---
 

@@ -1,5 +1,20 @@
 # Changelog
 
+## 2026-12-03 (viga R: largura refeita na altura da maior L)
+- RR5: ao igualar a altura à da maior L, a largura é refeita do bw mínimo (antes ficava a estrutural) — Python e C#.
+  Golden regenerado: pontual R35x70 → R20x70; parede30_vao10_alvo90 R25x90 → R20x90; laje_ligada_LP20 R25x75 → R20x75.
+  508 pytest + 692 xUnit.
+
+## 2026-12-03 (viga R: bw mínimo 20)
+- RR1: bw mínimo da R passa de 15 para **20** (pedido do usuário) — `engine/vpr_otimizador.py` (`ConfigR.bw_min`),
+  `OtimizadorVPR.cs` (`BwMin`), validação da janela (20–50). Golden `otimizador_vpr_casos.json` regenerado: casos que davam
+  R15xNN agora dão R20xNN; os de bw ≥ 25 ficaram iguais. Testes ajustados. L intocada (trava 41/41).
+
+## 2026-12-03 (R5 — desenhos na aba R)
+- `Revit/VPR/UI/DesenhosR.cs` (DesenhoSecaoR, DesenhoElevacaoR) e `PainelEntradasR.xaml` com os dois desenhos, como L/T/I.
+  Seção = retângulo do modelo (aviso: a final é escolhida pelo plugin); laje/capa e parede só quando as caixas estão ligadas.
+  Só interface da R; nada da L mudou (trava 41/41).
+
 ## 2026-12-03 (fechamentos)
 - R4c ✅ (aba R testada no Revit pelo usuário), T4 ✅ (comparação com o app antigo feita pelo usuário),
   Renumerar D6 ✅ confirmado (pisos com LAJE-Sobrecarga vazia escondidos por padrão; caixa os mostra).

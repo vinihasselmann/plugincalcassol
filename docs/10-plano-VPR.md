@@ -45,11 +45,11 @@ Teste: R 20x70, vão 9,13 m, sem parede → Msd 4,74 tf·m (= 1,3·0,35·9,13²/
 ## Regras da R (respostas do usuário 2026-12-03)
 | # | Regra |
 |---|---|
-| RR1 | Seções bw ≥ **15**, h ≥ **30**, de 5 em 5 cm, por área crescente; a 1ª que passa define bw (e h estrutural). |
+| RR1 | Seções bw ≥ **20** (mudado de 15 pelo usuário em 2026-12-03; configurável na janela, 20–50), h ≥ **30**, de 5 em 5 cm, por área crescente; a 1ª que passa define bw (e h estrutural). |
 | RR2 | Em cada seção: primeiro **só barras** (regras do "Testar sem protensão": sem `montagem_inf` e sem faixa C143); só se nenhuma passar, **com protensão** (regras normais da L). |
 | RR3 | **Protensão só com bw ≥ 25**; bw 15/20 → só barras. |
 | RR4 | Aprovação: verificações da L (Config.checks), MRU/Msd ≥ 1,10; taxa CA ≤ **160** só barras; com protensão, tetos da L (200/40). Teto "R" em `limites_taxas` (linha já reservada). |
-| RR5 | Altura final = **altura total da maior viga L do projeto** (PEÇA inteira, h pré-moldado), **depois de dimensionada** na mesma rodada (só vigas L; T e I não contam). Se a R precisar de mais, fica a dela (aviso). Sem L no projeto → não alinha. Armaduras recalculadas na seção final (é ela que é gravada). |
+| RR5 | Altura final = **altura total da maior viga L do projeto** (PEÇA inteira, h pré-moldado), **depois de dimensionada** na mesma rodada (só vigas L; T e I não contam). Se a R precisar de mais, fica a dela (aviso). Sem L no projeto → não alinha. Armaduras recalculadas na seção final (é ela que é gravada). **Na altura da maior L a largura é refeita do bw mínimo** (20, 25, … — a 1ª que passa), não fica presa à largura estrutural (usuário, 2026-12-03). |
 | RR6 | "Dimensionar tudo": a R roda **depois** da L. |
 | RR7 | Sem protensão: 0,01 cordoalha na camada 2 (nunca tudo zero). Barras como na L: ys 5/12/18, Ø 10–25, pares, cam 1 ≥ 2, superior 2Ø10; cordoalha Ø12,7 + 2Ø9,5 sup. com protensão. |
 | RR8 | **Limite por camada (✅ confirmado pelo usuário 2026-12-03):** bw 25 → 4/5/4, 30 → 6/7/6, 40 → 8/9/8, 50 → 10/11/10 (os da L); bw 15 e 20 → 2/2/2; 35 → 6/7/6; 45 → 8/9/8 (o da largura conhecida logo abaixo). |
@@ -74,6 +74,7 @@ Teste: R 20x70, vão 9,13 m, sem parede → Msd 4,74 tf·m (= 1,3·0,35·9,13²/
 | R4a | Core: `Core/Vigas/VPR/Leitura` (LeituraR: VigaLidaR/GrupoVigaR/AgrupadorVigasR/PadroesVPR; EntradasMarcaR/EditorEntradasR com caixas Laje/Parede; ResultadoGrupoR: DimensionadorGrupoR + AlturaMaiorL + ResumoResultadoR) e `Escrita/PlanoGravacaoR` (tipo `R{h}-{bw}x{h}cm-{marca}`, TAXA-CP 0 só barras); `LeituraVPRTests` | ✅ 2026-12-03 |
 | R4b | Revit: `config/mapeamento_parametros_vpr.json`, `Revit/VPR/` (LeitorVigasR + `AlturasLDoModelo` — altura modelada de TODAS as L do modelo, independe da seleção; GravadorResultadosR: duplica o tipo e grava SEÇÃO-Largura/Altura + taxas; log "… VPR.csv"; UI VmEntradasR/VmDimensionamentoR), painéis `PainelEntradasR`/`PainelDimensionamentoR` (sem desenhos), aba **R** nas duas janelas, R dimensionada por último (altura da maior L: dimensionada se passou, senão a modelada), Aplicar grava L+T+I+R juntas, "Peças no modelo" na aba R | ✅ 2026-12-03 |
 | R4c | teste do usuário no Revit (V10/V11 do 30.352-01 aplicadas em R84) | ✅ 2026-12-03 |
+| R5 | desenhos na aba R (`Revit/VPR/UI/DesenhosR.cs`: seção retangular bw × h do modelo com laje/capa e parede quando ligadas; elevação com vão, apoios, parede, laje e pontuais) | ✅ código 2026-12-03 — falta teste no Revit |
 
 ## Arquivos
 Novos e próprios (nada da L muda): `engine/vpr_engine.py`, `engine/vpr_otimizador.py`, `tests/test_vpr*.py`,
@@ -81,9 +82,9 @@ Novos e próprios (nada da L muda): `engine/vpr_engine.py`, `engine/vpr_otimizad
 
 ## Otimizador (R2, 2026-12-03)
 `engine/vpr_otimizador.py` — arquivo próprio (não importa nada do otimizador da L; layouts/pontuação copiados).
-- Seções 15–50 × 30–120 (passo 5) por área crescente (empate: menor bw); em cada uma `testar_secao`: só barras com
+- Seções 20–50 × 30–120 (bw mín. 20 desde 2026-12-03; antes 15) (passo 5) por área crescente (empate: menor bw); em cada uma `testar_secao`: só barras com
   `config_so_barras` (sem montagem_inf e sem faixa) → senão com protensão (bw ≥ 25, regras normais).
-- RR5: `h_alvo` (maior L) > h estrutural → refaz em bw × h_alvo (se não passar, bw sobe de 5 em 5; se nada passar, mantém a
+- RR5: `h_alvo` (maior L) > h estrutural → refaz em h_alvo **a partir do bw mínimo** (desde 2026-12-03; antes partia do bw estrutural), bw de 5 em 5; se nada passar, mantém a
   estrutural com aviso). h_alvo < h estrutural → mantém a da R (aviso). Mensagem "altura igualada à maior L (estrutural R..)"
   + "reduzir/aumentar seção para R.." em relação à modelada. Nome no Revit: `R{h}-{bw}x{h}cm` + `-{marca}`.
 - Layouts: bw 15/20 → 155 (só barras); 25 → 725; 30 → 5015; 40 → 18750; 50 → 50780.

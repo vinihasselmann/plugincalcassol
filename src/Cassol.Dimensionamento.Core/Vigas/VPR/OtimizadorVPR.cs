@@ -21,7 +21,7 @@ public sealed record ConfigOtimizadorR
     public double TaxaPassivaMax { get; init; } = 200.0;
     public double TaxaPassivaMaxSemProtensao { get; init; } = 160.0;
     public double TaxaProtendidaMax { get; init; } = 40.0;
-    public double BwMin { get; init; } = 15.0;
+    public double BwMin { get; init; } = 20.0;   // 2026-12-03: bw mínimo da R = 20 (usuário; antes 15)
     public double BwMax { get; init; } = 50.0;
     public double HMin { get; init; } = 30.0;
     public double HMax { get; init; } = 120.0;
@@ -319,7 +319,8 @@ public static class OtimizadorVPR
         if (hAlvo is double alvo && alvo > secE.H)        // RR5
         {
             final = null;
-            for (double bw = secE.Bw; bw <= cfg.BwMax + 1e-9; bw += cfg.Passo)
+            // 2026-12-03 (usuário): na altura da maior L a largura é refeita do bw mínimo (não fica presa à estrutural)
+            for (double bw = cfg.BwMin; bw <= cfg.BwMax + 1e-9; bw += cfg.Passo)
             {
                 var s = new SecaoR(bw, alvo);
                 res.SecoesTestadas.Add(s.Nome);
@@ -335,7 +336,7 @@ public static class OtimizadorVPR
                 return res;
             }
             if (final.Bw != secE.Bw)
-                res.Avisos.Add($"com h {G(alvo)} (maior L) a largura precisou subir de {G(secE.Bw)} para {G(final.Bw)}");
+                res.Avisos.Add($"com h {G(alvo)} (maior L) a largura ficou {G(final.Bw)} (estrutural {secE.Nome})");
         }
         else if (hAlvo is double alvo2 && alvo2 < secE.H)
             res.Avisos.Add($"a R precisa de h {G(secE.H)} > altura da maior L ({G(alvo2)}) — mantida a altura da R");

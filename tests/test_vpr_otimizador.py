@@ -16,8 +16,8 @@ GOLDEN = json.load(open(GP, encoding="utf-8")) if os.path.exists(GP) else []
 
 def test_sequencia_rr1():
     seq = sequencia_secoes_r(ConfigR())
-    assert seq[0] == SecaoR(15, 30)
-    assert all(s.bw >= 15 and s.h >= 30 and s.bw % 5 == 0 and s.h % 5 == 0 for s in seq)
+    assert seq[0] == SecaoR(20, 30)   # bw mínimo 20 (2026-12-03)
+    assert all(s.bw >= 20 and s.h >= 30 and s.bw % 5 == 0 and s.h % 5 == 0 for s in seq)
     areas = [(s.bw * s.h, s.bw) for s in seq]
     assert areas == sorted(areas)
     assert SecaoR(20, 50).nome == "R20x50" and SecaoR(20, 50).tipo_revit == "R50-20x50cm"
@@ -51,9 +51,9 @@ def test_so_barras_relaxa_so_montagem_inf_e_faixa_rr2():
 
 def test_v11_sem_e_com_altura_da_maior_l_rr5():
     r = dimensionar_r(EntradaVPR())
-    assert r.passou and r.modo == "CA" and r.secao.nome == "R15x35"
+    assert r.passou and r.modo == "CA" and r.secao.nome == "R20x30"   # bw mínimo 20 (antes R15x35)
     r90 = dimensionar_r(EntradaVPR(), h_alvo=90)
-    assert r90.passou and r90.secao == SecaoR(15, 90) and r90.secao_estrutural == SecaoR(15, 35)
+    assert r90.passou and r90.secao == SecaoR(20, 90) and r90.secao_estrutural == SecaoR(20, 30)
     assert "altura igualada à maior L" in r90.mensagem
 
 

@@ -56,10 +56,10 @@ public class OtimizadorVPRTests
     public void Sequencia_e_nomes()
     {
         var s = OtimizadorVPR.SequenciaSecoes(new ConfigOtimizadorR());
-        Assert.Equal(new SecaoR(15, 30), s[0]);
+        Assert.Equal(new SecaoR(20, 30), s[0]);   // bw mínimo da R = 20 (2026-12-03)
         Assert.Equal("R20x50", new SecaoR(20, 50).Nome);
         Assert.Equal("R50-20x50cm", new SecaoR(20, 50).TipoRevit);
-        Assert.Equal(8 * 19, s.Count);
+        Assert.Equal(7 * 19, s.Count);
     }
 
     [Fact]

@@ -2,6 +2,7 @@
 <UserControl x:Class="Cassol.Dimensionamento.Revit.UI.Unificada.PainelEntradasR"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:r="clr-namespace:Cassol.Dimensionamento.Revit.VPR.UI"
              FontFamily="Segoe UI" FontSize="12">
     <UserControl.Resources>
         <Style TargetType="GroupBox">
@@ -60,6 +61,20 @@
 
             <ScrollViewer Grid.Column="2" VerticalScrollBarVisibility="Auto" DataContext="{Binding Selecionada}">
                 <StackPanel IsEnabled="{Binding Editavel}">
+                    <Grid Height="300" Margin="0,0,0,8">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="400"/>
+                            <ColumnDefinition Width="8"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <GroupBox Header="Seção R (retangular; laje e parede se ligadas)" Margin="0" Padding="2">
+                            <r:DesenhoSecaoR/>
+                        </GroupBox>
+                        <GroupBox Grid.Column="2" Header="Elevação — vão, parede, laje e cargas pontuais" Margin="0" Padding="2">
+                            <r:DesenhoElevacaoR/>
+                        </GroupBox>
+                    </Grid>
+
                     <GroupBox Header="Do modelo (só leitura)">
                         <StackPanel>
                             <TextBlock Text="{Binding SecaoTexto}" TextWrapping="Wrap"/>
@@ -69,7 +84,7 @@
                             </TextBlock>
                             <TextBlock Margin="0,3,0,0" Foreground="#555" Text="{Binding LajeDetectada}"/>
                             <TextBlock Margin="0,6,0,0" Foreground="#555" TextWrapping="Wrap"
-                                       Text="A seção é escolhida pelo plugin (bw ≥ 15, h ≥ 30, de 5 em 5 cm) e a altura final é igualada à da maior viga L do projeto (depois de dimensionada)."/>
+                                       Text="A seção é escolhida pelo plugin (bw ≥ 20, h ≥ 30, de 5 em 5 cm) e a altura final é igualada à da maior viga L do projeto (depois de dimensionada)."/>
                         </StackPanel>
                     </GroupBox>
 
