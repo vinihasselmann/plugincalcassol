@@ -74,7 +74,7 @@ Teste: R 20x70, vão 9,13 m, sem parede → Msd 4,74 tf·m (= 1,3·0,35·9,13²/
 | R4a | Core: `Core/Vigas/VPR/Leitura` (LeituraR: VigaLidaR/GrupoVigaR/AgrupadorVigasR/PadroesVPR; EntradasMarcaR/EditorEntradasR com caixas Laje/Parede; ResultadoGrupoR: DimensionadorGrupoR + AlturaMaiorL + ResumoResultadoR) e `Escrita/PlanoGravacaoR` (tipo `R{h}-{bw}x{h}cm-{marca}`, TAXA-CP 0 só barras); `LeituraVPRTests` | ✅ 2026-12-03 |
 | R4b | Revit: `config/mapeamento_parametros_vpr.json`, `Revit/VPR/` (LeitorVigasR + `AlturasLDoModelo` — altura modelada de TODAS as L do modelo, independe da seleção; GravadorResultadosR: duplica o tipo e grava SEÇÃO-Largura/Altura + taxas; log "… VPR.csv"; UI VmEntradasR/VmDimensionamentoR), painéis `PainelEntradasR`/`PainelDimensionamentoR` (sem desenhos), aba **R** nas duas janelas, R dimensionada por último (altura da maior L: dimensionada se passou, senão a modelada), Aplicar grava L+T+I+R juntas, "Peças no modelo" na aba R | ✅ 2026-12-03 |
 | R4c | teste do usuário no Revit (V10/V11 do 30.352-01 aplicadas em R84) | ✅ 2026-12-03 |
-| R5 | desenhos na aba R (`Revit/VPR/UI/DesenhosR.cs`: seção retangular bw × h do modelo com laje/capa e parede quando ligadas; elevação com vão, apoios, parede, laje e pontuais) | ✅ código 2026-12-03 — falta teste no Revit |
+| R5 | desenhos na aba R (`Revit/VPR/UI/DesenhosR.cs`: seção retangular bw × h do modelo com laje/capa e parede quando ligadas; elevação com vão, apoios, parede, laje e pontuais) | ✅ 2026-12-03 (testada no Revit) |
 
 ## Arquivos
 Novos e próprios (nada da L muda): `engine/vpr_engine.py`, `engine/vpr_otimizador.py`, `tests/test_vpr*.py`,

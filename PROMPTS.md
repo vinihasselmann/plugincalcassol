@@ -380,7 +380,7 @@ DEPOIS de dimensionada (só vigas L; se a R precisar de mais, fica a dela); cama
 | R4b | Revit `VPR/` + aba **R** nas janelas unificadas (R dimensionada depois da L; Aplicar L+T+I+R) | ✅ |
 | R4c | teste do usuário no Revit (V10/V11 do 30.352-01) | ✅ 2026-12-03 |
 
-| R5 | desenhos da seção/elevação na aba R (`VPR/UI/DesenhosR.cs`) | ✅ código; 🔶 teste no Revit |
+| R5 | desenhos da seção/elevação na aba R (`VPR/UI/DesenhosR.cs`) | ✅ (testada no Revit 2026-12-03) |
 
 ---
 
