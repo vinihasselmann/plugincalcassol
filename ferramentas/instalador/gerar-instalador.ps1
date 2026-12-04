@@ -74,8 +74,27 @@ $zip = Join-Path $dist "$nome.zip"
 if (Test-Path $zip) { Remove-Item $zip -Force }
 Compress-Archive -Path $pacote -DestinationPath $zip -CompressionLevel Optimal
 
+# ---- .exe único (InstalarCassolDimensionamento-<versão>-<data>.exe): csc do .NET Framework 4.8, arquivos embutidos
+$csc = Join-Path $env:WINDIR "Microsoft.NET\Framework64\v4.0.30319\csc.exe"
+$fw = Split-Path $csc
+$tmp = Join-Path $dist "_exe"
+if (Test-Path $tmp) { Remove-Item $tmp -Recurse -Force }
+New-Item -ItemType Directory -Force -Path $tmp | Out-Null
+$payload = Join-Path $tmp "payload.zip"
+Compress-Archive -Path (Join-Path $arquivos "*") -DestinationPath $payload -CompressionLevel Optimal
+Copy-Item (Join-Path $pacote "versao.txt") (Join-Path $tmp "versao.txt")
+$exe = Join-Path $dist "InstalarCassolDimensionamento-$versao-$data.exe"
+$fonte = Join-Path $PSScriptRoot "exe\Instalador.cs"
+$man = Join-Path $PSScriptRoot "exe\app.manifest"
+& $csc /nologo /target:winexe /platform:anycpu /optimize+ /codepage:65001 "/out:$exe" "/win32manifest:$man" `
+    "/reference:$fw\System.IO.Compression.dll" /reference:System.Windows.Forms.dll /reference:System.Core.dll `
+    "/resource:$payload,payload.zip" "/resource:$(Join-Path $tmp 'versao.txt'),versao.txt" $fonte
+if ($LASTEXITCODE -ne 0) { throw "Falha ao compilar o instalador .exe." }
+Remove-Item $tmp -Recurse -Force
+
 if (-not $temIcones) {
     Write-Warning "Pasta de icones ausente (referencias\cassol-dimensionamento-icones-v2): os botoes do pacote vao sair com letras."
 }
+Write-Host "OK: $exe" -ForegroundColor Green
 Write-Host "OK: $zip" -ForegroundColor Green
-Write-Host "Nos outros PCs: descompactar o ZIP e dar duplo clique em Instalar.bat (com o Revit fechado)." -ForegroundColor Green
+Write-Host "Mande o .exe: duplo clique, com o Revit fechado (o ZIP com Instalar.bat e a alternativa)." -ForegroundColor Green

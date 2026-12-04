@@ -112,7 +112,7 @@ aprovação do projetista) o novo tipo → relatório/memorial.
   (2) **ME5** — testar memoriais: "Exportar memorial" (vigas e lajes) e "Gerar memoriais"; abrir 2 de cada tipologia no
   Excel, conferir aba "Plugin" e `Resumo memoriais.xlsx`; nomes ME6 (laje já no formato `LAJE XX - LPXX SCXXXX LMÁX=XX,XXM`).
   (3) **Instalador** (etapa 10, docs/16-instalador.md): `.\ferramentas\instalador\gerar-instalador.ps1` gera
-  `dist\CassolDimensionamento-<versão>.zip`; nos outros PCs: descompactar e dar duplo clique em `Instalar.bat`.
+  `dist\InstalarCassolDimensionamento-<versão>-<data>.exe` (mandar esse; duplo clique) + ZIP alternativo com `Instalar.bat`.
   (4) J13/J14 (continuidade/alvéolos) seguem em standby — trazer as planilhas da empresa quando for retomar.
 - Trabalho em **dois computadores** (empresa e casa), sincronizados por git: registrar TUDO que for feito/decidido
   nos docs (CHANGELOG, docs/0x, CLAUDE.md) — nada pode ficar só na conversa. PC de casa: Excel 16 sim,

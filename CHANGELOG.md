@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-04 (instalador .exe)
+- `gerar-instalador.ps1` também gera `dist\InstalarCassolDimensionamento-<versão>-<data>.exe` (arquivo único, duplo clique;
+  instalar/atualizar/desinstalar; sem admin; `/s`, `/desinstalar`). Fonte `ferramentas/instalador/exe/` (csc do .NET Framework
+  4.8 do Windows). Testado: instalação idêntica ao build. docs/16-instalador.md.
+
 ## 2026-12-04 (ícones no git)
 - `referencias/cassol-dimensionamento-icones-v2/` saiu do `.gitignore` (pedido do usuário): o build em qualquer PC já embute os ícones.
 
