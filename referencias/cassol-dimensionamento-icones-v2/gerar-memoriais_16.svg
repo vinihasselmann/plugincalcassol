@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16">
+<defs>
+<linearGradient id="orF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F8C766"/><stop offset="1" stop-color="#EA9C1C"/></linearGradient>
+<linearGradient id="orT" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FCE2A8"/><stop offset="1" stop-color="#F8CB72"/></linearGradient>
+<linearGradient id="orS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D88C12"/><stop offset="1" stop-color="#BC760B"/></linearGradient>
+<linearGradient id="coF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F1F3F5"/><stop offset="1" stop-color="#CDD2D7"/></linearGradient>
+<linearGradient id="coT" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#EEF0F2"/></linearGradient>
+<linearGradient id="coS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B9BFC5"/><stop offset="1" stop-color="#A3AAB1"/></linearGradient>
+<linearGradient id="hole" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9AA1A8"/><stop offset="0.55" stop-color="#E4E7EA"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient>
+<radialGradient id="strand" cx="0.38" cy="0.35" r="0.7"><stop offset="0" stop-color="#8E959C"/><stop offset="1" stop-color="#2B2F34"/></radialGradient>
+<linearGradient id="badge" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6B83F"/><stop offset="1" stop-color="#DA8A10"/></linearGradient>
+<radialGradient id="glass" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stop-color="#FFF3D6"/><stop offset="0.45" stop-color="#F8C766"/><stop offset="1" stop-color="#E4931A"/></radialGradient>
+<linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7C838A"/><stop offset="1" stop-color="#2E3237"/></linearGradient>
+<linearGradient id="handle" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5D646B"/><stop offset="0.5" stop-color="#3A3F45"/><stop offset="1" stop-color="#23272B"/></linearGradient>
+<linearGradient id="paper" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#EEF0F2"/></linearGradient>
+</defs>
+<path d="M3 1.5 H8.5 L11.5 4.5 V13 Q11.5 13.5 11 13.5 H3 Q2.5 13.5 2.5 13 V2 Q2.5 1.5 3 1.5 Z" fill="url(#paper)" stroke="#3A3F45" stroke-width="1" stroke-linejoin="round"/>
+<path d="M8.5 1.5 V4.5 H11.5 Z" fill="url(#coS)" stroke="#3A3F45" stroke-width="1" stroke-linejoin="round"/>
+<rect x="4" y="6" width="5" height="1" fill="#9AA1A8"/>
+<rect x="4" y="8" width="5" height="1" fill="#9AA1A8"/>
+<rect x="4" y="10" width="5" height="1" fill="#9AA1A8"/>
+<circle cx="11.5" cy="11.5" r="5" fill="#FFFFFF"/>
+<circle cx="11.5" cy="11.5" r="4" fill="url(#badge)" stroke="#3A3F45" stroke-width="0.9"/>
+<rect x="11" y="9" width="1" height="1" fill="#2B2F34"/>
+<rect x="11" y="10" width="1" height="1" fill="#2B2F34"/>
+<rect x="11" y="11" width="1" height="1" fill="#2B2F34"/>
+<rect x="11" y="12" width="1" height="1" fill="#2B2F34"/>
+<rect x="11" y="13" width="1" height="1" fill="#2B2F34"/>
+<rect x="10" y="12" width="1" height="1" fill="#2B2F34"/>
+<rect x="12" y="12" width="1" height="1" fill="#2B2F34"/>
+<rect x="9" y="11" width="1" height="1" fill="#2B2F34"/>
+<rect x="13" y="11" width="1" height="1" fill="#2B2F34"/>
+</svg>
