@@ -95,32 +95,33 @@
     ],
     "avisos": [
      "Seção modelada L97/60x40 não existe no catálogo L para laje LP32 com capa 5 cm (testada assim mesmo)",
+     "σsup no ato da protensão excede (J112) — verificação dispensada (decisão do usuário 2026-12-07)",
      "L82/45x40 é uma L estendida acima do catálogo (altura de 5 em 5 cm) — conferir a forma"
     ],
     "layout": {
      "cord": [
-      4,
       6,
+      4,
       0
      ],
      "barras": [
-      4,
-      0,
+      2,
+      2,
       0
      ],
      "phi_barras": [
       25.0,
-      10.0,
+      25.0,
       10.0
      ]
     },
     "calc": {
      "Msd": 125.71148784374999,
-     "MRU": 178.9848841806531,
+     "MRU": 177.20240253425263,
      "TX_passiva": 152.85538870133527,
      "TX_prot": 33.896929133858265,
      "checks": {
-      "ato_sup": true,
+      "ato_sup": false,
       "ato_inf": true,
       "montagem_sup": true,
       "montagem_inf": true,
@@ -146,32 +147,33 @@
     ],
     "avisos": [
      "Seção modelada L97/60x40 não existe no catálogo L para laje LP32 com capa 5 cm (testada assim mesmo)",
+     "σsup no ato da protensão excede (J112) — verificação dispensada (decisão do usuário 2026-12-07)",
      "L82/45x40 é uma L estendida acima do catálogo (altura de 5 em 5 cm) — conferir a forma"
     ],
     "layout": {
      "cord": [
-      4,
       6,
+      4,
       0
      ],
      "barras": [
-      4,
-      0,
+      2,
+      2,
       0
      ],
      "phi_barras": [
       25.0,
-      10.0,
+      25.0,
       10.0
      ]
     },
     "calc": {
      "Msd": 125.71148784374999,
-     "MRU": 178.9848841806531,
+     "MRU": 177.20240253425263,
      "TX_passiva": 152.85538870133527,
      "TX_prot": 33.896929133858265,
      "checks": {
-      "ato_sup": true,
+      "ato_sup": false,
       "ato_inf": true,
       "montagem_sup": true,
       "montagem_inf": true,
@@ -461,31 +463,33 @@
      "L60/40x40",
      "L70/50x40"
     ],
-    "avisos": [],
+    "avisos": [
+     "σsup no ato da protensão excede (J112) — verificação dispensada (decisão do usuário 2026-12-07)"
+    ],
     "layout": {
      "cord": [
-      4,
-      7,
+      6,
+      5,
       0
      ],
      "barras": [
-      4,
       2,
+      4,
       0
      ],
      "phi_barras": [
       25.0,
-      25.0,
+      20.0,
       10.0
      ]
     },
     "calc": {
      "Msd": 94.23013599999996,
-     "MRU": 166.20984965139772,
-     "TX_passiva": 185.9252025072492,
+     "MRU": 151.67505351978096,
+     "TX_passiva": 162.80504407223683,
      "TX_prot": 39.1,
      "checks": {
-      "ato_sup": true,
+      "ato_sup": false,
       "ato_inf": true,
       "montagem_sup": true,
       "montagem_inf": true,
@@ -509,31 +513,33 @@
      "L60/40x40",
      "L70/50x40"
     ],
-    "avisos": [],
+    "avisos": [
+     "σsup no ato da protensão excede (J112) — verificação dispensada (decisão do usuário 2026-12-07)"
+    ],
     "layout": {
      "cord": [
-      4,
-      7,
+      6,
+      5,
       0
      ],
      "barras": [
-      4,
       2,
+      4,
       0
      ],
      "phi_barras": [
       25.0,
-      25.0,
+      20.0,
       10.0
      ]
     },
     "calc": {
      "Msd": 94.23013599999996,
-     "MRU": 166.20984965139772,
-     "TX_passiva": 185.9252025072492,
+     "MRU": 151.67505351978096,
+     "TX_passiva": 162.80504407223683,
      "TX_prot": 39.1,
      "checks": {
-      "ato_sup": true,
+      "ato_sup": false,
       "ato_inf": true,
       "montagem_sup": true,
       "montagem_inf": true,
@@ -2249,32 +2255,33 @@
     ],
     "avisos": [
      "Seção modelada L87/50x40 não existe no catálogo L para laje LP32 com capa 5 cm (testada assim mesmo)",
+     "σsup no ato da protensão excede (J112) — verificação dispensada (decisão do usuário 2026-12-07)",
      "L82/45x40 é uma L estendida acima do catálogo (altura de 5 em 5 cm) — conferir a forma"
     ],
     "layout": {
      "cord": [
       6,
-      4,
+      5,
       0
      ],
      "barras": [
       2,
-      2,
+      0,
       0
      ],
      "phi_barras": [
       25.0,
-      16.0,
+      10.0,
       10.0
      ]
     },
     "calc": {
      "Msd": 112.92362302000001,
-     "MRU": 128.19983158185954,
-     "TX_passiva": 134.94181712649103,
-     "TX_prot": 33.896929133858265,
+     "MRU": 127.67631571789589,
+     "TX_passiva": 122.51397343229013,
+     "TX_prot": 36.94488188976378,
      "checks": {
-      "ato_sup": true,
+      "ato_sup": false,
       "ato_inf": true,
       "montagem_sup": true,
       "montagem_inf": true,
@@ -2300,32 +2307,33 @@
     ],
     "avisos": [
      "Seção modelada L87/50x40 não existe no catálogo L para laje LP32 com capa 5 cm (testada assim mesmo)",
+     "σsup no ato da protensão excede (J112) — verificação dispensada (decisão do usuário 2026-12-07)",
      "L82/45x40 é uma L estendida acima do catálogo (altura de 5 em 5 cm) — conferir a forma"
     ],
     "layout": {
      "cord": [
       6,
-      4,
+      5,
       0
      ],
      "barras": [
       2,
-      2,
+      0,
       0
      ],
      "phi_barras": [
       25.0,
-      16.0,
+      10.0,
       10.0
      ]
     },
     "calc": {
      "Msd": 112.92362302000001,
-     "MRU": 128.19983158185954,
-     "TX_passiva": 134.94181712649103,
-     "TX_prot": 33.896929133858265,
+     "MRU": 127.67631571789589,
+     "TX_passiva": 122.51397343229013,
+     "TX_prot": 36.94488188976378,
      "checks": {
-      "ato_sup": true,
+      "ato_sup": false,
       "ato_inf": true,
       "montagem_sup": true,
       "montagem_inf": true,
@@ -2786,45 +2794,45 @@
    "rodada1": {
     "passou": true,
     "modo": "CP",
-    "secao": "L107/75x40",
+    "secao": "L102/70x40",
     "secao_original": "L72/40x40",
-    "mensagem": "aumentar seção para L107/75x40",
+    "mensagem": "aumentar seção para L102/70x40",
     "secoes_testadas": [
      "L72/40x40",
      "L82/50x40",
      "L87/55x40",
      "L92/60x40",
      "L97/65x40",
-     "L102/70x40",
-     "L107/75x40"
+     "L102/70x40"
     ],
     "avisos": [
-     "L107/75x40 é uma L estendida acima do catálogo (altura de 5 em 5 cm) — conferir a forma"
+     "σsup no ato da protensão excede (J112) — verificação dispensada (decisão do usuário 2026-12-07)",
+     "L102/70x40 é uma L estendida acima do catálogo (altura de 5 em 5 cm) — conferir a forma"
     ],
     "layout": {
      "cord": [
-      2,
+      6,
       7,
-      6
+      3
      ],
      "barras": [
-      6,
+      2,
       2,
       0
      ],
      "phi_barras": [
       25.0,
-      12.5,
+      10.0,
       10.0
      ]
     },
     "calc": {
-     "Msd": 228.90349999999995,
-     "MRU": 338.7585977659043,
-     "TX_passiva": 149.7162177591243,
-     "TX_prot": 34.2876923076923,
+     "Msd": 227.31100000000004,
+     "MRU": 265.5239859702076,
+     "TX_passiva": 108.2354555441051,
+     "TX_prot": 38.53168604651163,
      "checks": {
-      "ato_sup": true,
+      "ato_sup": false,
       "ato_inf": true,
       "montagem_sup": true,
       "montagem_inf": true,
@@ -2841,45 +2849,45 @@
    "com_opcao": {
     "passou": true,
     "modo": "CP",
-    "secao": "L107/75x40",
+    "secao": "L102/70x40",
     "secao_original": "L72/40x40",
-    "mensagem": "aumentar seção para L107/75x40",
+    "mensagem": "aumentar seção para L102/70x40",
     "secoes_testadas": [
      "L72/40x40",
      "L82/50x40",
      "L87/55x40",
      "L92/60x40",
      "L97/65x40",
-     "L102/70x40",
-     "L107/75x40"
+     "L102/70x40"
     ],
     "avisos": [
-     "L107/75x40 é uma L estendida acima do catálogo (altura de 5 em 5 cm) — conferir a forma"
+     "σsup no ato da protensão excede (J112) — verificação dispensada (decisão do usuário 2026-12-07)",
+     "L102/70x40 é uma L estendida acima do catálogo (altura de 5 em 5 cm) — conferir a forma"
     ],
     "layout": {
      "cord": [
-      2,
+      6,
       7,
-      6
+      3
      ],
      "barras": [
-      6,
+      2,
       2,
       0
      ],
      "phi_barras": [
       25.0,
-      12.5,
+      10.0,
       10.0
      ]
     },
     "calc": {
-     "Msd": 228.90349999999995,
-     "MRU": 338.7585977659043,
-     "TX_passiva": 149.7162177591243,
-     "TX_prot": 34.2876923076923,
+     "Msd": 227.31100000000004,
+     "MRU": 265.5239859702076,
+     "TX_passiva": 108.2354555441051,
+     "TX_prot": 38.53168604651163,
      "checks": {
-      "ato_sup": true,
+      "ato_sup": false,
       "ato_inf": true,
       "montagem_sup": true,
       "montagem_inf": true,
@@ -3766,15 +3774,17 @@
      "T55/25x40",
      "T60/35x40"
     ],
-    "avisos": [],
+    "avisos": [
+     "σsup no ato da protensão excede (J112) — verificação dispensada (decisão do usuário 2026-12-07)"
+    ],
     "layout": {
      "cord": [
-      2,
-      9,
-      4
+      6,
+      8,
+      0
      ],
      "barras": [
-      6,
+      2,
       0,
       0
      ],
@@ -3786,11 +3796,11 @@
     },
     "calc": {
      "Msd": 137.190291875,
-     "MRU": 198.50219343293656,
-     "TX_passiva": 94.75237444342144,
-     "TX_prot": 39.002250000000004,
+     "MRU": 162.63413201087712,
+     "TX_passiva": 75.02317257887755,
+     "TX_prot": 36.5829375,
      "checks": {
-      "ato_sup": true,
+      "ato_sup": false,
       "ato_inf": true,
       "montagem_sup": true,
       "montagem_inf": true,
@@ -3821,15 +3831,17 @@
      "T55/25x40",
      "T60/35x40"
     ],
-    "avisos": [],
+    "avisos": [
+     "σsup no ato da protensão excede (J112) — verificação dispensada (decisão do usuário 2026-12-07)"
+    ],
     "layout": {
      "cord": [
-      2,
-      9,
-      4
+      6,
+      8,
+      0
      ],
      "barras": [
-      6,
+      2,
       0,
       0
      ],
@@ -3841,11 +3853,11 @@
     },
     "calc": {
      "Msd": 137.190291875,
-     "MRU": 198.50219343293656,
-     "TX_passiva": 94.75237444342144,
-     "TX_prot": 39.002250000000004,
+     "MRU": 162.63413201087712,
+     "TX_passiva": 75.02317257887755,
+     "TX_prot": 36.5829375,
      "checks": {
-      "ato_sup": true,
+      "ato_sup": false,
       "ato_inf": true,
       "montagem_sup": true,
       "montagem_inf": true,
@@ -4132,39 +4144,40 @@
    "rodada1": {
     "passou": true,
     "modo": "CP",
-    "secao": "T55/35x30",
+    "secao": "T50/25x30",
     "secao_original": "T55/35x30",
-    "mensagem": "",
+    "mensagem": "reduzir seção para T50/25x30",
     "secoes_testadas": [
      "T45/25x30",
-     "T50/25x30",
-     "T55/35x30"
+     "T50/25x30"
     ],
-    "avisos": [],
+    "avisos": [
+     "σsup no ato da protensão excede (J112) — verificação dispensada (decisão do usuário 2026-12-07)"
+    ],
     "layout": {
      "cord": [
       2,
-      5,
+      7,
       3
      ],
      "barras": [
       4,
-      2,
+      0,
       0
      ],
      "phi_barras": [
-      25.0,
+      10.0,
       10.0,
       10.0
      ]
     },
     "calc": {
-     "Msd": 98.66799999999999,
-     "MRU": 164.91449050520134,
-     "TX_passiva": 131.72286769316347,
-     "TX_prot": 33.11469230769231,
+     "Msd": 98.79799999999999,
+     "MRU": 123.55644873394478,
+     "TX_passiva": 74.51324923858725,
+     "TX_prot": 38.332754716981135,
      "checks": {
-      "ato_sup": true,
+      "ato_sup": false,
       "ato_inf": true,
       "montagem_sup": true,
       "montagem_inf": true,
@@ -4185,39 +4198,40 @@
    "com_opcao": {
     "passou": true,
     "modo": "CP",
-    "secao": "T55/35x30",
+    "secao": "T50/25x30",
     "secao_original": "T55/35x30",
-    "mensagem": "",
+    "mensagem": "reduzir seção para T50/25x30",
     "secoes_testadas": [
      "T45/25x30",
-     "T50/25x30",
-     "T55/35x30"
+     "T50/25x30"
     ],
-    "avisos": [],
+    "avisos": [
+     "σsup no ato da protensão excede (J112) — verificação dispensada (decisão do usuário 2026-12-07)"
+    ],
     "layout": {
      "cord": [
       2,
-      5,
+      7,
       3
      ],
      "barras": [
       4,
-      2,
+      0,
       0
      ],
      "phi_barras": [
-      25.0,
+      10.0,
       10.0,
       10.0
      ]
     },
     "calc": {
-     "Msd": 98.66799999999999,
-     "MRU": 164.91449050520134,
-     "TX_passiva": 131.72286769316347,
-     "TX_prot": 33.11469230769231,
+     "Msd": 98.79799999999999,
+     "MRU": 123.55644873394478,
+     "TX_passiva": 74.51324923858725,
+     "TX_prot": 38.332754716981135,
      "checks": {
-      "ato_sup": true,
+      "ato_sup": false,
       "ato_inf": true,
       "montagem_sup": true,
       "montagem_inf": true,
@@ -4252,9 +4266,9 @@
    "rodada1": {
     "passou": true,
     "modo": "CP",
-    "secao": "T85/55x30",
+    "secao": "T80/55x30",
     "secao_original": "T65/45x30",
-    "mensagem": "aumentar seção para T85/55x30",
+    "mensagem": "aumentar seção para T80/55x30",
     "secoes_testadas": [
      "T45/25x30",
      "T50/25x30",
@@ -4266,34 +4280,35 @@
      "T70/45x30",
      "T75/55x30",
      "T75/45x30",
-     "T80/55x30",
-     "T85/55x30"
+     "T80/55x30"
     ],
-    "avisos": [],
+    "avisos": [
+     "σsup no ato da protensão excede (J112) — verificação dispensada (decisão do usuário 2026-12-07)"
+    ],
     "layout": {
      "cord": [
-      2,
+      4,
       7,
-      5
+      4
      ],
      "barras": [
-      4,
+      2,
       0,
       0
      ],
      "phi_barras": [
-      25.0,
+      10.0,
       10.0,
       10.0
      ]
     },
     "calc": {
-     "Msd": 188.706875,
-     "MRU": 283.8653632073926,
-     "TX_passiva": 104.47913250582135,
-     "TX_prot": 32.97616901408451,
+     "Msd": 187.28500000000003,
+     "MRU": 206.8286830044276,
+     "TX_passiva": 69.72135126383756,
+     "TX_prot": 39.002250000000004,
      "checks": {
-      "ato_sup": true,
+      "ato_sup": false,
       "ato_inf": true,
       "montagem_sup": true,
       "montagem_inf": true,
@@ -4314,9 +4329,9 @@
    "com_opcao": {
     "passou": true,
     "modo": "CP",
-    "secao": "T85/55x30",
+    "secao": "T80/55x30",
     "secao_original": "T65/45x30",
-    "mensagem": "aumentar seção para T85/55x30",
+    "mensagem": "aumentar seção para T80/55x30",
     "secoes_testadas": [
      "T45/25x30",
      "T50/25x30",
@@ -4328,34 +4343,35 @@
      "T70/45x30",
      "T75/55x30",
      "T75/45x30",
-     "T80/55x30",
-     "T85/55x30"
+     "T80/55x30"
     ],
-    "avisos": [],
+    "avisos": [
+     "σsup no ato da protensão excede (J112) — verificação dispensada (decisão do usuário 2026-12-07)"
+    ],
     "layout": {
      "cord": [
-      2,
+      4,
       7,
-      5
+      4
      ],
      "barras": [
-      4,
+      2,
       0,
       0
      ],
      "phi_barras": [
-      25.0,
+      10.0,
       10.0,
       10.0
      ]
     },
     "calc": {
-     "Msd": 188.706875,
-     "MRU": 283.8653632073926,
-     "TX_passiva": 104.47913250582135,
-     "TX_prot": 32.97616901408451,
+     "Msd": 187.28500000000003,
+     "MRU": 206.8286830044276,
+     "TX_passiva": 69.72135126383756,
+     "TX_prot": 39.002250000000004,
      "checks": {
-      "ato_sup": true,
+      "ato_sup": false,
       "ato_inf": true,
       "montagem_sup": true,
       "montagem_inf": true,
@@ -4523,31 +4539,33 @@
      "T80/55x40",
      "T85/65x40"
     ],
-    "avisos": [],
+    "avisos": [
+     "σsup no ato da protensão excede (J112) — verificação dispensada (decisão do usuário 2026-12-07)"
+    ],
     "layout": {
      "cord": [
-      4,
-      7,
-      8
+      6,
+      9,
+      4
      ],
      "barras": [
-      4,
       2,
+      0,
       0
      ],
      "phi_barras": [
-      25.0,
-      20.0,
+      12.5,
+      10.0,
       10.0
      ]
     },
     "calc": {
      "Msd": 254.36620000000005,
-     "MRU": 380.87934708299304,
-     "TX_passiva": 112.04459511143071,
-     "TX_prot": 38.9436,
+     "MRU": 295.29501822780543,
+     "TX_passiva": 65.99694622836438,
+     "TX_prot": 38.943599999999996,
      "checks": {
-      "ato_sup": true,
+      "ato_sup": false,
       "ato_inf": true,
       "montagem_sup": true,
       "montagem_inf": true,
@@ -4585,31 +4603,33 @@
      "T80/55x40",
      "T85/65x40"
     ],
-    "avisos": [],
+    "avisos": [
+     "σsup no ato da protensão excede (J112) — verificação dispensada (decisão do usuário 2026-12-07)"
+    ],
     "layout": {
      "cord": [
-      4,
-      7,
-      8
+      6,
+      9,
+      4
      ],
      "barras": [
-      4,
       2,
+      0,
       0
      ],
      "phi_barras": [
-      25.0,
-      20.0,
+      12.5,
+      10.0,
       10.0
      ]
     },
     "calc": {
      "Msd": 254.36620000000005,
-     "MRU": 380.87934708299304,
-     "TX_passiva": 112.04459511143071,
-     "TX_prot": 38.9436,
+     "MRU": 295.29501822780543,
+     "TX_passiva": 65.99694622836438,
+     "TX_prot": 38.943599999999996,
      "checks": {
-      "ato_sup": true,
+      "ato_sup": false,
       "ato_inf": true,
       "montagem_sup": true,
       "montagem_inf": true,
@@ -4644,9 +4664,9 @@
    "rodada1": {
     "passou": true,
     "modo": "CP",
-    "secao": "T90/65x40",
+    "secao": "T85/65x40",
     "secao_original": "T80/55x40",
-    "mensagem": "aumentar seção para T90/65x40",
+    "mensagem": "aumentar seção para T85/65x40",
     "secoes_testadas": [
      "T45/25x40",
      "T50/25x40",
@@ -4659,35 +4679,35 @@
      "T75/55x40",
      "T75/45x40",
      "T80/55x40",
-     "T85/65x40",
-     "T85/55x40",
-     "T90/65x40"
+     "T85/65x40"
     ],
-    "avisos": [],
+    "avisos": [
+     "σsup no ato da protensão excede (J112) — verificação dispensada (decisão do usuário 2026-12-07)"
+    ],
     "layout": {
      "cord": [
-      4,
+      6,
       9,
-      6
+      5
      ],
      "barras": [
-      4,
+      2,
       0,
-      2
+      0
      ],
      "phi_barras": [
-      25.0,
       10.0,
-      16.0
+      10.0,
+      10.0
      ]
     },
     "calc": {
-     "Msd": 275.067,
-     "MRU": 394.11929228049456,
-     "TX_passiva": 93.79231026788212,
-     "TX_prot": 33.14348936170213,
+     "Msd": 272.727,
+     "MRU": 305.2452484840432,
+     "TX_passiva": 60.08409008905902,
+     "TX_prot": 38.02702325581396,
      "checks": {
-      "ato_sup": true,
+      "ato_sup": false,
       "ato_inf": true,
       "montagem_sup": true,
       "montagem_inf": true,
@@ -4708,9 +4728,9 @@
    "com_opcao": {
     "passou": true,
     "modo": "CP",
-    "secao": "T90/65x40",
+    "secao": "T85/65x40",
     "secao_original": "T80/55x40",
-    "mensagem": "aumentar seção para T90/65x40",
+    "mensagem": "aumentar seção para T85/65x40",
     "secoes_testadas": [
      "T45/25x40",
      "T50/25x40",
@@ -4723,35 +4743,35 @@
      "T75/55x40",
      "T75/45x40",
      "T80/55x40",
-     "T85/65x40",
-     "T85/55x40",
-     "T90/65x40"
+     "T85/65x40"
     ],
-    "avisos": [],
+    "avisos": [
+     "σsup no ato da protensão excede (J112) — verificação dispensada (decisão do usuário 2026-12-07)"
+    ],
     "layout": {
      "cord": [
-      4,
+      6,
       9,
-      6
+      5
      ],
      "barras": [
-      4,
+      2,
       0,
-      2
+      0
      ],
      "phi_barras": [
-      25.0,
       10.0,
-      16.0
+      10.0,
+      10.0
      ]
     },
     "calc": {
-     "Msd": 275.067,
-     "MRU": 394.11929228049456,
-     "TX_passiva": 93.79231026788212,
-     "TX_prot": 33.14348936170213,
+     "Msd": 272.727,
+     "MRU": 305.2452484840432,
+     "TX_passiva": 60.08409008905902,
+     "TX_prot": 38.02702325581396,
      "checks": {
-      "ato_sup": true,
+      "ato_sup": false,
       "ato_inf": true,
       "montagem_sup": true,
       "montagem_inf": true,
@@ -4791,16 +4811,18 @@
     "secoes_testadas": [
      "T45/25x40"
     ],
-    "avisos": [],
+    "avisos": [
+     "σsup no ato da protensão excede (J112) — verificação dispensada (decisão do usuário 2026-12-07)"
+    ],
     "layout": {
      "cord": [
-      2,
-      5,
-      8
+      6,
+      8,
+      0
      ],
      "barras": [
-      6,
-      4,
+      2,
+      0,
       0
      ],
      "phi_barras": [
@@ -4811,11 +4833,11 @@
     },
     "calc": {
      "Msd": 145.445625,
-     "MRU": 249.5421485631071,
-     "TX_passiva": 119.41312362907094,
-     "TX_prot": 32.00184615384615,
+     "MRU": 182.40509491116097,
+     "TX_passiva": 73.56802314255063,
+     "TX_prot": 30.01676923076923,
      "checks": {
-      "ato_sup": true,
+      "ato_sup": false,
       "ato_inf": true,
       "montagem_sup": true,
       "montagem_inf": true,
@@ -4842,16 +4864,18 @@
     "secoes_testadas": [
      "T45/25x40"
     ],
-    "avisos": [],
+    "avisos": [
+     "σsup no ato da protensão excede (J112) — verificação dispensada (decisão do usuário 2026-12-07)"
+    ],
     "layout": {
      "cord": [
-      2,
-      5,
-      8
+      6,
+      8,
+      0
      ],
      "barras": [
-      6,
-      4,
+      2,
+      0,
       0
      ],
      "phi_barras": [
@@ -4862,11 +4886,11 @@
     },
     "calc": {
      "Msd": 145.445625,
-     "MRU": 249.5421485631071,
-     "TX_passiva": 119.41312362907094,
-     "TX_prot": 32.00184615384615,
+     "MRU": 182.40509491116097,
+     "TX_passiva": 73.56802314255063,
+     "TX_prot": 30.01676923076923,
      "checks": {
-      "ato_sup": true,
+      "ato_sup": false,
       "ato_inf": true,
       "montagem_sup": true,
       "montagem_inf": true,
@@ -4907,31 +4931,33 @@
      "T45/25x40",
      "T50/25x40"
     ],
-    "avisos": [],
+    "avisos": [
+     "σsup no ato da protensão excede (J112) — verificação dispensada (decisão do usuário 2026-12-07)"
+    ],
     "layout": {
      "cord": [
-      4,
-      9,
+      6,
+      7,
       0
      ],
      "barras": [
-      4,
+      2,
       0,
       0
      ],
      "phi_barras": [
-      25.0,
+      10.0,
       10.0,
       10.0
      ]
     },
     "calc": {
      "Msd": 98.421659375,
-     "MRU": 177.7175108308907,
-     "TX_passiva": 124.89192851895062,
-     "TX_prot": 39.04414285714286,
+     "MRU": 127.21642661989912,
+     "TX_passiva": 74.24777194701875,
+     "TX_prot": 39.04414285714285,
      "checks": {
-      "ato_sup": true,
+      "ato_sup": false,
       "ato_inf": true,
       "montagem_sup": true,
       "montagem_inf": true,
@@ -4959,31 +4985,33 @@
      "T45/25x40",
      "T50/25x40"
     ],
-    "avisos": [],
+    "avisos": [
+     "σsup no ato da protensão excede (J112) — verificação dispensada (decisão do usuário 2026-12-07)"
+    ],
     "layout": {
      "cord": [
-      4,
-      9,
+      6,
+      7,
       0
      ],
      "barras": [
-      4,
+      2,
       0,
       0
      ],
      "phi_barras": [
-      25.0,
+      10.0,
       10.0,
       10.0
      ]
     },
     "calc": {
      "Msd": 98.421659375,
-     "MRU": 177.7175108308907,
-     "TX_passiva": 124.89192851895062,
-     "TX_prot": 39.04414285714286,
+     "MRU": 127.21642661989912,
+     "TX_passiva": 74.24777194701875,
+     "TX_prot": 39.04414285714285,
      "checks": {
-      "ato_sup": true,
+      "ato_sup": false,
       "ato_inf": true,
       "montagem_sup": true,
       "montagem_inf": true,
@@ -5029,31 +5057,33 @@
      "T60/35x40",
      "T65/45x40"
     ],
-    "avisos": [],
+    "avisos": [
+     "σsup no ato da protensão excede (J112) — verificação dispensada (decisão do usuário 2026-12-07)"
+    ],
     "layout": {
      "cord": [
       6,
-      7,
-      2
+      9,
+      0
      ],
      "barras": [
       2,
-      2,
-      4
+      0,
+      0
      ],
      "phi_barras": [
       25.0,
-      25.0,
-      25.0
+      10.0,
+      10.0
      ]
     },
     "calc": {
      "Msd": 142.054528,
-     "MRU": 280.4393080024623,
-     "TX_passiva": 164.8573589320192,
+     "MRU": 209.9125255190883,
+     "TX_passiva": 92.19787255607874,
      "TX_prot": 39.00225,
      "checks": {
-      "ato_sup": true,
+      "ato_sup": false,
       "ato_inf": true,
       "montagem_sup": true,
       "montagem_inf": true,
@@ -5085,31 +5115,33 @@
      "T60/35x40",
      "T65/45x40"
     ],
-    "avisos": [],
+    "avisos": [
+     "σsup no ato da protensão excede (J112) — verificação dispensada (decisão do usuário 2026-12-07)"
+    ],
     "layout": {
      "cord": [
       6,
-      7,
-      2
+      9,
+      0
      ],
      "barras": [
       2,
-      2,
-      4
+      0,
+      0
      ],
      "phi_barras": [
       25.0,
-      25.0,
-      25.0
+      10.0,
+      10.0
      ]
     },
     "calc": {
      "Msd": 142.054528,
-     "MRU": 280.4393080024623,
-     "TX_passiva": 164.8573589320192,
+     "MRU": 209.9125255190883,
+     "TX_passiva": 92.19787255607874,
      "TX_prot": 39.00225,
      "checks": {
-      "ato_sup": true,
+      "ato_sup": false,
       "ato_inf": true,
       "montagem_sup": true,
       "montagem_inf": true,
@@ -5159,31 +5191,33 @@
      "T70/45x40",
      "T75/55x40"
     ],
-    "avisos": [],
+    "avisos": [
+     "σsup no ato da protensão excede (J112) — verificação dispensada (decisão do usuário 2026-12-07)"
+    ],
     "layout": {
      "cord": [
       6,
-      7,
-      3
+      9,
+      2
      ],
      "barras": [
       2,
-      2,
+      0,
       0
      ],
      "phi_barras": [
-      20.0,
-      12.5,
+      10.0,
+      10.0,
       10.0
      ]
     },
     "calc": {
      "Msd": 163.46495,
-     "MRU": 253.5633724025113,
-     "TX_passiva": 83.43510294221998,
-     "TX_prot": 36.81916666666667,
+     "MRU": 230.10570662205942,
+     "TX_passiva": 67.80758844448013,
+     "TX_prot": 38.96966666666666,
      "checks": {
-      "ato_sup": true,
+      "ato_sup": false,
       "ato_inf": true,
       "montagem_sup": true,
       "montagem_inf": true,
@@ -5194,7 +5228,7 @@
       "elsf_sup_capa": true,
       "elsf_sup_pre": true,
       "elsf_sup_pre_total": true,
-      "elsf_inf": false,
+      "elsf_inf": true,
       "dominio": true,
       "elu_flexao": true,
       "elu_biela": true
@@ -5218,31 +5252,33 @@
      "T70/45x40",
      "T75/55x40"
     ],
-    "avisos": [],
+    "avisos": [
+     "σsup no ato da protensão excede (J112) — verificação dispensada (decisão do usuário 2026-12-07)"
+    ],
     "layout": {
      "cord": [
       6,
-      7,
-      3
+      9,
+      2
      ],
      "barras": [
       2,
-      2,
+      0,
       0
      ],
      "phi_barras": [
-      20.0,
-      12.5,
+      10.0,
+      10.0,
       10.0
      ]
     },
     "calc": {
      "Msd": 163.46495,
-     "MRU": 253.5633724025113,
-     "TX_passiva": 83.43510294221998,
-     "TX_prot": 36.81916666666667,
+     "MRU": 230.10570662205942,
+     "TX_passiva": 67.80758844448013,
+     "TX_prot": 38.96966666666666,
      "checks": {
-      "ato_sup": true,
+      "ato_sup": false,
       "ato_inf": true,
       "montagem_sup": true,
       "montagem_inf": true,
@@ -5253,7 +5289,7 @@
       "elsf_sup_capa": true,
       "elsf_sup_pre": true,
       "elsf_sup_pre_total": true,
-      "elsf_inf": false,
+      "elsf_inf": true,
       "dominio": true,
       "elu_flexao": true,
       "elu_biela": true
@@ -5277,19 +5313,20 @@
    "rodada1": {
     "passou": true,
     "modo": "CP",
-    "secao": "T55/35x40",
+    "secao": "T50/25x40",
     "secao_original": "T60/35x40",
-    "mensagem": "reduzir seção para T55/35x40",
+    "mensagem": "reduzir seção para T50/25x40",
     "secoes_testadas": [
      "T45/25x40",
-     "T50/25x40",
-     "T55/35x40"
+     "T50/25x40"
     ],
-    "avisos": [],
+    "avisos": [
+     "σsup no ato da protensão excede (J112) — verificação dispensada (decisão do usuário 2026-12-07)"
+    ],
     "layout": {
      "cord": [
       6,
-      5,
+      7,
       0
      ],
      "barras": [
@@ -5298,18 +5335,18 @@
       0
      ],
      "phi_barras": [
-      20.0,
+      10.0,
       10.0,
       10.0
      ]
     },
     "calc": {
      "Msd": 105.27199999999999,
-     "MRU": 119.82651007760327,
-     "TX_passiva": 85.59908255396688,
-     "TX_prot": 33.51428571428571,
+     "MRU": 120.06201553144307,
+     "TX_passiva": 71.0116672013124,
+     "TX_prot": 39.04414285714285,
      "checks": {
-      "ato_sup": true,
+      "ato_sup": false,
       "ato_inf": true,
       "montagem_sup": true,
       "montagem_inf": true,
@@ -5330,19 +5367,20 @@
    "com_opcao": {
     "passou": true,
     "modo": "CP",
-    "secao": "T55/35x40",
+    "secao": "T50/25x40",
     "secao_original": "T60/35x40",
-    "mensagem": "reduzir seção para T55/35x40",
+    "mensagem": "reduzir seção para T50/25x40",
     "secoes_testadas": [
      "T45/25x40",
-     "T50/25x40",
-     "T55/35x40"
+     "T50/25x40"
     ],
-    "avisos": [],
+    "avisos": [
+     "σsup no ato da protensão excede (J112) — verificação dispensada (decisão do usuário 2026-12-07)"
+    ],
     "layout": {
      "cord": [
       6,
-      5,
+      7,
       0
      ],
      "barras": [
@@ -5351,18 +5389,18 @@
       0
      ],
      "phi_barras": [
-      20.0,
+      10.0,
       10.0,
       10.0
      ]
     },
     "calc": {
      "Msd": 105.27199999999999,
-     "MRU": 119.82651007760327,
-     "TX_passiva": 85.59908255396688,
-     "TX_prot": 33.51428571428571,
+     "MRU": 120.06201553144307,
+     "TX_passiva": 71.0116672013124,
+     "TX_prot": 39.04414285714285,
      "checks": {
-      "ato_sup": true,
+      "ato_sup": false,
       "ato_inf": true,
       "montagem_sup": true,
       "montagem_inf": true,
@@ -5413,31 +5451,33 @@
      "T65/35x40",
      "T70/45x40"
     ],
-    "avisos": [],
+    "avisos": [
+     "σsup no ato da protensão excede (J112) — verificação dispensada (decisão do usuário 2026-12-07)"
+    ],
     "layout": {
      "cord": [
-      2,
+      6,
       9,
-      6
+      2
      ],
      "barras": [
-      6,
+      2,
       0,
       0
      ],
      "phi_barras": [
-      20.0,
+      10.0,
       10.0,
       10.0
      ]
     },
     "calc": {
      "Msd": 197.23392,
-     "MRU": 280.7743150523187,
-     "TX_passiva": 104.41474214651532,
+     "MRU": 226.71481713502757,
+     "TX_passiva": 66.73744691908772,
      "TX_prot": 38.96966666666666,
      "checks": {
-      "ato_sup": true,
+      "ato_sup": false,
       "ato_inf": true,
       "montagem_sup": true,
       "montagem_inf": true,
@@ -5471,31 +5511,33 @@
      "T65/35x40",
      "T70/45x40"
     ],
-    "avisos": [],
+    "avisos": [
+     "σsup no ato da protensão excede (J112) — verificação dispensada (decisão do usuário 2026-12-07)"
+    ],
     "layout": {
      "cord": [
-      2,
+      6,
       9,
-      6
+      2
      ],
      "barras": [
-      6,
+      2,
       0,
       0
      ],
      "phi_barras": [
-      20.0,
+      10.0,
       10.0,
       10.0
      ]
     },
     "calc": {
      "Msd": 197.23392,
-     "MRU": 280.7743150523187,
-     "TX_passiva": 104.41474214651532,
+     "MRU": 226.71481713502757,
+     "TX_passiva": 66.73744691908772,
      "TX_prot": 38.96966666666666,
      "checks": {
-      "ato_sup": true,
+      "ato_sup": false,
       "ato_inf": true,
       "montagem_sup": true,
       "montagem_inf": true,
@@ -5545,35 +5587,35 @@
     ],
     "avisos": [
      "Nenhuma seção T do catálogo (bw 50) passou com taxa CA <= 200 e taxa CP <= 40, MRU/Msd >= 1.1 e H223 - 10 <= C228 <= H223 + 10.",
-     "Melhor tentativa reprova por: verificação montagem_inf da planilha; verificação dominio da planilha; taxa passiva 229.2 > 200; C228 -209.2 fora de H223 ± 10 (-42.8)"
+     "Melhor tentativa reprova por: C228 -88.4 fora de H223 ± 10 (-42.8)"
     ],
     "layout": {
      "cord": [
-      2,
-      3,
-      0
+      8,
+      11,
+      8
      ],
      "barras": [
-      8,
-      8,
-      10
+      2,
+      0,
+      0
      ],
      "phi_barras": [
       25.0,
-      25.0,
-      25.0
+      10.0,
+      10.0
      ]
     },
     "calc": {
      "Msd": 455.67153125000004,
-     "MRU": 655.0924502640217,
-     "TX_passiva": 229.21258651444566,
-     "TX_prot": 8.2416,
+     "MRU": 502.2751644055633,
+     "TX_passiva": 69.17959332916756,
+     "TX_prot": 37.8624,
      "checks": {
-      "ato_sup": true,
+      "ato_sup": false,
       "ato_inf": true,
       "montagem_sup": true,
-      "montagem_inf": false,
+      "montagem_inf": true,
       "elsd_sup_capa": true,
       "elsd_sup_pre": true,
       "elsd_sup_pre_total": true,
@@ -5582,7 +5624,7 @@
       "elsf_sup_pre": true,
       "elsf_sup_pre_total": true,
       "elsf_inf": false,
-      "dominio": false,
+      "dominio": true,
       "elu_flexao": true,
       "elu_biela": true
      }
@@ -5607,35 +5649,35 @@
     ],
     "avisos": [
      "Nenhuma seção T do catálogo (bw 50) passou com taxa CA <= 200 e taxa CP <= 40, MRU/Msd >= 1.1 e H223 - 10 <= C228 <= H223 + 10.",
-     "Melhor tentativa reprova por: verificação montagem_inf da planilha; verificação dominio da planilha; taxa passiva 229.2 > 200; C228 -209.2 fora de H223 ± 10 (-42.8)"
+     "Melhor tentativa reprova por: C228 -88.4 fora de H223 ± 10 (-42.8)"
     ],
     "layout": {
      "cord": [
-      2,
-      3,
-      0
+      8,
+      11,
+      8
      ],
      "barras": [
-      8,
-      8,
-      10
+      2,
+      0,
+      0
      ],
      "phi_barras": [
       25.0,
-      25.0,
-      25.0
+      10.0,
+      10.0
      ]
     },
     "calc": {
      "Msd": 455.67153125000004,
-     "MRU": 655.0924502640217,
-     "TX_passiva": 229.21258651444566,
-     "TX_prot": 8.2416,
+     "MRU": 502.2751644055633,
+     "TX_passiva": 69.17959332916756,
+     "TX_prot": 37.8624,
      "checks": {
-      "ato_sup": true,
+      "ato_sup": false,
       "ato_inf": true,
       "montagem_sup": true,
-      "montagem_inf": false,
+      "montagem_inf": true,
       "elsd_sup_capa": true,
       "elsd_sup_pre": true,
       "elsd_sup_pre_total": true,
@@ -5644,7 +5686,7 @@
       "elsf_sup_pre": true,
       "elsf_sup_pre_total": true,
       "elsf_inf": false,
-      "dominio": false,
+      "dominio": true,
       "elu_flexao": true,
       "elu_biela": true
      }
@@ -5929,16 +5971,17 @@
      "T50/25x40"
     ],
     "avisos": [
-     "Seção modelada T62/40x40 não existe no catálogo T (testada assim mesmo)"
+     "Seção modelada T62/40x40 não existe no catálogo T (testada assim mesmo)",
+     "σsup no ato da protensão excede (J112) — verificação dispensada (decisão do usuário 2026-12-07)"
     ],
     "layout": {
      "cord": [
-      4,
-      7,
+      6,
+      5,
       0
      ],
      "barras": [
-      4,
+      2,
       0,
       0
      ],
@@ -5950,11 +5993,11 @@
     },
     "calc": {
      "Msd": 86.912,
-     "MRU": 102.43783288775504,
-     "TX_passiva": 75.41550690321954,
+     "MRU": 99.8720425390376,
+     "TX_passiva": 71.0116672013124,
      "TX_prot": 33.51428571428571,
      "checks": {
-      "ato_sup": true,
+      "ato_sup": false,
       "ato_inf": true,
       "montagem_sup": true,
       "montagem_inf": true,
@@ -5983,16 +6026,17 @@
      "T50/25x40"
     ],
     "avisos": [
-     "Seção modelada T62/40x40 não existe no catálogo T (testada assim mesmo)"
+     "Seção modelada T62/40x40 não existe no catálogo T (testada assim mesmo)",
+     "σsup no ato da protensão excede (J112) — verificação dispensada (decisão do usuário 2026-12-07)"
     ],
     "layout": {
      "cord": [
-      4,
-      7,
+      6,
+      5,
       0
      ],
      "barras": [
-      4,
+      2,
       0,
       0
      ],
@@ -6004,11 +6048,11 @@
     },
     "calc": {
      "Msd": 86.912,
-     "MRU": 102.43783288775504,
-     "TX_passiva": 75.41550690321954,
+     "MRU": 99.8720425390376,
+     "TX_passiva": 71.0116672013124,
      "TX_prot": 33.51428571428571,
      "checks": {
-      "ato_sup": true,
+      "ato_sup": false,
       "ato_inf": true,
       "montagem_sup": true,
       "montagem_inf": true,
@@ -6028,19 +6072,139 @@
    }
   },
   {
-   "rotulo": "capa_invalida",
+   "rotulo": "capa_6",
    "entrada": {
     "capa": 6
+   },
+   "rodada1": {
+    "passou": true,
+    "modo": "CP",
+    "secao": "T60/35x40",
+    "secao_original": "T50/25x40",
+    "mensagem": "aumentar seção para T60/35x40",
+    "secoes_testadas": [
+     "T45/25x40",
+     "T50/25x40",
+     "T55/35x40",
+     "T55/25x40",
+     "T60/35x40"
+    ],
+    "avisos": [
+     "σsup no ato da protensão excede (J112) — verificação dispensada (decisão do usuário 2026-12-07)"
+    ],
+    "layout": {
+     "cord": [
+      6,
+      9,
+      0
+     ],
+     "barras": [
+      2,
+      0,
+      0
+     ],
+     "phi_barras": [
+      10.0,
+      10.0,
+      10.0
+     ]
+    },
+    "calc": {
+     "Msd": 140.31326399999998,
+     "MRU": 174.25690383285814,
+     "TX_passiva": 69.41644447898761,
+     "TX_prot": 39.00225,
+     "checks": {
+      "ato_sup": false,
+      "ato_inf": true,
+      "montagem_sup": true,
+      "montagem_inf": true,
+      "elsd_sup_capa": true,
+      "elsd_sup_pre": true,
+      "elsd_sup_pre_total": true,
+      "elsd_inf": false,
+      "elsf_sup_capa": true,
+      "elsf_sup_pre": true,
+      "elsf_sup_pre_total": true,
+      "elsf_inf": false,
+      "dominio": true,
+      "elu_flexao": true,
+      "elu_biela": true
+     }
+    }
+   },
+   "com_opcao": {
+    "passou": true,
+    "modo": "CP",
+    "secao": "T60/35x40",
+    "secao_original": "T50/25x40",
+    "mensagem": "aumentar seção para T60/35x40",
+    "secoes_testadas": [
+     "T45/25x40",
+     "T50/25x40",
+     "T55/35x40",
+     "T55/25x40",
+     "T60/35x40"
+    ],
+    "avisos": [
+     "σsup no ato da protensão excede (J112) — verificação dispensada (decisão do usuário 2026-12-07)"
+    ],
+    "layout": {
+     "cord": [
+      6,
+      9,
+      0
+     ],
+     "barras": [
+      2,
+      0,
+      0
+     ],
+     "phi_barras": [
+      10.0,
+      10.0,
+      10.0
+     ]
+    },
+    "calc": {
+     "Msd": 140.31326399999998,
+     "MRU": 174.25690383285814,
+     "TX_passiva": 69.41644447898761,
+     "TX_prot": 39.00225,
+     "checks": {
+      "ato_sup": false,
+      "ato_inf": true,
+      "montagem_sup": true,
+      "montagem_inf": true,
+      "elsd_sup_capa": true,
+      "elsd_sup_pre": true,
+      "elsd_sup_pre_total": true,
+      "elsd_inf": false,
+      "elsf_sup_capa": true,
+      "elsf_sup_pre": true,
+      "elsf_sup_pre_total": true,
+      "elsf_inf": false,
+      "dominio": true,
+      "elu_flexao": true,
+      "elu_biela": true
+     }
+    }
+   }
+  },
+  {
+   "rotulo": "capa_negativa",
+   "entrada": {
+    "capa": -1
    },
    "rodada1": {
     "passou": false,
     "modo": "",
     "secao": null,
     "secao_original": "",
-    "mensagem": "Capa 6 cm inválida (use 5, 7, 10)",
+    "mensagem": "Capa -1 cm inválida (negativa)",
     "secoes_testadas": [],
     "avisos": [
-     "Capa 6 cm inválida (use 5, 7, 10)"
+     "Capa -1 cm inválida (negativa)"
     ]
    },
    "com_opcao": {
@@ -6048,10 +6212,10 @@
     "modo": "",
     "secao": null,
     "secao_original": "",
-    "mensagem": "Capa 6 cm inválida (use 5, 7, 10)",
+    "mensagem": "Capa -1 cm inválida (negativa)",
     "secoes_testadas": [],
     "avisos": [
-     "Capa 6 cm inválida (use 5, 7, 10)"
+     "Capa -1 cm inválida (negativa)"
     ]
    }
   },

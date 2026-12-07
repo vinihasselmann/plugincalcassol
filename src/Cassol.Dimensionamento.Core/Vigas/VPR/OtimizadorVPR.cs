@@ -15,7 +15,7 @@ public sealed record ConfigOtimizadorR
     public double PhiBarraSup { get; init; } = 10.0;
     public string[] Checks { get; init; } =
     {
-        "ato_sup", "ato_inf", "montagem_sup", "montagem_inf", "elsd_sup", "elsf_sup", "elu_flexao", "elu_biela", "dominio",
+        /* "ato_sup" (J112) dispensada 2026-12-07 (usuário) — só aviso */ "ato_inf", "montagem_sup", "montagem_inf", "elsd_sup", "elsf_sup", "elu_flexao", "elu_biela", "dominio",
     };
     public double MruMsdMin { get; init; } = 1.10;
     public double TaxaPassivaMax { get; init; } = 200.0;
@@ -68,6 +68,12 @@ public sealed class ResultadoOtimizacaoR
 /// </summary>
 public static class OtimizadorVPR
 {
+    public const string AvisoAtoSup = "σsup no ato da protensão excede (J112) — verificação dispensada (decisão do usuário 2026-12-07)";
+    private static void AvisoAto(ResultadoOtimizacaoR res)
+    {
+        if (res.Calc is { } c && !c.Check("ato_sup") && !res.Avisos.Contains(AvisoAtoSup)) res.Avisos.Add(AvisoAtoSup);
+    }
+
     public static readonly IReadOnlyDictionary<int, (int C1, int C2, int C3)> MaxCamada = new Dictionary<int, (int, int, int)>
     {
         [15] = (2, 2, 2), [20] = (2, 2, 2), [25] = (4, 5, 4), [30] = (6, 7, 6), [35] = (6, 7, 6),
@@ -224,9 +230,9 @@ public static class OtimizadorVPR
             if (L.Barras[i] > 0 && (!achou || L.PhiBarras[i] < phiMin)) { phiMin = L.PhiBarras[i]; achou = true; }
         double dMru = Math.Abs(r.MRU / r.Msd - cfg.MruMsdMin);
         double txProt = L.NCord > 0 ? r.TxProt : double.PositiveInfinity;
-        if (L.NCord > 0)
-            return new[] { L.Estagio, nBarras, DistanciaFaixa(r, cfg), L.NCord, L.Cord[2], r.TxPassiva, txProt, dMru, phiMin };
-        return new[] { L.Estagio, L.NCord, L.Cord[2], nBarras, r.TxPassiva, txProt, dMru, phiMin };
+        // 2026-12-07 (usuário): MENOS BARRAS primeiro (bitola maior em vez de muitas barras finas), depois MENOS CORDOALHAS; o resto
+        // desempata (taxa passiva escolhe a mais leve entre as de mesma quantidade). Antes (app): estágio → nº de barras → …
+        return new[] { nBarras, L.NCord, L.Estagio, DistanciaFaixa(r, cfg), L.Cord[2], r.TxPassiva, txProt, dMru, phiMin };
     }
 
     public static int CompararTuplas(double[] a, double[] b)
@@ -333,6 +339,7 @@ public static class OtimizadorVPR
                 res.Mensagem = $"não passou com h {G(alvo)} (altura da maior L) — mantida {secE.Nome}";
                 res.Avisos.Add(res.Mensagem);
                 res.Passou = true;
+                AvisoAto(res);
                 return res;
             }
             if (final.Bw != secE.Bw)
@@ -344,6 +351,7 @@ public static class OtimizadorVPR
         res.Passou = true;
         res.Secao = final;
         (res.Modo, res.Entrada, res.Calc, res.Layout) = tf;
+        AvisoAto(res);
         var partes = new List<string>();
         if (final.H != secE.H) partes.Add($"altura igualada à maior L (estrutural {secE.Nome})");
         var troca = MensagemTroca(original, final);

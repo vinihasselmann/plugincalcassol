@@ -163,7 +163,7 @@
    "R20x45",
    "R20x90"
   ],
-  "segundos": 0.13,
+  "segundos": 0.14,
   "layout": {
    "cord": [
     0,
@@ -220,7 +220,7 @@
    "R25x40",
    "R20x90"
   ],
-  "segundos": 0.47,
+  "segundos": 0.55,
   "layout": {
    "cord": [
     0,
@@ -296,7 +296,7 @@
    "R20x75",
    "R25x75"
   ],
-  "segundos": 5.36,
+  "segundos": 5.1,
   "layout": {
    "cord": [
     0,
@@ -370,7 +370,7 @@
    "R20x75",
    "R25x60"
   ],
-  "segundos": 4.84,
+  "segundos": 5.32,
   "layout": {
    "cord": [
     2,
@@ -499,7 +499,7 @@
    "R35x30",
    "R20x70"
   ],
-  "segundos": 0.89,
+  "segundos": 1.02,
   "layout": {
    "cord": [
     0,
@@ -564,7 +564,7 @@
    "R25x45",
    "R20x75"
   ],
-  "segundos": 0.93,
+  "segundos": 0.96,
   "layout": {
    "cord": [
     0,
@@ -670,7 +670,7 @@
    "R20x90",
    "R25x90"
   ],
-  "segundos": 20.82,
+  "segundos": 31.05,
   "layout": {
    "cord": [
     2,
@@ -753,7 +753,7 @@
    "R20x90",
    "R25x90"
   ],
-  "segundos": 9.67,
+  "segundos": 13.46,
   "layout": {
    "cord": [
     0,

@@ -85,6 +85,7 @@
   "modo": "CP",
   "avisos": [
    "Seção modelada L97/60x40 não existe no catálogo L para laje LP32 com capa 5 cm (testada assim mesmo)",
+   "σsup no ato da protensão excede (J112) — verificação dispensada (decisão do usuário 2026-12-07)",
    "L82/45x40 é uma L estendida acima do catálogo (altura de 5 em 5 cm) — conferir a forma"
   ],
   "mensagem": "reduzir seção para L82/45x40",
@@ -103,18 +104,18 @@
   },
   "layout": {
    "cord": [
-    4,
     6,
+    4,
     0
    ],
    "barras": [
-    4,
-    0,
+    2,
+    2,
     0
    ],
    "phi_barras": [
     25.0,
-    10.0,
+    25.0,
     10.0
    ]
   },
@@ -155,11 +156,11 @@
    "uso": "residencial",
    "cord": [
     {
-     "n": 4,
+     "n": 6,
      "phi": 12.7
     },
     {
-     "n": 6,
+     "n": 4,
      "phi": 12.7
     },
     {
@@ -178,13 +179,13 @@
    "barras": [
     {
      "ys": 5.0,
-     "n": 4,
+     "n": 2,
      "phi": 25.0
     },
     {
      "ys": 12.0,
-     "n": 0,
-     "phi": 10.0
+     "n": 2,
+     "phi": 25.0
     },
     {
      "ys": 18.0,
@@ -199,7 +200,7 @@
    },
    "frete": 0
   },
-  "C143": -48.67046555074697,
+  "C143": -47.45719355264441,
   "H140": -42.752077461369765,
   "TX_passiva": 152.85538870133527,
   "TX_prot": 33.896929133858265
@@ -491,7 +492,9 @@
   },
   "passou": true,
   "modo": "CP",
-  "avisos": [],
+  "avisos": [
+   "σsup no ato da protensão excede (J112) — verificação dispensada (decisão do usuário 2026-12-07)"
+  ],
   "mensagem": "reduzir seção para L70/50x40",
   "secao_original": "L80/60x40",
   "secao_tipo": "fixa",
@@ -508,18 +511,18 @@
   },
   "layout": {
    "cord": [
-    4,
-    7,
+    6,
+    5,
     0
    ],
    "barras": [
-    4,
     2,
+    4,
     0
    ],
    "phi_barras": [
     25.0,
-    25.0,
+    20.0,
     10.0
    ]
   },
@@ -560,11 +563,11 @@
    "uso": "comercial",
    "cord": [
     {
-     "n": 4,
+     "n": 6,
      "phi": 12.7
     },
     {
-     "n": 7,
+     "n": 5,
      "phi": 12.7
     },
     {
@@ -583,13 +586,13 @@
    "barras": [
     {
      "ys": 5.0,
-     "n": 4,
+     "n": 2,
      "phi": 25.0
     },
     {
      "ys": 12.0,
-     "n": 2,
-     "phi": 25.0
+     "n": 4,
+     "phi": 20.0
     },
     {
      "ys": 18.0,
@@ -604,9 +607,9 @@
    },
    "frete": 0
   },
-  "C143": -52.691555246229285,
+  "C143": -52.519002889530896,
   "H140": -42.752077461369765,
-  "TX_passiva": 185.9252025072492,
+  "TX_passiva": 162.80504407223683,
   "TX_prot": 39.1
  },
  {
@@ -2506,6 +2509,7 @@
   "modo": "CP",
   "avisos": [
    "Seção modelada L87/50x40 não existe no catálogo L para laje LP32 com capa 5 cm (testada assim mesmo)",
+   "σsup no ato da protensão excede (J112) — verificação dispensada (decisão do usuário 2026-12-07)",
    "L82/45x40 é uma L estendida acima do catálogo (altura de 5 em 5 cm) — conferir a forma"
   ],
   "mensagem": "reduzir seção para L82/45x40",
@@ -2525,17 +2529,17 @@
   "layout": {
    "cord": [
     6,
-    4,
+    5,
     0
    ],
    "barras": [
     2,
-    2,
+    0,
     0
    ],
    "phi_barras": [
     25.0,
-    16.0,
+    10.0,
     10.0
    ]
   },
@@ -2580,7 +2584,7 @@
      "phi": 12.7
     },
     {
-     "n": 4,
+     "n": 5,
      "phi": 12.7
     },
     {
@@ -2604,8 +2608,8 @@
     },
     {
      "ys": 12.0,
-     "n": 2,
-     "phi": 16.0
+     "n": 0,
+     "phi": 10.0
     },
     {
      "ys": 18.0,
@@ -2620,10 +2624,10 @@
    },
    "frete": 0
   },
-  "C143": -52.68820792378361,
+  "C143": -41.01287324551194,
   "H140": -42.752077461369765,
-  "TX_passiva": 134.94181712649103,
-  "TX_prot": 33.896929133858265
+  "TX_passiva": 122.51397343229013,
+  "TX_prot": 36.94488188976378
  },
  {
   "entrada": {
@@ -3114,9 +3118,10 @@
   "passou": true,
   "modo": "CP",
   "avisos": [
-   "L107/75x40 é uma L estendida acima do catálogo (altura de 5 em 5 cm) — conferir a forma"
+   "σsup no ato da protensão excede (J112) — verificação dispensada (decisão do usuário 2026-12-07)",
+   "L102/70x40 é uma L estendida acima do catálogo (altura de 5 em 5 cm) — conferir a forma"
   ],
-  "mensagem": "aumentar seção para L107/75x40",
+  "mensagem": "aumentar seção para L102/70x40",
   "secao_original": "L72/40x40",
   "secao_tipo": "estendida",
   "secoes_testadas": [
@@ -3125,30 +3130,29 @@
    "L87/55x40",
    "L92/60x40",
    "L97/65x40",
-   "L102/70x40",
-   "L107/75x40"
+   "L102/70x40"
   ],
   "secao": {
-   "nome": "L107/75x40",
+   "nome": "L102/70x40",
    "bw": 40,
    "bf": 20,
-   "h": 107.0,
+   "h": 102.0,
    "tipo": "estendida"
   },
   "layout": {
    "cord": [
-    2,
+    6,
     7,
-    6
+    3
    ],
    "barras": [
-    6,
+    2,
     2,
     0
    ],
    "phi_barras": [
     25.0,
-    12.5,
+    10.0,
     10.0
    ]
   },
@@ -3164,7 +3168,7 @@
    "bw": 40,
    "bf": 20,
    "b_capa": 0,
-   "h": 107.0,
+   "h": 102.0,
    "capa": 5,
    "hs": 0,
    "laje": "LP26,5",
@@ -3189,7 +3193,7 @@
    "uso": "comercial",
    "cord": [
     {
-     "n": 2,
+     "n": 6,
      "phi": 12.7
     },
     {
@@ -3197,7 +3201,7 @@
      "phi": 12.7
     },
     {
-     "n": 6,
+     "n": 3,
      "phi": 12.7
     }
    ],
@@ -3212,13 +3216,13 @@
    "barras": [
     {
      "ys": 5.0,
-     "n": 6,
+     "n": 2,
      "phi": 25.0
     },
     {
      "ys": 12.0,
      "n": 2,
-     "phi": 12.5
+     "phi": 10.0
     },
     {
      "ys": 18.0,
@@ -3233,10 +3237,10 @@
    },
    "frete": 0
   },
-  "C143": -50.813439124991476,
+  "C143": -52.444854483254744,
   "H140": -42.752077461369765,
-  "TX_passiva": 149.7162177591243,
-  "TX_prot": 34.2876923076923
+  "TX_passiva": 108.2354555441051,
+  "TX_prot": 38.53168604651163
  },
  {
   "entrada": {

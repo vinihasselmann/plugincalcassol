@@ -40,7 +40,8 @@ class ConfigR:
     phi_cord_sup: float = 9.5
     n_barra_sup: int = 2
     phi_barra_sup: float = 10.0
-    checks: Tuple[str, ...] = ("ato_sup", "ato_inf", "montagem_sup", "montagem_inf",
+    # 2026-12-07 (usuário): "ato_sup" (J112, σsup no ato) DISPENSADA em todas as vigas — só aviso; 2 cord. sup. continuam fixas
+    checks: Tuple[str, ...] = ("ato_inf", "montagem_sup", "montagem_inf",
                                "elsd_sup", "elsf_sup", "elu_flexao", "elu_biela", "dominio")
     mru_msd_min: float = 1.10
     taxa_passiva_max: float = 200.0
@@ -246,10 +247,17 @@ def pontuacao_r(r: dict, L: LayoutR, cfg: ConfigR) -> tuple:
     phi_min = min((L.phi_barras[i] for i in range(3) if L.barras[i] > 0), default=0)
     d_mru = abs(r["MRU"] / r["Msd"] - cfg.mru_msd_min)
     tx_prot = r["TX_prot"] if L.n_cord > 0 else float("inf")
-    if L.n_cord > 0:
-        return (L.estagio, n_barras, distancia_faixa_r(r, cfg), L.n_cord, L.cord[2],
-                r["TX_passiva"], tx_prot, d_mru, phi_min)
-    return (L.estagio, L.n_cord, L.cord[2], n_barras, r["TX_passiva"], tx_prot, d_mru, phi_min)
+    # 2026-12-07 (usuário): MENOS BARRAS primeiro (bitola maior em vez de muitas barras finas), depois MENOS CORDOALHAS; o resto
+    # desempata (taxa passiva escolhe a mais leve entre as de mesma quantidade). Antes (app): estágio → nº de barras → …
+    return (n_barras, L.n_cord, L.estagio, distancia_faixa_r(r, cfg), L.cord[2], r["TX_passiva"], tx_prot, d_mru, phi_min)
+
+
+AVISO_ATO_SUP = "σsup no ato da protensão excede (J112) — verificação dispensada (decisão do usuário 2026-12-07)"
+
+
+def _aviso_ato_sup(res) -> None:
+    if res.calc and not res.calc["checks"].get("ato_sup", True) and AVISO_ATO_SUP not in res.avisos:
+        res.avisos.append(AVISO_ATO_SUP)
 
 
 # ----------------------------------------------------------------------------
@@ -340,6 +348,7 @@ def dimensionar_r(base: EntradaVPR, cfg: Optional[ConfigR] = None, h_alvo: Optio
             res.mensagem = f"não passou com h {h_alvo:g} (altura da maior L) — mantida {sec_e.nome}"
             res.avisos.append(res.mensagem)
             res.passou = True
+            _aviso_ato_sup(res)
             return res
         if final.bw != sec_e.bw:
             res.avisos.append(f"com h {h_alvo:g} (maior L) a largura ficou {final.bw:g} (estrutural {sec_e.nome})")
@@ -349,6 +358,7 @@ def dimensionar_r(base: EntradaVPR, cfg: Optional[ConfigR] = None, h_alvo: Optio
     res.passou = True
     res.secao = final
     res.modo, res.entrada, res.calc, res.layout = tf
+    _aviso_ato_sup(res)
     partes = []
     if final.h != sec_e.h:
         partes.append(f"altura igualada à maior L (estrutural {sec_e.nome})")

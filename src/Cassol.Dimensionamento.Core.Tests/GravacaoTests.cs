@@ -41,7 +41,7 @@ public class GravacaoTests
     }
 
     [Fact]
-    public void V05_troca_para_L75_com_assento_25_e_lista_as_incompativeis()
+    public void V05_troca_para_L65_com_assento_25_e_lista_as_incompativeis()   // 2026-12-07: J112 dispensada (antes L75)
     {
         var vigas = Enumerable.Range(0, 8).Select(_ => V("V05", 947.46, LA02))
             .Concat(new[] { V("V05", 312.46, LA02), V("V05", 312.46, LA01), V("V05", 307.4, LA01) }).ToList();
@@ -49,11 +49,11 @@ public class GravacaoTests
         var a = PlanoGravacao.Montar(g, DimensionadorGrupo.Dimensionar(g))!;
         Assert.NotNull(a);
         Assert.True(a.TrocaSecao);
-        Assert.Equal(("L90/65x40", "L75/50x40"), (a.SecaoAntes, a.SecaoDepois));
-        Assert.Equal((75.0, 40.0, 20.0, 50.0), (a.H, a.Bw, a.Bf, a.Hinf));
+        Assert.Equal(("L90/65x40", "L65/40x40"), (a.SecaoAntes, a.SecaoDepois));
+        Assert.Equal((65.0, 40.0, 20.0, 40.0), (a.H, a.Bw, a.Bf, a.Hinf));
         Assert.Equal((25.0, 20.0), (a.AssentoAltura, a.AssentoLargura));
-        Assert.Equal("L75-40x50cm-V05", a.NomeTipoNovo);
-        Assert.Equal((120.0, 28.0), (a.TaxaCA, a.TaxaCP));
+        Assert.Equal("L65-40x40cm-V05", a.NomeTipoNovo);
+        Assert.Equal((130.0, 37.0), (a.TaxaCA, a.TaxaCP));
         Assert.Equal(11, a.Instancias.Count);
         Assert.Equal(vigas.Skip(9).Select(v => v.Id), a.Incompativeis);
         Assert.Equal(new[] { "L90-40x65cm-V05" }, a.TiposAtuais);

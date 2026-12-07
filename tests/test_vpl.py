@@ -122,8 +122,20 @@ def test_pode_reduzir_secao():
     assert res.passou and res.mensagem.startswith("reduzir seção para")
 
 
-def test_capa_invalida():
-    res = dimensionar(EntradaVPL(capa=6, bw=40, bf=20, h=65, laje="LP20"))
+@pytest.mark.parametrize("capa", [0, 4, 6, 7.5, 8, 12, 15])
+def test_capa_livre(capa):
+    """2026-12-07: trava de capa 5/7/10 removida (L, T e I) — qualquer capa ≥ 0 é dimensionada."""
+    from vpi_engine import EntradaVPI
+    from vpi_otimizador import dimensionar_i
+    from vpt_engine import EntradaVPT
+    from vpt_otimizador import dimensionar_t
+    assert dimensionar(EntradaVPL(capa=capa, bw=40, bf=20, h=65, laje="LP20")).passou
+    assert dimensionar_t(EntradaVPT(capa=capa)).passou
+    assert dimensionar_i(EntradaVPI(capa=capa)).passou
+
+
+def test_capa_negativa_invalida():
+    res = dimensionar(EntradaVPL(capa=-1, bw=40, bf=20, h=65, laje="LP20"))
     assert not res.passou and "Capa" in res.mensagem
 
 

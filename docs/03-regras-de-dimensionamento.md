@@ -24,9 +24,9 @@ escolha por custo) foram substituídas. O histórico está em docs/07 §5 (D1–
 | R6 | Cordoalha inferior **só Ø12,7**. Barras inferiores com **Ø independente por camada**, entre 10 / 12,5 / 16 / 20 / 25. | `phi_cord`, `phi_barra_inf` |
 | R7 | Superior: com protensão, **2 Ø9,5** no `CABO EQ.`. Sempre **2 Ø10** na `BARRA SUP.` | `n_cord_sup`, `n_barra_sup`, `phi_barra_sup` |
 | R8 | **Posições:** barras em ys = **5 / 12 / 18** cm (camadas 1/2/3); cordoalhas pela fórmula da planilha C96:C98 (`cob + 1 + Ø/20`, +4, +8). | `ys_barras` |
-| R9 | **Aprovação:** verificações da planilha (abaixo) + **MRU/Msd ≥ 1,10** + R2 + taxa passiva ≤ **200** kg/m³ (≤ **160** sem protensão) + taxa protendida ≤ **40** kg/m³. Os três tetos são **configuráveis por tipologia de viga** (L, T, I, R): padrão em `config/padroes_projeto.json` → `limites_taxas`; o projetista muda na janela de dimensionamento e pode salvar como padrão do usuário (`%AppData%\Cassol\Dimensionamento\limites_taxas.json`, que vence o da obra). 200/160/40 = valores do app. | `aprovado()` |
+| R9 | **Aprovação:** verificações da planilha (abaixo), **exceto a J112** (σsup no ato da protensão — dispensada em L/T/I/R por decisão do usuário 2026-12-07; vira aviso; 2 cord. sup. Ø9,5 continuam fixas) + **MRU/Msd ≥ 1,10** + R2 + taxa passiva ≤ **200** kg/m³ (≤ **160** sem protensão) + taxa protendida ≤ **40** kg/m³. Os três tetos são **configuráveis por tipologia de viga** (L, T, I, R): padrão em `config/padroes_projeto.json` → `limites_taxas`; o projetista muda na janela de dimensionamento e pode salvar como padrão do usuário (`%AppData%\Cassol\Dimensionamento\limites_taxas.json`, que vence o da obra). 200/160/40 = valores do app. | `aprovado()` |
 | R10 | **Escolha dentro da seção:** menor tupla, em ordem lexicográfica (abaixo), igual à do app. | `pontuacao()` |
-| R11 | Capa só **5, 7 ou 10** cm. | `capas_permitidas` |
+| R11 | ~~Capa só 5, 7 ou 10 cm~~ → **capa livre** (qualquer valor ≥ 0) em L, T e I — trava removida a pedido do usuário em 2026-12-07 (diverge do app). | checagem `capa >= 0` nos otimizadores |
 | R12 | **L estendida (P13/P17, só VP-L):** o catálogo L vale só até **L85** (`l_h_catalogo_max`). Acima da maior L ≤ 85 da laje, a altura cresce de **5 em 5 cm** (hinf +5…), mesma bw/bf, até `l_h_max` = **120 cm**. Ex.: LP32 → L77 (catálogo), L82/45, L87/50, L92/55… (estendidas). Só é alcançada quando nenhuma seção do catálogo passa; vem com aviso "conferir a forma". O app não tinha essa regra. | `l_passo_extra`, `l_h_max` |
 | R13 | **Lajes diferentes na mesma marca (P18):** cada laje LP distinta apoiada pelas peças da marca é um cenário (mesma seção, vão = moda do grupo); dimensiona pelo **pior caso** (não passa > maior h > maior bw > maior taxa CP > maior taxa CA) e confere a solução nos outros cenários. | `DimensionadorGrupo` |
 | R15 | **Vão da marca (P15/P21):** moda de PEÇA-Comprimento por faixas de 10 cm (o maior da faixa vencedora). **Laje que não cabe no assento (P22):** cenário incompatível, fora do pior caso, com aviso. | `AgrupadorVigas.Moda` |
@@ -41,11 +41,15 @@ fazem parte do cálculo da planilha. No teste de paridade, essas verificações 
 dois lados.
 
 ## Ordem de escolha (R10)
-- **Com protensão:** estágio de camadas (1, 2, 3) → nº total de barras → distância à faixa →
-  nº de cordoalhas → cordoalhas na camada 3 → taxa passiva → taxa protendida → |MRU/Msd − 1,10| →
-  menor Ø de barra usado.
-- **Sem protensão:** estágio → nº de cordoalhas (0) → cordoalhas na camada 3 → nº de barras →
-  taxa passiva → taxa protendida → |MRU/Msd − 1,10| → menor Ø.
+**2026-12-07 (usuário): MENOS BARRAS primeiro, depois MENOS CORDOALHAS** — "não encher a viga de barras e cordoalhas;
+sempre o menor número com maior bitola". Vale para L, T, I e R (Python e C#), com e sem protensão (uma ordem só):
+**nº total de barras** → **nº de cordoalhas** → estágio de camadas (1, 2, 3) → distância à faixa → cordoalhas na camada 3 →
+taxa passiva (entre as de mesma quantidade, a mais leve) → taxa protendida → |MRU/Msd − 1,10| → menor Ø de barra usado.
+- Histórico: ordem do app (estágio → nº de barras → faixa → cordoalhas → … → taxa passiva em 6º) até 2026-12-07; no mesmo
+  dia, uma tentativa com a taxa passiva em 1º foi **rejeitada** pelo usuário (trocava 2Ø25 por 6Ø10 + 4Ø10).
+- Caso `referencias/teste/VIGA 01 - VPL 40X75` (L75, vão 10,825): o mínimo de barras que passa é 6 (4Ø25 + 2Ø16) por causa da
+  **faixa R2** (C143 em H140 ± 10) somada à J112 — sem a faixa, passariam L70 com 2Ø25 + 2Ø12,5 ou L75 com 2Ø25 (P23, docs/05).
+- A seção continua sendo a 1ª que passa (R1); a ordem acima vale dentro da seção.
 - Empate: vence o primeiro gerado. A ordem de geração é a do app: estágio, depois Ø1/Ø2/Ø3, depois
   quantidades. O espaço de busca é de 18 750 layouts por seção para bw 40.
 - Sem protensão e com protensão competem na mesma busca. Não existe mais a regra "sempre tentar

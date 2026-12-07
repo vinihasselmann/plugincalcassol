@@ -26,6 +26,8 @@ public sealed record InfoMemorial
     public IReadOnlyList<string> Avisos { get; init; } = Array.Empty<string>();
     /// <summary>O que a planilha não representa (ex.: cargas pontuais da T/I — extensão do plugin).</summary>
     public IReadOnlyList<string> Observacoes { get; init; } = Array.Empty<string>();
+    /// <summary>Vigas apoiadas nesta viga: "V01: X=4,50 m; G1=…; G2=…; Q=… tf" (2026-12-07, só informativo).</summary>
+    public IReadOnlyList<string> VigasApoiadas { get; init; } = Array.Empty<string>();
     public string Versao { get; init; } = "";
     public DateTime Data { get; init; } = DateTime.Now;
 }
@@ -321,6 +323,7 @@ public static class Memoriais
     {
         "Marca", "Tipologia", "Peças", "Seção", "Vão (m)", "Laje(s) / LP", "Armadura ativa / cabos", "Armadura passiva",
         "Taxa CP (kg/m³)", "Taxa CA (kg/m³)", "Resultado", "Arquivo", "Avisos / observações",
+        "Vigas apoiadas (reação característica no apoio; x a partir do início da viga no Revit)",
     };
 
     public static byte[] Resumo(string obra, IEnumerable<LinhaResumo> linhas, string versao, DateTime data)
@@ -335,11 +338,12 @@ public static class Memoriais
                 i.VaoM is double v ? v : null, i.Laje, i.ArmaduraAtiva, i.ArmaduraPassiva,
                 i.TaxaCP is double cp ? Math.Round(cp, 2) : null, i.TaxaCA is double ca ? Math.Round(ca, 2) : null,
                 i.Resultado, r.Arquivo, string.Join(" · ", i.Observacoes.Concat(i.Avisos)),
+                string.Join(" | ", i.VigasApoiadas),
             });
         }
         l.Add(Array.Empty<object?>());
         l.Add(new object?[] { $"Obra: {obra} · gerado em {data.ToString("dd/MM/yyyy HH:mm", Br)} · plugin v{versao}" });
-        return PlanilhaXlsx.Nova("Resumo", l, new double[] { 10, 9, 7, 24, 9, 22, 30, 40, 14, 14, 16, 30, 80 });
+        return PlanilhaXlsx.Nova("Resumo", l, new double[] { 10, 9, 7, 24, 9, 22, 30, 40, 14, 14, 16, 30, 80, 90 });
     }
 
     /// <summary>Número da marca para o nome do arquivo: "V05" → "05", "LA01" → "01", "V100" → "100"; sem dígitos → a marca.</summary>

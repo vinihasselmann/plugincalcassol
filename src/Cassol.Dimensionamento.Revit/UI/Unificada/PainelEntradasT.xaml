@@ -2,9 +2,11 @@
 <UserControl x:Class="Cassol.Dimensionamento.Revit.UI.Unificada.PainelEntradasT"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ap="clr-namespace:Cassol.Dimensionamento.Revit.Apoios"
              xmlns:t="clr-namespace:Cassol.Dimensionamento.Revit.VPT.UI"
              FontFamily="Segoe UI" FontSize="12">
     <UserControl.Resources>
+        <ap:ApoiosConverter x:Key="ApoiosConv"/>
         <Style TargetType="GroupBox">
             <Setter Property="Margin" Value="0,0,0,8"/>
             <Setter Property="Padding" Value="8,6"/>
@@ -126,34 +128,38 @@
                     </GroupBox>
 
                     <GroupBox Header="Cargas pontuais sobre a viga (até 2; vazio = sem carga) — extensão do plugin, a planilha não calcula">
-                        <DataGrid ItemsSource="{Binding Pontuais}" AutoGenerateColumns="False" CanUserAddRows="False"
-                                  CanUserDeleteRows="False" CanUserSortColumns="False" HeadersVisibility="Column"
-                                  GridLinesVisibility="Horizontal" HorizontalGridLinesBrush="#E3E6EA" RowHeight="26"
-                                  BorderBrush="#D0D4DA" Background="White" HorizontalAlignment="Left">
-                            <DataGrid.Columns>
-                                <DataGridTextColumn Header="" Binding="{Binding Nome, Mode=OneWay}" IsReadOnly="True" Width="36"/>
-                                <DataGridTemplateColumn Header="x (m)" Width="80">
-                                    <DataGridTemplateColumn.CellTemplate>
-                                        <DataTemplate><TextBox Text="{Binding X, UpdateSourceTrigger=PropertyChanged}" HorizontalContentAlignment="Right"/></DataTemplate>
-                                    </DataGridTemplateColumn.CellTemplate>
-                                </DataGridTemplateColumn>
-                                <DataGridTemplateColumn Header="G1 (tf)" Width="80">
-                                    <DataGridTemplateColumn.CellTemplate>
-                                        <DataTemplate><TextBox Text="{Binding G1, UpdateSourceTrigger=PropertyChanged}" HorizontalContentAlignment="Right"/></DataTemplate>
-                                    </DataGridTemplateColumn.CellTemplate>
-                                </DataGridTemplateColumn>
-                                <DataGridTemplateColumn Header="G2 (tf)" Width="80">
-                                    <DataGridTemplateColumn.CellTemplate>
-                                        <DataTemplate><TextBox Text="{Binding G2, UpdateSourceTrigger=PropertyChanged}" HorizontalContentAlignment="Right"/></DataTemplate>
-                                    </DataGridTemplateColumn.CellTemplate>
-                                </DataGridTemplateColumn>
-                                <DataGridTemplateColumn Header="Q (tf)" Width="80">
-                                    <DataGridTemplateColumn.CellTemplate>
-                                        <DataTemplate><TextBox Text="{Binding Q, UpdateSourceTrigger=PropertyChanged}" HorizontalContentAlignment="Right"/></DataTemplate>
-                                    </DataGridTemplateColumn.CellTemplate>
-                                </DataGridTemplateColumn>
-                            </DataGrid.Columns>
-                        </DataGrid>
+                        <DockPanel LastChildFill="True">
+                            <DataGrid DockPanel.Dock="Left" ItemsSource="{Binding Pontuais}" AutoGenerateColumns="False" CanUserAddRows="False"
+                                      CanUserDeleteRows="False" CanUserSortColumns="False" HeadersVisibility="Column"
+                                      GridLinesVisibility="Horizontal" HorizontalGridLinesBrush="#E3E6EA" RowHeight="26"
+                                      BorderBrush="#D0D4DA" Background="White" HorizontalAlignment="Left">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="" Binding="{Binding Nome, Mode=OneWay}" IsReadOnly="True" Width="36"/>
+                                    <DataGridTemplateColumn Header="x (m)" Width="80">
+                                        <DataGridTemplateColumn.CellTemplate>
+                                            <DataTemplate><TextBox Text="{Binding X, UpdateSourceTrigger=PropertyChanged}" HorizontalContentAlignment="Right"/></DataTemplate>
+                                        </DataGridTemplateColumn.CellTemplate>
+                                    </DataGridTemplateColumn>
+                                    <DataGridTemplateColumn Header="G1 (tf)" Width="80">
+                                        <DataGridTemplateColumn.CellTemplate>
+                                            <DataTemplate><TextBox Text="{Binding G1, UpdateSourceTrigger=PropertyChanged}" HorizontalContentAlignment="Right"/></DataTemplate>
+                                        </DataGridTemplateColumn.CellTemplate>
+                                    </DataGridTemplateColumn>
+                                    <DataGridTemplateColumn Header="G2 (tf)" Width="80">
+                                        <DataGridTemplateColumn.CellTemplate>
+                                            <DataTemplate><TextBox Text="{Binding G2, UpdateSourceTrigger=PropertyChanged}" HorizontalContentAlignment="Right"/></DataTemplate>
+                                        </DataGridTemplateColumn.CellTemplate>
+                                    </DataGridTemplateColumn>
+                                    <DataGridTemplateColumn Header="Q (tf)" Width="80">
+                                        <DataGridTemplateColumn.CellTemplate>
+                                            <DataTemplate><TextBox Text="{Binding Q, UpdateSourceTrigger=PropertyChanged}" HorizontalContentAlignment="Right"/></DataTemplate>
+                                        </DataGridTemplateColumn.CellTemplate>
+                                    </DataGridTemplateColumn>
+                                </DataGrid.Columns>
+                            </DataGrid>
+                            <!-- vigas apoiadas nesta viga (2026-12-07, só informativo — o projetista digita ao lado se quiser) -->
+                            <TextBlock Margin="16,0,0,0" VerticalAlignment="Top" TextWrapping="Wrap" Foreground="#1F4E79" Text="{Binding Grupo.Marca, Converter={StaticResource ApoiosConv}, ConverterParameter=T}"/>
+                        </DockPanel>
                     </GroupBox>
 
                     <GroupBox Header="Lajes apoiadas nos dois lados (cada par é um cenário; vale o pior caso)">

@@ -9587,31 +9587,33 @@
     "T45/25x40",
     "T50/25x40"
    ],
-   "avisos": [],
-   "segundos": 7.61,
+   "avisos": [
+    "σsup no ato da protensão excede (J112) — verificação dispensada (decisão do usuário 2026-12-07)"
+   ],
+   "segundos": 8.32,
    "layout": {
     "cord": [
-     4,
-     8,
+     6,
+     6,
      0
     ],
     "barras": [
-     4,
+     2,
      0,
      0
     ],
     "phi_barras": [
-     25.0,
+     12.5,
      10.0,
      10.0
     ]
    },
    "calc": {
     "Msd": 97.912,
-    "MRU": 153.75676038413295,
+    "MRU": 109.49008078048826,
     "Vsd": 46.206,
-    "VRd2": 206.33833267630501,
-    "TX_passiva": 121.6558237732443,
+    "VRd2": 208.55371729168957,
+    "TX_passiva": 73.48882703363518,
     "TX_prot": 36.27921428571429
    }
   },
@@ -9718,31 +9720,33 @@
     "T45/25x40",
     "T50/25x40"
    ],
-   "avisos": [],
-   "segundos": 9.06,
+   "avisos": [
+    "σsup no ato da protensão excede (J112) — verificação dispensada (decisão do usuário 2026-12-07)"
+   ],
+   "segundos": 9.54,
    "layout": {
     "cord": [
-     4,
-     8,
+     6,
+     6,
      0
     ],
     "barras": [
-     4,
+     2,
      0,
      0
     ],
     "phi_barras": [
-     25.0,
+     10.0,
      10.0,
      10.0
     ]
    },
    "calc": {
     "Msd": 97.98047062500001,
-    "MRU": 171.1112550666484,
+    "MRU": 119.3717587604711,
     "Vsd": 60.294250000000005,
-    "VRd2": 225.30330536967955,
-    "TX_passiva": 109.17117697300054,
+    "VRd2": 227.51868998506413,
+    "TX_passiva": 65.13277995392934,
     "TX_prot": 31.54714285714286
    }
   }
@@ -9860,7 +9864,7 @@
     "I3-90x40"
    ],
    "avisos": [],
-   "segundos": 19.08,
+   "segundos": 18.07,
    "layout": {
     "cord": [
      6,
@@ -9997,7 +10001,7 @@
     "I1-75x40"
    ],
    "avisos": [],
-   "segundos": 13.88,
+   "segundos": 12.69,
    "layout": {
     "cord": [
      6,

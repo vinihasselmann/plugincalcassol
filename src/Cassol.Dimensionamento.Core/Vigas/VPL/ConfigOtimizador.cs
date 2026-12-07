@@ -21,14 +21,13 @@ public sealed record ConfigOtimizador
     /// <summary>Verificações da planilha exigidas (E143/J143 fora).</summary>
     public string[] Checks { get; init; } =
     {
-        "ato_sup", "ato_inf", "montagem_sup", "montagem_inf",
+        /* "ato_sup" (J112) dispensada 2026-12-07 (usuário) — só aviso */ "ato_inf", "montagem_sup", "montagem_inf",
         "elsd_sup", "elsf_sup", "elu_flexao", "elu_biela", "dominio",
     };
     public double MruMsdMin { get; init; } = 1.10;
     public double TaxaPassivaMax { get; init; } = 200.0;
     public double TaxaPassivaMaxSemProtensao { get; init; } = 160.0;
     public double TaxaProtendidaMax { get; init; } = 40.0;
-    public double[] CapasPermitidas { get; init; } = { 5, 7, 10 };
     /// <summary>P13: L acima do catálogo de N em N cm (0 = desliga).</summary>
     public double LPassoExtra { get; init; } = 5.0;
     /// <summary>P13/P16: altura máxima da L estendida (cm).</summary>

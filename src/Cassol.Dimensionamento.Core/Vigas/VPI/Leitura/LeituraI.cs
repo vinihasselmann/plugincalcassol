@@ -250,8 +250,6 @@ public static class AgrupadorVigasI
             if (Math.Abs(cb - capa) > Tol) av.Add($"capas diferentes ({a.Rotulo} {F(capa)} × {b.Rotulo} {F(cb)} cm) — usando a maior");
             capa = Math.Max(capa, cb);
         }
-        if (!new ConfigOtimizadorI().CapasPermitidas.Any(c => Math.Abs(c - capa) < Tol))
-            av.Add($"capa {F(capa)} cm fora de 5/7/10");
         foreach (var l in new[] { a, b }.Where(l => l is not null).Cast<LajeLida>())
             if (l.EstruturaCm is double s && Math.Abs(s - EspessuraNominal(l.Modelo)) > Tol)
                 av.Add($"{l.Rotulo}: camada estrutural {F(s)} cm ≠ {l.Modelo}");

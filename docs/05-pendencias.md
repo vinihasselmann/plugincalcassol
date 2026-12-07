@@ -73,10 +73,25 @@ Detalhes em docs/02-planilha-VPT.md §"Fórmulas que parecem inconsistentes".
 | C323 | Vc0 com a área `ac − bw·yp` em vez de bw·d. |
 | C337 | estribo da mesa com 3,35 cm²/m fixo. |
 
+## P23 — faixa R2 da tensão inferior × J112 (2026-12-07) ✅ decidida
+A faixa "H140 − 10 ≤ C143 ≤ H140 + 10" (R2, herdada do app; P7 a tornou obrigatória) **não é verificação da planilha**
+(E143/J143 não são exigidas). Na `VIGA 01 - VPL 40X75` (vão 10,825) é ela que obriga 6 barras (4Ø25 + 2Ø16, 163,9 kg/m³, custo 705):
+sem a faixa passariam L70 com 6+3 cord. + 2Ø25 + 2Ø12,5 (134,3 kg/m³, custo 615) ou L75 com 6+2 cord. + 2Ø25 (120,4, custo 620),
+todas aprovadas nas verificações da planilha, MRU/Msd ≥ 1,10 e tetos de taxa — **mas com C143 ≈ −80 (tração ~2× o limite de
+fissuração H140): fissurariam em serviço**. O limite de baixo da faixa é de segurança (fissuração); o de cima, de economia.
+**Decisão do usuário (2026-12-07): faixa mantida; a J112 (σsup no ato da protensão) pode exceder sem problemas, em todas as
+vigas (L/T/I/R), sempre com 2 cordoalhas superiores.** Resultado na viga: L75, 6 + 5 cord., 2 Ø9,5 sup., 2 Ø10 — taxa passiva
+94,5 kg/m³ (era 163,9), custo 603 (era 705); "seção condizente" (usuário).
+
 ## Planilha de laje LP — suspeitas SJ1–SJ6
 Detalhes e decisões em docs/02-planilha-LP.md §Suspeitas (etapa J1, 2026-12-04): SJ1 (só 3 configurações) e SJ2 (LP15)
 = **regras** (copiar como está); SJ3/SJ4 (continuidade/alvéolos) **standby**; SJ5 (tabelas fixas capa 5/fck 30) e SJ6
 (capa + 1 cm) reproduzidas como estão. J13/J14 (alvéolos, continuidade) aguardam as planilhas do PC da empresa.
+
+**2026-12-07:** planilhas de cortante/alvéolos e PREENCHIM+CONT recebidas → plano e decisões em
+**docs/17-plano-lajes-alveolos-continuidade.md**. SJ7–SJ13 = reproduzir como está (JQ8). JQ9 ✅ (`TAXA-CA` da laje em
+kg/m² = 0,2 × As⁻, coluna R da planilha simples). Abertas: **JQ10** (tabela de esforços por capa — reabre SJ5; PP da tabela
+× planilha LP) e **JQ11** (continuidade pelo bloco N:V da planilha simples × calculadora JC; origem do P1). SJ14/SJ15 em docs/17 §4.
 
 ## Observação de aritmética (não é pendência de engenharia)
 - O Excel zera `a − b` quando a e b distam ≤ 7 ULPs (medido no Excel 16, 2026-11-27). O motor VP-T reproduz isso no

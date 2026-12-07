@@ -21,7 +21,7 @@
    "T45/25x40"
   ],
   "avisos": [],
-  "segundos": 2.01,
+  "segundos": 1.76,
   "layout": {
    "cord": [
     6,
@@ -66,16 +66,18 @@
    "T55/25x40",
    "T60/35x40"
   ],
-  "avisos": [],
-  "segundos": 8.98,
+  "avisos": [
+   "σsup no ato da protensão excede (J112) — verificação dispensada (decisão do usuário 2026-12-07)"
+  ],
+  "segundos": 10.53,
   "layout": {
    "cord": [
-    2,
-    9,
-    4
+    6,
+    8,
+    0
    ],
    "barras": [
-    6,
+    2,
     0,
     0
    ],
@@ -87,14 +89,14 @@
   },
   "calc": {
    "Msd": 137.190291875,
-   "MRU": 198.50219343293656,
+   "MRU": 162.63413201087712,
    "Vsd": 60.303425000000004,
-   "VRd2": 244.3222676928153,
-   "C228": -49.97814251842066,
+   "VRd2": 251.79127868182627,
+   "C228": -52.64956458184519,
    "H223": -42.752077461369765,
-   "TX_passiva": 94.75237444342144,
-   "TX_prot": 39.002250000000004,
-   "MRU_Msd": 1.4469113719343965
+   "TX_passiva": 75.02317257887755,
+   "TX_prot": 36.5829375,
+   "MRU_Msd": 1.1854638530768642
   }
  },
  {
@@ -127,7 +129,7 @@
    "Nenhuma seção T do catálogo (bw 25) passou com taxa CA <= 200 e taxa CP <= 40, MRU/Msd >= 1.1 e H223 - 10 <= C228 <= H223 + 10.",
    "Melhor tentativa reprova por: C228 -27.7 fora de H223 ± 10 (-42.8)"
   ],
-  "segundos": 0.23,
+  "segundos": 0.22,
   "layout": {
    "cord": [
     2,
@@ -185,7 +187,7 @@
    "Nenhuma seção T do catálogo (bw 25) passou com taxa CA <= 200 e taxa CP <= 40, MRU/Msd >= 1.1 e H223 - 10 <= C228 <= H223 + 10.",
    "Melhor tentativa reprova por: verificação montagem_sup da planilha; verificação montagem_inf da planilha; verificação elsd_sup_capa da planilha; verificação elsd_sup_pre_total da planilha; verificação elsf_sup_capa da planilha; verificação elsf_sup_pre_total da planilha; verificação elu_flexao da planilha; verificação elu_biela da planilha; verificação dominio da planilha; taxa passiva 377.4 > 200; MRU/Msd 0.299 < 1.1; C228 -1226.5 fora de H223 ± 10 (-42.8)"
   ],
-  "segundos": 0.22,
+  "segundos": 0.21,
   "layout": {
    "cord": [
     2,
@@ -229,43 +231,44 @@
   },
   "passou": true,
   "modo": "CP",
-  "secao": "T55/35x30",
+  "secao": "T50/25x30",
   "secao_original": "T55/35x30",
-  "mensagem": "",
+  "mensagem": "reduzir seção para T50/25x30",
   "secoes_testadas": [
    "T45/25x30",
-   "T50/25x30",
-   "T55/35x30"
+   "T50/25x30"
   ],
-  "avisos": [],
-  "segundos": 1.48,
+  "avisos": [
+   "σsup no ato da protensão excede (J112) — verificação dispensada (decisão do usuário 2026-12-07)"
+  ],
+  "segundos": 1.12,
   "layout": {
    "cord": [
     2,
-    5,
+    7,
     3
    ],
    "barras": [
     4,
-    2,
+    0,
     0
    ],
    "phi_barras": [
-    25.0,
+    10.0,
     10.0,
     10.0
    ]
   },
   "calc": {
-   "Msd": 98.66799999999999,
-   "MRU": 164.91449050520134,
-   "Vsd": 49.333999999999996,
-   "VRd2": 181.415583256962,
-   "C228": -52.33181965201741,
+   "Msd": 98.79799999999999,
+   "MRU": 123.55644873394478,
+   "Vsd": 49.398999999999994,
+   "VRd2": 169.1201986415774,
+   "C228": -50.02210196522486,
    "H223": -42.752077461369765,
-   "TX_passiva": 131.72286769316347,
-   "TX_prot": 33.11469230769231,
-   "MRU_Msd": 1.671408060416765
+   "TX_passiva": 74.51324923858725,
+   "TX_prot": 38.332754716981135,
+   "MRU_Msd": 1.2505966591828255
   }
  },
  {
@@ -283,9 +286,9 @@
   },
   "passou": true,
   "modo": "CP",
-  "secao": "T85/55x30",
+  "secao": "T80/55x30",
   "secao_original": "T65/45x30",
-  "mensagem": "aumentar seção para T85/55x30",
+  "mensagem": "aumentar seção para T80/55x30",
   "secoes_testadas": [
    "T45/25x30",
    "T50/25x30",
@@ -297,38 +300,39 @@
    "T70/45x30",
    "T75/55x30",
    "T75/45x30",
-   "T80/55x30",
-   "T85/55x30"
+   "T80/55x30"
   ],
-  "avisos": [],
-  "segundos": 5.64,
+  "avisos": [
+   "σsup no ato da protensão excede (J112) — verificação dispensada (decisão do usuário 2026-12-07)"
+  ],
+  "segundos": 5.03,
   "layout": {
    "cord": [
-    2,
+    4,
     7,
-    5
+    4
    ],
    "barras": [
-    4,
+    2,
     0,
     0
    ],
    "phi_barras": [
-    25.0,
+    10.0,
     10.0,
     10.0
    ]
   },
   "calc": {
-   "Msd": 188.706875,
-   "MRU": 283.8653632073926,
-   "Vsd": 75.48275,
-   "VRd2": 249.09263295053677,
-   "C228": -46.106852267096954,
+   "Msd": 187.28500000000003,
+   "MRU": 206.8286830044276,
+   "Vsd": 74.914,
+   "VRd2": 238.76735822526211,
+   "C228": -47.30204551089467,
    "H223": -42.752077461369765,
-   "TX_passiva": 104.47913250582135,
-   "TX_prot": 32.97616901408451,
-   "MRU_Msd": 1.504266144025715
+   "TX_passiva": 69.72135126383756,
+   "TX_prot": 39.002250000000004,
+   "MRU_Msd": 1.1043526337102683
   }
  },
  {
@@ -354,7 +358,7 @@
    "T45/25x40"
   ],
   "avisos": [],
-  "segundos": 2.01,
+  "segundos": 2.08,
   "layout": {
    "cord": [
     4,
@@ -415,35 +419,37 @@
    "T80/55x40",
    "T85/65x40"
   ],
-  "avisos": [],
-  "segundos": 21.13,
+  "avisos": [
+   "σsup no ato da protensão excede (J112) — verificação dispensada (decisão do usuário 2026-12-07)"
+  ],
+  "segundos": 19.77,
   "layout": {
    "cord": [
-    4,
-    7,
-    8
+    6,
+    9,
+    4
    ],
    "barras": [
-    4,
     2,
+    0,
     0
    ],
    "phi_barras": [
-    25.0,
-    20.0,
+    12.5,
+    10.0,
     10.0
    ]
   },
   "calc": {
    "Msd": 254.36620000000005,
-   "MRU": 380.87934708299304,
+   "MRU": 295.29501822780543,
    "Vsd": 92.49680000000001,
-   "VRd2": 333.4624514127149,
-   "C228": -50.7716396333769,
+   "VRd2": 337.6600222629173,
+   "C228": -49.48412777410432,
    "H223": -42.752077461369765,
-   "TX_passiva": 112.04459511143071,
-   "TX_prot": 38.9436,
-   "MRU_Msd": 1.4973661873432593
+   "TX_passiva": 65.99694622836438,
+   "TX_prot": 38.943599999999996,
+   "MRU_Msd": 1.160905097563298
   }
  },
  {
@@ -461,9 +467,9 @@
   },
   "passou": true,
   "modo": "CP",
-  "secao": "T90/65x40",
+  "secao": "T85/65x40",
   "secao_original": "T80/55x40",
-  "mensagem": "aumentar seção para T90/65x40",
+  "mensagem": "aumentar seção para T85/65x40",
   "secoes_testadas": [
    "T45/25x40",
    "T50/25x40",
@@ -476,39 +482,39 @@
    "T75/55x40",
    "T75/45x40",
    "T80/55x40",
-   "T85/65x40",
-   "T85/55x40",
-   "T90/65x40"
+   "T85/65x40"
   ],
-  "avisos": [],
-  "segundos": 24.7,
+  "avisos": [
+   "σsup no ato da protensão excede (J112) — verificação dispensada (decisão do usuário 2026-12-07)"
+  ],
+  "segundos": 20.28,
   "layout": {
    "cord": [
-    4,
+    6,
     9,
-    6
+    5
    ],
    "barras": [
-    4,
+    2,
     0,
-    2
+    0
    ],
    "phi_barras": [
-    25.0,
     10.0,
-    16.0
+    10.0,
+    10.0
    ]
   },
   "calc": {
-   "Msd": 275.067,
-   "MRU": 394.11929228049456,
-   "Vsd": 91.689,
-   "VRd2": 358.10289551590387,
-   "C228": -47.14710546222894,
+   "Msd": 272.727,
+   "MRU": 305.2452484840432,
+   "Vsd": 90.90899999999999,
+   "VRd2": 343.55131656853547,
+   "C228": -51.414655721934665,
    "H223": -42.752077461369765,
-   "TX_passiva": 93.79231026788212,
-   "TX_prot": 33.14348936170213,
-   "MRU_Msd": 1.4328119777381312
+   "TX_passiva": 60.08409008905902,
+   "TX_prot": 38.02702325581396,
+   "MRU_Msd": 1.1192336970085222
   }
  },
  {
@@ -531,17 +537,19 @@
   "secoes_testadas": [
    "T45/25x40"
   ],
-  "avisos": [],
-  "segundos": 1.97,
+  "avisos": [
+   "σsup no ato da protensão excede (J112) — verificação dispensada (decisão do usuário 2026-12-07)"
+  ],
+  "segundos": 2.1,
   "layout": {
    "cord": [
-    2,
-    5,
-    8
+    6,
+    8,
+    0
    ],
    "barras": [
-    6,
-    4,
+    2,
+    0,
     0
    ],
    "phi_barras": [
@@ -552,14 +560,14 @@
   },
   "calc": {
    "Msd": 145.445625,
-   "MRU": 249.5421485631071,
+   "MRU": 182.40509491116097,
    "Vsd": 64.6425,
-   "VRd2": 240.49520854729053,
-   "C228": -51.15441102361413,
+   "VRd2": 251.50883492091694,
+   "C228": -52.42215492277216,
    "H223": -42.752077461369765,
-   "TX_passiva": 119.41312362907094,
-   "TX_prot": 32.00184615384615,
-   "MRU_Msd": 1.7157074924949245
+   "TX_passiva": 73.56802314255063,
+   "TX_prot": 30.01676923076923,
+   "MRU_Msd": 1.2541119398480427
   }
  },
  {
@@ -583,35 +591,37 @@
    "T45/25x40",
    "T50/25x40"
   ],
-  "avisos": [],
-  "segundos": 3.74,
+  "avisos": [
+   "σsup no ato da protensão excede (J112) — verificação dispensada (decisão do usuário 2026-12-07)"
+  ],
+  "segundos": 4.41,
   "layout": {
    "cord": [
-    4,
-    9,
+    6,
+    7,
     0
    ],
    "barras": [
-    4,
+    2,
     0,
     0
    ],
    "phi_barras": [
-    25.0,
+    10.0,
     10.0,
     10.0
    ]
   },
   "calc": {
    "Msd": 98.421659375,
-   "MRU": 177.7175108308907,
+   "MRU": 127.21642661989912,
    "Vsd": 46.316075,
-   "VRd2": 216.9537469827561,
-   "C228": -41.988254372939394,
+   "VRd2": 218.99871739695732,
+   "C228": -40.02036878750523,
    "H223": -42.752077461369765,
-   "TX_passiva": 124.89192851895062,
-   "TX_prot": 39.04414285714286,
-   "MRU_Msd": 1.8056748073486815
+   "TX_passiva": 74.24777194701875,
+   "TX_prot": 39.04414285714285,
+   "MRU_Msd": 1.2925653502262862
   }
  },
  {
@@ -640,35 +650,37 @@
    "T60/35x40",
    "T65/45x40"
   ],
-  "avisos": [],
-  "segundos": 10.89,
+  "avisos": [
+   "σsup no ato da protensão excede (J112) — verificação dispensada (decisão do usuário 2026-12-07)"
+  ],
+  "segundos": 13.63,
   "layout": {
    "cord": [
     6,
-    7,
-    2
+    9,
+    0
    ],
    "barras": [
     2,
-    2,
-    4
+    0,
+    0
    ],
    "phi_barras": [
     25.0,
-    25.0,
-    25.0
+    10.0,
+    10.0
    ]
   },
   "calc": {
    "Msd": 142.054528,
-   "MRU": 280.4393080024623,
+   "MRU": 209.9125255190883,
    "Vsd": 80.857,
-   "VRd2": 266.25457538512296,
-   "C228": -52.704871281732494,
+   "VRd2": 268.0268830774306,
+   "C228": -52.22013428937626,
    "H223": -42.752077461369765,
-   "TX_passiva": 164.8573589320192,
+   "TX_passiva": 92.19787255607874,
    "TX_prot": 39.00225,
-   "MRU_Msd": 1.9741666242589768
+   "MRU_Msd": 1.4776897890864014
   }
  },
  {
@@ -701,35 +713,37 @@
    "T70/45x40",
    "T75/55x40"
   ],
-  "avisos": [],
-  "segundos": 16.26,
+  "avisos": [
+   "σsup no ato da protensão excede (J112) — verificação dispensada (decisão do usuário 2026-12-07)"
+  ],
+  "segundos": 16.73,
   "layout": {
    "cord": [
     6,
-    7,
-    3
+    9,
+    2
    ],
    "barras": [
     2,
-    2,
+    0,
     0
    ],
    "phi_barras": [
-    20.0,
-    12.5,
+    10.0,
+    10.0,
     10.0
    ]
   },
   "calc": {
    "Msd": 163.46495,
-   "MRU": 253.5633724025113,
+   "MRU": 230.10570662205942,
    "Vsd": 83.7738,
-   "VRd2": 305.522370441055,
-   "C228": -51.75102647824542,
+   "VRd2": 306.15766455870204,
+   "C228": -40.332263675417764,
    "H223": -42.752077461369765,
-   "TX_passiva": 83.43510294221998,
-   "TX_prot": 36.81916666666667,
-   "MRU_Msd": 1.5511788453886373
+   "TX_passiva": 67.80758844448013,
+   "TX_prot": 38.96966666666666,
+   "MRU_Msd": 1.4076761203062762
   }
  },
  {
@@ -747,20 +761,21 @@
   },
   "passou": true,
   "modo": "CP",
-  "secao": "T55/35x40",
+  "secao": "T50/25x40",
   "secao_original": "T60/35x40",
-  "mensagem": "reduzir seção para T55/35x40",
+  "mensagem": "reduzir seção para T50/25x40",
   "secoes_testadas": [
    "T45/25x40",
-   "T50/25x40",
-   "T55/35x40"
+   "T50/25x40"
   ],
-  "avisos": [],
-  "segundos": 5.61,
+  "avisos": [
+   "σsup no ato da protensão excede (J112) — verificação dispensada (decisão do usuário 2026-12-07)"
+  ],
+  "segundos": 3.7,
   "layout": {
    "cord": [
     6,
-    5,
+    7,
     0
    ],
    "barras": [
@@ -769,21 +784,21 @@
     0
    ],
    "phi_barras": [
-    20.0,
+    10.0,
     10.0,
     10.0
    ]
   },
   "calc": {
    "Msd": 105.27199999999999,
-   "MRU": 119.82651007760327,
+   "MRU": 120.06201553144307,
    "Vsd": 52.635999999999996,
-   "VRd2": 225.77329771127003,
-   "C228": -51.44021581687532,
+   "VRd2": 208.04247468813935,
+   "C228": -49.87675739504898,
    "H223": -42.752077461369765,
-   "TX_passiva": 85.59908255396688,
-   "TX_prot": 33.51428571428571,
-   "MRU_Msd": 1.1382562322137253
+   "TX_passiva": 71.0116672013124,
+   "TX_prot": 39.04414285714285,
+   "MRU_Msd": 1.140493346107636
   }
  },
  {
@@ -817,35 +832,37 @@
    "T65/35x40",
    "T70/45x40"
   ],
-  "avisos": [],
-  "segundos": 14.21,
+  "avisos": [
+   "σsup no ato da protensão excede (J112) — verificação dispensada (decisão do usuário 2026-12-07)"
+  ],
+  "segundos": 12.89,
   "layout": {
    "cord": [
-    2,
+    6,
     9,
-    6
+    2
    ],
    "barras": [
-    6,
+    2,
     0,
     0
    ],
    "phi_barras": [
-    20.0,
+    10.0,
     10.0,
     10.0
    ]
   },
   "calc": {
    "Msd": 197.23392,
-   "MRU": 280.7743150523187,
+   "MRU": 226.71481713502757,
    "Vsd": 82.1808,
-   "VRd2": 276.1977428059375,
-   "C228": -51.0410972726667,
+   "VRd2": 282.45294642584696,
+   "C228": -44.55204374912151,
    "H223": -42.752077461369765,
-   "TX_passiva": 104.41474214651532,
+   "TX_passiva": 66.73744691908772,
    "TX_prot": 38.96966666666666,
-   "MRU_Msd": 1.423559979197892
+   "MRU_Msd": 1.1494717396228171
   }
  },
  {
@@ -878,36 +895,36 @@
   ],
   "avisos": [
    "Nenhuma seção T do catálogo (bw 50) passou com taxa CA <= 200 e taxa CP <= 40, MRU/Msd >= 1.1 e H223 - 10 <= C228 <= H223 + 10.",
-   "Melhor tentativa reprova por: verificação montagem_inf da planilha; verificação dominio da planilha; taxa passiva 229.2 > 200; C228 -209.2 fora de H223 ± 10 (-42.8)"
+   "Melhor tentativa reprova por: C228 -88.4 fora de H223 ± 10 (-42.8)"
   ],
-  "segundos": 42.92,
+  "segundos": 48.39,
   "layout": {
    "cord": [
-    2,
-    3,
-    0
+    8,
+    11,
+    8
    ],
    "barras": [
-    8,
-    8,
-    10
+    2,
+    0,
+    0
    ],
    "phi_barras": [
     25.0,
-    25.0,
-    25.0
+    10.0,
+    10.0
    ]
   },
   "calc": {
    "Msd": 455.67153125000004,
-   "MRU": 655.0924502640217,
+   "MRU": 502.2751644055633,
    "Vsd": 140.206625,
-   "VRd2": 472.80722112717496,
-   "C228": -209.19126299865354,
+   "VRd2": 466.1610672810212,
+   "C228": -88.43861400713018,
    "H223": -42.752077461369765,
-   "TX_passiva": 229.21258651444566,
-   "TX_prot": 8.2416,
-   "MRU_Msd": 1.4376418216581788
+   "TX_passiva": 69.17959332916756,
+   "TX_prot": 37.8624,
+   "MRU_Msd": 1.102274620992275
   }
  },
  {
@@ -944,7 +961,7 @@
    "Nenhuma seção T do catálogo (bw 50) passou com taxa CA <= 200 e taxa CP <= 40, MRU/Msd >= 1.1 e H223 - 10 <= C228 <= H223 + 10.",
    "Melhor tentativa reprova por: verificação montagem_sup da planilha; verificação montagem_inf da planilha; verificação elsd_sup_pre_total da planilha; verificação elsf_sup_pre_total da planilha; verificação elu_flexao da planilha; verificação dominio da planilha; taxa passiva 269.5 > 200; MRU/Msd 0.889 < 1.1; C228 -351.1 fora de H223 ± 10 (-42.8)"
   ],
-  "segundos": 42.91,
+  "segundos": 45.67,
   "layout": {
    "cord": [
     2,
@@ -996,7 +1013,7 @@
    "T65/45x50"
   ],
   "avisos": [],
-  "segundos": 5.46,
+  "segundos": 5.38,
   "layout": {
    "cord": [
     8,
@@ -1048,17 +1065,18 @@
    "T50/25x40"
   ],
   "avisos": [
-   "Seção modelada T62/40x40 não existe no catálogo T (testada assim mesmo)"
+   "Seção modelada T62/40x40 não existe no catálogo T (testada assim mesmo)",
+   "σsup no ato da protensão excede (J112) — verificação dispensada (decisão do usuário 2026-12-07)"
   ],
-  "segundos": 3.8,
+  "segundos": 3.63,
   "layout": {
    "cord": [
-    4,
-    7,
+    6,
+    5,
     0
    ],
    "barras": [
-    4,
+    2,
     0,
     0
    ],
@@ -1070,29 +1088,79 @@
   },
   "calc": {
    "Msd": 86.912,
-   "MRU": 102.43783288775504,
+   "MRU": 99.8720425390376,
    "Vsd": 43.456,
-   "VRd2": 206.7411298791022,
-   "C228": -45.588034990352796,
+   "VRd2": 209.15791309588542,
+   "C228": -41.271579835532144,
    "H223": -42.752077461369765,
-   "TX_passiva": 75.41550690321954,
+   "TX_passiva": 71.0116672013124,
    "TX_prot": 33.51428571428571,
-   "MRU_Msd": 1.1786385411422478
+   "MRU_Msd": 1.1491168370194862
   }
  },
  {
-  "rotulo": "capa_invalida",
+  "rotulo": "capa_6",
   "entrada": {
    "capa": 6
+  },
+  "passou": true,
+  "modo": "CP",
+  "secao": "T60/35x40",
+  "secao_original": "T50/25x40",
+  "mensagem": "aumentar seção para T60/35x40",
+  "secoes_testadas": [
+   "T45/25x40",
+   "T50/25x40",
+   "T55/35x40",
+   "T55/25x40",
+   "T60/35x40"
+  ],
+  "avisos": [
+   "σsup no ato da protensão excede (J112) — verificação dispensada (decisão do usuário 2026-12-07)"
+  ],
+  "segundos": 10.34,
+  "layout": {
+   "cord": [
+    6,
+    9,
+    0
+   ],
+   "barras": [
+    2,
+    0,
+    0
+   ],
+   "phi_barras": [
+    10.0,
+    10.0,
+    10.0
+   ]
+  },
+  "calc": {
+   "Msd": 140.31326399999998,
+   "MRU": 174.25690383285814,
+   "Vsd": 61.676159999999996,
+   "VRd2": 251.4114984620461,
+   "C228": -45.87402562578012,
+   "H223": -42.752077461369765,
+   "TX_passiva": 69.41644447898761,
+   "TX_prot": 39.00225,
+   "MRU_Msd": 1.2419132651126852
+  }
+ },
+ {
+  "rotulo": "capa_negativa",
+  "entrada": {
+   "capa": -1
   },
   "passou": false,
   "modo": "",
   "secao": null,
   "secao_original": "",
-  "mensagem": "Capa 6 cm inválida (use 5, 7, 10)",
+  "mensagem": "Capa -1 cm inválida (negativa)",
   "secoes_testadas": [],
   "avisos": [
-   "Capa 6 cm inválida (use 5, 7, 10)"
+   "Capa -1 cm inválida (negativa)"
   ],
   "segundos": 0.0
  }

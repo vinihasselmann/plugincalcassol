@@ -102,7 +102,16 @@ public class DimensionarTodasCmd : IExternalCommand
         var vmI = nI > 0 ? new VmEntradasI(rI!.Grupos, cfgI!.Obra, cfgI.Padroes, origem, vmL?.Config.Limites ?? vmT?.Config.Limites) : null;
         var vmR = nR > 0 ? new VmEntradasR(rR!.Grupos, cfgR!.Obra, origem, vmL?.Config.Limites ?? vmT?.Config.Limites ?? vmI?.Config.Limites) : null;
         var vm = new VmTodas(vmL, vmT, origem, vmI, vmR) { AlturasLModelo = alturasL };
+        // vigas apoiadas em vigas (2026-12-07, só informativo; falha → sem o texto)
+        vm.Apoios = Apoios.LeitorApoios.Ler(uidoc, mapaL, padroes, cfgT, cfgI, cfgR, rL, rT, rI, rR);
+        Apoios.ApoiosJanela.Atual = vm.Apoios;
+        try { return Executar(uiapp, uidoc, doc, vm, mapaL, cfgT, cfgI, cfgR); }
+        finally { Apoios.ApoiosJanela.Atual = null; }
+    }
 
+    private static Result Executar(UIApplication uiapp, UIDocument uidoc, Document doc, VmTodas vm, Core.Mapeamento.MapeamentoParametros mapaL,
+                                   ConfigT? cfgT, ConfigI? cfgI, ConfigR? cfgR)
+    {
         var dono = uiapp.MainWindowHandle;
         var jE = new JanelaEntradasTodas(vm);
         new WindowInteropHelper(jE).Owner = dono;

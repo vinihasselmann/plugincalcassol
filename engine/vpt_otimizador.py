@@ -42,7 +42,8 @@ class ConfigT:
     phi_cord_sup: float = 9.5
     n_barra_sup: int = 2                         # RT6: planilha T
     phi_barra_sup: float = 12.5
-    checks: Tuple[str, ...] = ("ato_sup", "ato_inf", "montagem_sup", "montagem_inf",
+    # 2026-12-07 (usuário): "ato_sup" (J112, σsup no ato) DISPENSADA em todas as vigas — só aviso; 2 cord. sup. continuam fixas
+    checks: Tuple[str, ...] = ("ato_inf", "montagem_sup", "montagem_inf",
                                "elsd_sup_capa", "elsd_sup_pre", "elsd_sup_pre_total",
                                "elsf_sup_capa", "elsf_sup_pre", "elsf_sup_pre_total",
                                "elu_flexao", "elu_biela", "dominio")
@@ -50,7 +51,6 @@ class ConfigT:
     taxa_passiva_max: float = 200.0              # limites_taxas.T
     taxa_passiva_max_sem_protensao: float = 160.0
     taxa_protendida_max: float = 40.0
-    capas_permitidas: Tuple[float, ...] = (5, 7, 10)
 
 
 @dataclass
@@ -255,10 +255,9 @@ def pontuacao_t(r: dict, L: LayoutT, cfg: ConfigT) -> tuple:
     phi_min = min((L.phi_barras[i] for i in range(3) if L.barras[i] > 0), default=0)
     d_mru = abs(r["MRU"] / r["Msd"] - cfg.mru_msd_min)
     tx_prot = r["TX_prot"] if L.n_cord > 0 else float("inf")
-    if L.n_cord > 0:
-        return (L.estagio, n_barras, distancia_faixa_t(r, cfg), L.n_cord, L.cord[2],
-                r["TX_passiva"], tx_prot, d_mru, phi_min)
-    return (L.estagio, L.n_cord, L.cord[2], n_barras, r["TX_passiva"], tx_prot, d_mru, phi_min)
+    # 2026-12-07 (usuário): MENOS BARRAS primeiro (bitola maior em vez de muitas barras finas), depois MENOS CORDOALHAS; o resto
+    # desempata (taxa passiva escolhe a mais leve entre as de mesma quantidade). Antes (app): estágio → nº de barras → …
+    return (n_barras, L.n_cord, L.estagio, distancia_faixa_t(r, cfg), L.cord[2], r["TX_passiva"], tx_prot, d_mru, phi_min)
 
 
 def _pont_reserva(r: Optional[dict], cfg: ConfigT) -> tuple:
@@ -274,14 +273,22 @@ def _mensagem_troca(original: SecaoT, escolhida: SecaoT) -> str:
     return f"{acao} seção para {escolhida.nome}"
 
 
+AVISO_ATO_SUP = "σsup no ato da protensão excede (J112) — verificação dispensada (decisão do usuário 2026-12-07)"
+
+
+def _aviso_ato_sup(res) -> None:
+    if res.calc and not res.calc["checks"].get("ato_sup", True) and AVISO_ATO_SUP not in res.avisos:
+        res.avisos.append(AVISO_ATO_SUP)
+
+
 # ----------------------------------------------------------------------------
 # Dimensionamento
 # ----------------------------------------------------------------------------
 def dimensionar_t(base: EntradaVPT, cfg: Optional[ConfigT] = None, catalogo=None) -> ResultadoT:
     cfg = cfg or ConfigT()
     res = ResultadoT(False)
-    if base.capa not in cfg.capas_permitidas:
-        res.mensagem = f"Capa {base.capa:g} cm inválida (use {', '.join(f'{c:g}' for c in cfg.capas_permitidas)})"
+    if not base.capa >= 0:                       # capa livre (2026-12-07: trava 5/7/10 removida); só não pode ser negativa
+        res.mensagem = f"Capa {base.capa:g} cm inválida (negativa)"
         res.avisos.append(res.mensagem)
         return res
     if int(round(base.bw)) not in MAX_CAMADA_T:
@@ -321,6 +328,7 @@ def dimensionar_t(base: EntradaVPT, cfg: Optional[ConfigT] = None, catalogo=None
             res.passou, res.modo = True, ("CP" if L.n_cord > 0 else "CA")
             res.secao, res.entrada, res.calc, res.layout = sec_ok, e, r, L
             res.mensagem = _mensagem_troca(original, sec_ok)
+            _aviso_ato_sup(res)
             return res
 
     if melhor_estr:

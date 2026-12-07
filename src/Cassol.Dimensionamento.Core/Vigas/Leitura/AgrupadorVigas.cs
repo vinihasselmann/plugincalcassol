@@ -180,8 +180,6 @@ public static class AgrupadorVigas
         string r = laje.Rotulo;
         double capa = laje.CapaCm ?? padroes.CapaSeAusente;
         if (laje.CapaCm is null) av.Add($"{r}: camada de capa não encontrada — usando {F(capa)} cm");
-        if (!new ConfigOtimizador().CapasPermitidas.Any(c => Math.Abs(c - capa) < Tol))
-            av.Add($"{r}: capa {F(capa)} cm fora de 5/7/10");
         // espessura física = nominal do nome (LP26,5 → 26,5); a tabela da planilha usa 27 para LP26,5 no cálculo
         double esp = EspessuraNominal(laje.Modelo);
         if (laje.EstruturaCm is double s && Math.Abs(s - esp) > Tol)

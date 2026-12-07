@@ -152,12 +152,12 @@ Paridade das regras: `tests/comparar_otimizador_app.py` (15/15 + 4 divergências
   40 → 8/9/8; 50 → 10/11/10. Próxima camada só com a anterior completa.
 - R4 Nunca 1 cordoalha nem 1 barra numa camada; barras pares; cam 1 com ≥ 2 barras.
 - R5 Cordoalha só Ø12,7; barras Ø por camada ∈ {10, 12,5, 16, 20, 25}.
-- R6 Superior: 2 Ø9,5 (CABO EQ.) com protensão; sempre 2 Ø10 (BARRA SUP.).
+- R6 Superior: **sempre 2 Ø9,5** (CABO EQ.) com protensão (reconfirmado 2026-12-07); sempre 2 Ø10 (BARRA SUP.).
 - R7 Barras em ys 5/12/18; cordoalhas pela fórmula C96:C98 da planilha.
-- R8 Aprovação: checks da planilha + MRU/Msd ≥ 1,10 + R2 + taxa passiva ≤ 200 (≤ 160 sem
+- R8 Aprovação: checks da planilha (**exceto J112** — σsup no ato, dispensada em L/T/I/R em 2026-12-07, vira aviso) + MRU/Msd ≥ 1,10 + R2 + taxa passiva ≤ 200 (≤ 160 sem
   protensão) + taxa protendida ≤ 40 kg/m³ — tetos **configuráveis por tipologia** (L/T/I/R) em
   padroes_projeto.json `limites_taxas` + arquivo do usuário (%AppData%\Cassol\Dimensionamento\limites_taxas.json).
-- R9 Escolha: ordem lexicográfica do app (docs/03 §Ordem de escolha). Capa só 5/7/10.
+- R9 Escolha: **menos barras → menos cordoalhas** → estágio → … → taxa passiva (2026-12-07; docs/03 §Ordem de escolha).
 - R10 Só VP-L: catálogo L só até **L85**; acima, altura de 5 em 5 cm até 120 cm ("L estendida", com aviso).
   Não confundir **L** (viga) com **LP** (laje protendida).
 - Revit: agrupa por **Marca de tipo** (aviso se vazia); vão = **moda de PEÇA-Comprimento** por faixas de 10 cm (maior da faixa; empate → a maior — P21); capa = a do piso no modelo;

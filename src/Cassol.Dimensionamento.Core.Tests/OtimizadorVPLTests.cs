@@ -1,7 +1,9 @@
 using System.Diagnostics;
 using System.Text.Json.Nodes;
 using Cassol.Dimensionamento.Core.Catalogo;
+using Cassol.Dimensionamento.Core.Vigas.VPI;
 using Cassol.Dimensionamento.Core.Vigas.VPL;
+using Cassol.Dimensionamento.Core.Vigas.VPT;
 using Xunit.Abstractions;
 
 namespace Cassol.Dimensionamento.Core.Tests;
@@ -150,10 +152,26 @@ public class OtimizadorVPLTests
         Assert.StartsWith("reduzir seção para", res.Mensagem);
     }
 
-    [Fact]
-    public void Capa_invalida()
+    // 2026-12-07: trava de capa 5/7/10 removida (L, T e I) — qualquer capa ≥ 0 é dimensionada
+    [Theory]
+    [InlineData(0)]
+    [InlineData(4)]
+    [InlineData(6)]
+    [InlineData(7.5)]
+    [InlineData(8)]
+    [InlineData(12)]
+    [InlineData(15)]
+    public void Capa_livre(double capa)
     {
-        var res = OtimizadorVPL.Dimensionar(new EntradaVPL { Capa = 6, Bw = 40, Bf = 20, H = 65, Laje = "LP20" });
+        Assert.True(OtimizadorVPL.Dimensionar(new EntradaVPL { Capa = capa, Bw = 40, Bf = 20, H = 65, Laje = "LP20" }).Passou);
+        Assert.True(OtimizadorVPT.Dimensionar(new EntradaVPT { Capa = capa }).Passou);
+        Assert.True(OtimizadorVPI.Dimensionar(new EntradaVPI { Capa = capa }).Passou);
+    }
+
+    [Fact]
+    public void Capa_negativa_invalida()
+    {
+        var res = OtimizadorVPL.Dimensionar(new EntradaVPL { Capa = -1, Bw = 40, Bf = 20, H = 65, Laje = "LP20" });
         Assert.False(res.Passou);
         Assert.Contains("Capa", res.Mensagem);
     }

@@ -94,7 +94,7 @@ def test_opcao_desligada_e_a_rodada1():
 
 
 def test_rodada2_nao_roda_se_a_rodada1_parou_antes_das_secoes():
-    e = EntradaVPT(capa=6)
+    e = EntradaVPT(capa=-1)        # capa negativa: a rodada 1 para antes das seções (capa 6 deixou de ser inválida)
     r1 = OT.dimensionar_t(e)
     assert SP.rodada2_t(e, r1) is None
     assert ser(SP.dimensionar_t(e)) == ser(r1)

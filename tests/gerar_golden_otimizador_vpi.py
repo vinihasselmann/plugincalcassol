@@ -50,7 +50,8 @@ CASOS = [
     ("modelada_fora_catalogo", dict(bs=40, bw=40, ba=12, h1=10, h2=8, h3=54, h4=8, h5=15, vao=12.0,
                                     **LAJE("LP20", 7.0))),
     ("b40_vao22_nao_passa", sec("I4-125x40", vao=22.0, **LAJE("LP50", 14.0, 1000))),
-    ("capa_invalida", dict(capa=6)),
+    ("capa_6", dict(capa=6)),                 # 2026-12-07: capa livre (trava 5/7/10 removida)
+    ("capa_negativa", dict(capa=-1)),
     ("b60_sem_limite", dict(bs=60, bw=60, ba=30)),
 ]
 

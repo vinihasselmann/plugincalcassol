@@ -144,22 +144,23 @@ public class EntradasTests
         Assert.Equal(StatusLinha.Passa, r.Status);
         Assert.Equal("PASSA", r.StatusTexto);
         Assert.Equal("LA02", r.LajeEscolhida);
-        Assert.Equal("L75/50x40", r.SecaoFinal);
+        // 2026-12-07: J112 dispensada → reduz para L65 (antes L75/50x40, 6/2/0 + 2Ø25, custo 619,5 — planilha_mao/VIGA 05)
+        Assert.Equal("L65/40x40", r.SecaoFinal);
         Assert.True(r.TrocouSecao);
-        Assert.StartsWith("reduzir seção para L75/50x40", r.Mensagem);
+        Assert.StartsWith("reduzir seção para L65/40x40", r.Mensagem);
         Assert.Equal("COM protensão", r.Protensao);
-        Assert.Equal("6 / 2 / 0", r.Cordoalhas);
+        Assert.Equal("6 / 3 / 0", r.Cordoalhas);
         Assert.Equal("2Ø25", r.Barras);
         Assert.Equal("2Ø25 / — / —", r.BarrasCamadas);
-        // mesma conta da planilha_mao/VIGA 05 - VPL 40X75.xlsx com as barras da sugestão (MRU em tf·m, não a razão)
-        Assert.InRange(r.Msd!.Value, 96.07, 96.09);
-        Assert.InRange(r.Mru!.Value, 113.6, 113.7);
+        // MRU em tf·m, não a razão
+        Assert.InRange(r.Msd!.Value, 94.61, 94.63);
+        Assert.InRange(r.Mru!.Value, 104.81, 104.83);
         Assert.Contains("D96:E96 cordoalhas camada 1 = 6 Ø12,7", r.CelulasPlanilha);
-        Assert.Contains("D97:E97 cordoalhas camada 2 = 2 Ø12,7", r.CelulasPlanilha);
+        Assert.Contains("D97:E97 cordoalhas camada 2 = 3 Ø12,7", r.CelulasPlanilha);
         Assert.Contains(r.CelulasPlanilha, c => c.StartsWith("C148:E148 barras camada 1 = ys 5 cm, 2 Ø25"));
         Assert.Contains(r.CelulasPlanilha, c => c.StartsWith("C149:E149") && c.EndsWith("(zerar a camada)"));
         Assert.Equal(DestaqueLinha.Laranja, r.Destaque);
-        Assert.InRange(r.Custo!.Value, 619.4, 619.6);
+        Assert.InRange(r.Custo!.Value, 551.7, 551.8);
         Assert.True(r.MruMsd >= 1.10);
         Assert.Contains(r.Avisos, a => a.StartsWith("PEÇAS INCOMPATÍVEIS"));
         Assert.DoesNotContain(r.Avisos, a => a.StartsWith("comprimentos diferentes"));   // informativo

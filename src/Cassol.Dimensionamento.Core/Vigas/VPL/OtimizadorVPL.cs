@@ -43,6 +43,8 @@ public sealed class ResultadoOtimizacao
 /// </summary>
 public static class OtimizadorVPL
 {
+    public const string AvisoAtoSup = "σsup no ato da protensão excede (J112) — verificação dispensada (decisão do usuário 2026-12-07)";
+
     public static readonly IReadOnlyDictionary<int, (int C1, int C2, int C3)> MaxCamada =
         new Dictionary<int, (int, int, int)>
         {
@@ -253,10 +255,9 @@ public static class OtimizadorVPL
             if (L.Barras[i] > 0 && (!achou || L.PhiBarras[i] < phiMin)) { phiMin = L.PhiBarras[i]; achou = true; }
         double dMru = Math.Abs(r.MRU / r.Msd - cfg.MruMsdMin);
         double txProt = L.NCord > 0 ? r.TxProt : double.PositiveInfinity;   // app: "taxa or inf"
-        if (L.NCord > 0)
-            return new[] { L.Estagio, nBarras, DistanciaFaixa(r, cfg), L.NCord, L.Cord[2],
-                           r.TxPassiva, txProt, dMru, phiMin };
-        return new[] { L.Estagio, L.NCord, L.Cord[2], nBarras, r.TxPassiva, txProt, dMru, phiMin };
+        // 2026-12-07 (usuário): MENOS BARRAS primeiro (bitola maior em vez de muitas barras finas), depois MENOS CORDOALHAS; o resto
+        // desempata (taxa passiva escolhe a mais leve entre as de mesma quantidade). Antes (app): estágio → nº de barras → …
+        return new[] { nBarras, L.NCord, L.Estagio, DistanciaFaixa(r, cfg), L.Cord[2], r.TxPassiva, txProt, dMru, phiMin };
     }
 
     /// <summary>Comparação de tuplas do Python: elemento a elemento; prefixo menor vence.</summary>
@@ -314,9 +315,9 @@ public static class OtimizadorVPL
     {
         cfg ??= new ConfigOtimizador();
         var res = new ResultadoOtimizacao();
-        if (!cfg.CapasPermitidas.Contains(b.Capa))
+        if (!(b.Capa >= 0))                          // capa livre (2026-12-07: trava 5/7/10 removida); só não pode ser negativa
         {
-            res.Mensagem = $"Capa {G(b.Capa)} cm inválida (use {string.Join(", ", cfg.CapasPermitidas.Select(G))})";
+            res.Mensagem = $"Capa {G(b.Capa)} cm inválida (negativa)";
             res.Avisos.Add(res.Mensagem);
             return res;
         }
@@ -377,6 +378,7 @@ public static class OtimizadorVPL
                 res.Modo = m.L.NCord > 0 ? "CP" : "CA";
                 (res.Secao, res.Entrada, res.Calc, res.Layout) = (m.Sec, Montar(b, m.Sec, m.L, cfg), m.R, m.L);
                 res.Mensagem = MensagemTroca(original, m.Sec);
+                if (!m.R.Check("ato_sup") && !res.Avisos.Contains(AvisoAtoSup)) res.Avisos.Add(AvisoAtoSup);   // J112 dispensada (2026-12-07)
                 if (m.Sec.Tipo == "estendida")
                     res.Avisos.Add($"{m.Sec.Nome} é uma L estendida acima do catálogo (altura de " +
                                    $"{G(cfg.LPassoExtra)} em {G(cfg.LPassoExtra)} cm) — conferir a forma");

@@ -80,13 +80,13 @@ public class LimitesTaxasTests
     [Fact]
     public void Teto_menor_muda_a_solucao_do_otimizador()
     {
-        // V05 / LA02: com os tetos padrão sai L75/50x40 com CP 28,2 kg/m³
+        // V05 / LA02: com os tetos padrão sai L65/40x40 com CP 37,3 kg/m³ (2026-12-07, J112 dispensada; antes L75 com CP 28,2)
         var e = new EntradaVPL
         {
             Vao = 9.475, H = 90, Bw = 40, Bf = 20, Capa = 5, Laje = "LP20", Rev = 200, Acd = 800, VaoLaje = 7.8,
         };
         var padrao = OtimizadorVPL.Dimensionar(e);
-        Assert.Equal("L75/50x40", padrao.Secao!.Nome);
+        Assert.Equal("L65/40x40", padrao.Secao!.Nome);
         Assert.True(padrao.Calc!.TxProt > 25);
 
         var lim = new LimitesTaxa { PassivaMax = 200, PassivaMaxSemProtensao = 160, ProtendidaMax = 25 };
@@ -95,6 +95,6 @@ public class LimitesTaxasTests
         var r = OtimizadorVPL.Dimensionar(e, cfg);
         Assert.True(r.Passou);
         Assert.True(r.Calc!.TxProt <= 25);
-        Assert.NotEqual(("L75/50x40", padrao.Calc.TxProt), (r.Secao!.Nome, r.Calc.TxProt));
+        Assert.NotEqual(("L65/40x40", padrao.Calc.TxProt), (r.Secao!.Nome, r.Calc.TxProt));
     }
 }

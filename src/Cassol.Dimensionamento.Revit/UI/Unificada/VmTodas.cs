@@ -84,6 +84,9 @@ public sealed class VmTodas : Observavel
     public Comando CancelarCmd { get; }
     public Func<IReadOnlyList<AlteracaoMarca>, IReadOnlyList<AlteracaoMarcaT>, IReadOnlyList<AlteracaoMarcaI>, IReadOnlyList<AlteracaoMarcaR>, ResultadoGravacaoTodas>? Gravador { get; set; }
 
+    /// <summary>Vigas apoiadas em vigas (2026-12-07, só informativo): texto nas entradas e coluna no Resumo memoriais.</summary>
+    public Core.Vigas.Apoios.ApoiosObra? Apoios { get; set; }
+
     /// <summary>RR5: altura modelada de TODAS as vigas L do modelo por marca (o comando lê; independe da seleção).</summary>
     public IReadOnlyDictionary<string, double> AlturasLModelo { get; set; } = new Dictionary<string, double>();
 

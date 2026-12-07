@@ -196,8 +196,8 @@ public class ConferirParametrosCmd : IExternalCommand
     {
         if (string.IsNullOrWhiteSpace(p.Marca) || p.Marca == "0") yield return $"piso id {p.Piso.Id.Value}: Marca de tipo vazia";
         if (!TabelasVPL.Lajes.ContainsKey(p.Modelo)) yield return $"piso {p.Rotulo}: Modelo \"{p.Modelo}\" não é LP15/LP20/LP26,5/LP32/LP40/LP50";
-        if (p.CapaCm is double c && !new[] { 5.0, 7, 10 }.Any(x => Math.Abs(x - c) < 0.01))
-            yield return $"piso {p.Rotulo}: capa {F(c)} cm (permitidas 5/7/10)";
+        if (p.CapaCm is double c && c < 0)
+            yield return $"piso {p.Rotulo}: capa {F(c)} cm negativa";
         if (p.CapaCm is null) yield return $"piso {p.Rotulo}: camada de capa não encontrada";
         if (p.EstruturaCm is double s && p.Modelo.StartsWith("LP")
             && double.TryParse(p.Modelo[2..].Replace(',', '.'), NumberStyles.Float, CultureInfo.InvariantCulture, out var nominal)

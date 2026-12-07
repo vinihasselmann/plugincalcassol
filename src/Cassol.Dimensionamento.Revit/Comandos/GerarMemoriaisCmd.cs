@@ -68,6 +68,7 @@ public class GerarMemoriaisCmd : IExternalCommand
                 var vmI = nI > 0 ? new VmEntradasI(rI!.Grupos, cfgI!.Obra, cfgI.Padroes, origem, vmL?.Config.Limites ?? vmT?.Config.Limites) : null;
                 var vmR = nR > 0 ? new VmEntradasR(rR!.Grupos, cfgR!.Obra, origem, vmL?.Config.Limites ?? vmT?.Config.Limites ?? vmI?.Config.Limites) : null;
                 vm = new VmTodas(vmL, vmT, origem, vmI, vmR) { AlturasLModelo = alturasL };
+                vm.Apoios = Apoios.LeitorApoios.Ler(uidoc, mapaL, padroes, cfgT, cfgI, cfgR, rL, rT, rI, rR, avisosLeitura);   // 2026-12-07
                 vm.CriarDimensionamento();
             }
         }

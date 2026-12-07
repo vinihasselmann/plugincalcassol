@@ -1,5 +1,41 @@
 # Changelog
 
+## 2026-12-07 (J112 dispensada — L, T, I e R)
+- **Decisão do usuário:** "J112 pode exceder sem problemas, mas sempre manter 2 cordoalhas superiores; vale para todas as vigas".
+  `ato_sup` (σsup no ato da protensão: J112 na L/R, célula equivalente na T/I) saiu das verificações obrigatórias dos otimizadores
+  (Python e C#); quando excede, o resultado traz o aviso "σsup no ato da protensão excede (J112) — verificação dispensada".
+  Faixa R2 (C143 em H140 ± 10) **mantida** (limite de fissuração). P23 ✅ (docs/05), CLAUDE.md R6/R8.
+- Caso `referencias/teste/VIGA 01 - VPL 40X75`: L75, 6 + 5 cord. + 2 Ø9,5 sup. + 2 Ø10 → taxa passiva 94,5 (era 163,9), custo 603 (era 705).
+- Goldens dos otimizadores regerados; hashes da VP-L atualizados com esta decisão.
+
+## 2026-12-07 (ordem de escolha: menos barras → menos cordoalhas — L, T, I e R)
+- **Pedido do usuário:** "sempre priorizar o menor número [de barras] com maior bitola; não encher a viga de barras e cordoalhas".
+  A pontuação dos otimizadores (Python e C#) passa a ser: nº de barras → nº de cordoalhas → estágio → faixa → cordoalhas na
+  camada 3 → taxa passiva → … (uma ordem só, com e sem protensão). Substitui, no mesmo dia, a versão "taxa passiva primeiro",
+  rejeitada pelo usuário. docs/03 R10, CLAUDE.md R9.
+- Análise de `referencias/teste/VIGA 01 - VPL 40X75`: o que obriga 6 barras é a faixa R2 (C143 em H140 ± 10) + J112; a solução à
+  mão (2Ø16) reprova na J112. Pendência P23 (docs/05): manter a faixa R2 como obrigatória?
+- Goldens dos otimizadores regerados; hashes da VP-L atualizados em `tests/test_vpl_intocavel.py` com esta aprovação.
+
+## 2026-12-07 (vigas apoiadas em vigas — só informativo)
+- Pedido do usuário: ao lado das cargas pontuais (janela de entradas L/T/I/R) e numa coluna nova do "Resumo memoriais", listar
+  as vigas que se apoiam na viga: "V01: X=4,50 m; G1=… tf; G2=… tf; Q=… tf" (reação característica da apoiada naquele apoio;
+  x a partir do início da viga de apoio no Revit). Nada é digitado automaticamente; motores/otimizadores não mudam.
+- Core `Vigas/Apoios/ApoiosVigas.cs`: detecção geométrica (ponta da viga sobre o eixo de outra, longe dos extremos — nó de pilar
+  fica de fora —, ± meia largura + 30 cm, cota ± 30 cm, não paralelas), reação G1/G2/Q (L/R: C77/C78/C79; T: C121, C122+C123,
+  C125; I: C112, C113+C114, C116; + pontuais da apoiada), pior cenário de laje. Conferência: 1,3·G1 + 1,4·(G2+Q) = Vsd de
+  cada motor (L, T, I, R). Revit `Apoios/LeitorApoios.cs` (modelo inteiro: com seleção, relê sem ela e restaura).
+- Janela: cargas da apoiada = leitura do modelo (seção modelada, padrões da obra). Resumo: solução final da apoiada se ela
+  estiver na janela. `ApoiosVigasTests` (21 com Memoriais). 823 xUnit.
+
+## 2026-12-07 (capa livre nas vigas L, T e I)
+- **Pedido explícito do usuário:** "tire essa trava [capa 5/7/10], elas podem ser qualquer número, tanto para laje encostando
+  em vigas L, T ou I". Otimizadores Python e C# (L/T/I) aceitam qualquer capa ≥ 0 (só a negativa é inválida); saíram os avisos
+  "fora de 5/7/10" da leitura (L/T/I), o erro das entradas T/I e o aviso do "Conferir parâmetros". Regra R11 (docs/03) e CLAUDE.md.
+- Hashes da VP-L atualizados (`tests/test_vpl_intocavel.py`) para `vpl_otimizador.py`, `ConfigOtimizador.cs`, `OtimizadorVPL.cs`,
+  `AgrupadorVigas.cs` e `ConferirParametrosCmd.cs`, com esta aprovação. Goldens da L **inalterados** (capas 5/7/10 = mesmo resultado).
+- Goldens T/I: caso `capa_invalida` (capa 6) → `capa_6` (passa) + `capa_negativa`. Testes `capa livre` em Python e xUnit.
+
 ## 2026-12-04 (instalador .exe)
 - `gerar-instalador.ps1` também gera `dist\InstalarCassolDimensionamento-<versão>-<data>.exe` (arquivo único, duplo clique;
   instalar/atualizar/desinstalar; sem admin; `/s`, `/desinstalar`). Fonte `ferramentas/instalador/exe/` (csc do .NET Framework

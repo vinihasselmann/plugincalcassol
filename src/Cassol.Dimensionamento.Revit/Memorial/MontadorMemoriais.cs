@@ -1,6 +1,7 @@
 using System.IO;
 using Cassol.Dimensionamento.Core.LajeAlveolar;
 using Cassol.Dimensionamento.Core.Memorial;
+using Cassol.Dimensionamento.Core.Vigas.Apoios;
 using Cassol.Dimensionamento.Core.Vigas.Leitura;
 using Cassol.Dimensionamento.Revit.LajeAlveolar;
 using Cassol.Dimensionamento.Revit.UI.Unificada;
@@ -40,6 +41,19 @@ public static class MontadorMemoriais
     public static List<ItemMemorial> DeVigas(VmTodas vm, string obra, List<string> ignoradas)
     {
         var itens = new List<ItemMemorial>();
+        // vigas apoiadas (2026-12-07): reação com a solução final da marca apoiada (seção dimensionada); fora da janela = leitura
+        var finais = new Dictionary<(string, string), IReadOnlyList<CargasViga>>();
+        void Final(string tip, string marca, Func<CargasViga> f) { if (ApoiosVigas.Tentar(f) is { } c) finais[(tip, marca)] = new[] { c }; }
+        foreach (var l in vm.DL?.Linhas ?? Enumerable.Empty<UI.VmLinha>())
+            if (l.Resultado?.Escolhido?.Resultado.Entrada is { } e) Final("L", l.Grupo.Marca, () => ApoiosVigas.Cargas(e));
+        foreach (var l in vm.DT?.Linhas ?? Enumerable.Empty<VPT.UI.VmLinhaT>())
+            if (l.Resultado?.Escolhido?.Resultado.Entrada is { } e) Final("T", l.Grupo.Marca, () => ApoiosVigas.Cargas(e));
+        foreach (var l in vm.DI?.Linhas ?? Enumerable.Empty<VPI.UI.VmLinhaI>())
+            if (l.Resultado?.Escolhido?.Resultado.Entrada is { } e) Final("I", l.Grupo.Marca, () => ApoiosVigas.Cargas(e));
+        foreach (var l in vm.DR?.Linhas ?? Enumerable.Empty<VPR.UI.VmLinhaR>())
+            if (l.Resultado?.Resultado?.Entrada is { } e) Final("R", l.Grupo.Marca, () => ApoiosVigas.Cargas(e));
+        IReadOnlyList<string> Apoiadas(string tip, string marca) =>
+            vm.Apoios?.Linhas(tip, marca, (t, m) => finais.TryGetValue((t, m), out var c) ? c : null) ?? Array.Empty<string>();
         foreach (var l in vm.DL?.Linhas ?? Enumerable.Empty<UI.VmLinha>())
         {
             var r = l.R;
@@ -50,7 +64,7 @@ public static class MontadorMemoriais
                 Obra = obra, Marca = l.Grupo.Marca, NPecas = l.NPecas, Secao = r.SecaoFinal, Laje = $"{r.LajeEscolhida} {e.Laje}".Trim(),
                 VaoM = e.Vao, ArmaduraAtiva = at, ArmaduraPassiva = pa, TaxaCP = r.TaxaCP, TaxaCA = r.TaxaCA,
                 Resultado = Resultado(r.Status, r.StatusTexto, r.Protensao), Avisos = r.TodosAvisos, Observacoes = Obs(r.Status, r.Mensagem),
-                Versao = Versao,
+                Versao = Versao, VigasApoiadas = Apoiadas("L", l.Grupo.Marca),
             };
             itens.Add(new ItemMemorial(TipologiaMemorial.L, info, i => Memoriais.Gerar(e, i), Memoriais.NomeArquivoViga(info.Marca, TipologiaMemorial.L, e.Bw, e.H)));
         }
@@ -64,7 +78,7 @@ public static class MontadorMemoriais
                 Obra = obra, Marca = l.Grupo.Marca, NPecas = l.NPecas, Secao = r.SecaoFinal, Laje = $"{e.LajeE} | {e.LajeD}",
                 VaoM = e.Vao, ArmaduraAtiva = at, ArmaduraPassiva = pa, TaxaCP = r.TaxaCP, TaxaCA = r.TaxaCA,
                 Resultado = Resultado(r.Status, r.StatusTexto, r.Protensao), Avisos = r.TodosAvisos, Observacoes = Obs(r.Status, r.Mensagem),
-                Versao = Versao,
+                Versao = Versao, VigasApoiadas = Apoiadas("T", l.Grupo.Marca),
             };
             itens.Add(new ItemMemorial(TipologiaMemorial.T, info, i => Memoriais.Gerar(e, i), Memoriais.NomeArquivoViga(info.Marca, TipologiaMemorial.T, e.Bw, e.H1 + e.H2 + e.H3)));
         }
@@ -78,7 +92,7 @@ public static class MontadorMemoriais
                 Obra = obra, Marca = l.Grupo.Marca, NPecas = l.NPecas, Secao = r.SecaoFinal, Laje = $"{e.LajeE} | {e.LajeD}",
                 VaoM = e.Vao, ArmaduraAtiva = at, ArmaduraPassiva = pa, TaxaCP = r.TaxaCP, TaxaCA = r.TaxaCA,
                 Resultado = Resultado(r.Status, r.StatusTexto, r.Protensao), Avisos = r.TodosAvisos, Observacoes = Obs(r.Status, r.Mensagem),
-                Versao = Versao,
+                Versao = Versao, VigasApoiadas = Apoiadas("I", l.Grupo.Marca),
             };
             itens.Add(new ItemMemorial(TipologiaMemorial.I, info, i => Memoriais.Gerar(e, i), Memoriais.NomeArquivoViga(info.Marca, TipologiaMemorial.I, e.Bw, e.H1 + e.H2 + e.H3 + e.H4 + e.H5)));
         }
@@ -92,7 +106,7 @@ public static class MontadorMemoriais
                 Obra = obra, Marca = l.Grupo.Marca, NPecas = l.NPecas, Secao = r.SecaoFinal, Laje = e.Laje == "0" ? "sem laje" : e.Laje,
                 VaoM = e.Vao, ArmaduraAtiva = at, ArmaduraPassiva = pa, TaxaCP = r.TaxaCP, TaxaCA = r.TaxaCA,
                 Resultado = Resultado(r.Status, r.StatusTexto, r.Protensao), Avisos = r.TodosAvisos, Observacoes = Obs(r.Status, r.Mensagem),
-                Versao = Versao,
+                Versao = Versao, VigasApoiadas = Apoiadas("R", l.Grupo.Marca),
             };
             itens.Add(new ItemMemorial(TipologiaMemorial.R, info, i => Memoriais.Gerar(e, i), Memoriais.NomeArquivoViga(info.Marca, TipologiaMemorial.R, e.Bw, e.H)));
         }

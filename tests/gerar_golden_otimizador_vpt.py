@@ -31,7 +31,8 @@ CASOS = [
     ("bw50_vao14_pesado", dict(vao=14.0, bw=50, h1=65, h3=20, laje_e="LP50", laje_d="LP50", vao_laje_e=14.0, vao_laje_d=14.0, acd_e=500, acd_d=500)),
     ("bw50_residencial", dict(vao=9.0, bw=50, h1=45, h3=10, uso="residencial", laje_e="LP20", laje_d="LP26,5", vao_laje_e=7.0, vao_laje_d=7.0)),
     ("modelada_fora_catalogo", dict(vao=8.0, bw=40, h1=40, h3=12, laje_e="LP20", laje_d="LP20", vao_laje_e=7.0, vao_laje_d=7.0)),
-    ("capa_invalida", dict(capa=6)),
+    ("capa_6", dict(capa=6)),                 # 2026-12-07: capa livre (trava 5/7/10 removida)
+    ("capa_negativa", dict(capa=-1)),
 ]
 
 

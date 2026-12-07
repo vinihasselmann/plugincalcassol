@@ -124,7 +124,7 @@ public static class EditorEntradasT
         foreach (var p in m.Pares)
         {
             if (!TabelasVPT.Psi.ContainsKey(p.Uso)) e.Add($"{p.Rotulo}: uso \"{p.Uso}\" inválido");
-            if (!new ConfigOtimizadorT().CapasPermitidas.Contains(p.Capa)) e.Add($"{p.Rotulo}: capa {F(p.Capa)} fora de 5/7/10");
+            if (!(p.Capa >= 0)) e.Add($"{p.Rotulo}: capa {F(p.Capa)} cm negativa");
             foreach (var (l, lado) in new[] { (p.Esq, "esquerda"), (p.Dir, "direita") })
             {
                 if (string.IsNullOrWhiteSpace(l.Modelo)) e.Add($"{p.Rotulo}: escolha a laje do lado {lado} (LPxx)");

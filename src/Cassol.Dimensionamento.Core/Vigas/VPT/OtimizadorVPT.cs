@@ -17,7 +17,7 @@ public sealed record ConfigOtimizadorT
     public double PhiBarraSup { get; init; } = 12.5;
     public string[] Checks { get; init; } =
     {
-        "ato_sup", "ato_inf", "montagem_sup", "montagem_inf",
+        /* "ato_sup" (J112) dispensada 2026-12-07 (usuário) — só aviso */ "ato_inf", "montagem_sup", "montagem_inf",
         "elsd_sup_capa", "elsd_sup_pre", "elsd_sup_pre_total",
         "elsf_sup_capa", "elsf_sup_pre", "elsf_sup_pre_total",
         "elu_flexao", "elu_biela", "dominio",
@@ -26,7 +26,6 @@ public sealed record ConfigOtimizadorT
     public double TaxaPassivaMax { get; init; } = 200.0;               // limites_taxas.T
     public double TaxaPassivaMaxSemProtensao { get; init; } = 160.0;
     public double TaxaProtendidaMax { get; init; } = 40.0;
-    public double[] CapasPermitidas { get; init; } = { 5, 7, 10 };
     /// <summary>Calcula os layouts de cada seção em paralelo (a escolha continua sequencial).</summary>
     public bool Paralelo { get; init; } = true;
 }
@@ -62,6 +61,8 @@ public sealed class ResultadoOtimizacaoT
 /// </summary>
 public static class OtimizadorVPT
 {
+    public const string AvisoAtoSup = "σsup no ato da protensão excede (J112) — verificação dispensada (decisão do usuário 2026-12-07)";
+
     public static readonly IReadOnlyDictionary<int, (int C1, int C2, int C3)> MaxCamada =
         new Dictionary<int, (int, int, int)> { [25] = (4, 5, 4), [30] = (6, 7, 6), [40] = (8, 9, 8), [50] = (10, 11, 10) };
 
@@ -241,9 +242,9 @@ public static class OtimizadorVPT
             if (L.Barras[i] > 0 && (!achou || L.PhiBarras[i] < phiMin)) { phiMin = L.PhiBarras[i]; achou = true; }
         double dMru = Math.Abs(r.MRU / r.Msd - cfg.MruMsdMin);
         double txProt = L.NCord > 0 ? r.TxProt : double.PositiveInfinity;
-        if (L.NCord > 0)
-            return new[] { L.Estagio, nBarras, DistanciaFaixa(r, cfg), L.NCord, L.Cord[2], r.TxPassiva, txProt, dMru, phiMin };
-        return new[] { L.Estagio, L.NCord, L.Cord[2], nBarras, r.TxPassiva, txProt, dMru, phiMin };
+        // 2026-12-07 (usuário): MENOS BARRAS primeiro (bitola maior em vez de muitas barras finas), depois MENOS CORDOALHAS; o resto
+        // desempata (taxa passiva escolhe a mais leve entre as de mesma quantidade). Antes (app): estágio → nº de barras → …
+        return new[] { nBarras, L.NCord, L.Estagio, DistanciaFaixa(r, cfg), L.Cord[2], r.TxPassiva, txProt, dMru, phiMin };
     }
 
     public static int CompararTuplas(double[] a, double[] b)
@@ -280,9 +281,9 @@ public static class OtimizadorVPT
     {
         cfg ??= new ConfigOtimizadorT();
         var res = new ResultadoOtimizacaoT();
-        if (!cfg.CapasPermitidas.Contains(b.Capa))
+        if (!(b.Capa >= 0))                          // capa livre (2026-12-07: trava 5/7/10 removida); só não pode ser negativa
         {
-            res.Mensagem = $"Capa {G(b.Capa)} cm inválida (use {string.Join(", ", cfg.CapasPermitidas.Select(G))})";
+            res.Mensagem = $"Capa {G(b.Capa)} cm inválida (negativa)";
             res.Avisos.Add(res.Mensagem);
             return res;
         }
@@ -332,6 +333,7 @@ public static class OtimizadorVPT
                 res.Modo = m.L.NCord > 0 ? "CP" : "CA";
                 (res.Secao, res.Entrada, res.Calc, res.Layout) = (m.Sec, Montar(b, m.Sec, m.L, cfg), m.R, m.L);
                 res.Mensagem = MensagemTroca(original, m.Sec);
+                if (!m.R.Checks["ato_sup"] && !res.Avisos.Contains(AvisoAtoSup)) res.Avisos.Add(AvisoAtoSup);   // J112 dispensada (2026-12-07)
                 return res;
             }
         }
