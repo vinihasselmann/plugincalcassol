@@ -21,7 +21,7 @@ Como usar:
 | Renumerar | N0–N4 | ✅ (2026-12-03, docs/11; D6 confirmado) |
 | 1d U | — | futuro (R/U adequáveis no catálogo com `usar: false`; U8 60/65/70 × 40) |
 | 2 Lajes | J0–J7 | ▶ J0 ✅ (docs/12-plano-lajes.md), J1 ✅ (docs/02-planilha-LP.md), J2 ✅ (engine/lp_engine.py, 40 casos Excel = 0 dif.), J3 ✅ (RJ1–RJ7), J5 ✅ (lp_otimizador.py, golden 20), J6 ✅ (Core/LajeAlveolar, bit a bit), J7a ✅ (diagnóstico do vão, testado no Revit), J7b ✅ (testada); próxima feature: Compatibilizar assento (docs/12 §Onde paramos); J4 no PC da empresa |
-| 2b Lajes: alvéolos e continuidade | JA0–JA5, JK1–JK2, JC0–JC5 | ▶ JA0/JC0 ✅, JA1 ✅, **JA2 ✅** 2026-12-07 (docs/17-plano-lajes-alveolos-continuidade.md, docs/02-planilha-LP-cortante.md; `engine/lp_cortante_engine.py`, 40 casos × 6 abas no Excel = 0 dif.; 838 pytest; JQ10 aberta); próxima: **JA3** (otimizador dos alvéolos) |
+| 2b Lajes: alvéolos e continuidade | JA0–JA5, JK1–JK2, JC0–JC5 | ▶ JA0/JC0 ✅, JA1 ✅, **JA2 ✅** 2026-12-07 (docs/17-plano-lajes-alveolos-continuidade.md, docs/02-planilha-LP-cortante.md; `engine/lp_cortante_engine.py`, 40 casos × 6 abas no Excel = 0 dif.); **JT ✅** (JQ10: tabela de esforços na capa real), **JA3 ✅** (`engine/lp_alveolos.py`), **JA4 ✅** (porte C# `MotorCortanteLP.cs`); próxima: **JA5** (Revit: janela + gravação `ALVEOLO-*`) |
 | Memoriais | 8 | ▶ ME0–ME4 código ✅ (docs/15-memoriais.md; validação no Excel 200/200); 🔶 ME5 teste do usuário |
 | Validação / distribuição | 9–10 | depois dos memoriais |
 | 3 Pilares | — | futuro |

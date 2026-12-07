@@ -14,10 +14,11 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import List, Optional, Sequence
 
-from lp_engine import ORDEM_LP, TABELAS, EntradaLP, calcular, normalizar_lp
+from lp_alveolos import SolucaoAlveolos, resolver as resolver_alveolos
+from lp_engine import ORDEM_LP, TABELAS, EntradaLP, calcular, mmax_vmax, normalizar_lp
 
-AVISO_STANDBY = ("continuidade e concretagem de alvéolos ainda não calculadas pelo plugin (aguardando as planilhas "
-                 "da Cassol) — verificar à mão se não for aumentar a LP")
+AVISO_STANDBY = ("continuidade ainda não calculada pelo plugin (etapa JK) — verificar à mão se não for aumentar a LP "
+                 "nem preencher alvéolos")
 
 
 def espessura(lp: str) -> float:
@@ -53,6 +54,7 @@ class ResultadoLP:
     assento_sugerido: Optional[float] = None
     avisos: List[str] = field(default_factory=list)
     vaos: List[float] = field(default_factory=list)      # vãos dos pisos da marca (m)
+    alveolos: Optional[SolucaoAlveolos] = None           # JA3: solução com alvéolos preenchidos (só se NÃO PASSA)
 
     @property
     def mensagem(self) -> str:
@@ -68,11 +70,12 @@ def _motivos(lp: str, e: EntradaLP, det: dict) -> List[str]:
     """Qual verificação falha com a MAIOR configuração testada (informativo; a escolha é a da planilha)."""
     t = TABELAS[lp]
     maior = t.configs[min(t.testadas)]     # tabela da maior para a menor: menor índice testado = maior configuração
+    m_max, v_max = mmax_vmax(t, maior, e)
     m = []
-    if det["msd"] > maior.m_max:
-        m.append(f"momento {det['msd']:.0f} > {maior.m_max:.0f} kgf·m/m ({maior.texto})")
-    if det["vsd"] > maior.v_max:
-        m.append(f"cortante {det['vsd']:.0f} > {maior.v_max:.0f} kgf/m ({maior.texto})")
+    if det["msd"] > m_max:
+        m.append(f"momento {det['msd']:.0f} > {m_max:.0f} kgf·m/m ({maior.texto})")
+    if det["vsd"] > v_max:
+        m.append(f"cortante {det['vsd']:.0f} > {v_max:.0f} kgf/m ({maior.texto})")
     if lp != "LP15" and e.vao > t.vao_max:
         m.append(f"vão {e.vao:g} > máximo {t.vao_max:g} m")
     return m or ["combinação das verificações"]
@@ -86,7 +89,7 @@ def dimensionar_marca(marca: str, modelo: str, sc: float, capa: float, vaos: Seq
     if not vaos:
         raise ValueError(f"{marca}: nenhum vão")
     vao = max(vaos)
-    e = EntradaLP(sc=sc, vao=vao, capa=capa)
+    e = EntradaLP(sc=sc, vao=vao, capa=capa, tabela_capa=True)   # JQ10: tabela de esforços na capa real
     r = calcular(e)["lps"]
     det = r[lp]
     res = ResultadoLP(marca=marca, lp=lp, vao=vao, sc=sc, capa=capa, passou=det["passou"], escolha=det["escolha"],
@@ -103,6 +106,7 @@ def dimensionar_marca(marca: str, modelo: str, sc: float, capa: float, vaos: Seq
             res.sugestao_diametro = r[outra]["diametro"]
             res.assento_sugerido = assento(outra, capa)
             break
+    res.alveolos = resolver_alveolos(lp, e, det)                      # JA3 (J15: alternativa a aumentar a LP)
     res.avisos.append(AVISO_STANDBY)
     if res.sugestao_lp is None:
         res.avisos.append("nenhuma LP mais espessa passa com este vão e sobrecarga")

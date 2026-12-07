@@ -40,8 +40,11 @@ def gerar():
     out = []
     for nome, marca, modelo, sc, capa, vaos in CASOS:
         r = dimensionar_marca(marca, modelo, sc, capa, vaos)
+        saida = {**dataclasses.asdict(r), "mensagem": r.mensagem}
+        if r.alveolos is not None:                                   # JA3
+            saida["alveolos"]["texto"] = r.alveolos.texto
         out.append({"nome": nome, "entrada": {"marca": marca, "modelo": modelo, "sc": sc, "capa": capa, "vaos": vaos},
-                    "saida": {**dataclasses.asdict(r), "mensagem": r.mensagem}})
+                    "saida": saida})
     return out
 
 
@@ -50,5 +53,6 @@ if __name__ == "__main__":
     p = os.path.join(AQUI, "golden", "otimizador_lp_casos.json")
     json.dump(g, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     for c in g:
-        print(f"{c['nome']:38s} {c['saida']['mensagem']}")
+        a = c["saida"].get("alveolos")
+        print(f"{c['nome']:38s} {c['saida']['mensagem']}" + (f"  | alvéolos: {a['texto']}" if a else ""))
     print("golden salvo em", p)

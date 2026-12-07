@@ -24,7 +24,10 @@ def test_golden_atualizado():
 def test_igual_ao_golden(g):
     e = g["entrada"]
     r = dimensionar_marca(e["marca"], e["modelo"], e["sc"], e["capa"], e["vaos"])
-    assert {**dataclasses.asdict(r), "mensagem": r.mensagem} == g["saida"]
+    saida = {**dataclasses.asdict(r), "mensagem": r.mensagem}
+    if r.alveolos is not None:                         # JA3
+        saida["alveolos"]["texto"] = r.alveolos.texto
+    assert saida == g["saida"]
 
 
 def test_maior_vao_da_marca():                         # RJ2
@@ -40,7 +43,7 @@ def test_passa_grava_cabos():                          # RJ5
 def test_nao_passa_sugere_lp_e_assento():              # RJ6
     r = dimensionar_marca("LA01", "LP26.5", 2000, 7, [7.8])
     assert not r.passou and r.n_cabos is None
-    assert r.motivos == ["cortante 10023 > 7879 kgf/m (10 x 12,7mm)"]
+    assert r.motivos == ["cortante 10023 > 8299 kgf/m (10 x 12,7mm)"]   # JQ10: Vmáx da capa real (7 cm); antes 7879 (capa 5)
     assert (r.sugestao_lp, r.sugestao_n_cabos, r.sugestao_diametro) == ("LP32", 11, 12.7)
     assert (r.assento_atual, r.assento_sugerido) == (33.5, 39.0)
     assert AVISO_STANDBY in r.avisos

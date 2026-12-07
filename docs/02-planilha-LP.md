@@ -99,7 +99,7 @@ Texto `"{n} x {Ø}mm"` → `LAJE-Número de Cabos` = n (inteiro) e `LAJE-Diâmet
 | SJ2 | LP15 (J3): não confere V da 9×9,5 nem o vão máximo; fronteiras estritas | ✅ copiar como está (J3) |
 | SJ3 | Continuidade calculada (N/P) mas a escolha usa M/V biapoiados | standby (J14) |
 | SJ4 | Alvéolos: "Vmáx tabela" fixo em H24 (LP32 11×12,7) | standby (J13) |
-| SJ5 | Tabelas de capacidade fixas para "capa 5 cm / fck 30" (LP32: capa 7); a capa da entrada só muda a **carga**; `fck capa` (L6) não entra | reproduzir como está |
+| SJ5 | Tabelas de capacidade fixas para "capa 5 cm / fck 30" (LP32: capa 7); a capa da entrada só muda a **carga**; `fck capa` (L6) não entra | réplica: como está. **Plugin (JQ10, 2026-12-07): tabela de esforços da Cassol na capa real** (docs/17 §JT) |
 | SJ6 | Peso da capa com **capa + 1 cm** | reproduzir como está |
 
 ## Motor e validação (J2 ✅ 2026-12-04)

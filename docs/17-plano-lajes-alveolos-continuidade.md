@@ -9,9 +9,28 @@ Retoma J13/J14 (standby em docs/12). Planilhas recebidas em 2026-12-07 (`referen
 
 Prefixos: **JA** = alvéolos preenchidos (planilha de cortante) · **JC** = preenchimento + continuidade (calculadora).
 Estado: **JA0/JC0 ✅ 2026-12-07** (este plano + respostas JQ1–JQ9, JQ11) · **JA1 ✅ 2026-12-07** (docs/02-planilha-LP-cortante.md).
-**JA2 ✅ 2026-12-07** (motor da cortante, 0 diferenças no Excel). Próxima: **JA3** (otimizador dos alvéolos). Aberta: JQ10. Prefixo **JK** = continuidade simples (bloco N:V).
+**JA2 ✅ 2026-12-07** (motor da cortante, 0 diferenças no Excel). **JT ✅ 2026-12-07** (JQ10: tabela de esforços na capa real). **JA3 ✅ 2026-12-07** (otimizador dos alvéolos). **JA4 ✅ 2026-12-07** (porte C#). Próxima: **JA5** (Revit: janela + gravação `ALVEOLO-*`). Nenhuma dúvida aberta. Prefixo **JK** = continuidade simples (bloco N:V).
+
+## ▶ Onde paramos (fim da sessão 2026-12-07) e próximos passos
+**Feito hoje:** JA0/JC0, JA1, JA2, JT (JQ10), JA3, JA4 — 856 pytest + 1 070 xUnit (só o teste de tempo
+`Pior_caso_do_golden_roda_em_menos_de_1_s` falha na suíte cheia; passa sozinho). Add-in **não** reinstalado depois da JT/JA3/JA4.
+**Planilhas novas fora do git** (envio bloqueado por conter dados da Cassol): `referencias/LAJES DIMENSIONAMENTO A CORTANTE.xlsx`,
+`referencias/LAJE - LP20 PREENCHIM+CONT.xlsx`, `referencias/LAJE - LP26,5 PREENCHIM+CONT.xlsx`,
+`referencias/TABELA DE ESFORCOS LAJES CASSOL.xls`, `referencias/teste/` — copiar à mão para outro PC (os goldens estão no git).
+
+**Retomar (JA5 — Revit):**
+1. Conferir no modelo 30.352-01 (ponte `cassol-revit` ou o usuário) o tipo dos parâmetros do tipo do piso
+   `ALVEOLO-Quantidade Preenchida`, `ALVEOLO-Comprimento Preenchido` (comprimento? cm/m?) e `ALVEOLO-Tipo de Alveolo Preenchido`.
+2. Janela "Dimensionar lajes" (`Revit/LajeAlveolar/JanelaLajes` + `VmLajes`): quando NÃO PASSA e há `ResultadoMarcaLP.Alveolos`,
+   mostrar a alternativa ao lado de "Aumentar LP?" (J15: aumentar LP → [continuidade, JK] → alvéolos) com caixa "Resolver com
+   alvéolos preenchidos"; as duas opções são exclusivas.
+3. `PlanoGravacaoLP` + `GravadorLajes`: com a caixa marcada, gravar cabos da configuração da solução + os 3 parâmetros `ALVEOLO-*`
+   (tipo "Fábrica") em todos os tipos de piso da marca; log CSV; testes `PlanoGravacaoLPTests`.
+4. Depois: JK1–JK2 (continuidade simples, bloco N:V, P1 por marca, `TAXA-CA` kg/m²) e JC1–JC5 (PREENCHIM+CONT, LP20/LP26,5).
 
 ## Regra geral (não muda)
+- **Processo fabril (usuário, 2026-12-07): seguir sempre a planilha** — só as configurações de cabos que ela testa; nunca
+  colocar mais cabos do que ela permite. Com alvéolos, pode cair para uma configuração menor da própria planilha (ex.: LP40 11×12,7).
 - O motor atual (`engine/lp_engine.py`, tabela da J2) **continua escolhendo os cabos**. Os motores novos só entram depois
   de um **NÃO PASSA** e **não mudam as configurações de cordoalhas** (J4).
 - Ordem quando não passa (J15, confirmada 2026-12-07): **1º** perguntar se aumenta a LP (sugestão + assento) → se não:
@@ -115,7 +134,7 @@ As⁻ 3,57, taxa **0,71 kg/m²**; P1 = 8 000 → As⁻ 10,60, taxa 2,12.
 | JQ9 | Fórmula da `TAXA-CA` da laje | ✅ 2026-12-07 **kg/m²**, fórmula da coluna R da planilha simples (§4): `taxa = As⁻(cm²/m) × 0,8 × (L/4) / L = 0,2 × As⁻`. Na JC: As⁻ = F14 (mm²/m) ÷ 100 |
 | JQ11 | Continuidade: usar o bloco N:V da planilha simples (§4, todas as LP, P1 digitado) como passo "continuidade" da J15, e a JC (γM, LP20/LP26,5) como verificação completa? De onde vem o P1 por marca (digitado na janela)? | ✅ 2026-12-07 sim: **N:V = passo de continuidade para todas as LP** (P1 digitado por marca na janela, padrão 0); **JC = verificação completa** só LP20/LP26,5 (→ etapas JK abaixo) |
 | JQ12 | Planilha de cortante, valores "salvos" por aba: Fpi (12,7 → valor da aba; 9,5 → 6 327?) e fck do preenchimento na fábrica (valor da aba: LP20/LP50 = 30, demais 40 — ou o fck da laje?) | ✅ 2026-12-07 propostas aceitas: Fpi = valor da aba (12,7) e 6 327 só com 9,5; fck do preenchimento = valor da aba (`entrada_padrao`) |
-| JQ10 | Tabela de esforços: usar a coluna da **capa real** (sem/5/6/7) em vez de capa 5 fixa (muda a escolha dos cabos — reabre SJ5)? Capa 10 → usar a de 7? E o PP: manter o da planilha LP ou o da tabela? | ⏳ |
+| JQ10 | Tabela de esforços: usar a coluna da **capa real** (sem/5/6/7) em vez de capa 5 fixa (muda a escolha dos cabos — reabre SJ5)? Capa 10 → usar a de 7? E o PP: manter o da planilha LP ou o da tabela? | ✅ 2026-12-07 (1) **capa real do piso**; (2) fora das colunas: interpolação linear, e **acima de 7 cm regra de três** com a variação entre 5 e 7 (capa 10 = col. 7 + 1,5 × (col. 7 − col. 5)); (3) **PP da planilha, sempre**. Feito na etapa JT |
 
 ## Suspeitas (SJ7–SJ13 — reproduzir como está, JQ8)
 - **SJ7** CONT: a decisão (D34/E34) usa a cortante **sem** preenchimento (D31 = D93); D94 (com) é só mostrado.
@@ -132,8 +151,8 @@ As⁻ 3,57, taxa **0,71 kg/m²**; P1 = 8 000 → As⁻ 10,60, taxa 2,12.
 | JA0/JC0 | este plano + respostas | ✅ 2026-12-07 |
 | JA1 | `docs/02-planilha-LP-cortante.md` (6 abas, célula → variável; constantes por LP; `mapear_planilha.py --aba`) | ✅ 2026-12-07 |
 | JA2 | `engine/lp_cortante_engine.py` (réplica) + 40 casos no Excel (`tests/validar_excel_lp_cortante.py`, recalculando as 6 abas) → golden `tests/golden/lp_cortante_casos.json` + `tests/test_lp_cortante.py` | ✅ 2026-12-07 — 40 casos × 6 abas = 8 640 células no Excel 16: **0 diferenças**, erro máx. 1,7e-16 (1 ULP em fctm com fck 45); 249 testes (838 pytest) |
-| JA3 | `engine/lp_alveolos.py`: RA1–RA4 (menor n de alvéolos + Lpreenc) ligado ao `lp_otimizador` (motivo = cortante); golden do otimizador | |
-| JA4 | porte C# `Core/LajeAlveolar/` (`MotorCortanteLP`, `AlveolosLP`), bit a bit com os goldens | |
+| JA3 | `engine/lp_alveolos.py`: RA1–RA4 (menor n de alvéolos + Lpreenc) ligado ao `lp_otimizador` (motivo = cortante); golden do otimizador | ✅ 2026-12-07 — `ResultadoLP.alveolos` (`SolucaoAlveolos`: configuração, nº de alvéolos/máx., comprimento, V, VRk sem/fábrica, texto); configurações testadas da menor para a maior que passam no momento e no vão (capa real); comprimento mínimo 0,15 m (SJ17); aviso de standby só para a continuidade. LA01 → 10×12,7 + 2 alvéolos, 0,68 m; LP40 SC 2000 vão 10 → 11×12,7 + 2 alvéolos. `tests/test_lp_alveolos.py` (varredura RA2–RA4); golden `otimizador_lp_casos.json` com o campo `alveolos` (C# lê na JA4) |
+| JA4 | porte C# `Core/LajeAlveolar/` (`MotorCortanteLP`, `AlveolosLP`), bit a bit com os goldens | ✅ 2026-12-07 — `MotorCortanteLP.cs` (motor + `AlveolosLP` + `SolucaoAlveolosLP`); `ResultadoMarcaLP.Alveolos`; `CortanteLPTests`: 240 pares caso × aba = golden do Excel (rel ≤ 1e-15) e alvéolos = golden do otimizador; memorial da laje mostra a alternativa com alvéolos |
 | JA5 | Revit: janela "Dimensionar lajes" — ao recusar "Aumentar LP?", opção "Resolver com alvéolos preenchidos" (n, comprimento, VRk); gravação RA5 + log; memorial | 🔶 teste no Revit |
 | JK1 | continuidade simples (JQ11): replicar o bloco N:V da planilha simples em `engine/lp_engine.py` como função separada (`continuidade(entrada, p1)` → N, O, P, As⁻, taxa, checks vermelhos; SJ14 = NÃO PASSA) + 40 casos no Excel com P1 ≠ 0 → golden; não muda J3:J8 | |
 | JK2 | porte C# + Revit: P1 por marca na janela, passo "continuidade" da J15 (antes dos alvéolos), `TAXA-CA` (kg/m²) | 🔶 teste no Revit |
@@ -142,6 +161,6 @@ As⁻ 3,57, taxa **0,71 kg/m²**; P1 = 8 000 → As⁻ 10,60, taxa 2,12.
 | JC3 | otimizador: γM da marca → continuidade; ainda não passa → preenchimento (D74 = 2, 3, …); `TAXA-CA` (JQ9); avisos de flecha/fendilhamento | |
 | JC4 | porte C# | |
 | JC5 | Revit: γM,A/γM,B, q/g3 por marca na janela; gravação de `TAXA-CA` (+ alvéolos); memorial com a planilha preenchida | 🔶 teste no Revit |
-| JT | (se JQ10 = sim) tabela de esforços por capa no motor J2 — muda o motor → regenerar goldens e rodar pytest + xUnit | ⏳ JQ10 |
+| JT | tabela de esforços por capa no motor J2: `TABELA_CAPAS` + `capacidade()` em `lp_engine.py` / `MotorLP.TabelaCapas` + `Capacidade()`, ligada só com `EntradaLP.tabela_capa` (otimizador/plugin); réplica da planilha intacta (golden do Excel inalterado); golden do otimizador LP regerado; observação no memorial da laje quando capa ≠ 5 ou LP32 | ✅ 2026-12-07 |
 
 Validação: mesmo processo das outras planilhas — Excel 16 via COM neste PC (`tests/recalcular.py`), LibreOffice no da empresa.

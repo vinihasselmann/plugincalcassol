@@ -38,6 +38,7 @@
     5.876,
     4.737
    ],
+   "alveolos": null,
    "mensagem": "LP20: 5 x 12,7mm"
   }
  },
@@ -80,6 +81,7 @@
     7.8,
     5.876
    ],
+   "alveolos": null,
    "mensagem": "LP20: 7 x 12,7mm"
   }
  },
@@ -108,7 +110,7 @@
    "msd": 19544.85,
    "vsd": 10023.0,
    "motivos": [
-    "cortante 10023 > 7879 kgf/m (10 x 12,7mm)"
+    "cortante 10023 > 8299 kgf/m (10 x 12,7mm)"
    ],
    "sugestao_lp": "LP32",
    "sugestao_escolha": "11 x 12,7mm",
@@ -117,12 +119,25 @@
    "assento_atual": 33.5,
    "assento_sugerido": 39.0,
    "avisos": [
-    "continuidade e concretagem de alvéolos ainda não calculadas pelo plugin (aguardando as planilhas da Cassol) — verificar à mão se não for aumentar a LP"
+    "continuidade ainda não calculada pelo plugin (etapa JK) — verificar à mão se não for aumentar a LP nem preencher alvéolos"
    ],
    "vaos": [
     7.8
    ],
-   "mensagem": "LP26,5 NÃO PASSA (cortante 10023 > 7879 kgf/m (10 x 12,7mm)) — sugestão: LP32 11 x 12,7mm, assento das vigas 33.5 → 39 cm"
+   "alveolos": {
+    "escolha": "10 x 12,7mm",
+    "n_cabos": 10,
+    "diametro": 12.7,
+    "n_alveolos": 2,
+    "n_alveolos_max": 5,
+    "comprimento": 0.6812505104987588,
+    "v": 10023.0,
+    "vrk_sem": 8657.68618801819,
+    "vrk_fabrica": 11674.497094340928,
+    "tipo": "Fábrica",
+    "texto": "10 x 12,7mm + 2 alvéolos preenchidos (fábrica) em 0,68 m em cada apoio"
+   },
+   "mensagem": "LP26,5 NÃO PASSA (cortante 10023 > 8299 kgf/m (10 x 12,7mm)) — sugestão: LP32 11 x 12,7mm, assento das vigas 33.5 → 39 cm"
   }
  },
  {
@@ -160,6 +175,7 @@
    "vaos": [
     5.0
    ],
+   "alveolos": null,
    "mensagem": "LP15: 7 x 9,5mm"
   }
  },
@@ -198,6 +214,7 @@
    "vaos": [
     7.0
    ],
+   "alveolos": null,
    "mensagem": "LP15: 9 x 9,5mm"
   }
  },
@@ -218,25 +235,30 @@
    "vao": 10.0,
    "sc": 100,
    "capa": 0,
-   "passou": true,
-   "escolha": "7 x 9,5mm",
-   "n_cabos": 7,
-   "diametro": 9.5,
+   "passou": false,
+   "escolha": "NÃO PASSA",
+   "n_cabos": null,
+   "diametro": null,
    "q": 370.0,
    "msd": 4625.0,
    "vsd": 1850.0,
-   "motivos": [],
-   "sugestao_lp": null,
-   "sugestao_escolha": null,
-   "sugestao_n_cabos": null,
-   "sugestao_diametro": null,
+   "motivos": [
+    "momento 4625 > 4130 kgf·m/m (9 x 9,5mm)"
+   ],
+   "sugestao_lp": "LP20",
+   "sugestao_escolha": "5 x 12,7mm",
+   "sugestao_n_cabos": 5,
+   "sugestao_diametro": 12.7,
    "assento_atual": 15.0,
-   "assento_sugerido": null,
-   "avisos": [],
+   "assento_sugerido": 20.0,
+   "avisos": [
+    "continuidade ainda não calculada pelo plugin (etapa JK) — verificar à mão se não for aumentar a LP nem preencher alvéolos"
+   ],
    "vaos": [
     10.0
    ],
-   "mensagem": "LP15: 7 x 9,5mm"
+   "alveolos": null,
+   "mensagem": "LP15 NÃO PASSA (momento 4625 > 4130 kgf·m/m (9 x 9,5mm)) — sugestão: LP20 5 x 12,7mm, assento das vigas 15 → 20 cm"
   }
  },
  {
@@ -273,11 +295,12 @@
    "assento_atual": 25.0,
    "assento_sugerido": 31.5,
    "avisos": [
-    "continuidade e concretagem de alvéolos ainda não calculadas pelo plugin (aguardando as planilhas da Cassol) — verificar à mão se não for aumentar a LP"
+    "continuidade ainda não calculada pelo plugin (etapa JK) — verificar à mão se não for aumentar a LP nem preencher alvéolos"
    ],
    "vaos": [
     12.5
    ],
+   "alveolos": null,
    "mensagem": "LP20 NÃO PASSA (vão 12.5 > máximo 12 m) — sugestão: LP26,5 6 x 12,7mm, assento das vigas 25 → 31.5 cm"
   }
  },
@@ -318,6 +341,7 @@
     12.0,
     11.0
    ],
+   "alveolos": null,
    "mensagem": "LP20: 5 x 12,7mm"
   }
  },
@@ -355,11 +379,12 @@
    "assento_atual": 31.5,
    "assento_sugerido": 37.0,
    "avisos": [
-    "continuidade e concretagem de alvéolos ainda não calculadas pelo plugin (aguardando as planilhas da Cassol) — verificar à mão se não for aumentar a LP"
+    "continuidade ainda não calculada pelo plugin (etapa JK) — verificar à mão se não for aumentar a LP nem preencher alvéolos"
    ],
    "vaos": [
     15.5
    ],
+   "alveolos": null,
    "mensagem": "LP26,5 NÃO PASSA (vão 15.5 > máximo 15 m) — sugestão: LP32 9 x 12,7mm, assento das vigas 31.5 → 37 cm"
   }
  },
@@ -398,6 +423,7 @@
    "vaos": [
     16.0
    ],
+   "alveolos": null,
    "mensagem": "LP32: 9 x 12,7mm"
   }
  },
@@ -426,8 +452,8 @@
    "msd": 36045.0,
    "vsd": 16020.0,
    "motivos": [
-    "momento 36045 > 29890 kgf·m/m (11 x 12,7mm)",
-    "cortante 16020 > 10192 kgf/m (11 x 12,7mm)"
+    "momento 36045 > 27950 kgf·m/m (11 x 12,7mm)",
+    "cortante 16020 > 9756 kgf/m (11 x 12,7mm)"
    ],
    "sugestao_lp": null,
    "sugestao_escolha": null,
@@ -436,13 +462,14 @@
    "assento_atual": 37.0,
    "assento_sugerido": null,
    "avisos": [
-    "continuidade e concretagem de alvéolos ainda não calculadas pelo plugin (aguardando as planilhas da Cassol) — verificar à mão se não for aumentar a LP",
+    "continuidade ainda não calculada pelo plugin (etapa JK) — verificar à mão se não for aumentar a LP nem preencher alvéolos",
     "nenhuma LP mais espessa passa com este vão e sobrecarga"
    ],
    "vaos": [
     9.0
    ],
-   "mensagem": "LP32 NÃO PASSA (momento 36045 > 29890 kgf·m/m (11 x 12,7mm), cortante 16020 > 10192 kgf/m (11 x 12,7mm)) — nenhuma LP mais espessa passa"
+   "alveolos": null,
+   "mensagem": "LP32 NÃO PASSA (momento 36045 > 27950 kgf·m/m (11 x 12,7mm), cortante 16020 > 9756 kgf/m (11 x 12,7mm)) — nenhuma LP mais espessa passa"
   }
  },
  {
@@ -479,12 +506,13 @@
    "assento_atual": 45.0,
    "assento_sugerido": null,
    "avisos": [
-    "continuidade e concretagem de alvéolos ainda não calculadas pelo plugin (aguardando as planilhas da Cassol) — verificar à mão se não for aumentar a LP",
+    "continuidade ainda não calculada pelo plugin (etapa JK) — verificar à mão se não for aumentar a LP nem preencher alvéolos",
     "nenhuma LP mais espessa passa com este vão e sobrecarga"
    ],
    "vaos": [
     17.5
    ],
+   "alveolos": null,
    "mensagem": "LP40 NÃO PASSA (vão 17.5 > máximo 17 m) — nenhuma LP mais espessa passa"
   }
  },
@@ -513,8 +541,8 @@
    "msd": 106650.0,
    "vsd": 35550.0,
    "motivos": [
-    "momento 106650 > 55820 kgf·m/m (14 x 12,7mm)",
-    "cortante 35550 > 14697 kgf/m (14 x 12,7mm)"
+    "momento 106650 > 61295 kgf·m/m (14 x 12,7mm)",
+    "cortante 35550 > 15657 kgf/m (14 x 12,7mm)"
    ],
    "sugestao_lp": null,
    "sugestao_escolha": null,
@@ -523,13 +551,14 @@
    "assento_atual": 60.0,
    "assento_sugerido": null,
    "avisos": [
-    "continuidade e concretagem de alvéolos ainda não calculadas pelo plugin (aguardando as planilhas da Cassol) — verificar à mão se não for aumentar a LP",
+    "continuidade ainda não calculada pelo plugin (etapa JK) — verificar à mão se não for aumentar a LP nem preencher alvéolos",
     "nenhuma LP mais espessa passa com este vão e sobrecarga"
    ],
    "vaos": [
     12.0
    ],
-   "mensagem": "LP50 NÃO PASSA (momento 106650 > 55820 kgf·m/m (14 x 12,7mm), cortante 35550 > 14697 kgf/m (14 x 12,7mm)) — nenhuma LP mais espessa passa"
+   "alveolos": null,
+   "mensagem": "LP50 NÃO PASSA (momento 106650 > 61295 kgf·m/m (14 x 12,7mm), cortante 35550 > 15657 kgf/m (14 x 12,7mm)) — nenhuma LP mais espessa passa"
   }
  },
  {
@@ -557,7 +586,7 @@
    "msd": 21718.125,
    "vsd": 9652.5,
    "motivos": [
-    "cortante 9652 > 7879 kgf/m (10 x 12,7mm)"
+    "cortante 9652 > 8929 kgf/m (10 x 12,7mm)"
    ],
    "sugestao_lp": "LP32",
    "sugestao_escolha": "11 x 12,7mm",
@@ -566,12 +595,25 @@
    "assento_atual": 36.5,
    "assento_sugerido": 42.0,
    "avisos": [
-    "continuidade e concretagem de alvéolos ainda não calculadas pelo plugin (aguardando as planilhas da Cassol) — verificar à mão se não for aumentar a LP"
+    "continuidade ainda não calculada pelo plugin (etapa JK) — verificar à mão se não for aumentar a LP nem preencher alvéolos"
    ],
    "vaos": [
     9.0
    ],
-   "mensagem": "LP26,5 NÃO PASSA (cortante 9652 > 7879 kgf/m (10 x 12,7mm)) — sugestão: LP32 11 x 12,7mm, assento das vigas 36.5 → 42 cm"
+   "alveolos": {
+    "escolha": "10 x 12,7mm",
+    "n_cabos": 10,
+    "diametro": 12.7,
+    "n_alveolos": 2,
+    "n_alveolos_max": 5,
+    "comprimento": 0.34139176740427557,
+    "v": 9652.5,
+    "vrk_sem": 9241.964658917828,
+    "vrk_fabrica": 12503.286016245771,
+    "tipo": "Fábrica",
+    "texto": "10 x 12,7mm + 2 alvéolos preenchidos (fábrica) em 0,34 m em cada apoio"
+   },
+   "mensagem": "LP26,5 NÃO PASSA (cortante 9652 > 8929 kgf/m (10 x 12,7mm)) — sugestão: LP32 11 x 12,7mm, assento das vigas 36.5 → 42 cm"
   }
  },
  {
@@ -609,6 +651,7 @@
    "vaos": [
     8.0
    ],
+   "alveolos": null,
    "mensagem": "LP20: 7 x 9,5mm"
   }
  },
@@ -651,6 +694,7 @@
     7.2,
     6.0
    ],
+   "alveolos": null,
    "mensagem": "LP20: 7 x 12,7mm"
   }
  },
@@ -689,6 +733,7 @@
    "vaos": [
     11.0
    ],
+   "alveolos": null,
    "mensagem": "LP26,5: 8 x 12,7mm"
   }
  },
@@ -726,11 +771,24 @@
    "assento_atual": 45.0,
    "assento_sugerido": 55.0,
    "avisos": [
-    "continuidade e concretagem de alvéolos ainda não calculadas pelo plugin (aguardando as planilhas da Cassol) — verificar à mão se não for aumentar a LP"
+    "continuidade ainda não calculada pelo plugin (etapa JK) — verificar à mão se não for aumentar a LP nem preencher alvéolos"
    ],
    "vaos": [
     10.0
    ],
+   "alveolos": {
+    "escolha": "11 x 12,7mm",
+    "n_cabos": 11,
+    "diametro": 12.7,
+    "n_alveolos": 2,
+    "n_alveolos_max": 4,
+    "comprimento": 1.0893642526106029,
+    "v": 13100.0,
+    "vrk_sem": 10638.86565816022,
+    "vrk_fabrica": 14378.465449274523,
+    "tipo": "Fábrica",
+    "texto": "11 x 12,7mm + 2 alvéolos preenchidos (fábrica) em 1,09 m em cada apoio"
+   },
    "mensagem": "LP40 NÃO PASSA (cortante 13100 > 12514 kgf/m (14 x 12,7mm)) — sugestão: LP50 13 x 12,7mm, assento das vigas 45 → 55 cm"
   }
  },
@@ -769,6 +827,7 @@
    "vaos": [
     7.2
    ],
+   "alveolos": null,
    "mensagem": "LP20: 5 x 12,7mm"
   }
  },
@@ -806,12 +865,13 @@
    "assento_atual": 55.0,
    "assento_sugerido": null,
    "avisos": [
-    "continuidade e concretagem de alvéolos ainda não calculadas pelo plugin (aguardando as planilhas da Cassol) — verificar à mão se não for aumentar a LP",
+    "continuidade ainda não calculada pelo plugin (etapa JK) — verificar à mão se não for aumentar a LP nem preencher alvéolos",
     "nenhuma LP mais espessa passa com este vão e sobrecarga"
    ],
    "vaos": [
     16.0
    ],
+   "alveolos": null,
    "mensagem": "LP50 NÃO PASSA (momento 57600 > 55820 kgf·m/m (14 x 12,7mm)) — nenhuma LP mais espessa passa"
   }
  }

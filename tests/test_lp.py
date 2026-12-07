@@ -92,3 +92,33 @@ def test_motor_lp_nao_importa_nada_das_vigas():
     src = open(os.path.join(AQUI, "..", "engine", "lp_engine.py"), encoding="utf-8").read()
     for proibido in ("vpl_", "vpt_", "vpi_", "vpr_", "sem_protensao"):
         assert f"import {proibido}" not in src and f"from {proibido}" not in src
+
+
+# ---- JQ10 (2026-12-07): tabela de esforços na capa real (só com tabela_capa=True; a réplica da planilha não muda)
+from lp_engine import TABELA_CAPAS, capacidade  # noqa: E402
+
+
+def test_tabela_capas_coluna_5_igual_a_planilha_exceto_lp32_que_usa_capa_7():
+    for lp, t in TABELAS.items():
+        for c in t.configs:
+            assert TABELA_CAPAS[lp][c.texto][7 if lp == "LP32" else 5] == (c.m_max, c.v_max), (lp, c.texto)
+
+
+def test_capacidade_exata_interpolada_e_regra_de_tres_acima_de_7():
+    col = TABELA_CAPAS["LP26,5"]["10 x 12,7mm"]
+    for k in (0, 5, 6, 7):
+        assert capacidade("LP26,5", "10 x 12,7mm", k) == col[k]
+    assert capacidade("LP26,5", "10 x 12,7mm", 6.5) == pytest.approx(((21940 + 22710) / 2, (8090 + 8299) / 2))
+    # capa 10: V7 + (V7 − V5)/2 · 3 → 8299 + 210·3 = 8929; M: 22710 + 430·3 = 24000
+    assert capacidade("LP26,5", "10 x 12,7mm", 10) == pytest.approx((24000, 8929))
+    with pytest.raises(ValueError):
+        capacidade("LP20", "7 x 12,7mm", -1)
+
+
+def test_replica_da_planilha_nao_muda_e_capa_real_muda_so_com_a_opcao():
+    e = EntradaLP(2000, 7.8, 7)
+    assert calcular(e) == calcular(EntradaLP(2000, 7.8, 7, tabela_capa=False))
+    r = calcular(EntradaLP(2000, 7.8, 7, tabela_capa=True))["lps"]["LP26,5"]
+    assert r["vsd"] > 8299 and r["escolha"] == NAO_PASSA       # LA01: V 10 023 > Vmáx capa 7 = 8 299 (ainda precisa de alvéolos)
+    # capa 5 + LP32: a planilha usa a coluna de capa 7; com a capa real vale a de capa 5 (menor)
+    assert capacidade("LP32", "11 x 12,7mm", 5) == (27950, 9756)

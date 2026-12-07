@@ -1,5 +1,27 @@
 # Changelog
 
+## 2026-12-07 (lajes LP — JA4: porte C# da cortante e dos alvéolos)
+- `Core/LajeAlveolar/MotorCortanteLP.cs`: `MotorCortanteLP` (réplica das 6 abas da planilha de cortante), `AlveolosLP.Resolver` e
+  `SolucaoAlveolosLP`; `OtimizadorLP` preenche `ResultadoMarcaLP.Alveolos`. `CortanteLPTests`: 240 pares caso × aba iguais ao
+  golden do Excel (rel ≤ 1e-15) e alvéolos iguais ao golden do otimizador Python.
+- Memorial da laje: mostra a alternativa com alvéolos quando NÃO PASSA; só a continuidade fica como não considerada.
+- Regra de processo fabril registrada (usuário): seguir sempre a planilha — só as configurações de cabos que ela testa.
+
+## 2026-12-07 (lajes LP — JA3: alvéolos preenchidos no otimizador)
+- `engine/lp_alveolos.py` (RA1–RA4, docs/17): quando a laje NÃO PASSA pela tabela, procura entre as configurações da planilha
+  (menor → maior) que passam no momento e no vão o menor nº de alvéolos preenchidos na fábrica (2 … nº da LP) com
+  VRk1,a1 ≥ V, e o comprimento a preencher (W7, mínimo 0,15 m). `lp_otimizador.ResultadoLP.alveolos`; a decisão e a sugestão de
+  LP continuam as da tabela. LA01 → 10 × 12,7mm + 2 alvéolos, 0,68 m em cada apoio.
+- Aviso de standby agora só para a continuidade (etapa JK) — Python e C#. Golden do otimizador LP com o campo `alveolos`.
+
+## 2026-12-07 (lajes LP — JQ10/JT: tabela de esforços na capa real)
+- **Decisão do usuário:** usar a capa real do piso; capa fora da tabela (ex.: 10) por regra de três; peso próprio sempre o da planilha.
+- `lp_engine.TABELA_CAPAS` / `MotorLP.TabelaCapas` (de "TABELA DE ESFORCOS LAJES CASSOL.xls": sem capa, 5, 6, 7 cm) e
+  `capacidade()`: coluna exata, interpolação linear entre colunas, acima de 7 cm regra de três com a variação 5→7. Ligada só
+  com `tabela_capa`/`TabelaCapa` (otimizador da laje = plugin); a réplica da planilha não muda (golden do Excel inalterado).
+- LA01 (LP26,5 capa 7): Vmáx 7 879 → 8 299 (continua NÃO PASSA por cortante — alvéolos, JA3). LP32 com capa 5 passa a usar a
+  coluna de capa 5 (a planilha usa a de capa 7). Memorial da laje avisa quando a escolha usa outra coluna.
+
 ## 2026-12-07 (J112 dispensada — L, T, I e R)
 - **Decisão do usuário:** "J112 pode exceder sem problemas, mas sempre manter 2 cordoalhas superiores; vale para todas as vigas".
   `ato_sup` (σsup no ato da protensão: J112 na L/R, célula equivalente na T/I) saiu das verificações obrigatórias dos otimizadores

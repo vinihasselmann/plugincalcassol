@@ -26,6 +26,8 @@ public sealed class ResultadoMarcaLP
     public double? AssentoSugerido { get; internal set; }
     public List<string> Avisos { get; } = new();
     public required IReadOnlyList<double> Vaos { get; init; }
+    /// <summary>JA3/JA4: solução com alvéolos preenchidos na fábrica (só quando NÃO PASSA pela tabela).</summary>
+    public SolucaoAlveolosLP? Alveolos { get; internal set; }
 
     public string Mensagem =>
         Passou ? $"{Lp}: {Escolha}"
@@ -43,8 +45,8 @@ public sealed class ResultadoMarcaLP
 public static class OtimizadorLP
 {
     public const string AvisoStandby =
-        "continuidade e concretagem de alvéolos ainda não calculadas pelo plugin (aguardando as planilhas da Cassol) — " +
-        "verificar à mão se não for aumentar a LP";
+        "continuidade ainda não calculada pelo plugin (etapa JK) — verificar à mão se não for aumentar a LP " +
+        "nem preencher alvéolos";
 
     /// <summary>Python f"{x:g}" (6 algarismos significativos, sem zeros à direita).</summary>
     internal static string G(double x) => x.ToString("G6", CultureInfo.InvariantCulture);
@@ -63,9 +65,10 @@ public static class OtimizadorLP
     {
         var t = MotorLP.Tabelas[lp];
         var maior = t.Configs[t.Testadas.Min()];      // tabela da maior para a menor
+        var (mMax, vMax) = MotorLP.MMaxVMax(t, maior, e);
         var m = new List<string>();
-        if (det.Msd > maior.MMax) m.Add($"momento {F0(det.Msd)} > {F0(maior.MMax)} kgf·m/m ({maior.Texto})");
-        if (det.Vsd > maior.VMax) m.Add($"cortante {F0(det.Vsd)} > {F0(maior.VMax)} kgf/m ({maior.Texto})");
+        if (det.Msd > mMax) m.Add($"momento {F0(det.Msd)} > {F0(mMax)} kgf·m/m ({maior.Texto})");
+        if (det.Vsd > vMax) m.Add($"cortante {F0(det.Vsd)} > {F0(vMax)} kgf/m ({maior.Texto})");
         if (lp != "LP15" && e.Vao > t.VaoMax) m.Add($"vão {G(e.Vao)} > máximo {G(t.VaoMax)} m");
         if (m.Count == 0) m.Add("combinação das verificações");
         return m;
@@ -78,7 +81,7 @@ public static class OtimizadorLP
         if (!MotorLP.Tabelas.ContainsKey(lp)) throw new KeyNotFoundException($"{marca}: LP desconhecida '{modelo}'");
         if (vaos.Count == 0) throw new ArgumentException($"{marca}: nenhum vão");
         double vao = vaos.Max();
-        var e = new EntradaLP(sc, vao, capa);
+        var e = new EntradaLP(sc, vao, capa, TabelaCapa: true);   // JQ10: tabela de esforços na capa real
         var r = MotorLP.Calcular(e);
         var det = r[lp];
         var res = new ResultadoMarcaLP
@@ -99,6 +102,7 @@ public static class OtimizadorLP
             res.AssentoSugerido = Assento(outra, capa);
             break;
         }
+        res.Alveolos = AlveolosLP.Resolver(lp, e, det);                // JA3 (J15: alternativa a aumentar a LP)
         res.Avisos.Add(AvisoStandby);
         if (res.SugestaoLp is null) res.Avisos.Add("nenhuma LP mais espessa passa com este vão e sobrecarga");
         return res;

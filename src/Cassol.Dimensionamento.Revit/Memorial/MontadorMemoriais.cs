@@ -124,7 +124,13 @@ public static class MontadorMemoriais
             var obs = new List<string>();
             if (!r.Passou)
                 obs.Add("NÃO PASSA. " + string.Join("; ", r.Motivos) + (r.SugestaoLp is null ? "" : $" Sugestão: {m.Sugestao}"));
-            obs.Add("Continuidade e alvéolos preenchidos não considerados (J13/J14 em standby).");
+            if (!r.Passou && r.Alveolos is { } alv)   // JA3/JA4: alternativa sem aumentar a LP (planilha de cortante, NBR 14861)
+                obs.Add($"Alternativa com alvéolos preenchidos: {alv.Texto} — VRk {Memoriais.F(alv.VrkFabrica)} ≥ V {Memoriais.F(alv.V)} kgf/m " +
+                        "(planilha \"LAJES DIMENSIONAMENTO A CORTANTE\").");
+            obs.Add("Continuidade não considerada (etapa JK).");
+            if (r.Capa != 5 || r.Lp == "LP32")   // JQ10 (2026-12-07): plugin usa a tabela de esforços na capa real
+                obs.Add($"A escolha do plugin usa a tabela de esforços da Cassol na capa real ({Memoriais.F(r.Capa)} cm); a planilha escolhe " +
+                        "pela tabela de capa 5 (LP32: capa 7) — a célula J da planilha pode divergir.");
             var info = new InfoMemorial
             {
                 Obra = obra, Marca = m.Marca.Marca, NPecas = m.NPisos, Secao = r.Lp, Laje = $"{r.Lp} SC {Memoriais.F(r.Sc)} kgf/m² · capa {Memoriais.F(r.Capa)} cm",
