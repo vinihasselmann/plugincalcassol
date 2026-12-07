@@ -1,6 +1,7 @@
 # Fase 2 — Lajes alveolares protendidas (LP) — plano de ataque
 
 Planilha: `referencias/LAJE 01 - LP26,5 SC2000 LMÁX=07,80M.xlsx` (recebida 2026-12-03; não versionada, como as outras).
+**2026-12-07: J13/J14 saíram do standby → plano próprio em docs/17-plano-lajes-alveolos-continuidade.md (etapas JA/JC).**
 Estado: **J0 ✅ 2026-12-03** (plano, leitura da planilha e do modelo; J1–J12 e J15/J16 respondidas; **J13/J14 em standby**
 até chegarem as planilhas de alvéolos e continuidade, que estão no PC da empresa). **J1 ✅ 2026-12-04** (`docs/02-planilha-LP.md`). **J2 ✅ 2026-12-04** (`engine/lp_engine.py`, 40 casos no Excel, 0 diferenças). **J3 ✅** (regras RJ1–RJ7 em docs/03). **J5 ✅ 2026-12-04** (`engine/lp_otimizador.py`, golden 20 casos). J4 pendente (PC da empresa). **J6 ✅ 2026-12-04** (`Core/LajeAlveolar/`, 761 xUnit). Próxima: J7 (Revit — começar pelo diagnóstico do vão geométrico).
 

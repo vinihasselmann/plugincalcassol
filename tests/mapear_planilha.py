@@ -7,7 +7,7 @@ Monta o grafo de dependências de uma aba (fórmulas + nomes definidos), e respo
 - nomes definidos, nomes com #REF! e se são usados.
 
 Uso:
-  python tests/mapear_planilha.py <planilha.xlsx> <saida.json> [--saidas C344,C346,...]
+  python tests/mapear_planilha.py <planilha.xlsx> <saida.json> [--saidas C344,C346,...] [--aba LP20]
 Sem --saidas usa todas as células-verificação ("Tensão ok"/"Excede"/textos) + taxas informadas.
 """
 import argparse
@@ -40,11 +40,11 @@ def expandir(ref):
             for c in range(min(c1, c2), max(c1, c2) + 1)]
 
 
-def analisar(caminho, saidas=None):
+def analisar(caminho, saidas=None, aba=None):
     wb = openpyxl.load_workbook(caminho)
     wv = openpyxl.load_workbook(caminho, data_only=True)
-    ws = wb.worksheets[0]
-    wsv = wv.worksheets[0]
+    ws = wb[aba] if aba else wb.worksheets[0]
+    wsv = wv[aba] if aba else wv.worksheets[0]
 
     nomes = {}
     nomes_ref = []
@@ -155,8 +155,9 @@ if __name__ == "__main__":
     ap.add_argument("planilha")
     ap.add_argument("saida")
     ap.add_argument("--saidas", default="")
+    ap.add_argument("--aba", default=None, help="aba a analisar (padrão: a primeira)")
     a = ap.parse_args()
-    res = analisar(a.planilha, [s.strip() for s in a.saidas.split(",") if s.strip()] or None)
+    res = analisar(a.planilha, [s.strip() for s in a.saidas.split(",") if s.strip()] or None, a.aba)
     json.dump(res, open(a.saida, "w", encoding="utf-8"), ensure_ascii=False, indent=1, default=str)
     print(f"{res['aba']}: {res['n_formulas']} fórmulas, {len(res['formulas_vivas'])} vivas, "
           f"{len(res['formulas_mortas'])} mortas, {len(res['entradas'])} entradas; "
