@@ -52,7 +52,8 @@ public class LajeLPTests
         var s = g["saida"]!;
         var r = OtimizadorLP.DimensionarMarca(e["marca"]!.GetValue<string>(), e["modelo"]!.GetValue<string>(),
             e["sc"]!.GetValue<double>(), e["capa"]!.GetValue<double>(),
-            e["vaos"]!.AsArray().Select(v => v!.GetValue<double>()).ToList());
+            e["vaos"]!.AsArray().Select(v => v!.GetValue<double>()).ToList(),
+            e["gama_a"]?.GetValue<double>() ?? 0, e["gama_b"]?.GetValue<double>() ?? 0);
         Assert.Equal(s["lp"]!.GetValue<string>(), r.Lp);
         Assert.Equal(s["vao"]!.GetValue<double>(), r.Vao);
         Assert.Equal(s["passou"]!.GetValue<bool>(), r.Passou);
@@ -75,7 +76,7 @@ public class LajeLPTests
     }
 
     [Fact]
-    public void Goldens_tem_40_e_20_casos() { Assert.Equal(40, GM.Count); Assert.Equal(20, GO.Count); }
+    public void Goldens_tem_40_e_27_casos() { Assert.Equal(40, GM.Count); Assert.Equal(27, GO.Count); }
 
     [Theory]
     [InlineData("11 x 12,7mm", 11, 12.7)]

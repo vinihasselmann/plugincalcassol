@@ -48,7 +48,8 @@ public class CortanteLPTests
         {
             var e = g!["entrada"]!;
             var r = OtimizadorLP.DimensionarMarca(e["marca"]!.GetValue<string>(), e["modelo"]!.GetValue<string>(),
-                e["sc"]!.GetValue<double>(), e["capa"]!.GetValue<double>(), e["vaos"]!.AsArray().Select(v => v!.GetValue<double>()).ToList());
+                e["sc"]!.GetValue<double>(), e["capa"]!.GetValue<double>(), e["vaos"]!.AsArray().Select(v => v!.GetValue<double>()).ToList(),
+                e["gama_a"]?.GetValue<double>() ?? 0, e["gama_b"]?.GetValue<double>() ?? 0);
             var a = g["saida"]!["alveolos"];
             if (a is null) { Assert.Null(r.Alveolos); continue; }
             com++;
@@ -64,6 +65,22 @@ public class CortanteLPTests
             Assert.Equal(a["vrk_fabrica"]!.GetValue<double>(), x.VrkFabrica, 9);
             Assert.Equal(a["tipo"]!.GetValue<string>(), x.Tipo);
             Assert.Equal(a["texto"]!.GetValue<string>(), x.Texto);
+            Assert.Equal(a["metodo"]!.GetValue<string>(), x.Metodo);                     // JC4
+            var nb = a["nbr"];
+            if (nb is null) { Assert.Null(x.Nbr); continue; }
+            var y = x.Nbr!;
+            Assert.Equal(nb["n_alveolos"]!.GetValue<int>(), y.NAlveolos);
+            Assert.Equal(nb["q"]!.GetValue<double>(), y.Q);
+            Assert.Equal(nb["g3"]!.GetValue<double>(), y.G3);
+            Assert.Equal(nb["vrd_sem"]!.GetValue<double>(), y.VrdSem);
+            Assert.Equal(nb["vrd_com"]?.GetValue<double>(), y.VrdCom);
+            Assert.Equal(nb["mrd"]!.GetValue<double>(), y.Mrd);
+            Assert.Equal(nb["mr"]!.GetValue<double>(), y.Mr);
+            Assert.Equal(nb["critica"]!.GetValue<double>(), y.Critica);
+            Assert.Equal(nb["as_neg_a"]!.GetValue<double>(), y.AsNegA);
+            Assert.Equal(nb["as_neg_b"]!.GetValue<double>(), y.AsNegB);
+            Assert.Equal(nb["passou"]!.GetValue<bool>(), y.Passou);
+            Assert.Equal(nb["avisos"]!.AsArray().Select(z => z!.GetValue<string>()), y.Avisos);
         }
         Assert.True(com >= 3);
     }
@@ -71,10 +88,25 @@ public class CortanteLPTests
     [Fact]
     public void LA01_resolve_com_2_alveolos()
     {
+        // planilha de cortante direto (na LP26,5 o otimizador usa a calculadora NBR — JC4)
         var r = OtimizadorLP.DimensionarMarca("LA01", "LP26.5", 2000, 7, new[] { 7.8 });
         Assert.False(r.Passou);
         Assert.Equal("LP32", r.SugestaoLp);
-        Assert.Equal("10 x 12,7mm + 2 alvéolos preenchidos (fábrica) em 0,68 m em cada apoio", r.Alveolos!.Texto);
+        var e = new EntradaLP(2000, 7.8, 7, TabelaCapa: true);
+        var a = AlveolosLP.Resolver("LP26,5", e, MotorLP.Calcular(e)["LP26,5"]);
+        Assert.Equal("10 x 12,7mm + 2 alvéolos preenchidos (fábrica) em 0,68 m em cada apoio", a!.Texto);
+        Assert.Equal(NbrLP.Metodo, r.Alveolos!.Metodo);
+    }
+
+    [Fact]
+    public void LA01_SC2500_passa_com_2_alveolos_pela_calculadora_NBR()
+    {
+        // pedido do usuário 2026-12-08: planilha do Marcelo (referencias/teste/)
+        var r = OtimizadorLP.DimensionarMarca("LA01", "LP26,5", 2500, 7, new[] { 7.9 });
+        Assert.False(r.Passou);
+        var a = r.Alveolos!;
+        Assert.Equal(("10 x 12,7mm", 2), (a.Escolha, a.NAlveolos));
+        Assert.True(a.Nbr!.Passou && a.Nbr.Critica >= NbrLP.FatorDecisao * a.Nbr.Solicitante);
     }
 
     [Fact]

@@ -16,9 +16,12 @@ from typing import List, Optional, Sequence
 
 from lp_alveolos import SolucaoAlveolos, resolver as resolver_alveolos
 from lp_engine import ORDEM_LP, TABELAS, EntradaLP, calcular, mmax_vmax, normalizar_lp
+from lp_nbr import G3_PADRAO, SECOES as SECOES_NBR, resolver as resolver_nbr
 
 AVISO_STANDBY = ("continuidade ainda não calculada pelo plugin (etapa JK) — verificar à mão se não for aumentar a LP "
                  "nem preencher alvéolos")
+AVISO_NBR = ("NÃO PASSA também pela calculadora NBR 14861 (PREENCHIM+CONT) com alvéolos preenchidos e a continuidade "
+             "informada (γM,A/γM,B)")
 
 
 def espessura(lp: str) -> float:
@@ -81,8 +84,12 @@ def _motivos(lp: str, e: EntradaLP, det: dict) -> List[str]:
     return m or ["combinação das verificações"]
 
 
-def dimensionar_marca(marca: str, modelo: str, sc: float, capa: float, vaos: Sequence[float]) -> ResultadoLP:
-    """vaos = vão (m) de cada piso da marca, medido no modelo. Vale o maior (RJ2)."""
+def dimensionar_marca(marca: str, modelo: str, sc: float, capa: float, vaos: Sequence[float],
+                      gama_a: float = 0.0, gama_b: float = 0.0, g3: Optional[float] = None,
+                      fck_capa: Optional[float] = None) -> ResultadoLP:
+    """vaos = vão (m) de cada piso da marca, medido no modelo. Vale o maior (RJ2).
+    gama_a/gama_b = engaste parcial nos apoios (continuidade, calculadora NBR — só LP20/LP26,5; padrão 0 = biapoiada).
+    g3 (kgf/m², None = 200) e fck_capa (MPa, None = 40 da planilha) — só a calculadora NBR; o usuário pode mudar por marca."""
     lp = normalizar_lp(modelo)
     if lp not in TABELAS:
         raise KeyError(f"{marca}: LP desconhecida {modelo!r}")
@@ -106,8 +113,13 @@ def dimensionar_marca(marca: str, modelo: str, sc: float, capa: float, vaos: Seq
             res.sugestao_diametro = r[outra]["diametro"]
             res.assento_sugerido = assento(outra, capa)
             break
-    res.alveolos = resolver_alveolos(lp, e, det)                      # JA3 (J15: alternativa a aumentar a LP)
-    res.avisos.append(AVISO_STANDBY)
+    if lp in SECOES_NBR:                                               # JC3: calculadora NBR (alvéolos + continuidade)
+        res.alveolos = resolver_nbr(lp, e, det, gama_a, gama_b, G3_PADRAO if g3 is None else g3, fck_capa)
+        if res.alveolos is None:
+            res.avisos.append(AVISO_NBR)
+    else:
+        res.alveolos = resolver_alveolos(lp, e, det)                  # JA3 (J15: alternativa a aumentar a LP)
+        res.avisos.append(AVISO_STANDBY)
     if res.sugestao_lp is None:
         res.avisos.append("nenhuma LP mais espessa passa com este vão e sobrecarga")
     return res

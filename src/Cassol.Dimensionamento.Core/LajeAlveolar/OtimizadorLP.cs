@@ -47,6 +47,9 @@ public static class OtimizadorLP
     public const string AvisoStandby =
         "continuidade ainda não calculada pelo plugin (etapa JK) — verificar à mão se não for aumentar a LP " +
         "nem preencher alvéolos";
+    public const string AvisoNbr =
+        "NÃO PASSA também pela calculadora NBR 14861 (PREENCHIM+CONT) com alvéolos preenchidos e a continuidade " +
+        "informada (γM,A/γM,B)";
 
     /// <summary>Python f"{x:g}" (6 algarismos significativos, sem zeros à direita).</summary>
     internal static string G(double x) => x.ToString("G6", CultureInfo.InvariantCulture);
@@ -74,8 +77,10 @@ public static class OtimizadorLP
         return m;
     }
 
-    /// <summary>vaos = vão (m) de cada piso da marca, medido no modelo. Vale o maior (RJ2).</summary>
-    public static ResultadoMarcaLP DimensionarMarca(string marca, string modelo, double sc, double capa, IReadOnlyCollection<double> vaos)
+    /// <summary>vaos = vão (m) de cada piso da marca, medido no modelo. Vale o maior (RJ2). gamaA/gamaB = engaste parcial nos
+    /// apoios (continuidade, calculadora NBR — só LP20/LP26,5; 0 = biapoiada).</summary>
+    public static ResultadoMarcaLP DimensionarMarca(string marca, string modelo, double sc, double capa, IReadOnlyCollection<double> vaos,
+                                                    double gamaA = 0, double gamaB = 0, double? g3 = null, double? fckCapa = null)
     {
         string lp = MotorLP.NormalizarLp(modelo);
         if (!MotorLP.Tabelas.ContainsKey(lp)) throw new KeyNotFoundException($"{marca}: LP desconhecida '{modelo}'");
@@ -102,8 +107,16 @@ public static class OtimizadorLP
             res.AssentoSugerido = Assento(outra, capa);
             break;
         }
-        res.Alveolos = AlveolosLP.Resolver(lp, e, det);                // JA3 (J15: alternativa a aumentar a LP)
-        res.Avisos.Add(AvisoStandby);
+        if (NbrLP.Secoes.Contains(lp))                                  // JC4: calculadora NBR (alvéolos + continuidade)
+        {
+            res.Alveolos = NbrLP.Resolver(lp, e, det, gamaA, gamaB, g3 ?? NbrLP.G3Padrao, fckCapa);   // g3/fck capa: padrão ou o do usuário
+            if (res.Alveolos is null) res.Avisos.Add(AvisoNbr);
+        }
+        else
+        {
+            res.Alveolos = AlveolosLP.Resolver(lp, e, det);            // JA3 (J15: alternativa a aumentar a LP)
+            res.Avisos.Add(AvisoStandby);
+        }
         if (res.SugestaoLp is null) res.Avisos.Add("nenhuma LP mais espessa passa com este vão e sobrecarga");
         return res;
     }

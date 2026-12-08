@@ -125,4 +125,24 @@ public class RenumeradorTests
         var comV01 = Renumerador.MarcasAutomaticas(new[] { (a, "V01"), (b, "") }, soVazias: true);
         Assert.Equal("V02", comV01[2]);   // pula número já usado
     }
+
+    [Fact]
+    public void Laje_com_alveolos_preenchidos_tem_nome_proprio()
+    {
+        // JA5 (usuário, 2026-12-08): "LA01-LP26.5+2AP69cm"; quantidade não inteira ou 0 = laje normal
+        var baseLaje = new TipoLido
+        {
+            Id = 1, Familia = Renumerador.FamiliaPiso, Categoria = CategoriaElemento.Laje, Modelo = "LP", NomeAtual = "x", Marca = "LA01",
+            Parametros = new Dictionary<string, double?>
+            {
+                [Renumerador.Espessura] = 33.5, [Renumerador.Sobrecarga] = 2000, [Renumerador.CapaLaje] = 7,
+                [Renumerador.AlvQuantidade] = 2, [Renumerador.AlvComprimento] = 69,
+            },
+        };
+        Assert.Equal("LA01-LP26.5+2AP69cm", Renumerador.Nome(baseLaje, "LA01").Nome);
+        var p = new Dictionary<string, double?>(baseLaje.Parametros) { [Renumerador.AlvQuantidade] = 0 };
+        Assert.Equal("LA01-LP26.5 SC=2000", Renumerador.Nome(baseLaje with { Parametros = p }, "LA01").Nome);
+        p[Renumerador.AlvQuantidade] = 2.675;
+        Assert.Equal("LA01-LP26.5 SC=2000", Renumerador.Nome(baseLaje with { Parametros = p }, "LA01").Nome);
+    }
 }

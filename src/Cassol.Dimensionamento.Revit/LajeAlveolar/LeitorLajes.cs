@@ -12,6 +12,10 @@ public sealed class PisoLP
     public required string Tipo { get; init; }
     public int? NCabosAtual { get; init; }                // LAJE-Número de Cabos
     public double? DiametroAtualMm { get; init; }         // LAJE-Diâmetro dos Cabos
+    public int? NAlveolosAtual { get; init; }             // ALVEOLO-Quantidade Preenchida
+    public double? CompAlveolosAtualCm { get; init; }     // ALVEOLO-Comprimento Preenchido (cm, cada apoio)
+    public double? TipoAlveolosAtualCm { get; init; }     // ALVEOLO-Tipo de Alveolo Preenchido (= espessura da LP)
+    public double? TaxaCaAtual { get; init; }             // TAXA-CA (kg/m², continuidade — JC5)
     public required string Marca { get; init; }
     public required string Lp { get; init; }              // Modelo normalizado (LP26,5)
     public double? Sc { get; init; }                      // LAJE-Sobrecarga (kgf/m²)
@@ -57,6 +61,24 @@ public static class LeitorLajes
     public const string PVao = "LAJE-Vão";
     public const string PNumeroCabos = "LAJE-Número de Cabos";
     public const string PDiametroCabos = "LAJE-Diâmetro dos Cabos";
+    public const string PAlvQuantidade = "ALVEOLO-Quantidade Preenchida";
+    public const string PAlvComprimento = "ALVEOLO-Comprimento Preenchido";
+    public const string PAlvTipo = "ALVEOLO-Tipo de Alveolo Preenchido";
+    public const string PTaxaCa = "TAXA-CA";
+
+    /// <summary>Número sem unidade (Double/Inteiro/Texto "0,71").</summary>
+    public static double? Numero(Parameter? p)
+    {
+        if (p is null || !p.HasValue) return null;
+        return p.StorageType switch
+        {
+            StorageType.Double => p.AsDouble(),
+            StorageType.Integer => p.AsInteger(),
+            StorageType.String => double.TryParse((p.AsString() ?? "").Replace(',', '.'), System.Globalization.NumberStyles.Float,
+                                                  System.Globalization.CultureInfo.InvariantCulture, out var v) ? v : null,
+            _ => null,
+        };
+    }
     private const double Cm = 30.48;                      // pés → cm
     private const double EspFatiaCm = 1.0;                // espessura da fatia de corte das vigas
 
@@ -101,6 +123,36 @@ public static class LeitorLajes
         if (p is null || !p.HasValue || p.StorageType != StorageType.Double) return null;
         try { return UnitUtils.ConvertFromInternalUnits(p.AsDouble(), unidade); }
         catch (Exception) { return null; }
+    }
+
+    /// <summary>Inteiro de um parâmetro de qualquer tipo de armazenamento (JA5 — o armazenamento dos ALVEOLO-* não foi conferido).</summary>
+    public static int? Inteiro(Parameter? p)
+    {
+        if (p is null || !p.HasValue) return null;
+        return p.StorageType switch
+        {
+            StorageType.Integer => p.AsInteger(),
+            StorageType.Double => (int)Math.Round(p.AsDouble()),
+            StorageType.String => int.TryParse(p.AsString()?.Trim(), NumberStyles.Integer, CultureInfo.InvariantCulture, out var i) ? i : null,
+            _ => null,
+        };
+    }
+
+    /// <summary>Medida em cm (ALVEOLO-Comprimento/Tipo — família, usuário 2026-12-08): parâmetro de Comprimento (unidade interna
+    /// convertida), Número/Inteiro/Texto já em cm.</summary>
+    public static double? MedidaCm(Parameter? p)
+    {
+        if (p is null || !p.HasValue) return null;
+        switch (p.StorageType)
+        {
+            case StorageType.Double:
+                return p.Definition.GetDataType() == SpecTypeId.Length
+                    ? UnitUtils.ConvertFromInternalUnits(p.AsDouble(), UnitTypeId.Centimeters) : p.AsDouble();
+            case StorageType.Integer: return p.AsInteger();
+            case StorageType.String:
+                return double.TryParse(p.AsString()?.Trim().Replace(',', '.'), NumberStyles.Float, CultureInfo.InvariantCulture, out var d) ? d : null;
+            default: return null;
+        }
     }
 
     /// <summary>Capa = camada "Concreto, Capeamento*" ou função Substrato; estrutura = função Estrutura (cm).</summary>
@@ -151,6 +203,9 @@ public static class LeitorLajes
             Id = f.Id.Value, TipoId = ft.Id.Value, Tipo = ft.Name,
             NCabosAtual = ft.LookupParameter(PNumeroCabos) is { HasValue: true, StorageType: StorageType.Integer } pn ? pn.AsInteger() : null,
             DiametroAtualMm = Valor(ft.LookupParameter(PDiametroCabos), UnitTypeId.Millimeters), Marca = ft.get_Parameter(BuiltInParameter.ALL_MODEL_TYPE_MARK)?.AsString()?.Trim() ?? "",
+            NAlveolosAtual = Inteiro(ft.LookupParameter(PAlvQuantidade)), CompAlveolosAtualCm = MedidaCm(ft.LookupParameter(PAlvComprimento)),
+            TipoAlveolosAtualCm = MedidaCm(ft.LookupParameter(PAlvTipo)),
+            TaxaCaAtual = Numero(ft.LookupParameter(PTaxaCa)) ?? Numero(f.LookupParameter(PTaxaCa)),
             Lp = lp, Sc = Valor(ft.LookupParameter(PSobrecarga), UnitTypeId.KilogramsForcePerSquareMeter),
             VaoParametroCm = Valor(ft.LookupParameter(PVao), UnitTypeId.Centimeters), CapaCm = capa, EstruturaCm = estr,
             AreaM2 = UnitUtils.ConvertFromInternalUnits(f.get_Parameter(BuiltInParameter.HOST_AREA_COMPUTED)?.AsDouble() ?? 0, UnitTypeId.SquareMeters),

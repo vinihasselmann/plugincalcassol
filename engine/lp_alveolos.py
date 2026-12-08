@@ -15,7 +15,7 @@ Arquivo próprio: nada das vigas.
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Optional
+from typing import Any, Optional
 
 from lp_cortante_engine import SECOES, calcular as calcular_cortante, com_alveolos, entrada_padrao
 from lp_engine import TABELAS, EntradaLP, cabos, mmax_vmax, normalizar_lp
@@ -37,9 +37,13 @@ class SolucaoAlveolos:
     vrk_sem: float                # VRk1 sem preenchimento (Q11)
     vrk_fabrica: float            # VRk1,a1 com os alvéolos (Q20)
     tipo: str = TIPO_FABRICA
+    metodo: str = "planilha de cortante"   # JC3: ou a calculadora NBR (LP20/LP26,5 — lp_nbr.py)
+    nbr: Any = None               # JC3: lp_nbr.VerificacaoNBR quando o método é a calculadora NBR
 
     @property
     def texto(self) -> str:
+        if self.n_alveolos == 0:
+            return f"{self.escolha} pela {self.metodo}, sem preenchimento"
         return (f"{self.escolha} + {self.n_alveolos} alvéolos preenchidos ({self.tipo.lower()}) "
                 f"em {self.comprimento:.2f} m em cada apoio".replace(".", ","))
 

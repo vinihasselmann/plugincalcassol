@@ -23,7 +23,7 @@ def test_golden_atualizado():
 @pytest.mark.parametrize("g", GOLDEN, ids=[g["nome"] for g in GOLDEN])
 def test_igual_ao_golden(g):
     e = g["entrada"]
-    r = dimensionar_marca(e["marca"], e["modelo"], e["sc"], e["capa"], e["vaos"])
+    r = dimensionar_marca(e["marca"], e["modelo"], e["sc"], e["capa"], e["vaos"], e.get("gama_a", 0.0), e.get("gama_b", 0.0))
     saida = {**dataclasses.asdict(r), "mensagem": r.mensagem}
     if r.alveolos is not None:                         # JA3
         saida["alveolos"]["texto"] = r.alveolos.texto
@@ -46,7 +46,8 @@ def test_nao_passa_sugere_lp_e_assento():              # RJ6
     assert r.motivos == ["cortante 10023 > 8299 kgf/m (10 x 12,7mm)"]   # JQ10: Vmáx da capa real (7 cm); antes 7879 (capa 5)
     assert (r.sugestao_lp, r.sugestao_n_cabos, r.sugestao_diametro) == ("LP32", 11, 12.7)
     assert (r.assento_atual, r.assento_sugerido) == (33.5, 39.0)
-    assert AVISO_STANDBY in r.avisos
+    assert AVISO_STANDBY not in r.avisos                               # LP26,5: calculadora NBR (JC3) resolve
+    assert r.alveolos.metodo.startswith("calculadora NBR") and r.alveolos.n_alveolos == 2
 
 
 def test_nenhuma_lp_passa():

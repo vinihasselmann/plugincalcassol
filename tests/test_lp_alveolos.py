@@ -13,15 +13,19 @@ from lp_otimizador import AVISO_STANDBY, dimensionar_marca  # noqa: E402
 
 
 def test_la01_resolve_com_2_alveolos_na_fabrica():
+    # planilha de cortante (lp_alveolos) — na LP26,5 o otimizador usa a calculadora NBR (JC3); aqui a função direta
+    e = EntradaLP(2000, 7.8, 7, tabela_capa=True)
+    det = calcular(e)["lps"]["LP26,5"]
     r = dimensionar_marca("LA01", "LP26.5", 2000, 7, [7.8])
     assert not r.passou and r.sugestao_lp == "LP32"            # RA1: a decisão continua a da tabela; a sugestão de LP fica
-    a = r.alveolos
+    a = resolver("LP26,5", e, det)
     assert (a.escolha, a.n_cabos, a.diametro, a.n_alveolos, a.n_alveolos_max, a.tipo) == ("10 x 12,7mm", 10, 12.7, 2, 5, TIPO_FABRICA)
     assert a.v == pytest.approx(10023.0) and a.vrk_sem < a.v <= a.vrk_fabrica
     # W7 = L/2 − (L/2)·VRk1/V + 0,15 (VRk1 SEM preenchimento — SJ12)
     assert a.comprimento == pytest.approx(3.9 - 3.9 * a.vrk_sem / a.v + 0.15)
     assert a.texto == "10 x 12,7mm + 2 alvéolos preenchidos (fábrica) em 0,68 m em cada apoio"
-    assert AVISO_STANDBY in r.avisos and "JK" in AVISO_STANDBY
+    assert "JK" in AVISO_STANDBY
+    assert AVISO_STANDBY in dimensionar_marca("X", "LP40", 2000, 5, [10.0]).avisos     # LP fora da calculadora NBR
 
 
 def test_passa_sem_alveolos_nao_calcula():

@@ -1,5 +1,45 @@
 # Changelog
 
+## 2026-12-08 (lajes LP — JC1–JC5: calculadora NBR 14861 PREENCHIM+CONT)
+- Motivo: a planilha do Marcelo passa a LA01 do 30.352-01 com SC 2500 (10 × 12,7 + 2 alvéolos) pela calculadora; o plugin só passava
+  com SC 2000. Detalhes e pendências em docs/17 §Onde paramos.
+- Tradutor de fórmulas do Excel → Python/C# (`tests/planilha_formulas.py`, `tests/gerar_lp_nbr.py`): `engine/lp_nbr_engine.py` e
+  `MotorNbrLP.cs` gerados dos dois arquivos PREENCHIM+CONT (LP20, LP26,5). 80 casos no Excel 16: 0 diferenças (rel ≤ 1,5e-14).
+- `engine/lp_nbr.py` / `NbrLP.cs`: verificação e procura (configurações menor → maior, 0 e 2 … n alvéolos). Decisão do plugin:
+  MIN(D94 com alvéolos / D93; D32; D33) ≥ 0,98·(q+g3) + fendilhamento, tração no topo, contraflechas e flecha final OK (a E34 da
+  planilha usa D93 — SJ7). SC × 0,01 → kN/m²; g3 = 200, q = SC − 200.
+- Otimizador LP (Python e C#): LP20/LP26,5 que não passam na tabela usam a calculadora (`metodo`, `nbr`); demais LP seguem a planilha
+  de cortante. Golden do otimizador 20 → 27 casos.
+- Janela "Dimensionar lajes": colunas γM,A/γM,B (continuidade, 0 a < 0,85), detalhes da verificação NBR. `PlanoGravacaoLP`: solução
+  sem alvéolos (n = 0) grava só os cabos no tipo normal.
+- Respostas do usuário (mesmo dia): regra de decisão aceita; g3 (200) e fck capa (40) são padrões editáveis por marca na janela
+  (`DimensionarMarca(..., g3, fckCapa)`, Python e C#); **TAXA-CA gravada** = 0,2 × (As⁻A + As⁻B) kg/m² quando a solução NBR é aceita;
+  **memorial**: planilha simples quando passa pela tabela, **planilha PREENCHIM+CONT preenchida** quando precisa da calculadora
+  (`Memoriais.GerarNbr`; recursos embutidos só se os arquivos existirem — fora do git). Memorial da LA01 recalculado no Excel = motor.
+- 950 pytest + 1 176 xUnit (só o teste de tempo conhecido da VP-L falha na suíte cheia).
+
+## 2026-12-08 (lajes LP — JA5: alvéolos na janela e gravação `ALVEOLO-*`, código)
+- Janela "Dimensionar lajes": coluna **"Ou: alvéolos preenchidos?"** ao lado de "Aumentar LP?" (as duas são exclusivas — marcar
+  uma desmarca a outra); habilitada só quando NÃO PASSA e há `ResultadoMarcaLP.Alveolos`. Detalhes mostram V, VRk sem/com e o
+  comprimento gravado. "Cabos atuais" mostra os alvéolos já gravados.
+- **Parâmetros (usuário, 2026-12-08, família `…Preenchimento Alvéolo`):** `ALVEOLO-Comprimento Preenchido` em **cm** (ex.: 10),
+  `ALVEOLO-Quantidade Preenchida` = nº de alvéolos (ex.: 3), `ALVEOLO-Tipo de Alveolo Preenchido` = **espessura da LP**
+  (20,00 na LP20; 26,5 na LP26,5) — não é "Fábrica" (RA5 corrigida). Lidos no modelo aberto pelo RevitClaudeConnector (exceção pedida
+  pelo usuário; a ponte `cassol-revit` não está instalada no PC da empresa).
+- `PlanoGravacaoLP`: `MarcaParaGravar.AceitarAlveolos` → cabos da solução + quantidade = n, comprimento = Lpreenc (W7) em cada apoio
+  em **cm, arredondado para cima**, tipo = espessura da LP, em todos os tipos de piso da marca (troca e alvéolos juntos → vale a
+  troca — J15). `PlanoGravacaoLPTests` +7.
+- `LeitorLajes` lê os 3 parâmetros atuais; `GravadorLajes` grava conforme o armazenamento encontrado (Comprimento → convertido de cm;
+  Número/Inteiro/Texto → valor em cm). Log CSV ganhou a coluna `alveolos_aceitos`.
+- **Tipo próprio para alvéolos (decisão do usuário, 2026-12-08):** aceitar alvéolos troca os pisos da marca para o tipo de piso
+  `LA01-LP26.5+2AP69cm` (`Renumerador.NomeLajeAlveolos`; achado pelo nome ou duplicado do tipo atual; o tipo antigo fica no modelo),
+  e é nele que vão cabos + `ALVEOLO-*`. Se os pisos estão num tipo com alvéolos e a marca passa sem eles (ou a LP é aumentada),
+  a janela **avisa** e o Aplicar os devolve ao tipo normal da marca (pelo nome `LA01-LP26.5 SC=2000`; senão outro tipo da mesma
+  marca e LP sem alvéolos; senão duplica), com os `ALVEOLO-*` zerados. `GravacaoTipoLP.NomeDestino/VoltarSemAlveolos/Pisos`.
+- **Renumerar:** tipo de piso com `ALVEOLO-Quantidade Preenchida` inteiro ≥ 1 e comprimento > 0 recebe o nome
+  `{marca}-LP{lp}+{n}AP{comp}cm` (LP com ponto, como os demais nomes); golden da rotina (108 casos) inalterado.
+- 1 081 xUnit (só o teste de tempo conhecido falha na suíte cheia; passa sozinho). Add-in instalado; **não** testado no Revit ainda.
+
 ## 2026-12-07 (lajes LP — JA4: porte C# da cortante e dos alvéolos)
 - `Core/LajeAlveolar/MotorCortanteLP.cs`: `MotorCortanteLP` (réplica das 6 abas da planilha de cortante), `AlveolosLP.Resolver` e
   `SolucaoAlveolosLP`; `OtimizadorLP` preenche `ResultadoMarcaLP.Alveolos`. `CortanteLPTests`: 240 pares caso × aba iguais ao

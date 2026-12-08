@@ -18,6 +18,12 @@
     <EmbeddedResource Include="..\..\referencias\VIGA 00 - VPT 00X00.xlsx" LogicalName="Cassol.Dimensionamento.Core.modelo_vpt.xlsx" Link="Memorial\modelo_vpt.xlsx" />
     <EmbeddedResource Include="..\..\referencias\VIGA 01 - VPI 50X90.xlsx" LogicalName="Cassol.Dimensionamento.Core.modelo_vpi.xlsx" Link="Memorial\modelo_vpi.xlsx" />
     <EmbeddedResource Include="..\..\referencias\LAJE 01 - LP26,5 SC2000 LMÁX=07,80M.xlsx" LogicalName="Cassol.Dimensionamento.Core.modelo_lp.xlsx" Link="Memorial\modelo_lp.xlsx" />
+    <!-- JC5: calculadora NBR PREENCHIM+CONT ("planilha do Marcelo") — fora do git (dados da Cassol, só no PC da empresa):
+         embutida se existir; sem ela, o memorial das lajes que precisam da calculadora avisa. -->
+    <EmbeddedResource Include="..\..\referencias\LAJE - LP20 PREENCHIM+CONT.xlsx" Condition="Exists('..\..\referencias\LAJE - LP20 PREENCHIM+CONT.xlsx')"
+                      LogicalName="Cassol.Dimensionamento.Core.modelo_lp20_nbr.xlsx" Link="Memorial\modelo_lp20_nbr.xlsx" />
+    <EmbeddedResource Include="..\..\referencias\LAJE - LP26,5 PREENCHIM+CONT.xlsx" Condition="Exists('..\..\referencias\LAJE - LP26,5 PREENCHIM+CONT.xlsx')"
+                      LogicalName="Cassol.Dimensionamento.Core.modelo_lp265_nbr.xlsx" Link="Memorial\modelo_lp265_nbr.xlsx" />
   </ItemGroup>
 
   <ItemGroup>

@@ -78,6 +78,28 @@ public class MemoriaisTests
     }
 
     [Fact]
+    public void Laje_pela_calculadora_NBR_preenche_a_planilha_PREENCHIM_CONT()
+    {
+        // Usuário 2026-12-08: precisa da calculadora → memorial = planilha do Marcelo (PREENCHIM+CONT), como a simples.
+        // A planilha fica fora do git: no build sem ela o teste não tem o que conferir.
+        if (!Memoriais.TemModeloNbr("LP26,5")) return;
+        var a = OtimizadorLP.DimensionarMarca("LA01", "LP26,5", 2500, 8, new[] { 7.8 }, g3: 500, fckCapa: 35).Alveolos!;
+        var x = Memoriais.GerarNbr(a.Nbr!, Info);
+        if (Environment.GetEnvironmentVariable("CASSOL_MEMORIAL_NBR") is { Length: > 0 } destino) File.WriteAllBytes(destino, x);
+        using var p = PlanilhaXlsx.Abrir(x);
+        string aba = p.Abas.First(n => n.StartsWith("Calculadora"));
+        Assert.Equal("7.8", p.Ler(aba, "D23"));
+        Assert.Equal("80", p.Ler(aba, "D73"));
+        Assert.Equal("20", p.Ler(aba, "D28"));
+        Assert.Equal("5", p.Ler(aba, "D29"));
+        Assert.Equal("10", p.Ler(aba, "D40"));
+        Assert.Equal("2", p.Ler(aba, "D74"));
+        Assert.Equal("35", p.Ler(aba, "D57"));
+        Assert.True(p.TemFormula(aba, "D34"));
+        Assert.Equal("teste", p.Ler(Memoriais.AbaPlugin, "B4"));
+    }
+
+    [Fact]
     public void Pontuais_da_T_viram_observacao()
     {
         var e = new EntradaVPT { Pontuais = new[] { new CargaPontualT { X = 3, G1 = 2, Q = 1 }, new CargaPontualT() } };

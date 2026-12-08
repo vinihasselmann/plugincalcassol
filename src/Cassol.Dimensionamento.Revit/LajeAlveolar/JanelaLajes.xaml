@@ -32,7 +32,7 @@
                 <Button Style="{StaticResource Botao}" Content="Pisos no modelo" Click="Pisos_Click"
                         ToolTip="Seleciona no Revit os pisos da marca selecionada e enquadra a vista (Esc volta)."/>
                 <Button Style="{StaticResource Botao}" Content="{Binding TextoAplicar}" FontWeight="SemiBold" Click="Aplicar_Click"
-                        ToolTip="Grava LAJE-Número de Cabos e LAJE-Diâmetro dos Cabos nos tipos de piso das marcas marcadas (um Ctrl+Z desfaz tudo; log CSV ao lado do .rvt)."/>
+                        ToolTip="Grava LAJE-Número de Cabos e LAJE-Diâmetro dos Cabos (e ALVEOLO-*, se aceitos) nos tipos de piso das marcas marcadas (um Ctrl+Z desfaz tudo; log CSV ao lado do .rvt)."/>
                 <Button Style="{StaticResource Botao}" Content="Exportar memorial" Click="Memorial_Click"
                         ToolTip="Memorial = a planilha de laje LP preenchida (SC, vão, capa) por marca + Resumo memoriais.xlsx. Abra no Excel: as fórmulas recalculam ao abrir."/>
                 <Button Style="{StaticResource Botao}" Content="Fechar" IsCancel="True" Click="Fechar_Click"/>
@@ -88,16 +88,51 @@
                             <DataTemplate><TextBox Style="{StaticResource Edit}" Text="{Binding VaoCm, UpdateSourceTrigger=PropertyChanged}"/></DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
                     </DataGridTemplateColumn>
+                    <DataGridTemplateColumn Header="γM,A" Width="44">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate><TextBox Style="{StaticResource Edit}" Text="{Binding GamaA, UpdateSourceTrigger=PropertyChanged}" IsEnabled="{Binding UsaNbr}"
+                                                   ToolTip="Continuidade no apoio A (0 = biapoiada; engaste parcial (0 = biapoiada … 1 = engastada)lt; 0,85) — calculadora NBR, só LP20/LP26,5"/></DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                    <DataGridTemplateColumn Header="γM,B" Width="44">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate><TextBox Style="{StaticResource Edit}" Text="{Binding GamaB, UpdateSourceTrigger=PropertyChanged}" IsEnabled="{Binding UsaNbr}"
+                                                   ToolTip="Continuidade no apoio B (0 = biapoiada; engaste parcial (0 = biapoiada … 1 = engastada)lt; 0,85) — calculadora NBR, só LP20/LP26,5"/></DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                    <DataGridTemplateColumn Header="g3 (kgf/m²)" Width="70">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate><TextBox Style="{StaticResource Edit}" Text="{Binding G3, UpdateSourceTrigger=PropertyChanged}" IsEnabled="{Binding UsaNbr}"
+                                                   ToolTip="Revestimento (permanente) da calculadora NBR — padrão 200; q = SC − g3. Só LP20/LP26,5."/></DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                    <DataGridTemplateColumn Header="fck capa" Width="56">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate><TextBox Style="{StaticResource Edit}" Text="{Binding FckCapa, UpdateSourceTrigger=PropertyChanged}" IsEnabled="{Binding UsaNbr}"
+                                                   ToolTip="fck da capa (MPa) da calculadora NBR — padrão 40. Só LP20/LP26,5."/></DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
                     <DataGridTextColumn Header="Cabos atuais" Binding="{Binding CabosAtuais, Mode=OneWay}" IsReadOnly="True" Width="86"/>
                     <DataGridTextColumn Header="Resultado" Binding="{Binding ResultadoTexto, Mode=OneWay}" IsReadOnly="True" Width="96" FontWeight="SemiBold"/>
                     <DataGridTextColumn Header="Por que não passa" Binding="{Binding Motivo, Mode=OneWay}" IsReadOnly="True" Width="220"/>
-                    <DataGridTemplateColumn Header="Aumentar LP?" Width="*">
+                    <DataGridTemplateColumn Header="Aumentar LP?" Width="2*">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
                                 <CheckBox IsChecked="{Binding AceitarTroca, UpdateSourceTrigger=PropertyChanged}" IsEnabled="{Binding TemSugestao}"
                                           VerticalAlignment="Center"
                                           ToolTip="Aplicar altera o próprio tipo do piso: camada estrutural e Modelo = LP sugerida, cabos da sugestão. O assento das vigas NÃO é alterado (ajuste no modelo) e o nome do tipo é refeito pelo Renumerar.">
                                     <TextBlock Text="{Binding Sugestao}" TextTrimming="CharacterEllipsis"/>
+                                </CheckBox>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                    <DataGridTemplateColumn Header="Ou: alvéolos preenchidos?" Width="2*">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <CheckBox IsChecked="{Binding AceitarAlveolos, UpdateSourceTrigger=PropertyChanged}" IsEnabled="{Binding TemAlveolos}"
+                                          VerticalAlignment="Center"
+                                          ToolTip="Alternativa a aumentar a LP (as duas são exclusivas): Aplicar grava os cabos da solução e ALVEOLO-Quantidade Preenchida, ALVEOLO-Comprimento Preenchido (cm, em cada apoio) e ALVEOLO-Tipo de Alveolo Preenchido (= espessura da LP) nos tipos do piso.">
+                                    <TextBlock Text="{Binding AlveolosTexto}" TextTrimming="CharacterEllipsis"/>
                                 </CheckBox>
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>

@@ -101,8 +101,14 @@ public static class MotorCortanteLP
 public sealed record SolucaoAlveolosLP(string Escolha, int NCabos, double Diametro, int NAlveolos, int NAlveolosMax, double Comprimento,
                                        double V, double VrkSem, double VrkFabrica, string Tipo = AlveolosLP.TipoFabrica)
 {
-    public string Texto =>
-        $"{Escolha} + {NAlveolos} alvéolos preenchidos ({Tipo.ToLowerInvariant()}) em {Comprimento.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture).Replace('.', ',')} m em cada apoio";
+    /// <summary>JC4: "planilha de cortante" (AlveolosLP) ou a calculadora NBR (NbrLP — LP20/LP26,5).</summary>
+    public string Metodo { get; init; } = "planilha de cortante";
+    /// <summary>JC4: verificação pela calculadora NBR, quando é o método.</summary>
+    public VerificacaoNbrLP? Nbr { get; init; }
+
+    public string Texto => NAlveolos == 0
+        ? $"{Escolha} pela {Metodo}, sem preenchimento"
+        : $"{Escolha} + {NAlveolos} alvéolos preenchidos ({Tipo.ToLowerInvariant()}) em {Comprimento.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture).Replace('.', ',')} m em cada apoio";
 }
 
 /// <summary>

@@ -107,6 +107,13 @@ aprovação do projetista) o novo tipo → relatório/memorial.
   "Exportar memorial" nas janelas + botão "Gerar memoriais"; validação no Excel 200/200, 0 dif.) → 🔶 ME5 teste do usuário.
   A planilha LP de `referencias/` é recurso embutido (precisa estar no git). 589 pytest + 799 xUnit.
   Pendentes de vigas: conferência à mão com planilhas reais de T; P12 (rótulo I5-135x60).  D4 do Renumerar ✅ confirmado (2026-12-04).
+  **Fase 2b (alvéolos/continuidade das lajes, 2026-12-07/08): docs/17 §Onde paramos** — JA0–JA4 ✅ (motor da cortante, alvéolos
+  preenchidos, tabela de esforços na capa real); **JA5 código ✅** (coluna "Ou: alvéolos preenchidos?"; pisos passam para o tipo próprio `LAxx-LPxx+nAPccm` com `ALVEOLO-*`
+  — comprimento cm, tipo = espessura da LP; voltam ao tipo normal quando passam sem alvéolos)
+  → 🔶 teste no Revit. **JC1–JC4 ✅ / JC5 código ✅ (2026-12-08)**: calculadora NBR PREENCHIM+CONT (LP20/LP26,5) gerada das planilhas
+  (`tests/gerar_lp_nbr.py` → `engine/lp_nbr_engine.py` + `MotorNbrLP.cs`, 0 dif. no Excel), LA01 SC 2500 passa como na planilha do
+  Marcelo; γM,A/γM,B na janela; g3/fck capa editáveis, TAXA-CA gravada, memorial pela planilha PREENCHIM+CONT quando precisa dela (embutida só se existir —
+  fora do git); regra de decisão (≠ E34) aceita — docs/17 §Onde paramos. Depois JK. Planilhas novas de lajes ficam fora do git (só no PC da empresa). 950 pytest + 1 176 xUnit.
   **▶ Para o PC da empresa (2026-12-04, fim do dia no PC de casa):** (1) `git pull` (os ícones
   `referencias/cassol-dimensionamento-icones-v2/` agora vêm pelo git); `.\build.ps1`.
   (2) **ME5** — testar memoriais: "Exportar memorial" (vigas e lajes) e "Gerar memoriais"; abrir 2 de cada tipologia no

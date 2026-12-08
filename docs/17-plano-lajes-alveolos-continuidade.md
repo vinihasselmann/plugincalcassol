@@ -9,9 +9,56 @@ Retoma J13/J14 (standby em docs/12). Planilhas recebidas em 2026-12-07 (`referen
 
 Prefixos: **JA** = alvéolos preenchidos (planilha de cortante) · **JC** = preenchimento + continuidade (calculadora).
 Estado: **JA0/JC0 ✅ 2026-12-07** (este plano + respostas JQ1–JQ9, JQ11) · **JA1 ✅ 2026-12-07** (docs/02-planilha-LP-cortante.md).
-**JA2 ✅ 2026-12-07** (motor da cortante, 0 diferenças no Excel). **JT ✅ 2026-12-07** (JQ10: tabela de esforços na capa real). **JA3 ✅ 2026-12-07** (otimizador dos alvéolos). **JA4 ✅ 2026-12-07** (porte C#). Próxima: **JA5** (Revit: janela + gravação `ALVEOLO-*`). Nenhuma dúvida aberta. Prefixo **JK** = continuidade simples (bloco N:V).
+**JA2 ✅ 2026-12-07** (motor da cortante, 0 diferenças no Excel). **JT ✅ 2026-12-07** (JQ10: tabela de esforços na capa real). **JA3 ✅ 2026-12-07** (otimizador dos alvéolos). **JA4 ✅ 2026-12-07** (porte C#). **JA5 código ✅ 2026-12-08** (janela + gravação `ALVEOLO-*`) → 🔶 teste no Revit. **JC1–JC4 ✅ 2026-12-08** (calculadora NBR traduzida automaticamente, 0 diferenças no Excel; otimizador; porte C#). **JC5 código ✅ 2026-12-08** (γM,A/γM,B na janela) → 🔶 teste no Revit. Prefixo **JK** = continuidade simples (bloco N:V).
 
-## ▶ Onde paramos (fim da sessão 2026-12-07) e próximos passos
+## ▶ Onde paramos (2026-12-08, tarde) — calculadora NBR (JC1–JC5)
+**Motivo:** o usuário testou no 30.352-01 e a LA01 (LP26,5, vão 7,80, capa 8) só passava baixando a SC para 2000, mas a planilha
+do Marcelo (`referencias/teste/LAJE 01 - LP26,5 SC2500 LMÁX=07,80M_PLANILHA MARCELO.xlsx`, fora do git) passa a LA01 com **SC 2500**
+pela calculadora PREENCHIM+CONT (10 × 12,7 + 2 alvéolos). Pedido: "implementar o motor de cálculo de lajes de forma que passe conforme
+essa planilha".
+- **JC1/JC2 ✅** `tests/planilha_formulas.py` (leitor de fórmulas do Excel → Python/C#: nomes definidos com escopo de aba, fecho das
+  saídas, precedência do Excel, propagação de erros) + `tests/gerar_lp_nbr.py` (gera `engine/lp_nbr_engine.py` e
+  `src/.../LajeAlveolar/MotorNbrLP.cs` dos dois arquivos PREENCHIM+CONT; 268 células vivas; LP20 × LP26,5 diferem só em C!D25 (SJ8),
+  G!D65 (SJ9), G!F64 e constantes da seção). `tests/validar_excel_lp_nbr.py`: **80 casos (40 por LP, incl. variantes do Marcelo) ×
+  268 células no Excel 16 → 0 diferenças** (rel ≤ 1,5e-14); golden `tests/golden/lp_nbr_casos.json`.
+- **JC3 ✅** `engine/lp_nbr.py` (`verificar`, `resolver`) — usado por `lp_otimizador.dimensionar_marca(..., gama_a, gama_b)` para
+  LP20/LP26,5 quando NÃO PASSA na tabela (as outras LP seguem com a planilha de cortante, JA3). Procura: configurações da planilha
+  menor → maior; em cada uma, sem alvéolos, depois 2 … n máx. (LP20 6, LP26,5 5). Comprimento = W7 da planilha de cortante (RA3).
+  Golden do otimizador: 27 casos (+7 JC3).
+- **Regra de decisão (difere da caixa E34 da planilha — SJ7):** `crítica = MIN(D94 se há alvéolos senão D93; D32 MRd; D33 Mr) ≥
+  0,98·(q + g3)` **e** E97 (fendilhamento), E103 (tração no topo), E142–E144 (contraflechas), E147 (flecha final) = "OK"; vibração
+  (E149–E151) só aviso. A E34 da planilha usa D93 (sem preenchimento) e diz "não atende" no arquivo do Marcelo; com D94 a LA01 passa
+  (crítica 27,83 ≥ 0,98·25). **Confirmar com a engenharia** (é a leitura que reproduz a aprovação do Marcelo).
+- **Unidades:** SC kgf/m² × 0,01 → kN/m² (2500 → 25, como o Marcelo digitou). Padrões: g3 = 200 kgf/m² (RC2), q = SC − g3,
+  fck capa = o da planilha (40). O Marcelo usou q 20 / g3 5 e fck capa 35 — o resultado da LA01 (10 × 12,7 + 2 alv.) é o mesmo.
+- **JC4 ✅** `Core/LajeAlveolar/ValorPlanilha.cs` (valor de célula com erro), `MotorNbrLP.cs` (gerado), `NbrLP.cs`; `NbrLPTests` 80 casos
+  bit a bit; `OtimizadorLP.DimensionarMarca(..., gamaA, gamaB)`; `SolucaoAlveolosLP.Metodo/Nbr`.
+- **JC5 código ✅** janela: colunas **γM,A / γM,B** por marca (0 a < 0,85, RC3), detalhes com crítica/VRd/MRd/Mr/As⁻; a coluna "Ou:
+  alvéolos preenchidos?" passa a mostrar a solução NBR; solução NBR com 0 alvéolos (só continuidade) grava só os cabos no tipo normal.
+- **Respostas do usuário (2026-12-08):** (1) regra de decisão acima **aceita**; (2) g3 padrão **200**, mas vale o valor que o
+  usuário digitar (coluna "g3" por marca); (3) fck capa padrão **40**, idem (coluna "fck capa"); (4) **gravar `TAXA-CA`** —
+  `VerificacaoNbrLP.TaxaCa` = 0,2 × (As⁻A + As⁻B) (mm²/m ÷ 100) kg/m², somando os dois apoios (fórmula da coluna R da planilha simples
+  é por apoio), 2 casas; gravada no tipo (ou nos pisos, se o tipo não tiver o parâmetro) quando a solução NBR é aceita; (5) memorial:
+  **planilha simples** quando passa sem a calculadora; quando precisa da calculadora, **a planilha PREENCHIM+CONT preenchida**
+  (`Memoriais.GerarNbr` — entradas C!D23/D26–D29/D37/D40/D57/D73/D74; conferido no Excel: D32/D33/D93/D94 = motor). As duas
+  planilhas são embutidas **só se existirem** (`Condition="Exists"` no csproj — ficam fora do git; sem elas, memorial simples + aviso).
+  A caixa E34 da planilha continua dizendo "Solução não atende" (usa D93) — a aba Plugin explica.
+- **Próximo:** `.\build.ps1` com o Revit fechado → testar LA01 SC 2500 no 30.352-01 (deve sugerir 10 × 12,7 + 2 alvéolos pela NBR);
+  testar γM (TAXA-CA gravada), g3/fck editados e "Exportar memorial" (LA01 → planilha PREENCHIM+CONT).
+
+### Sessão 2026-12-08 manhã (JA5)
+**JA5 — código ✅** (CHANGELOG 2026-12-08): coluna "Ou: alvéolos preenchidos?" na janela (exclusiva com "Aumentar LP?"),
+`PlanoGravacaoLP.AceitarAlveolos`, leitura/gravação dos 3 `ALVEOLO-*`: comprimento em **cm** (W7 arredondado para cima — LA01
+0,68 m → 68 ou 69 cm, conferir), quantidade = n, **tipo = espessura da LP** (20 / 26,5 — RA5 corrigida pelo usuário 2026-12-08). 1 077 xUnit.
+**Próximo:**
+1. `.\build.ps1` e testar no 30.352-01: LA01 → marcar alvéolos → Aplicar → conferir os 3 parâmetros no tipo do piso.
+   Família de referência: `CASSOL-PREO-Laje-Alveolar_LPxx`, tipo `LPxx-xxcm-Preenchimento Alvéolo xxcm` (Quadro estrutural).
+   ✅ Decidido (usuário 2026-12-08): com alvéolos os pisos passam para um **tipo próprio** `LA01-LP26.5+2AP69cm` (achado ou duplicado);
+   sem alvéolos (passa ou LP aumentada) voltam ao tipo normal da marca, com aviso. Testar: (a) aceitar alvéolos na LA01 → tipo novo
+   criado e pisos trocados; (b) baixar a SC para passar → Aplicar devolve ao tipo normal; (c) Renumerar mantém o nome com AP.
+2. Depois: JK1–JK2 e JC1–JC5 (item 4 abaixo).
+
+### Sessão 2026-12-07 (histórico)
 **Feito hoje:** JA0/JC0, JA1, JA2, JT (JQ10), JA3, JA4 — 856 pytest + 1 070 xUnit (só o teste de tempo
 `Pior_caso_do_golden_roda_em_menos_de_1_s` falha na suíte cheia; passa sozinho). Add-in **não** reinstalado depois da JT/JA3/JA4.
 **Planilhas novas fora do git** (envio bloqueado por conter dados da Cassol): `referencias/LAJES DIMENSIONAMENTO A CORTANTE.xlsx`,
@@ -25,7 +72,7 @@ Estado: **JA0/JC0 ✅ 2026-12-07** (este plano + respostas JQ1–JQ9, JQ11) · *
    mostrar a alternativa ao lado de "Aumentar LP?" (J15: aumentar LP → [continuidade, JK] → alvéolos) com caixa "Resolver com
    alvéolos preenchidos"; as duas opções são exclusivas.
 3. `PlanoGravacaoLP` + `GravadorLajes`: com a caixa marcada, gravar cabos da configuração da solução + os 3 parâmetros `ALVEOLO-*`
-   (tipo "Fábrica") em todos os tipos de piso da marca; log CSV; testes `PlanoGravacaoLPTests`.
+   (tipo = espessura da LP) em todos os tipos de piso da marca; log CSV; testes `PlanoGravacaoLPTests`.
 4. Depois: JK1–JK2 (continuidade simples, bloco N:V, P1 por marca, `TAXA-CA` kg/m²) e JC1–JC5 (PREENCHIM+CONT, LP20/LP26,5).
 
 ## Regra geral (não muda)
@@ -62,7 +109,7 @@ Exemplo (LA01: LP26,5 SC 2000 capa 7 vão 7,90; V = 10 152 kgf/m): VRk sem = 8 6
   V do motor (JQ4).
 - **RA4** Nenhum n resolve, ou o momento/vão máximo também não passa → continua NÃO PASSA (sugestão de LP fica).
 - **RA5** Gravação (com aprovação, no tipo do piso): `ALVEOLO-Quantidade Preenchida` = n, `ALVEOLO-Comprimento Preenchido`
-  = Lpreenc (cada apoio), `ALVEOLO-Tipo de Alveolo Preenchido` = "Fábrica" (conferir o tipo do parâmetro no modelo).
+  = Lpreenc (cada apoio, **cm**), `ALVEOLO-Tipo de Alveolo Preenchido` = **espessura da LP** (20 / 26,5 — usuário 2026-12-08; não "Fábrica").
 
 ## 2. Calculadora PREENCHIM+CONT (JC)
 Os dois arquivos são **o mesmo modelo**: diferem nas constantes da seção (D70 h, D75–D77 nervuras, D80 Ac, D82 Ic, D83 ycg,
@@ -156,11 +203,11 @@ As⁻ 3,57, taxa **0,71 kg/m²**; P1 = 8 000 → As⁻ 10,60, taxa 2,12.
 | JA5 | Revit: janela "Dimensionar lajes" — ao recusar "Aumentar LP?", opção "Resolver com alvéolos preenchidos" (n, comprimento, VRk); gravação RA5 + log; memorial | 🔶 teste no Revit |
 | JK1 | continuidade simples (JQ11): replicar o bloco N:V da planilha simples em `engine/lp_engine.py` como função separada (`continuidade(entrada, p1)` → N, O, P, As⁻, taxa, checks vermelhos; SJ14 = NÃO PASSA) + 40 casos no Excel com P1 ≠ 0 → golden; não muda J3:J8 | |
 | JK2 | porte C# + Revit: P1 por marca na janela, passo "continuidade" da J15 (antes dos alvéolos), `TAXA-CA` (kg/m²) | 🔶 teste no Revit |
-| JC1 | `docs/02-planilha-LP-continuidade.md` (3 abas vivas, fecho das saídas D34/E34/D94/F14/F18/avisos; diff LP20 × LP26,5; vínculos externos) | |
-| JC2 | `engine/lp_nbr_engine.py` (seção como parâmetro: LP20/LP26,5) + 40 casos **por arquivo** no Excel → goldens | |
-| JC3 | otimizador: γM da marca → continuidade; ainda não passa → preenchimento (D74 = 2, 3, …); `TAXA-CA` (JQ9); avisos de flecha/fendilhamento | |
-| JC4 | porte C# | |
-| JC5 | Revit: γM,A/γM,B, q/g3 por marca na janela; gravação de `TAXA-CA` (+ alvéolos); memorial com a planilha preenchida | 🔶 teste no Revit |
+| JC1 | fecho das saídas e diff LP20 × LP26,5 — feito por `tests/planilha_formulas.py`/`gerar_lp_nbr.py` (no lugar do doc 02) | ✅ 2026-12-08 |
+| JC2 | `engine/lp_nbr_engine.py` (gerado) + 40 casos **por arquivo** no Excel → `tests/golden/lp_nbr_casos.json` | ✅ 2026-12-08 (0 dif.) |
+| JC3 | `engine/lp_nbr.py` + otimizador (γM → continuidade; preenchimento D74 = 2, 3, …); `TAXA-CA` pendente | ✅ 2026-12-08 |
+| JC4 | porte C# (`MotorNbrLP` gerado, `NbrLP`, `ValorPlanilha`) | ✅ 2026-12-08 |
+| JC5 | Revit: γM,A/γM,B, g3, fck capa por marca na janela; gravação de `TAXA-CA` (+ alvéolos); memorial com a planilha PREENCHIM+CONT | código ✅ 2026-12-08 → 🔶 teste no Revit |
 | JT | tabela de esforços por capa no motor J2: `TABELA_CAPAS` + `capacidade()` em `lp_engine.py` / `MotorLP.TabelaCapas` + `Capacidade()`, ligada só com `EntradaLP.tabela_capa` (otimizador/plugin); réplica da planilha intacta (golden do Excel inalterado); golden do otimizador LP regerado; observação no memorial da laje quando capa ≠ 5 ou LP32 | ✅ 2026-12-07 |
 
 Validação: mesmo processo das outras planilhas — Excel 16 via COM neste PC (`tests/recalcular.py`), LibreOffice no da empresa.

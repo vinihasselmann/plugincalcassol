@@ -33,17 +33,27 @@ CASOS = [
     ("LP40 SC 2000 vão 10", "LA24", "LP40", 2000, 5, [10.0]),
     ("LP20 SC 800 capa 7", "LA25", "LP20", 800, 7, [7.2]),
     ("LP50 vão 16 SC 1000", "LA26", "LP50", 1000, 5, [16.0]),
+    # JC3 (2026-12-08): calculadora NBR (LP20/LP26,5) — alvéolos e continuidade (γM,A, γM,B)
+    ("LA01 SC 2500 (Marcelo) → NBR 2 alvéolos", "LA01", "LP26,5", 2500, 7, [7.9]),
+    ("LA01 SC 2500 capa 8 vão 7,80", "LA01", "LP26,5", 2500, 8, [7.8]),
+    ("LP26,5 SC 3500: nem NBR", "LA27", "LP26,5", 3500, 7, [7.9]),
+    ("LP26,5 SC 3500 γ 0,5/0,5 → 3 alvéolos", "LA27", "LP26,5", 3500, 7, [7.9], 0.5, 0.5),
+    ("LP26,5 SC 1500 vão 8: NBR sem preenchimento", "LA28", "LP26,5", 1500, 5, [8.0]),
+    ("LP20 SC 1500 vão 8: nem NBR", "LA03", "LP20", 1500, 5, [8.0]),
+    ("LP20 SC 1000 vão 8,5 γ 0,3/0", "LA29", "LP20", 1000, 5, [8.5], 0.3, 0.0),
 ]
 
 
 def gerar():
     out = []
-    for nome, marca, modelo, sc, capa, vaos in CASOS:
-        r = dimensionar_marca(marca, modelo, sc, capa, vaos)
+    for nome, marca, modelo, sc, capa, vaos, *gamas in CASOS:
+        ga, gb = gamas or (0.0, 0.0)
+        r = dimensionar_marca(marca, modelo, sc, capa, vaos, ga, gb)
         saida = {**dataclasses.asdict(r), "mensagem": r.mensagem}
         if r.alveolos is not None:                                   # JA3
             saida["alveolos"]["texto"] = r.alveolos.texto
-        out.append({"nome": nome, "entrada": {"marca": marca, "modelo": modelo, "sc": sc, "capa": capa, "vaos": vaos},
+        out.append({"nome": nome, "entrada": {"marca": marca, "modelo": modelo, "sc": sc, "capa": capa, "vaos": vaos,
+                                              "gama_a": ga, "gama_b": gb},
                     "saida": saida})
     return out
 
@@ -54,5 +64,5 @@ if __name__ == "__main__":
     json.dump(g, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     for c in g:
         a = c["saida"].get("alveolos")
-        print(f"{c['nome']:38s} {c['saida']['mensagem']}" + (f"  | alvéolos: {a['texto']}" if a else ""))
+        print(f"{c["nome"]:38s} {c['saida']['mensagem']}" + (f"  | alvéolos: {a['texto']}" if a else ""))
     print("golden salvo em", p)

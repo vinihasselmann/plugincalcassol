@@ -47,6 +47,8 @@ public static class Renumerador
     public const double CapaRotina = 5;
     public const string Sobrecarga = "LAJE-Sobrecarga";
     public const string VaoLaje = "LAJE-Vão";
+    public const string AlvQuantidade = "ALVEOLO-Quantidade Preenchida";
+    public const string AlvComprimento = "ALVEOLO-Comprimento Preenchido";
     public const string MesaSupAltura = "MESA SUPERIOR-Altura";
     public const string MesaSupLargura = "MESA SUPERIOR-Largura";
     public const string FamiliaPiso = "Piso";
@@ -68,7 +70,18 @@ public static class Renumerador
         new[] { SecaoAltura, f.Largura }.Concat(f.Apoio).Concat(f.Modelo == "I" && f.Categoria == CategoriaElemento.Viga
             ? new[] { MesaSupAltura, MesaSupLargura } : Array.Empty<string>()).Distinct().ToList();
 
-    public static readonly IReadOnlyList<string> ParametrosLaje = new[] { Espessura, Sobrecarga };
+    public static readonly IReadOnlyList<string> ParametrosLaje = new[] { Espessura, Sobrecarga, AlvQuantidade, AlvComprimento };
+
+    /// <summary>Nome do tipo de piso de laje (rotina + D7): "LA02-LP20 SC=1000".</summary>
+    public static string NomeLaje(string marca, double lpCm, double sc) => $"{marca}-LP{Fmt(lpCm)} SC={Fmt(sc)}";
+
+    /// <summary>JA5 (usuário, 2026-12-08): laje com alvéolos preenchidos = tipo próprio "LA01-LP26.5+2AP69cm"
+    /// (n alvéolos preenchidos com comprimento cm em cada apoio).</summary>
+    public static string NomeLajeAlveolos(string marca, double lpCm, int n, double compCm) => $"{marca}-LP{Fmt(lpCm)}+{n}AP{Fmt(compCm)}cm";
+
+    /// <summary>Nº de alvéolos preenchidos do tipo, se for um inteiro ≥ 1 (senão o tipo é uma laje sem preenchimento).</summary>
+    public static int? AlveolosPreenchidos(double? q) =>
+        q is double v && v >= 1 && Math.Abs(v - Math.Round(v)) < 1e-9 ? (int)Math.Round(v) : null;
 
     /// <summary>fmt(v) da rotina: round(v, 2); inteiro sem casas; senão até 2 casas sem zeros à direita.</summary>
     public static string Fmt(double v)
@@ -91,7 +104,10 @@ public static class Renumerador
             if (t.P(Espessura) is not double esp || t.P(Sobrecarga) is not double sc)
                 return (null, "parametro ausente (Espessura-padrão / LAJE-Sobrecarga)");
             if (marca.Length == 0) return (null, "Marca de tipo vazia");
-            return ($"{marca}-LP{Fmt(esp - (t.P(CapaLaje) ?? CapaRotina))} SC={Fmt(sc)}", null);     // D7
+            double lp = esp - (t.P(CapaLaje) ?? CapaRotina);                                            // D7
+            if (AlveolosPreenchidos(t.P(AlvQuantidade)) is int na && t.P(AlvComprimento) is double comp && comp > 0)
+                return (NomeLajeAlveolos(marca, lp, na, comp), null);                                      // JA5
+            return (NomeLaje(marca, lp, sc), null);
         }
         var f = Familias.FirstOrDefault(x => x.Nome == t.Familia);
         if (f is null) return (null, $"família {t.Familia} não tratada");

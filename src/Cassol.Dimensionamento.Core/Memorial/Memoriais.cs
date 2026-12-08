@@ -82,6 +82,34 @@ public static class Memoriais
         return ms.ToArray();
     }
 
+    // ---------------- JC5: memorial pela calculadora NBR (PREENCHIM+CONT) ----------------
+    private static string RecursoNbr(string lp) => MotorLP.NormalizarLp(lp) switch
+    {
+        "LP20" => "Cassol.Dimensionamento.Core.modelo_lp20_nbr.xlsx",
+        "LP26,5" => "Cassol.Dimensionamento.Core.modelo_lp265_nbr.xlsx",
+        var x => throw new ArgumentException($"calculadora NBR só para LP20/LP26,5 (recebido {x})"),
+    };
+
+    /// <summary>A planilha da calculadora NBR desta LP está embutida? (fica fora do git — só no build do PC da empresa).</summary>
+    public static bool TemModeloNbr(string lp) =>
+        NbrLP.Secoes.Contains(MotorLP.NormalizarLp(lp))
+        && typeof(Memoriais).Assembly.GetManifestResourceInfo(RecursoNbr(lp)) is not null;
+
+    /// <summary>Usuário 2026-12-08: laje que só passa pela calculadora (alvéolos/continuidade) → o memorial é a planilha
+    /// PREENCHIM+CONT preenchida com as entradas da verificação aprovada (mesmo processo da planilha simples).</summary>
+    public static byte[] GerarNbr(VerificacaoNbrLP v, InfoMemorial info)
+    {
+        using var s = typeof(Memoriais).Assembly.GetManifestResourceStream(RecursoNbr(v.Lp))
+                      ?? throw new InvalidOperationException($"planilha da calculadora NBR ({v.Lp}) não embutida neste build");
+        using var ms = new MemoryStream();
+        s.CopyTo(ms);
+        using var p = PlanilhaXlsx.Abrir(ms.ToArray());
+        string aba = p.Abas.First(a => a.StartsWith("Calculadora", StringComparison.Ordinal));
+        var celulas = v.Entradas.Select(kv => CelulaEntrada.N(kv.Key.StartsWith("C!", StringComparison.Ordinal) ? kv.Key[2..]
+                                                                   : throw new InvalidOperationException($"entrada fora da Calculadora: {kv.Key}"), kv.Value));
+        return Preencher(p, aba, celulas, TipologiaMemorial.LP, info);
+    }
+
     private static string Uso(string uso) =>
         UsoTexto.TryGetValue(uso, out var t) ? t : throw new ArgumentException($"uso desconhecido: {uso}");
 
@@ -212,7 +240,11 @@ public static class Memoriais
     public static byte[] Gerar(TipologiaMemorial t, IEnumerable<CelulaEntrada> celulas, InfoMemorial info)
     {
         using var p = PlanilhaXlsx.Abrir(Modelo(t));
-        string aba = Aba(t);
+        return Preencher(p, Aba(t), celulas, t, info);
+    }
+
+    private static byte[] Preencher(PlanilhaXlsx p, string aba, IEnumerable<CelulaEntrada> celulas, TipologiaMemorial t, InfoMemorial info)
+    {
         foreach (var c in celulas)
         {
             if (p.TemFormula(aba, c.Celula))
@@ -260,7 +292,7 @@ public static class Memoriais
             new object?[] { t == TipologiaMemorial.LP ? "Cabos" : "Armadura ativa", i.ArmaduraAtiva },
             new object?[] { "Armadura passiva", i.ArmaduraPassiva },
             new object?[] { "Taxa CP (kg/m³)", i.TaxaCP is double cp ? cp : null },
-            new object?[] { "Taxa CA (kg/m³)", i.TaxaCA is double ca ? ca : null },
+            new object?[] { t == TipologiaMemorial.LP ? "Taxa CA (kg/m², continuidade)" : "Taxa CA (kg/m³)", i.TaxaCA is double ca ? ca : null },
             new object?[] { "Resultado do plugin", i.Resultado },
             new object?[] { "Data", i.Data.ToString("dd/MM/yyyy HH:mm", Br) },
             new object?[] { "Versão do plugin", i.Versao },
