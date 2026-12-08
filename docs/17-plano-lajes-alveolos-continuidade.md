@@ -13,7 +13,7 @@ Estado: **JA0/JC0 ✅ 2026-12-07** (este plano + respostas JQ1–JQ9, JQ11) · *
 
 ## ▶ Onde paramos (2026-12-08, tarde) — calculadora NBR (JC1–JC5)
 **Motivo:** o usuário testou no 30.352-01 e a LA01 (LP26,5, vão 7,80, capa 8) só passava baixando a SC para 2000, mas a planilha
-do Marcelo (`referencias/teste/LAJE 01 - LP26,5 SC2500 LMÁX=07,80M_PLANILHA MARCELO.xlsx`, fora do git) passa a LA01 com **SC 2500**
+do Marcelo (`referencias/teste/LAJE 01 - LP26,5 SC2500 LMÁX=07,80M_PLANILHA MARCELO.xlsx`, no git desde 2026-12-08) passa a LA01 com **SC 2500**
 pela calculadora PREENCHIM+CONT (10 × 12,7 + 2 alvéolos). Pedido: "implementar o motor de cálculo de lajes de forma que passe conforme
 essa planilha".
 - **JC1/JC2 ✅** `tests/planilha_formulas.py` (leitor de fórmulas do Excel → Python/C#: nomes definidos com escopo de aba, fecho das
@@ -41,7 +41,7 @@ essa planilha".
   é por apoio), 2 casas; gravada no tipo (ou nos pisos, se o tipo não tiver o parâmetro) quando a solução NBR é aceita; (5) memorial:
   **planilha simples** quando passa sem a calculadora; quando precisa da calculadora, **a planilha PREENCHIM+CONT preenchida**
   (`Memoriais.GerarNbr` — entradas C!D23/D26–D29/D37/D40/D57/D73/D74; conferido no Excel: D32/D33/D93/D94 = motor). As duas
-  planilhas são embutidas **só se existirem** (`Condition="Exists"` no csproj — ficam fora do git; sem elas, memorial simples + aviso).
+  planilhas são embutidas **só se existirem** (`Condition="Exists"` no csproj — no git desde 2026-12-08 a pedido do usuário; sem elas, memorial simples + aviso).
   A caixa E34 da planilha continua dizendo "Solução não atende" (usa D93) — a aba Plugin explica.
 - **Próximo:** `.\build.ps1` com o Revit fechado → testar LA01 SC 2500 no 30.352-01 (deve sugerir 10 × 12,7 + 2 alvéolos pela NBR);
   testar γM (TAXA-CA gravada), g3/fck editados e "Exportar memorial" (LA01 → planilha PREENCHIM+CONT).
@@ -61,7 +61,7 @@ essa planilha".
 ### Sessão 2026-12-07 (histórico)
 **Feito hoje:** JA0/JC0, JA1, JA2, JT (JQ10), JA3, JA4 — 856 pytest + 1 070 xUnit (só o teste de tempo
 `Pior_caso_do_golden_roda_em_menos_de_1_s` falha na suíte cheia; passa sozinho). Add-in **não** reinstalado depois da JT/JA3/JA4.
-**Planilhas novas fora do git** (envio bloqueado por conter dados da Cassol): `referencias/LAJES DIMENSIONAMENTO A CORTANTE.xlsx`,
+**Planilhas novas** (fora do git até 2026-12-08; agora no git a pedido do usuário): `referencias/LAJES DIMENSIONAMENTO A CORTANTE.xlsx`,
 `referencias/LAJE - LP20 PREENCHIM+CONT.xlsx`, `referencias/LAJE - LP26,5 PREENCHIM+CONT.xlsx`,
 `referencias/TABELA DE ESFORCOS LAJES CASSOL.xls`, `referencias/teste/` — copiar à mão para outro PC (os goldens estão no git).
 

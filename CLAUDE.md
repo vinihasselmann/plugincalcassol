@@ -112,8 +112,8 @@ aprovação do projetista) o novo tipo → relatório/memorial.
   — comprimento cm, tipo = espessura da LP; voltam ao tipo normal quando passam sem alvéolos)
   → 🔶 teste no Revit. **JC1–JC4 ✅ / JC5 código ✅ (2026-12-08)**: calculadora NBR PREENCHIM+CONT (LP20/LP26,5) gerada das planilhas
   (`tests/gerar_lp_nbr.py` → `engine/lp_nbr_engine.py` + `MotorNbrLP.cs`, 0 dif. no Excel), LA01 SC 2500 passa como na planilha do
-  Marcelo; γM,A/γM,B na janela; g3/fck capa editáveis, TAXA-CA gravada, memorial pela planilha PREENCHIM+CONT quando precisa dela (embutida só se existir —
-  fora do git); regra de decisão (≠ E34) aceita — docs/17 §Onde paramos. Depois JK. Planilhas novas de lajes ficam fora do git (só no PC da empresa). 950 pytest + 1 176 xUnit.
+  Marcelo; γM,A/γM,B na janela; g3/fck capa editáveis, TAXA-CA gravada, memorial pela planilha PREENCHIM+CONT quando precisa dela (no git desde 2026-12-08;
+  sem ela o memorial cai na simples); regra de decisão (≠ E34) aceita — docs/17 §Onde paramos. Depois JK. Planilhas de lajes (PREENCHIM+CONT, cortante, tabela de esforços, referencias/teste/) no git desde 2026-12-08 (usuário). 950 pytest + 1 176 xUnit.
   **▶ Para o PC da empresa (2026-12-04, fim do dia no PC de casa):** (1) `git pull` (os ícones
   `referencias/cassol-dimensionamento-icones-v2/` agora vêm pelo git); `.\build.ps1`.
   (2) **ME5** — testar memoriais: "Exportar memorial" (vigas e lajes) e "Gerar memoriais"; abrir 2 de cada tipologia no
