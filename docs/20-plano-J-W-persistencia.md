@@ -158,7 +158,8 @@ a persistência antes do auto-preenchimento porque o valor salvo tem que prevale
 - **Revit**: botão **"Exportar memorial"** na janela "Dimensionar telhas W"; **"Gerar memoriais"** passa a incluir as W (seleção
   ou modelo inteiro). Desde o W4 o "Gerar memoriais" **reaplica as entradas salvas no projeto** (P1) em vigas, lajes e W antes de
   dimensionar — antes usava só as padrão. Sessões das janelas centralizadas em `Revit/Persistencia/SessoesJanelas.cs`.
-- Aceite no Excel 16: ver CHANGELOG (memoriais dos goldens recalculados, incluindo os 40 casos da W).
+- **Aceite no Excel 16 ✅ (2026-12-09)**: memoriais de todos os goldens (L/T/I/R/J/LP + 40 casos da W) recalculados no Excel —
+  360 memoriais, 46 160 células comparadas, **0 diferenças** (pior erro relativo 5e-15; `tests/validar_memorial.py --recalculador excel`).
 - Testes: `MemoriaisTests.Telha_W_preenche_a_planilha_REACAO_e_a_aba_Plugin` + W nos casos dos goldens.
 
 ## U1 — código feito (2026-12-09) → 🔶 teste no Revit

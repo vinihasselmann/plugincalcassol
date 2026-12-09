@@ -8,7 +8,8 @@
 
 ## 2026-12-09 (W4 — memorial da telha W)
 - Planilha `REAÇÃO - TERÇAS W.xlsx` embutida; memorial por marca W (`TERÇA W XX - W53E VÃO=24,34M.xlsx`), botão "Exportar
-  memorial" na janela das W e W no "Gerar memoriais", que agora reaplica as entradas salvas (P1). Detalhes: docs/20 §W4.
+  memorial" na janela das W e W no "Gerar memoriais", que agora reaplica as entradas salvas (P1). Validação no Excel 16: 360
+  memoriais, 46 160 células, 0 diferenças (5e-15). Detalhes: docs/20 §W4.
 
 ## 2026-12-09 (P2 — SC-G1/G2/Q automáticas pelas telhas W)
 - Vigas **T** passam a receber SC-G1/SC-G2/SC-Q pela reação das W apoiadas (como a I; J já tinha), editáveis; o valor salvo (P1)
