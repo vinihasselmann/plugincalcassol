@@ -29,12 +29,12 @@ vigas que recebem W (editável).
 | **W0** | Respostas das dúvidas abaixo (DW1–DW5) |
 | **W1** | Motor da W próprio: `engine/telha_w.py` (réplica da planilha REAÇÃO, célula a célula) + checagem de vão máximo/sugestão de tipo; validação no Excel; golden; porte C# `Core/Telhas/MotorTelhaW.cs` — ✅ 2026-12-09: Excel 16 40 casos / 360 valores / 0 dif. (`tests/validar_excel_w.py`, golden `telha_w_casos.json`); `tests/test_telha_w.py` (45); `Core.Tests/TelhaWTests.cs` (42) |
 | **W2** ✅ | Leitura da W no Revit: marcas `CASSOL-PREO-Viga-W` (tipo W37/W53/W53E, vão = moda de PEÇA-Comprimento, largura) + **apoios** de cada W (em que vigas ela apoia e de que lado — generalizar a detecção que hoje só olha as J, para L/T/I/R/J/U) |
-| **W3** ✅ código (🔶 teste no Revit) | Botão **"Dimensionar telhas W"** (painel Vigas): janela própria (entradas editáveis por marca: tipo, vão, peso, sobrecargas, acidental; resultado: reação 1/2 lados, vão ≤ máximo, sugestão de tipo); gravação no modelo conforme DW2 |
-| **W4** ✅ código (🔶 teste no Revit) | Memorial da W: planilha REAÇÃO preenchida por marca ("Exportar memorial" + "Gerar memoriais"), validação no Excel |
+| **W3** ✅ código, ✅ testado no Revit 2026-12-09 | Botão **"Dimensionar telhas W"** (painel Vigas): janela própria (entradas editáveis por marca: tipo, vão, peso, sobrecargas, acidental; resultado: reação 1/2 lados, vão ≤ máximo, sugestão de tipo); gravação no modelo conforme DW2 |
+| **W4** ✅ código, ✅ testado no Revit 2026-12-09 | Memorial da W: planilha REAÇÃO preenchida por marca ("Exportar memorial" + "Gerar memoriais"), validação no Excel |
 | **J1** | **Separar a J da W**: tirar da J o bloco da cobertura W (telha, lados, vão da terça, peso, largura/espaçamento, telha metálica, sobrecargas, acidental). A J passa a ter: canal + água no canal (RCL4, continua) + **lajes apoiadas** (2 lados, como a T: modelo LP ou 0, vão, revest., acidental, capa — DW3) + **cargas distribuídas SC-G1/SC-G2/SC-Q** (como a I) + pontuais (já tem). Planilha VPJ ajustada (é nossa) + motor + **revalidação no Excel (40 casos)** + goldens J regenerados; motor/planilha da L intocados — ✅ 2026-12-09 (detalhes abaixo) |
-| **J2** ✅ código (🔶 teste no Revit) | Janela/leitura/gravação/memorial da J com as entradas novas (lajes detectadas no modelo como na T) |
-| **P1** ✅ código (🔶 teste no Revit) | **Entradas gravadas no projeto** (DW4): tudo o que o usuário digita por marca (L/T/I/R/J/U/W e lajes LP) + configuração do otimizador (faixa da I, MRU/Msd, Ø) — gravado ao Dimensionar/Aplicar, recarregado ao abrir a janela (marca que sumiu do modelo é ignorada; campo vindo do salvo fica marcado, com "voltar ao valor do modelo") |
-| **P2** ✅ código (🔶 teste no Revit) | **Auto-preenchimento pela W**: vigas onde W apoia recebem SC-G1 = peso próprio W + telha, SC-G2 = sobrecarga permanente, SC-Q = acidental (× lados), com aviso "vindo das terças W …", editável (o valor digitado/salvo prevalece) |
+| **J2** ✅ código, ✅ testado no Revit 2026-12-09 | Janela/leitura/gravação/memorial da J com as entradas novas (lajes detectadas no modelo como na T) |
+| **P1** ✅ código, ✅ testado no Revit 2026-12-09 | **Entradas gravadas no projeto** (DW4): tudo o que o usuário digita por marca (L/T/I/R/J/U/W e lajes LP) + configuração do otimizador (faixa da I, MRU/Msd, Ø) — gravado ao Dimensionar/Aplicar, recarregado ao abrir a janela (marca que sumiu do modelo é ignorada; campo vindo do salvo fica marcado, com "voltar ao valor do modelo") |
+| **P2** ✅ código, ✅ testado no Revit 2026-12-09 | **Auto-preenchimento pela W**: vigas onde W apoia recebem SC-G1 = peso próprio W + telha, SC-G2 = sobrecarga permanente, SC-Q = acidental (× lados), com aviso "vindo das terças W …", editável (o valor digitado/salvo prevalece) |
 | **U1** | Viga U (CL7): geometria do canal em degrau (DU1) → mesma rota da J (motor da J com canal da U) — código ✅ 2026-12-09 (§U1) |
 | **SL8** | Teste da T sem laje no Revit (pendente) |
 
@@ -167,7 +167,7 @@ a persistência antes do auto-preenchimento porque o valor salvo tem que prevale
   Corrigido: fundo por ponta = fundo mais baixo (bbox) + desnível do eixo naquela ponta (`ApoiosTelhaW.Detectar` e `LeitorVigasJ`).
   Vale para a janela das W (apoios), T/I (SC automáticas) e J.
 
-## U1 — código feito (2026-12-09) → 🔶 teste no Revit
+## U1 — feito (2026-12-09) — ✅ testado no Revit 2026-12-09 (com o canal editável)
 - **Rota**: a U entra na **mesma pilha da J** (aba J do "Dimensionar vigas" — título "Vigas calha J / U" quando há U —, motor,
   otimizador, limites "J" e planilha VPJ). Nada da L/J mudou de resultado (goldens J intocados).
 - **Canal em degrau → trapézio equivalente** (planilha VP-J só tem topo/fundo/profundidade): mesmo topo, mesma profundidade e
@@ -213,3 +213,12 @@ a persistência antes do auto-preenchimento porque o valor salvo tem que prevale
   18, Profundidade da Borda 15, Espessura da Borda 8). Hipótese que fecha as áreas do catálogo (0,202 / 0,222 / 0,242 m², erro
   < 0,3 %): bloco bw 40 × h; canal = trapézio 24 → 20 nos primeiros 15 cm (borda de 8 = (40 − 24)/2) + trapézio 20 → 10 nos 3 cm
   de baixo (profundidade total 18). Área do canal 375 cm² → U8-60x40 = 2 400 − 375 = 2 025 cm². Confirmar com um corte cotado.
+
+## Próximos passos (2026-12-09, depois dos testes do usuário)
+Plano J × W × persistência **concluído** (W0–W4, J1, J2, P1, P2, U1; SL8 e ME5 testados). O que resta no projeto:
+1. **Instalador (etapa 10, docs/16)** — gerar a versão nova (`ferramentas\instalador\gerar-instalador.ps1`) e instalar num PC
+   **sem o projeto** (único item 🔶 do docs/16).
+2. **PC da empresa** — `git pull` + `.\build.ps1` (Revit fechado) para ficar igual ao de casa.
+3. **Conferência à mão da T** com planilhas reais de obra (pendente de vigas; L, I, R e J já conferidas).
+4. ~~P12~~ ✅ fica conforme o desenho. ~~Fórmulas suspeitas~~ ✅ todas ficam conforme a planilha (usuário 2026-12-09).
+5. **Fase 3 — pilares**: iniciada 2026-12-09 → docs/21-plano-pilares.md.

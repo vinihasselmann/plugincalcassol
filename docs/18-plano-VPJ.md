@@ -62,9 +62,9 @@ Toda mudança de fórmula fica listada em `docs/02-planilha-VPJ.md` (célula →
 | CL2 | `engine/vpj_engine.py` (cópia da L + diferenças) + `tests/validar_excel_vpj.py` (40 casos no Excel 16 → 0 dif.) + golden `vpj_casos.json` + `test_vpj.py` (inclui "cópia só difere da L nos pontos listados") | ✅ 2026-12-08 — 40 casos no Excel 16: 0 diferenças, 7e-14 (29 grandezas/caso); J60-40x60 = planilha |
 | CL3 | `engine/vpj_otimizador.py` (regras RCL — QC7–QC10: seções candidatas, protensão, camadas) + golden | ✅ 2026-12-08 — golden `otimizador_vpj_casos.json` (13 casos), `test_vpj_otimizador.py`; QC14/QC15 propostas |
 | CL4 | porte C# `Core/Vigas/VPJ/` (cópias da L, bit a bit com os goldens) | ✅ 2026-12-08 — `MotorVPJ` 40/40 Excel + Python (1e-9), `OtimizadorVPJ` 13/13 com o golden (~5 s os 13); `MotorVPJTests`, `OtimizadorVPJTests` |
-| CL5 | Revit: leitura da família J (e U), aba **J** nas janelas do "Dimensionar vigas" (como a R), gravação (TAXA-CA/CP; tipo novo `J{h}-{b}x{lado menor}cm-{marca}` se a seção mudar — D9 do Renumerar), memorial = planilha nova | código ✅ 2026-12-08 (§7) + memorial J ✅ (planilha VPJ, 40 casos no Excel: 0 dif. — docs/15 §Calha J); 🔶 teste no Revit |
+| CL5 | Revit: leitura da família J (e U), aba **J** nas janelas do "Dimensionar vigas" (como a R), gravação (TAXA-CA/CP; tipo novo `J{h}-{b}x{lado menor}cm-{marca}` se a seção mudar — D9 do Renumerar), memorial = planilha nova | código ✅ 2026-12-08 (§7) + memorial J ✅ (planilha VPJ, 40 casos no Excel: 0 dif. — docs/15 §Calha J); ✅ testado no Revit (CL6) |
 | CL6 | teste do usuário no Revit (Paletrans: V01/V02 J60-40x60) | |
-| CL7 | viga **U** (depois da J): mesma pilha se a geometria couber nas duas faixas (QC2) | código ✅ 2026-12-09 — canal em degrau como trapézio equivalente (docs/20 §U1); 🔶 teste no Revit |
+| CL7 | viga **U** (depois da J): mesma pilha se a geometria couber nas duas faixas (QC2) | código ✅ 2026-12-09 — canal em degrau editável, trapézio equivalente (docs/20 §U1); ✅ testado no Revit 2026-12-09 |
 
 ## 5. Dúvidas para o usuário (QC)
 | # | Pergunta | Proposta do Claude |

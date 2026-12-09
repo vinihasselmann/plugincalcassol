@@ -140,7 +140,14 @@ aprovação do projetista) o novo tipo → relatório/memorial.
   **J1 ✅** (J sem a W: lajes dos 2 lados só como carga + capa + SC-G1/G2/Q; planilha VPJ regenerada, Excel 40 casos 0 dif.; W detectada
   → SC pela planilha REAÇÃO; 1 297 pytest + 1 521 xUnit). **W2/W3 ✅** (testada no Revit; + SC-G1/G2/Q automáticas pelas W nas vigas **I** — `Core/Telhas/CargasW.cs`, docs/20 §W nas vigas I). **J2 código ✅** (lajes da J lidas do modelo, pior caso da marca; 1 532 xUnit) → 🔶 teste no Revit (botão "Dimensionar telhas W": leitura por marca,
   apoios em qualquer viga, reação 1/2 lados, troca para tipo W existente — RW3; `Core/Telhas/LeituraW.cs`, `Revit/Telhas/`; 1 528 xUnit)
-  → 🔶 teste no Revit (J2). **P1 código ✅** (entradas gravadas no .rvt — Extensible Storage, só o que difere do modelo; docs/20 §P1; 1 536 xUnit) → 🔶 teste no Revit. **P2 código ✅** (SC pelas W na T/I/J; L/R só aviso — a carga não entra; docs/20 §P2; 1 538 xUnit). **W4 código ✅** (memorial da W, planilha REAÇÃO; "Gerar memoriais" reaplica as entradas salvas). **U1 código ✅** (viga U na aba J: canal em degrau editável → trapézio equivalente, `mapeamento_parametros_vpu.json`, tipo `U{h}-{bw}x{h}cm-{marca}`, memorial VPU; docs/20 §U1; 1 543 xUnit) → 🔶 teste no Revit (J2, P1, P2, W4, U1), depois SL8/ME5. CL6, JA5, JK2 ✅ no Revit; QC12–QC15 aceitas; SL-d fechada.
+  → 🔶 teste no Revit (J2). **P1 código ✅** (entradas gravadas no .rvt — Extensible Storage, só o que difere do modelo; docs/20 §P1; 1 536 xUnit) → 🔶 teste no Revit. **P2 código ✅** (SC pelas W na T/I/J; L/R só aviso — a carga não entra; docs/20 §P2; 1 538 xUnit). **W4 código ✅** (memorial da W, planilha REAÇÃO; "Gerar memoriais" reaplica as entradas salvas). **U1 código ✅** (viga U na aba J: canal em degrau editável → trapézio equivalente, `mapeamento_parametros_vpu.json`, tipo `U{h}-{bw}x{h}cm-{marca}`, memorial VPU; docs/20 §U1; 1 543 xUnit) — **J2, P1, P2, W4, U1, SL8 e ME5 testados no Revit pelo usuário (2026-12-09) ✅.** Próximos: docs/20 §Próximos passos. P12 e fórmulas suspeitas: **ficam conforme desenho/planilha** (2026-12-09).
+- **▶ Fase 3 — pilares (2026-12-09): docs/21-plano-pilares.md** — fluxo manual (Ftool → planilha REV.09 → P-Calc 1.4 → TAXA = MROUND(ρ·8000+20;10)); P-Calc = Java (reproduzível); proposta: solver de pórtico próprio + planilha REV.09 replicada + P-Calc reimplementado; PQ1–PQ13 respondidas (RP1–RP10: config do `P1`, My = 10 % Mx, vento 80 kgf/m² × faixa × 0,7/0,4 nos 2 sentidos, TAXA-CA, troca de seção, arranjo automático editável, **janela idêntica ao P-Calc**). Plano de ataque PI1–PI6 e **▶ Onde paramos** em docs/21. P-Calc descompilado só local (`ferramentas/pcalc-local/`, gitignored; `ferramentas/pcalc/README.md`). **PI1 ✅** (mapa do P-Calc: `docs/02-pcalc.md`). **PI2a ✅** (oráculo `ferramentas/pcalc/oraculo.js` → golden
+  `tests/golden/pcalc_casos.json`, 56 casos, P1 = FS 1,29). **PI2b ✅** (`engine/pcalc_engine.py`: 49/49 verificações e 7/7 dimensionamentos = P-Calc, erro ≤ 1,6e-15;
+  `tests/test_pcalc.py`). **PC7 ✅** (biapoiado, l = tramo).
+  **PI3 ✅** (`engine/pilar_levantamento.py` = REV.09: 40 casos no Excel, 0 dif.; `docs/02-planilha-pilares.md`).
+  **PI4a ✅** (`engine/portico.py`: pórtico plano + vento 2 sentidos; PÓRTICO 0X = planilha, P1 37,47 / P2 22,73; dúvidas
+  PQ14–PQ16 em docs/21 → RP11–RP13). **PI5 ✅** `Core/Pilares/` (P-Calc 49+7/56 = golden do P-Calc; REV.09 40/40 = Excel;
+  pórtico 25/25; `OtimizadorPilar` = `engine/pilar_otimizador.py`, troca de seção PQ17 a confirmar). 1 464 pytest + 1 687 xUnit. **Próximo: PI6a** (leitura Revit). CL6, JA5, JK2 ✅ no Revit; QC12–QC15 aceitas; SL-d fechada.
 - Trabalho em **dois computadores** (empresa e casa), sincronizados por git: registrar TUDO que for feito/decidido
   nos docs (CHANGELOG, docs/0x, CLAUDE.md) — nada pode ficar só na conversa. PC de casa: Excel 16 sim,
   LibreOffice não; `rvt-exemplo/`, `calcvigas-main/`, `CassolPreCalc/` existem só no PC da empresa.
@@ -220,6 +227,9 @@ Paridade das regras: `tests/comparar_otimizador_app.py` (15/15 + 4 divergências
 - `docs/16-instalador.md` — etapa 10, pacote de instalação para outros PCs (`ferramentas/instalador/`)
 - `docs/02-planilha-VPJ.md` — planilha nova da viga calha J (cópia da L; diferenças célula a célula)
 - `docs/18-plano-VPJ.md` — plano das vigas calha J/U (planilha nova = cópia da L, motor = cópia da L como a R; dúvidas QC1–QC11)
+- `docs/02-pcalc.md` — mapa do P-Calc 1.4 (fórmulas, fluxo, 2ª ordem, FS, dimensionamento automático, telas/gráficos)
+- `docs/02-planilha-pilares.md` — mapa da planilha REV.09 (Fz máx/mín, TAXA; observações SP1–SP6)
+- `docs/21-plano-pilares.md` — fase 3, pilares (fluxo manual, análise do P-Calc, regras RP1–RP13, dúvidas PQ, fases PI)
 - `docs/10-plano-VPR.md` — plano da viga R (motor da L, regras RR1–RR8, família R no Revit, fases R0–R4)
 - `config/mapeamento_parametros.json` — parâmetros Revit ↔ EntradaVPL (conferidos no rvt-exemplo)
 - `PROMPTS.md` — roteiro de implementação passo a passo

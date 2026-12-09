@@ -1,5 +1,42 @@
 # Changelog
 
+## 2026-12-09 (PI5 — pilares em C#)
+- `Core/Pilares/PCalc/`: porte do P-Calc (verificação + dimensionamento automático) — 49 verificações e 7 dimensionamentos
+  iguais ao golden do próprio P-Calc. `Core/Pilares/LevantamentoPilar.cs` (REV.09, 40 casos = Excel; `pilar_bases.json`
+  embutido), `Portico.cs` (25 casos = Python), `OtimizadorPilar.cs` (novo oráculo `engine/pilar_otimizador.py`: esforços do
+  P-Calc, arranjo de menor custo, troca de seção PQ17, iteração pórtico ↔ seções; golden `pilar_otimizador_casos.json`).
+- PQ14–PQ16 respondidas → RP11 (momento de topo = pórtico), RP12 (biela GENERICO do Ftool = telhas W), RP13 (seção real).
+- PC9: divisão por zero no `Dimensiona` do Python (Java dá Infinity) corrigida com `jdiv`.
+
+## 2026-12-09 (PI4a — pórtico plano)
+- `engine/portico.py`: solver de pórtico plano (rótulas por condensação) + modelo Cassol do Ftool (pilares engastados, vigas
+  rotuladas, vento 80 kgf/m² × faixa × 0,7/0,4 nos dois sentidos, excentricidade). `PÓRTICO 0X.ftl` reproduzido: P1 37,47 e
+  P2 22,73 tf·m, iguais à REV.09 (g = 9,81). `tests/test_portico.py` (11) + golden `tests/golden/portico_casos.json` (25).
+  Dúvidas PQ14–PQ16 (momento de topo 0 × 0,01; seção das vigas; seção real dos pilares).
+
+## 2026-12-09 (PI3 — planilha REV.09 dos pilares)
+- `engine/pilar_levantamento.py` + `engine/pilar_bases.json` (`tests/gerar_pilar_bases.py`): réplica da aba do pilar, DADOS DA OBRA,
+  terças W e TAXA (MROUND). Validação no Excel 16 (`tests/validar_excel_pilares.py`): 40 casos, 2 152 valores, 0 diferenças;
+  golden `tests/golden/pilar_levantamento_casos.json`; `tests/test_pilar_levantamento.py` (47). Mapa: `docs/02-planilha-pilares.md`.
+- PC7 decidido: biapoiado com l = altura do tramo (como o fluxo manual).
+
+## 2026-12-09 (PI2b — P-Calc em Python)
+- `engine/pcalc_engine.py`: réplica do P-Calc 1.4 (seção retangular) — verificação (2ª ordem métodos 1–5, momento mínimo, FS) e
+  dimensionamento automático (menor custo). 49/49 verificações e 7/7 dimensionamentos iguais ao golden do próprio programa
+  (erro relativo máx. 1,6e-15). `tests/test_pcalc.py` (106 testes; `PCALC_LENTO=1` para os dimensionamentos pesados).
+
+## 2026-12-09 (PI2a — oráculo do P-Calc)
+- `ferramentas/pcalc/oraculo.js`: roda o cálculo do próprio P-Calc 1.4 (jar local, jjs do Java 8) sem abrir janela —
+  verificação (cadeia do `JFramePrincipal.verifica`) e dimensionamento automático (`Dimensiona`).
+- `tests/gerar_golden_pcalc.py` → `tests/golden/pcalc_casos.json` (56 casos; P1 = FS 1,29 igual ao arquivo salvo;
+  determinístico) + `tests/test_pcalc_golden.py`. 1 300 pytest.
+
+## 2026-12-09 (PI1 — mapa do P-Calc)
+- `docs/02-pcalc.md`: unidades (tf, cm, tf/cm²), entradas (`Dados`, padrões e valores do `P1`), cadeia de cálculo
+  (DiscretizaSecao → CurvaMr → CalculaMomCurv → CalculaEsforcos → CalculaFs → CalculaFsMomentoMin), métodos de 2ª ordem 1–5,
+  αb/λ1/momento mínimo, FS, dimensionamento automático (limites de barras, busca gulosa, menor custo), telas e gráficos para a
+  janela idêntica (RP10). Observações PC1–PC7 (ficam como no P-Calc).
+
 ## 2026-12-09 (correção — W inclinada não apoiava na viga I)
 - Relato do usuário: a I não recebia SC-G1/G2/Q das W (a J recebia). Causa (modelo 30.362): a W é inclinada (eixo de z 1518 a 1558);
   o detector comparava o fundo **mais baixo** da W (1465, ponta da J) com o topo de todas as vigas → na ponta alta (I, topo 1505) a

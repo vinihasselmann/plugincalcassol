@@ -45,9 +45,12 @@ Atualize este arquivo quando a engenharia responder. Marque com ✅ e a data.
 | T22 | VP-T bw 25 leve pode não fechar a faixa RT2 (degraus de protensão grandes — docs/03 §VP-T, golden `bw25_vao6`). Manter NÃO PASSA (como P7 da L) ou abrir exceção? | ✅ 2026-12-03 — rodada 1 continua NÃO PASSA (P7); com a opção **"Testar viga sem protensão"** (último recurso, L e T) passa só com barras — docs/03 §Último recurso (`bw25_vao6` → T45/25x25 4Ø20; V08 → T45/25x40 2Ø20) |
 | # | Pergunta | Valor provisório no código |
 |---|---|---|
-| P12 | PDF/DWG: "I5-135x60" tem base cotada 40 — rótulo correto? | mantido como no desenho |
+| P12 | PDF/DWG: "I5-135x60" tem base cotada 40 — rótulo correto? | ✅ 2026-12-09 — **fica conforme o desenho** (usuário) |
 
 ## Fórmulas da planilha que parecem inconsistentes (o motor reproduz como está)
+**Decisão do usuário (2026-12-09): todas as fórmulas ficam conforme a planilha** — nada abaixo será "corrigido"; a lista fica
+só como registro. Vale para planilhas futuras (pilares etc.): replicar como está.
+
 | Célula | Observação |
 |---|---|
 | H113 | σinf no ato soma só `G99` (cordoalhas inferiores); H112 soma inferiores + superiores (`C107+C110`). |

@@ -37,7 +37,7 @@ Iniciado 2026-12-04 (PC de casa). Etapa adiada desde 2026-11-26 para depois das 
 
 ## Aceite
 Memoriais gerados pelo C# para os casos dos goldens, recalculados no Excel (`tests/recalcular.py`), batem com os goldens
-(mesmas células comparadas pelos validadores). 🔶 Usuário abre 2 memoriais de cada tipologia no Excel e confere.
+(mesmas células comparadas pelos validadores). ✅ Conferido pelo usuário (ME5, 2026-12-09).
 
 ## Fases
 | Etapa | Entrega | Estado |
@@ -47,7 +47,7 @@ Memoriais gerados pelo C# para os casos dos goldens, recalculados no Excel (`tes
 | ME2 | Core `Memorial/Memoriais.cs` (células por tipologia L/R/T/I/LP + aba Plugin + resumo) + `MemoriaisTests` (7) + **validação no Excel 16** (`tests/validar_memorial.py`): **200 memoriais (40 por tipologia), 23.520 células, 0 diferenças, erro máx. 5e-15** | ✅ 2026-12-04 |
 | ME3 | Revit `Memorial/MontadorMemoriais.cs` + `ExportadorMemoriais.cs`: botão **"Exportar memorial"** habilitado na janela do Dimensionar vigas (abas L/T/I/R) e novo na do Dimensionar lajes; pasta escolhida → "Memoriais AAAA-MM-DD HHMM" | ✅ código 2026-12-04 |
 | ME4 | `Comandos/GerarMemoriaisCmd` — botão **"Gerar memoriais"** (painel novo "Memoriais"): lê vigas + lajes, dimensiona com as entradas padrão numa janela de progresso, grava (não altera o modelo) | ✅ código 2026-12-04 |
-| ME5 | teste do usuário no Revit/Excel (abrir 2 memoriais de cada tipologia; conferir a aba "Plugin" e o resumo) | 🔶 próxima |
+| ME5 | teste do usuário no Revit/Excel (abrir 2 memoriais de cada tipologia; conferir a aba "Plugin" e o resumo) | ✅ 2026-12-09 (usuário) |
 
 ## Telha W (W4, 2026-12-09 — docs/20 §W4)
 - Planilha-modelo = `referencias/REAÇÃO - TERÇAS W.xlsx` (aba Planilha1), embutida como `modelo_w.xlsx`; células C3, C5, C7:C11,

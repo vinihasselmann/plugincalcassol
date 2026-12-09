@@ -39,3 +39,6 @@ planilha_mao/
 
 # pacote de instalação gerado (ferramentas/instalador/gerar-instalador.ps1)
 dist/
+
+# P-Calc descompilado (só local — nunca no git; docs/21)
+ferramentas/pcalc-local/
