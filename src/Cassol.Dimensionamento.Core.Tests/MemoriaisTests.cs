@@ -1,10 +1,12 @@
-using System.Globalization;
+﻿using System.Globalization;
 using System.IO.Compression;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 using Cassol.Dimensionamento.Core.LajeAlveolar;
 using Cassol.Dimensionamento.Core.Memorial;
+using Cassol.Dimensionamento.Core.Telhas;
 using Cassol.Dimensionamento.Core.Vigas.VPI;
+using Cassol.Dimensionamento.Core.Vigas.VPJ;
 using Cassol.Dimensionamento.Core.Vigas.VPL;
 using Cassol.Dimensionamento.Core.Vigas.VPR;
 using Cassol.Dimensionamento.Core.Vigas.VPT;
@@ -25,7 +27,10 @@ public class MemoriaisTests
     {
         foreach (var (arq, t) in new[] { ("vpl_casos.json", TipologiaMemorial.L), ("vpr_casos.json", TipologiaMemorial.R),
                                          ("vpt_casos.json", TipologiaMemorial.T), ("vpi_casos.json", TipologiaMemorial.I),
-                                         ("lp_casos.json", TipologiaMemorial.LP) })
+                                         ("lp_casos.json", TipologiaMemorial.LP), ("vpj_casos.json", TipologiaMemorial.J),
+                                         // SL6 (docs/19): sem laje — laje "0" vai como número 0 (texto dava #N/D)
+                                         ("vpt_sem_laje_casos.json", TipologiaMemorial.T), ("vpi_sem_laje_casos.json", TipologiaMemorial.I),
+                                         ("telha_w_casos.json", TipologiaMemorial.W) })   // W4 (2026-12-09)
         {
             var casos = Golden.Carregar(arq);
             for (int i = 0; i < Math.Min(max, casos.Count); i++)
@@ -36,7 +41,9 @@ public class MemoriaisTests
                     TipologiaMemorial.L => G(Memoriais.Celulas(e.Deserialize<EntradaVPL>(Golden.Opcoes)!), en => Memoriais.Gerar(e.Deserialize<EntradaVPL>(Golden.Opcoes)!, Info)),
                     TipologiaMemorial.R => G(Memoriais.Celulas(e.Deserialize<EntradaVPR>(Golden.Opcoes)!), en => Memoriais.Gerar(e.Deserialize<EntradaVPR>(Golden.Opcoes)!, Info)),
                     TipologiaMemorial.T => G(Memoriais.Celulas(e.Deserialize<EntradaVPT>(Golden.Opcoes)!), en => Memoriais.Gerar(e.Deserialize<EntradaVPT>(Golden.Opcoes)!, Info)),
+                    TipologiaMemorial.J => G(Memoriais.Celulas(e.Deserialize<EntradaVPJ>(Golden.Opcoes)!), en => Memoriais.Gerar(e.Deserialize<EntradaVPJ>(Golden.Opcoes)!, Info)),
                     TipologiaMemorial.I => G(Memoriais.Celulas(e.Deserialize<EntradaVPI>(Golden.Opcoes)!), en => Memoriais.Gerar(e.Deserialize<EntradaVPI>(Golden.Opcoes)!, Info)),
+                    TipologiaMemorial.W => G(Memoriais.Celulas(e.Deserialize<EntradaW>(Golden.Opcoes)!), en => Memoriais.Gerar(e.Deserialize<EntradaW>(Golden.Opcoes)!, Info)),
                     _ => G(Memoriais.Celulas(e.Deserialize<EntradaLP>(Golden.Opcoes)!), en => Memoriais.Gerar(e.Deserialize<EntradaLP>(Golden.Opcoes)!, Info)),
                 };
                 yield return (t, i, c, x, casos[i]!);
@@ -62,7 +69,7 @@ public class MemoriaisTests
             }
             n++;
         }
-        Assert.Equal(20, n);
+        Assert.Equal(36, n);   // 9 goldens × 4 (SL6: + vpt/vpi_sem_laje; W4: + telha_w)
     }
 
     [Fact]
@@ -159,9 +166,11 @@ public class MemoriaisTests
         if (string.IsNullOrEmpty(saida)) return;
         Directory.CreateDirectory(saida);
         var indice = new JsonArray();
-        foreach (var (t, i, _, xlsx, caso) in Casos())
+        var seq = new Dictionary<TipologiaMemorial, int>();   // numeração contínua por tipologia (T normal + T sem laje)
+        foreach (var (t, _, _, xlsx, caso) in Casos())
         {
-            string nome = $"{t}_{i:000}.xlsx";
+            seq[t] = seq.GetValueOrDefault(t) + 1;
+            string nome = $"{t}_{seq[t] - 1:000}.xlsx";
             File.WriteAllBytes(Path.Combine(saida, nome), xlsx);
             var esperado = new JsonObject();
             var celulas = caso["excel_celulas"]?.AsObject();
@@ -170,5 +179,79 @@ public class MemoriaisTests
             indice.Add(new JsonObject { ["arquivo"] = nome, ["aba"] = Memoriais.Aba(t), ["esperado"] = esperado });
         }
         File.WriteAllText(Path.Combine(saida, "indice.json"), indice.ToJsonString());
+    }
+
+    [Fact]
+    public void T_sem_laje_grava_zero_numerico_e_observa_cargas_SC_e_capa_simbolica()   // SL6 (docs/19)
+    {
+        var e = new EntradaVPT
+        {
+            LajeE = "0", VaoLajeE = 0, RevE = 0, AcdE = 0, LajeD = "0", VaoLajeD = 0, RevD = 0, AcdD = 0,
+            Capa = TabelasVPT.CapaZero, ScG1 = 1.0, ScG2 = 0.5, ScQ = 1.5,
+        };
+        var c = Memoriais.Celulas(e);
+        Assert.Contains(c, x => x.Celula == "C67" && x.Numero == 0 && x.Texto is null);   // número 0 (texto dava #N/D)
+        Assert.Contains(c, x => x.Celula == "C68" && x.Numero == 0 && x.Texto is null);
+        Assert.Contains("SC-G1 1", Memoriais.CargasDistribuidasT(e));
+        Assert.Contains("capa zero", Memoriais.CapaSimbolicaT(e));
+        Assert.Null(Memoriais.CargasDistribuidasT(new EntradaVPT()));
+        Assert.Null(Memoriais.CapaSimbolicaT(new EntradaVPT()));
+        using var p = PlanilhaXlsx.Abrir(Memoriais.Gerar(e, Info));
+        Assert.Equal("0", p.Ler(Memoriais.Aba(TipologiaMemorial.T), "C67"));
+        var i = Memoriais.Celulas(new EntradaVPI { LajeE = "0", LajeD = "LP20" });
+        Assert.Contains(i, x => x.Celula == "C63" && x.Numero == 0 && x.Texto is null);
+        Assert.Contains(i, x => x.Celula == "C64" && x.Texto == "LP20");
+    }
+
+    [Fact]
+    public void Calha_J_grava_lajes_dos_dois_lados_capa_e_SC_sem_mexer_em_formulas()
+    {
+        // J1 (2026-12-09): a cobertura W saiu da J; laje "0" vai como número 0 (texto dá #N/D no PROCV, como na T/I)
+        var e = new EntradaVPJ { LajeE = "0", VaoLajeE = 0, LajeD = "LP26,5", VaoLajeD = 8, CapaLaje = 7, ScG1 = 0.3, ScG2 = 0.2, ScQ = 0.1 };
+        var c = Memoriais.Celulas(e);
+        Assert.Contains(c, x => x.Celula == "C39" && x.Numero == 0 && x.Texto is null);
+        Assert.Contains(c, x => x.Celula == "C41" && x.Texto == "LP26,5");
+        using var p = PlanilhaXlsx.Abrir(Memoriais.Gerar(e, Info));
+        Assert.Equal(("7", "0.3", "0.2", "0.1"), (p.Ler("VP-J", "K43"), p.Ler("VP-J", "K44"), p.Ler("VP-J", "K45"), p.Ler("VP-J", "K46")));
+        Assert.True(p.TemFormula("VP-J", "C30") && p.TemFormula("VP-J", "D41") && p.TemFormula("VP-J", "E41"));
+        Assert.Equal("VIGA 01 - VPJ 40X80.xlsx", Memoriais.NomeArquivoViga("V01", TipologiaMemorial.J, 40, 80));
+    }
+
+    [Fact]
+    public void Telha_W_preenche_a_planilha_REACAO_e_a_aba_Plugin()   // W4 (2026-12-09)
+    {
+        var e = new EntradaW { Vao = 24.34, Tipo = "W53E", Acidental = 50 };
+        var c = Memoriais.Celulas(e);
+        Assert.Contains(c, x => x.Celula == "C5" && x.Numero == 210);          // peso vazio = tabela do tipo
+        using var p = PlanilhaXlsx.Abrir(Memoriais.Gerar(e, Info with { Marca = "W02", Secao = "W53E" }));
+        Assert.Equal(("24.34", "50"), (p.Ler("Planilha1", "C3"), p.Ler("Planilha1", "C13")));
+        Assert.True(p.TemFormula("Planilha1", "C6") && p.TemFormula("Planilha1", "C16") && p.TemFormula("Planilha1", "C27"));
+        var textos = Enumerable.Range(1, 20).Select(l => (p.Ler(Memoriais.AbaPlugin, $"A{l}") ?? "") + "|" + (p.Ler(Memoriais.AbaPlugin, $"B{l}") ?? "")).ToList();
+        Assert.Contains("Tipo W|W53E", textos);
+        var (um, dois) = Memoriais.TextosReacao(MotorTelhaW.Calcular(e));
+        Assert.Contains("/", um); Assert.Contains("/", dois);
+        Assert.Equal("TERÇA W 02 - W53E VÃO=24,34M.xlsx", Memoriais.NomeArquivoW("W02", "w53e", 24.34));
+    }
+
+    [Fact]
+    public void Viga_U_usa_a_planilha_VPJ_com_observacao_do_canal_equivalente()   // U1 (2026-12-09)
+    {
+        var e = new EntradaVPJ { CanalTopo = 24, CanalFundo = 2 * 375.0 / 18 - 24, CanalProf = 18 };
+        using var p = PlanilhaXlsx.Abrir(Memoriais.GerarU(e, Info with { Marca = "V07", Secao = "U60-40x60cm" }, "topo 24 → meio 20 em 15 cm → fundo 10, profundidade 18 cm"));
+        Assert.Equal("24", p.Ler("VP-J", "K38"));
+        var textos = string.Join(" ¶ ", Enumerable.Range(1, 40).Select(l => (p.Ler(Memoriais.AbaPlugin, $"A{l}") ?? "") + "|" + (p.Ler(Memoriais.AbaPlugin, $"B{l}") ?? "")));
+        Assert.Contains("Viga U (canal em degrau, planilha VP-J)", textos);
+        Assert.Contains("trapézio equivalente", textos);
+        Assert.Equal("VIGA 07 - VPU 40X60.xlsx", Memoriais.NomeArquivoViga("V07", TipologiaMemorial.U, 40, 60));
+    }
+
+    [Fact]
+    public void Laje_com_continuidade_simples_preenche_P1_e_L6()   // JK2
+    {
+        var c = Memoriais.Celulas(new EntradaLP(800, 13, 5), 1600, 35);
+        Assert.Contains(c, x => x.Celula == "P1" && x.Numero == 1600);
+        Assert.Contains(c, x => x.Celula == "L6" && x.Numero == 35);
+        Assert.Equal(3, Memoriais.Celulas(new EntradaLP(800, 13, 5)).Count);       // sem continuidade: como antes
+        Assert.NotEmpty(Memoriais.Gerar(new EntradaLP(800, 13, 5), Info, 1600, 35));
     }
 }

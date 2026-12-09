@@ -7,6 +7,7 @@ public static class TabelasVPT
     public static readonly IReadOnlyDictionary<string, (double PP, double Esp, double Apoio)> Lajes =
         new Dictionary<string, (double, double, double)>
         {
+            ["0"] = (0, 0, 0),            // N66:Q66 — sem laje (SL1, docs/19)
             ["LP15"] = (250, 15, 8),
             ["LP20"] = (290, 20, 10),
             ["LP26,5"] = (370, 27, 14),
@@ -40,6 +41,10 @@ public static class TabelasVPT
 
     /// <summary>Valor no lugar de "0 cordoalhas" (evita #DIV/0!), como na VP-L.</summary>
     public const double CordZero = 0.0001;
+
+    /// <summary>SL-e (usuário 2026-12-09): capa simbólica da T sem laje dos dois lados (capa 0 → a.cap = 0 → #DIV/0! na
+    /// planilha). O otimizador usa este valor no lugar de 0; a janela mostra 0. docs/19.</summary>
+    public const double CapaZero = 0.001;
 
     /// <summary>Colunas V…DR dos diagramas.</summary>
     public const int NPontos = 101;

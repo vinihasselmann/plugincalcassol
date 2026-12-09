@@ -92,3 +92,16 @@ def test_g3_e_fck_capa_informados_pelo_usuario_chegam_na_calculadora():
     assert (a.escolha, a.n_alveolos) == ("10 x 12,7mm", 2)        # = planilha do Marcelo
     assert a.nbr.g3 == pytest.approx(5.0) and a.nbr.q == pytest.approx(20.0)
     assert a.nbr.critica == pytest.approx(27.83017376574645)
+
+
+def test_continuidade_automatica_acha_o_menor_gama():
+    """Usuário 2026-12-08: o plugin acha o menor γM (= nos dois apoios) que passa; γM = 0 primeiro."""
+    from lp_nbr import GAMAS_AUTO
+    a = dimensionar_marca("LA01", "LP26,5", 2500, 7, [7.9], auto_continuidade=True).alveolos
+    assert (a.escolha, a.n_alveolos, a.nbr.gama_a) == ("10 x 12,7mm", 2, 0.0)      # sem continuidade = Marcelo
+    a = dimensionar_marca("LA01", "LP26,5", 3000, 7, [7.9], auto_continuidade=True).alveolos
+    g = a.nbr.gama_a
+    assert g > 0 and a.nbr.gama_b == g and a.nbr.passou and "continuidade" in a.texto
+    menores = [x for x in GAMAS_AUTO if x < g]                                  # nenhum γ menor resolve
+    assert all(dimensionar_marca("LA01", "LP26,5", 3000, 7, [7.9], x, x).alveolos is None for x in menores)
+    assert dimensionar_marca("LA30", "LP26,5", 5000, 7, [7.9], auto_continuidade=True).alveolos is None

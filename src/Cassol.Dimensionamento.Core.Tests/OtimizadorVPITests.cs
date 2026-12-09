@@ -6,6 +6,7 @@ using Xunit.Abstractions;
 namespace Cassol.Dimensionamento.Core.Tests;
 
 /// <summary>Porte do otimizador VP-I: paridade com tests/golden/otimizador_vpi_casos.json (23 casos) + regras.</summary>
+[Collection(ColecaoPesadosR.Nome)]   // pesado (faixa RI2 −10…+10, 2026-12-09): sem disputar CPU com o teste de tempo da L
 public class OtimizadorVPITests
 {
     private static readonly JsonArray Casos = GoldenVPI.Carregar("otimizador_vpi_casos.json");
@@ -51,7 +52,7 @@ public class OtimizadorVPITests
         if (res.Passou)
         {
             Assert.True(OtimizadorVPI.Aprovado(res.Calc!, res.Layout!, new ConfigOtimizadorI()));
-            Assert.InRange(res.Calc!.C221, -5, 5);
+            Assert.InRange(res.Calc!.C221, -10, 10);
         }
     }
 

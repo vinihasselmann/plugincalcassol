@@ -110,3 +110,18 @@ T21): **manter como está**, salvo indicação da engenharia.
 - SI8 lajes de espessuras diferentes: moldado com a altura da maior laje (sem degrau).
 - SI9 J221 (σinf ELS-F ≥ −fctf·10): ✅ 2026-12-03 **não exigida** no otimizador (como E228/J228 da T); quem manda é a
   faixa RI2 em C221. SI1–SI8: mantidas como estão.
+
+## Viga sem laje (docs/19, 2026-12-08)
+- **SL-d (VP-T, C84):** `hs = MÍN(lp.1, lp.2) − hc`. Com um lado "0" (sem laje) e **hc > 0**, hs fica negativo (−hc) e a área
+  moldada no local (C107 = bf.eq·hs) fica negativa. Com hc = 0 (padrão do catálogo) hs = 0, sem problema. O motor replica a
+  planilha; a janela vai avisar/bloquear esse caso (SL5) até a engenharia decidir.
+- **SL-d — FECHADA (usuário 2026-12-09):** elementos moldados in loco não entram no plugin (hc = 0 sempre).
+- **SL-e (VP-T, C109/E109):** sem laje nos dois lados e capa 0 → a.cap = 0 e a planilha dá #DIV/0! na seção composta e nas
+  tensões de serviço. Proposta: capa simbólica 0,001 cm (CAPA_ZERO_T), validada no Excel — ✅ aprovada pelo usuário 2026-12-09 (aplicada no otimizador da T, docs/19 §SL3).
+
+## P24 — terças W apoiadas em vigas L/R (2026-12-09) ✅ fechada
+- A planilha da L (e a R, que usa o motor da L) não tem carga distribuída extra; o motor da L não pode mudar. Hoje (P2) a reação
+  das W apoiadas em L/R **não entra no cálculo** — a janela mostra uma barra vermelha com G1/G2/Q por marca.
+- Decidir: (a) deixar assim (W só apoia em I/T/J na prática); (b) SC-G1/G2/Q na **R** (arquivos próprios, revalidar no Excel);
+  (c) converter a reação em parede/pontuais na L; (d) outra. Ver docs/20 §P2.
+- **Resposta do usuário (2026-12-09): a W não apoia em L nem em R** → opção (a): fica só a barra de aviso (caso de modelagem errada).

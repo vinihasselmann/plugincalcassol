@@ -33,6 +33,9 @@
     <None Include="..\..\config\mapeamento_parametros_vpi.json" Link="mapeamento_parametros_vpi.json" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\..\config\padroes_vpi.json" Link="padroes_vpi.json" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\..\config\mapeamento_parametros_vpr.json" Link="mapeamento_parametros_vpr.json" CopyToOutputDirectory="PreserveNewest" />
+    <!-- calha J (CL5): mapeamento próprio (inclui as terças W) -->
+    <None Include="..\..\config\mapeamento_parametros_vpj.json" Link="mapeamento_parametros_vpj.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\config\mapeamento_parametros_vpu.json" Link="mapeamento_parametros_vpu.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
   <!-- Ícones dos botões (Claude Design, 2026-12-04): embutidos direto de referencias/ — a pasta está no git desde 2026-12-04

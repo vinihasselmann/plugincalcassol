@@ -9,7 +9,7 @@ deles; a parte igual — geração de layouts, paridade, pontuação — foi cop
        MESMO b (mesa inferior), QUALQUER forma, da menor para a maior (h, depois área, depois nome). A 1ª
        aprovada vence (pode REDUZIR e trocar de forma). Sem "I estendida". Seção modelada fora do catálogo é
        testada com aviso (forma 7 é barrada antes, na leitura do Revit).
-  RI2  Faixa da tensão inferior perto de zero: −5 ≤ C221 ≤ +5 kgf/cm² (σinf ELS-D), com e sem protensão.
+  RI2  Faixa da tensão inferior perto de zero: −10 ≤ C221 ≤ +10 kgf/cm² (σinf ELS-D; era ±5 até 2026-12-09), com e sem protensão.
        E221 e J221 não exigidas (SI9). Sem cordoalhas: 0,0001 na camada 1 (como na planilha/VP-L/VP-T).
   RI3  Camadas compartilhadas, limites pela mesa inferior: 40 → 8/9/8 | 50 → 10/11/10 | 55 → 10/11/10.
   RI4  Paridade igual à VP-L/VP-T (nunca 1 cordoalha/1 barra; barras pares; cam 1 com ≥ 2 barras…).
@@ -37,8 +37,8 @@ _GEOM = ("bs", "bw", "ba", "h1", "h2", "h3", "h4", "h5")
 
 @dataclass
 class ConfigI:
-    faixa_min: float = -5.0                      # RI2
-    faixa_max: float = 5.0
+    faixa_min: float = -10.0                     # RI2 (2026-12-09: −10…+10, era −5…+5 — editável na janela)
+    faixa_max: float = 10.0
     phi_cord: float = 12.7                       # RI5
     phi_barra_inf: Tuple[float, ...] = (10.0, 12.5, 16.0, 20.0, 25.0)
     ys_barras: Tuple[float, float, float] = (5.0, 12.0, 18.0)

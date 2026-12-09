@@ -43,8 +43,9 @@ def caso_aleatorio(i):
     e.h3 = r.choice([10, 15, 20])
     e.capa = r.choice([5, 7, 10])
     e.b_capa = r.choice([40, 40, 60, 100])
-    e.laje_e = r.choice(list(LAJES_T))
-    e.laje_d = e.laje_e if r.random() < 0.5 else r.choice(list(LAJES_T))   # metade com h.4 > 0
+    lps = [k for k in LAJES_T if k != "0"]   # "0" (sem laje) tem casos próprios (docs/19)
+    e.laje_e = r.choice(lps)
+    e.laje_d = e.laje_e if r.random() < 0.5 else r.choice(lps)   # metade com h.4 > 0
     e.rev_e, e.rev_d = r.choice([100, 150, 200]), r.choice([100, 150, 200])
     e.acd_e, e.acd_d = r.choice([200, 300, 500, 1000]), r.choice([200, 300, 500, 1000])
     e.vao_laje_e, e.vao_laje_d = round(r.uniform(4, 12), 1), round(r.uniform(4, 12), 1)
@@ -66,6 +67,21 @@ def caso_aleatorio(i):
     return e
 
 
+from vpt_engine import CAPA_ZERO_T   # noqa: E402  (docs/19 SL-e: capa simbólica da T sem laje)
+
+
+def sem_laje(e, i):
+    """SL2 (docs/19): variantes sem laje — 0: os dois lados "0" e capa 0; 1: direita "0"; 2: esquerda "0";
+    3: os dois lados "0" com capa. Lado sem laje: vão, revestimento e acidental 0."""
+    k = i % 4
+    lados = ("e", "d") if k in (0, 3) else ("d",) if k == 1 else ("e",)
+    for l in lados:
+        setattr(e, f"laje_{l}", "0"); setattr(e, f"vao_laje_{l}", 0); setattr(e, f"rev_{l}", 0); setattr(e, f"acd_{l}", 0)
+    if k == 0:
+        e.capa = CAPA_ZERO_T   # capa 0 sem laje: a planilha divide por a.cap = 0 (E109 → #DIV/0!) — docs/19 SL-e
+    return e
+
+
 def escrever(src, e, caminho):
     wb = openpyxl.load_workbook(src)
     ws = wb.worksheets[0]
@@ -73,8 +89,8 @@ def escrever(src, e, caminho):
     S("C5", e.caa); S("C6", e.vao); S("C7", e.fck); S("C8", e.fckj); S("C9", e.fck_cp); S("C10", e.cob)
     S("C13", e.es); S("C18", e.alfa_t)
     S("C38", e.bw); S("C39", e.h1); S("C40", e.h2); S("C41", e.h3); S("C42", e.hc); S("C46", e.capa); S("C47", e.b_capa)
-    S("C67", e.laje_e); S("F67", e.rev_e); S("G67", e.acd_e); S("H67", e.vao_laje_e)
-    S("C68", e.laje_d); S("F68", e.rev_d); S("G68", e.acd_d); S("H68", e.vao_laje_d)
+    S("C67", 0 if e.laje_e == "0" else e.laje_e); S("F67", e.rev_e); S("G67", e.acd_e); S("H67", e.vao_laje_e)
+    S("C68", 0 if e.laje_d == "0" else e.laje_d); S("F68", e.rev_d); S("G68", e.acd_d); S("H68", e.vao_laje_d)
     S("C71", e.eng_e); S("C72", e.eng_d); S("C81", e.h_par); S("C124", e.qm)
     S("B128", USO_TXT_T[e.uso])
     for k, c in enumerate(e.cord):
@@ -94,10 +110,11 @@ def main():
     ap.add_argument("n", nargs="?", type=int, default=40)
     ap.add_argument("--recalculador", choices=RECALCULADORES, default="auto")
     ap.add_argument("--gravar-golden", action="store_true")
+    ap.add_argument("--sem-laje", action="store_true", help="casos sem laje (docs/19, SL2): goldens *_sem_laje_*")
     a = ap.parse_args()
     os.makedirs(a.saida, exist_ok=True)
-    random.seed(11)
-    casos = [caso_aleatorio(i) for i in range(a.n)]
+    random.seed(211 if a.sem_laje else 11)
+    casos = [sem_laje(caso_aleatorio(i + 1), i) for i in range(a.n)] if a.sem_laje else [caso_aleatorio(i) for i in range(a.n)]
     arqs = []
     for i, e in enumerate(casos):
         p = os.path.join(a.saida, f"vpt_{i:03d}.xlsx"); escrever(a.planilha, e, p); arqs.append(p)
@@ -139,10 +156,10 @@ def main():
           f"maior erro relativo: {pior:.2e}; casos com erro no motor: {erros_motor}; "
           f"DT118/H47 informativas dentro da tolerância de 1 ponto: {n_info}")
     if a.gravar_golden:
-        gp = os.path.join(AQUI, "golden", "vpt_casos.json")
+        gp = os.path.join(AQUI, "golden", "vpt_sem_laje_casos.json" if a.sem_laje else "vpt_casos.json")
         json.dump(golden, open(gp, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
         print("golden salvo em", gp)
-        gc = os.path.join(AQUI, "golden", "vpt_motor_completo.json")
+        gc = os.path.join(AQUI, "golden", "vpt_sem_laje_motor_completo.json" if a.sem_laje else "vpt_motor_completo.json")
         json.dump(completo, open(gc, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
         print("golden completo do motor (porte C#) salvo em", gc)
     else:

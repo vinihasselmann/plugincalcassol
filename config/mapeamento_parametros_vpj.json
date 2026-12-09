@@ -1,0 +1,38 @@
+{
+  "_status": "rev. 1 — conferido no modelo 30.362 Paletrans pela ponte MCP própria (2026-12-08, docs/18 §1). Arquivo próprio da calha J (o da L é travado); lido pela mesma classe MapeamentoParametros.",
+  "_convencao": "Mesmo formato do mapeamento da L/T/I/R. A seção 'tercas' (telhas W apoiadas na calha) é lida à parte pelo LeitorVigasJ.",
+  "vigas": {
+    "_descricao": "Categoria Quadro estrutural. VP-J = família CASSOL-PREO-Viga-J (parâmetro de tipo Modelo = 'J'). Seção e canal paramétricos no TIPO.",
+    "filtro": {
+      "categoria": "OST_StructuralFraming",
+      "familia": "CASSOL-PREO-Viga-J",
+      "modelo": { "parametro": "Modelo", "nivel": "tipo", "builtin": "ALL_MODEL_MODEL", "valor": "J" }
+    },
+    "identificacao": {
+      "marca_tipo": { "parametro": "Marca de tipo", "nivel": "tipo", "builtin": "ALL_MODEL_TYPE_MARK", "exemplo": "V01" },
+      "nome_tipo": { "parametro": "Nome do tipo", "nivel": "tipo", "builtin": "SYMBOL_NAME_PARAM", "exemplo": "J80-40x80cm-V01",
+                     "obs": "Padrão 'J{h}-{bw}x{lado menor}cm' (+ '-{marca}') — Renumerar D9." }
+    },
+    "entradas": {
+      "bw": { "campo": "EntradaVPJ.bw", "celula": "C29", "parametro": "SEÇÃO-Largura", "nivel": "tipo", "unidade_revit": "cm", "exemplo": "40" },
+      "h_menor": { "campo": "EntradaVPJ.h", "celula": "C32", "parametro": "SEÇÃO-Altura do Lado Menor", "nivel": "tipo", "unidade_revit": "cm", "exemplo": "80" },
+      "h_maior": { "campo": "EntradaVPJ.h_maior", "celula": "K41", "parametro": "SEÇÃO-Altura do Lado Maior", "nivel": "tipo", "unidade_revit": "cm", "exemplo": "80" },
+      "canal_topo": { "campo": "EntradaVPJ.canal_topo", "celula": "K38", "parametro": "CALHA-Largura do Topo", "nivel": "tipo", "unidade_revit": "cm", "exemplo": "24" },
+      "canal_fundo": { "campo": "EntradaVPJ.canal_fundo", "celula": "K39", "parametro": "CALHA-Largura do Fundo", "nivel": "tipo", "unidade_revit": "cm", "exemplo": "22" },
+      "altura_fundo": { "campo": "lado menor − EntradaVPJ.canal_prof", "celula": "K40 = C32 − altura do fundo", "parametro": "CALHA-Altura do Fundo", "nivel": "tipo", "unidade_revit": "cm", "exemplo": "62" },
+      "vao": { "campo": "EntradaVPJ.vao", "celula": "C3", "parametro": "PEÇA-Comprimento", "nivel": "instancia", "unidade_revit": "cm", "exemplo": "1098,61" }
+    },
+    "saidas": {
+      "taxa_passiva": { "campo": "ResultadoVPJ.TxPassiva", "celula": "C233", "parametro": "TAXA-CA", "nivel": "tipo", "unidade_revit": "kg/m³" },
+      "taxa_protendida": { "campo": "ResultadoVPJ.TxProt", "celula": "C235", "parametro": "TAXA-CP", "nivel": "tipo", "unidade_revit": "kg/m³" }
+    }
+  },
+  "tercas": {
+    "_descricao": "Telhas W (CASSOL-PREO-Viga-W) apoiadas na calha: ponta da W sobre o eixo da J, fundo da W no topo da J (RCL3). Telha = prefixo do nome do tipo (W37/W53/W53E).",
+    "familia": "CASSOL-PREO-Viga-W",
+    "comprimento": "PEÇA-Comprimento",
+    "largura": "SEÇÃO-Largura",
+    "altura": "SEÇÃO-Altura",
+    "tolerancia_cm": 30
+  }
+}

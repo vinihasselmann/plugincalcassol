@@ -12,6 +12,8 @@ using Cassol.Dimensionamento.Revit.UI;
 using Cassol.Dimensionamento.Revit.UI.Unificada;
 using Cassol.Dimensionamento.Revit.VPI;
 using Cassol.Dimensionamento.Revit.VPI.UI;
+using Cassol.Dimensionamento.Revit.VPJ;
+using Cassol.Dimensionamento.Revit.VPJ.UI;
 using Cassol.Dimensionamento.Revit.VPR;
 using Cassol.Dimensionamento.Revit.VPR.UI;
 using Cassol.Dimensionamento.Revit.VPT;
@@ -20,7 +22,7 @@ using Cassol.Dimensionamento.Revit.VPT.UI;
 namespace Cassol.Dimensionamento.Revit.Comandos;
 
 /// <summary>
-/// Botão "Gerar memoriais" (docs/15-memoriais.md, ME2b/ME4): lê as vigas L/T/I/R e as lajes LP (seleção ou modelo inteiro),
+/// Botão "Gerar memoriais" (docs/15-memoriais.md, ME2b/ME4): lê as vigas L/T/I/R/J e as lajes LP (seleção ou modelo inteiro),
 /// dimensiona com as ENTRADAS PADRÃO (mesma leitura do "Dimensionar vigas"/"Dimensionar lajes", sem as janelas) e grava os
 /// memoriais + resumo. Não grava nada no modelo. Edições de entrada só valem pelo botão "Exportar memorial" das janelas.
 /// </summary>
@@ -59,16 +61,24 @@ public class GerarMemoriaisCmd : IExternalCommand
             }
             catch (Exception ex) { avisosLeitura.Add($"vigas R não lidas: {ex.Message}"); }
 
-            int nT = rT?.NVigas ?? 0, nI = rI?.NVigas ?? 0, nR = rR?.NVigas ?? 0;
-            if (rL.NVigas + nT + nI + nR > 0)
+            ConfigJ? cfgJ = null; ResultadoLeituraJ? rJ = null;
+            try { cfgJ = LeitorVigasJ.CarregarConfig(); rJ = LeitorVigasJ.Ler(uidoc, cfgJ, modeloInteiro: true); }
+            catch (Exception ex) { avisosLeitura.Add($"calhas J não lidas: {ex.Message}"); }
+
+            int nT = rT?.NVigas ?? 0, nI = rI?.NVigas ?? 0, nR = rR?.NVigas ?? 0, nJ = rJ?.NVigas ?? 0;
+            if (rL.NVigas + nT + nI + nR + nJ > 0)
             {
-                string origem = $"{rL.NVigas} viga(s) L + {nT} T + {nI} I + {nR} R ({rL.Origem}) · {doc.Title}";
+                string origem = $"{rL.NVigas} viga(s) L + {nT} T + {nI} I + {nR} R + {nJ} J ({rL.Origem}) · {doc.Title}";
                 var vmL = rL.NVigas > 0 ? new VmEntradas(rL.Grupos, padroes, origem) : null;
                 var vmT = nT > 0 ? new VmEntradasT(rT!.Grupos, cfgT!.Obra, origem, vmL?.Config.Limites) : null;
                 var vmI = nI > 0 ? new VmEntradasI(rI!.Grupos, cfgI!.Obra, cfgI.Padroes, origem, vmL?.Config.Limites ?? vmT?.Config.Limites) : null;
                 var vmR = nR > 0 ? new VmEntradasR(rR!.Grupos, cfgR!.Obra, origem, vmL?.Config.Limites ?? vmT?.Config.Limites ?? vmI?.Config.Limites) : null;
-                vm = new VmTodas(vmL, vmT, origem, vmI, vmR) { AlturasLModelo = alturasL };
+                var vmJ = nJ > 0 ? new VmEntradasJ(rJ!.Grupos, cfgJ!.Obra, origem,
+                                                   vmL?.Config.Limites ?? vmT?.Config.Limites ?? vmI?.Config.Limites ?? vmR?.Config.Limites) : null;
+                vm = new VmTodas(vmL, vmT, origem, vmI, vmR, vmJ) { AlturasLModelo = alturasL };
                 vm.Apoios = Apoios.LeitorApoios.Ler(uidoc, mapaL, padroes, cfgT, cfgI, cfgR, rL, rT, rI, rR, avisosLeitura);   // 2026-12-07
+                try { Persistencia.SessoesJanelas.Vigas(doc, vm); }   // W4/P1: memoriais com as entradas salvas no projeto
+                catch (Exception ex) { avisosLeitura.Add($"entradas salvas das vigas não reaplicadas: {ex.Message}"); }
                 vm.CriarDimensionamento();
             }
         }
@@ -78,13 +88,32 @@ public class GerarMemoriaisCmd : IExternalCommand
         try
         {
             var marcas = LeitorLajes.Ler(doc, sel.Count > 0 ? sel : null);
-            if (marcas.Count > 0) vmLajes = new VmLajes(marcas, doc.Title);
+            if (marcas.Count > 0)
+            {
+                vmLajes = new VmLajes(marcas, doc.Title);
+                try { Persistencia.SessoesJanelas.Lajes(doc, vmLajes); }
+                catch (Exception ex) { avisosLeitura.Add($"entradas salvas das lajes não reaplicadas: {ex.Message}"); }
+            }
         }
         catch (Exception ex) { avisosLeitura.Add($"lajes não lidas: {ex.Message}"); }
 
-        if (vm is null && vmLajes is null)
+        // W4 (2026-12-09): terças W (seleção ou modelo inteiro), com as entradas salvas no projeto
+        Telhas.VmTelhasW? vmW = null;
+        try
         {
-            TaskDialog.Show(Titulo, "Nenhuma viga L/T/I/R nem laje LP " + (sel.Count > 0 ? "na seleção." : "no modelo.") +
+            var lw = Telhas.LeitorTelhasW.Ler(uidoc);
+            if (lw.Grupos.Count > 0)
+            {
+                vmW = new Telhas.VmTelhasW(lw, doc.Title);
+                try { Persistencia.SessoesJanelas.Telhas(doc, vmW); }
+                catch (Exception ex) { avisosLeitura.Add($"entradas salvas das telhas W não reaplicadas: {ex.Message}"); }
+            }
+        }
+        catch (Exception ex) { avisosLeitura.Add($"telhas W não lidas: {ex.Message}"); }
+
+        if (vm is null && vmLajes is null && vmW is null)
+        {
+            TaskDialog.Show(Titulo, "Nenhuma viga L/T/I/R/J, laje LP nem telha W " + (sel.Count > 0 ? "na seleção." : "no modelo.") +
                                     (avisosLeitura.Count > 0 ? "\n\n" + string.Join("\n", avisosLeitura) : ""));
             return Result.Cancelled;
         }
@@ -93,7 +122,7 @@ public class GerarMemoriaisCmd : IExternalCommand
         string padrao = MontadorMemoriais.PastaPadrao(doc.PathName);
         var dlg = new Microsoft.Win32.OpenFolderDialog
         {
-            Title = $"Pasta onde criar \"{Path.GetFileName(padrao)}\" (memoriais com as entradas padrão)",
+            Title = $"Pasta onde criar \"{Path.GetFileName(padrao)}\" (memoriais com as entradas salvas no projeto, ou as padrão)",
             InitialDirectory = Path.GetDirectoryName(padrao),
         };
         if (dlg.ShowDialog() != true) return Result.Cancelled;
@@ -130,6 +159,7 @@ public class GerarMemoriaisCmd : IExternalCommand
                 var itens = new List<ItemMemorial>();
                 if (vm is not null) itens.AddRange(MontadorMemoriais.DeVigas(vm, doc.Title, ignoradas));
                 if (vmLajes is not null) itens.AddRange(MontadorMemoriais.DeLajes(vmLajes, doc.Title, ignoradas));
+                if (vmW is not null) itens.AddRange(MontadorMemoriais.DeTelhasW(vmW, doc.Title, ignoradas));
                 var prog = new Progress<(int Feitos, int Total)>(p => { barra.Value = 100.0 * p.Feitos / Math.Max(1, p.Total); texto.Text = $"Gravando os memoriais… {p.Feitos}/{p.Total}"; });
                 res = await Task.Run(() => MontadorMemoriais.Gravar(itens, pasta, doc.Title, ignoradas, prog));
             }

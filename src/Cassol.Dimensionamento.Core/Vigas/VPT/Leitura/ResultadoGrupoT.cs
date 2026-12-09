@@ -101,7 +101,8 @@ public sealed record ResumoResultadoT
     private static readonly CultureInfo Br = CultureInfo.GetCultureInfo("pt-BR");
 
     public static bool Informativo(string aviso) =>
-        aviso.StartsWith("comprimentos diferentes", StringComparison.Ordinal) || aviso.StartsWith("pior caso:", StringComparison.Ordinal);
+        aviso.StartsWith("comprimentos diferentes", StringComparison.Ordinal) || aviso.StartsWith("pior caso:", StringComparison.Ordinal)
+        || aviso.StartsWith("cobertura:", StringComparison.Ordinal);
 
     public static string? MotivoNaoPronto(GrupoVigaT g) =>
         g.EntradaBase is null ? "seção incompleta no modelo (ver avisos)"

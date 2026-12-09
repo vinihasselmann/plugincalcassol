@@ -7,7 +7,8 @@ Por Marca de tipo (RJ1):
   2. verifica a LP modelada com as 3 configurações da planilha (RJ4) → passa: número e Ø dos cabos (RJ5);
   3. não passa → motivo (momento / cortante / vão máximo) e SUGESTÃO (RJ6): a próxima LP mais espessa que passa
      + o assento das vigas que a recebem (espessura da LP + capa). Quem decide é o projetista (pergunta na janela);
-     continuidade e alvéolos preenchidos ficam em standby (J13/J14) → aviso.
+     alternativas (J15): continuidade simples (JK, todas as LP — lp_continuidade.py, menor P1 que passa ou o digitado) e
+     alvéolos preenchidos (JA: planilha de cortante; LP20/LP26,5: calculadora NBR com γM — JC).
 """
 from __future__ import annotations
 
@@ -15,11 +16,12 @@ from dataclasses import dataclass, field
 from typing import List, Optional, Sequence
 
 from lp_alveolos import SolucaoAlveolos, resolver as resolver_alveolos
+from lp_continuidade import SolucaoContinuidade, resolver as resolver_continuidade
 from lp_engine import ORDEM_LP, TABELAS, EntradaLP, calcular, mmax_vmax, normalizar_lp
 from lp_nbr import G3_PADRAO, SECOES as SECOES_NBR, resolver as resolver_nbr
 
-AVISO_STANDBY = ("continuidade ainda não calculada pelo plugin (etapa JK) — verificar à mão se não for aumentar a LP "
-                 "nem preencher alvéolos")
+AVISO_CONTINUIDADE = ("continuidade simples (P1 no apoio, bloco N:V da planilha) não resolve — a continuidade aumenta a "
+                      "cortante; só ajuda quando falta momento")
 AVISO_NBR = ("NÃO PASSA também pela calculadora NBR 14861 (PREENCHIM+CONT) com alvéolos preenchidos e a continuidade "
              "informada (γM,A/γM,B)")
 
@@ -58,6 +60,7 @@ class ResultadoLP:
     avisos: List[str] = field(default_factory=list)
     vaos: List[float] = field(default_factory=list)      # vãos dos pisos da marca (m)
     alveolos: Optional[SolucaoAlveolos] = None           # JA3: solução com alvéolos preenchidos (só se NÃO PASSA)
+    continuidade: Optional[SolucaoContinuidade] = None   # JK: continuidade simples (só se NÃO PASSA)
 
     @property
     def mensagem(self) -> str:
@@ -86,10 +89,13 @@ def _motivos(lp: str, e: EntradaLP, det: dict) -> List[str]:
 
 def dimensionar_marca(marca: str, modelo: str, sc: float, capa: float, vaos: Sequence[float],
                       gama_a: float = 0.0, gama_b: float = 0.0, g3: Optional[float] = None,
-                      fck_capa: Optional[float] = None) -> ResultadoLP:
+                      fck_capa: Optional[float] = None, auto_continuidade: bool = False,
+                      p1: Optional[float] = None) -> ResultadoLP:
     """vaos = vão (m) de cada piso da marca, medido no modelo. Vale o maior (RJ2).
     gama_a/gama_b = engaste parcial nos apoios (continuidade, calculadora NBR — só LP20/LP26,5; padrão 0 = biapoiada).
-    g3 (kgf/m², None = 200) e fck_capa (MPa, None = 40 da planilha) — só a calculadora NBR; o usuário pode mudar por marca."""
+    g3 (kgf/m², None = 200) e fck_capa (MPa, None = 40 da planilha) — só a calculadora NBR; o usuário pode mudar por marca.
+    auto_continuidade: procura o menor γM (= nos dois apoios) que passa, em vez de usar gama_a/gama_b (janela do plugin).
+    p1: continuidade simples (JK, kgf·m/m no apoio) — None = automático (menor P1 que passa); fck_capa também vale para ela."""
     lp = normalizar_lp(modelo)
     if lp not in TABELAS:
         raise KeyError(f"{marca}: LP desconhecida {modelo!r}")
@@ -113,13 +119,16 @@ def dimensionar_marca(marca: str, modelo: str, sc: float, capa: float, vaos: Seq
             res.sugestao_diametro = r[outra]["diametro"]
             res.assento_sugerido = assento(outra, capa)
             break
+    res.continuidade = resolver_continuidade(lp, e, p1, fck_capa)      # JK (J15: antes dos alvéolos)
+    if res.continuidade is None:
+        res.avisos.append(AVISO_CONTINUIDADE)
     if lp in SECOES_NBR:                                               # JC3: calculadora NBR (alvéolos + continuidade)
-        res.alveolos = resolver_nbr(lp, e, det, gama_a, gama_b, G3_PADRAO if g3 is None else g3, fck_capa)
+        res.alveolos = resolver_nbr(lp, e, det, gama_a, gama_b, G3_PADRAO if g3 is None else g3, fck_capa,
+                                    auto_continuidade)
         if res.alveolos is None:
             res.avisos.append(AVISO_NBR)
     else:
         res.alveolos = resolver_alveolos(lp, e, det)                  # JA3 (J15: alternativa a aumentar a LP)
-        res.avisos.append(AVISO_STANDBY)
     if res.sugestao_lp is None:
         res.avisos.append("nenhuma LP mais espessa passa com este vão e sobrecarga")
     return res

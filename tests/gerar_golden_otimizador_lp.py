@@ -41,19 +41,43 @@ CASOS = [
     ("LP26,5 SC 1500 vão 8: NBR sem preenchimento", "LA28", "LP26,5", 1500, 5, [8.0]),
     ("LP20 SC 1500 vão 8: nem NBR", "LA03", "LP20", 1500, 5, [8.0]),
     ("LP20 SC 1000 vão 8,5 γ 0,3/0", "LA29", "LP20", 1000, 5, [8.5], 0.3, 0.0),
+    # Continuidade automática (usuário 2026-12-08): menor γM (= nos dois apoios) que passa
+    ("auto: LA01 SC 2500 → γ 0 (= Marcelo)", "LA01", "LP26,5", 2500, 7, [7.9], "auto"),
+    ("auto: LA01 SC 3000 → γ mínimo", "LA01", "LP26,5", 3000, 7, [7.9], "auto"),
+    ("auto: LA27 SC 3500 → γ mínimo", "LA27", "LP26,5", 3500, 7, [7.9], "auto"),
+    ("auto: LP26,5 SC 5000: nada passa", "LA30", "LP26,5", 5000, 7, [7.9], "auto"),
+    ("auto: LP20 SC 1500 vão 8", "LA03", "LP20", 1500, 5, [8.0], "auto"),
+    ("auto: LP20 SC 1000 vão 8,5", "LA29", "LP20", 1000, 5, [8.5], "auto"),
+    # JK (2026-12-08): continuidade simples (bloco N:V) — P1 automático (menor que passa) ou digitado ("p1", valor)
+    ("JK auto: LP40 SC 2000 vão 10 (cortante: não resolve)", "LA24", "LP40", 2000, 5, [10.0], "auto"),
+    ("JK auto: LP15 momento", "LA11", "LP15", 800, 5, [7.0], "auto"),
+    ("JK auto: LP32 SC 1500 vão 11 (momento e cortante)", "LA31", "LP32", 1500, 5, [11.0], "auto"),
+    ("JK auto: LP32 SC 800 vão 13", "LA32", "LP32", 800, 5, [13.0], "auto"),
+    ("JK auto: LP20 SC 800 vão 9", "LA33", "LP20", 800, 5, [9.0], "auto"),
+    ("JK auto: LP26,5 SC 500 vão 14", "LA34", "LP26,5", 500, 5, [14.0], "auto"),
+    ("JK P1 digitado 3000: LP32 SC 800 vão 13", "LA32", "LP32", 800, 5, [13.0], "p1", 3000),
+    ("JK P1 digitado pequeno: LP32 SC 800 vão 13", "LA32", "LP32", 800, 5, [13.0], "p1", 500),
+    ("JK fck capa 30: LP20 SC 800 vão 9", "LA33", "LP20", 800, 5, [9.0], "fck", 30),
+    ("JK capa 7: LP20 SC 300 vão 12", "LA35", "LP20", 300, 7, [12.0], "auto"),
 ]
 
 
 def gerar():
     out = []
     for nome, marca, modelo, sc, capa, vaos, *gamas in CASOS:
-        ga, gb = gamas or (0.0, 0.0)
-        r = dimensionar_marca(marca, modelo, sc, capa, vaos, ga, gb)
+        p1 = gamas[1] if gamas[:1] == ["p1"] else None                 # JK: None = automático
+        fck = gamas[1] if gamas[:1] == ["fck"] else None
+        auto = gamas == ["auto"] or p1 is not None or fck is not None
+        ga, gb = (0.0, 0.0) if auto or not gamas else gamas
+        r = dimensionar_marca(marca, modelo, sc, capa, vaos, ga, gb, fck_capa=fck, auto_continuidade=auto, p1=p1)
         saida = {**dataclasses.asdict(r), "mensagem": r.mensagem}
         if r.alveolos is not None:                                   # JA3
             saida["alveolos"]["texto"] = r.alveolos.texto
+        if r.continuidade is not None:                               # JK
+            saida["continuidade"]["texto"] = r.continuidade.texto
         out.append({"nome": nome, "entrada": {"marca": marca, "modelo": modelo, "sc": sc, "capa": capa, "vaos": vaos,
-                                              "gama_a": ga, "gama_b": gb},
+                                              "gama_a": ga, "gama_b": gb, "auto_continuidade": auto,
+                                              "p1": p1, "fck_capa": fck},
                     "saida": saida})
     return out
 
@@ -64,5 +88,7 @@ if __name__ == "__main__":
     json.dump(g, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     for c in g:
         a = c["saida"].get("alveolos")
-        print(f"{c["nome"]:38s} {c['saida']['mensagem']}" + (f"  | alvéolos: {a['texto']}" if a else ""))
+        k = c["saida"].get("continuidade")
+        print(f"{c["nome"]:38s} {c['saida']['mensagem']}" + (f"  | alvéolos: {a['texto']}" if a else "")
+              + (f"  | continuidade: {k['texto']}" if k else ""))
     print("golden salvo em", p)

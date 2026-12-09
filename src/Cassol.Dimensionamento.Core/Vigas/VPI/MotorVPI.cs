@@ -346,7 +346,7 @@ public static class MotorVPI
         if (e.Caa is "I" or "II") { C209 = D128; H209 = D134; }
         else if (e.Caa is "III" or "IV") { C209 = D134; H209 = D140; }
         else throw new ArgumentException($"CAA inválida: {e.Caa} (Erro CAA)");
-        double C210 = C209 - C193, H210 = H209 - C193;
+        double C210 = SubExcel(C209, C193), H210 = SubExcel(H209, C193);   // regra do Excel (SL2: sem laje dá 0 exato)
         double C211 = D(C210, ws_f), H211 = D(H210, ws_f);
         double C212 = D(C210, ws_f1), H212 = D(H210, ws_f1);
         double C213 = D(-C210, wi_f), H213 = D(-H210, wi_f);

@@ -77,4 +77,17 @@ public class NbrLPTests
         Assert.Equal(Math.Round(0.2 * (com.AsNegA + com.AsNegB) / 100, 2), com.TaxaCa);
         Assert.InRange(com.TaxaCa, 0.1, 10);                                            // kg/m² plausível
     }
+
+    [Fact]
+    public void Continuidade_automatica_acha_o_menor_gama()
+    {
+        var a = OtimizadorLP.DimensionarMarca("LA01", "LP26,5", 2500, 7, new[] { 7.9 }, autoContinuidade: true).Alveolos!;
+        Assert.Equal(("10 x 12,7mm", 2, 0.0), (a.Escolha, a.NAlveolos, a.Nbr!.GamaA));   // sem continuidade = Marcelo
+        a = OtimizadorLP.DimensionarMarca("LA01", "LP26,5", 3000, 7, new[] { 7.9 }, autoContinuidade: true).Alveolos!;
+        double g = a.Nbr!.GamaA;
+        Assert.True(g > 0 && a.Nbr.GamaB == g && a.Nbr.Passou);
+        Assert.Contains("continuidade", a.Texto);
+        Assert.All(NbrLP.GamasAuto.Where(x => x < g),
+                   x => Assert.Null(OtimizadorLP.DimensionarMarca("LA01", "LP26,5", 3000, 7, new[] { 7.9 }, x, x).Alveolos));
+    }
 }

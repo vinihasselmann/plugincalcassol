@@ -107,6 +107,18 @@
                                          ToolTip="C47 (padrão: 40) — largura da capa que trabalha junto com a viga (compressão no ELU e seção composta). Padrão da tipologia; ajuste por marca."/>
                                 <TextBlock Text="{Binding BCapaReferencia}" Foreground="#666" VerticalAlignment="Center"/>
                             </StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                                <TextBlock Style="{StaticResource Rot}" Text="Cargas distribuídas sobre a viga (tf/m) —  SC-G1"
+                                           ToolTip="Extensão do plugin (a planilha VP-T não tem essas células) — mesma convenção da viga I. Digite em tf/m; vazio/0 = sem carga."/>
+                                <TextBox Style="{StaticResource Num}" Text="{Binding ScG1, UpdateSourceTrigger=PropertyChanged}"
+                                         ToolTip="SC-G1 — permanente pouco variável (ex.: estrutura do telhado). Entra em g.1 (C121, fase do pré-moldado)."/>
+                                <TextBlock Style="{StaticResource Rot}" Text="SC-G2"/>
+                                <TextBox Style="{StaticResource Num}" Text="{Binding ScG2, UpdateSourceTrigger=PropertyChanged}"
+                                         ToolTip="SC-G2 — permanente após a solidarização (ex.: telhas, forro, instalações). Entra em g.3 (C123)."/>
+                                <TextBlock Style="{StaticResource Rot}" Text="SC-Q"/>
+                                <TextBox Style="{StaticResource Num}" Text="{Binding ScQ, UpdateSourceTrigger=PropertyChanged}"
+                                         ToolTip="SC-Q — acidental (ex.: sobrecarga de cobertura). Entra em q (C125)."/>
+                            </StackPanel>
                             <CheckBox Margin="0,8,0,0" Content="Testar viga sem protensão (se nada passar, aceitar só com barras)"
                                       IsChecked="{Binding TestarSemProtensao}" ToolTip="Último recurso: só age se esta marca der NÃO PASSA. Testa só barras, sem exigir a σinf de montagem nem a faixa C228 = H223 ± 10. A solução sai marcada &quot;aprovada só com barras (viga leve)&quot;. Padrão = opção geral da Configuração do otimizador."/>
                             <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
@@ -162,7 +174,7 @@
                         </DockPanel>
                     </GroupBox>
 
-                    <GroupBox Header="Lajes apoiadas nos dois lados (cada par é um cenário; vale o pior caso)">
+                    <GroupBox Header="Lajes apoiadas nos dois lados (cada par é um cenário; vale o pior caso; Modelo 0 = sem laje)">
                         <ItemsControl ItemsSource="{Binding Pares}">
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate>
@@ -178,6 +190,8 @@
                                                           ItemsSource="{Binding DataContext.Usos, RelativeSource={RelativeSource AncestorType=UserControl}}"/>
                                                 <Button Content="Usar a mesma laje do outro lado" Padding="8,2" Command="{Binding CopiarCmd}"
                                                         ToolTip="Peça de borda: copia a laje detectada para o lado sem laje"/>
+                                                <Button Content="Sem laje" Padding="8,2" Margin="8,0,0,0" Command="{Binding SemLajeCmd}"
+                                                        ToolTip="Lados informados à mão ficam com Modelo 0 (sem laje), vão, revestimento e acidental 0. Com os dois lados sem laje a capa vira 0 (editável) — a viga leva só peso próprio, capa, parede e as cargas digitadas."/>
                                             </StackPanel>
                                             <DataGrid ItemsSource="{Binding Lados}" AutoGenerateColumns="False" CanUserAddRows="False"
                                                       CanUserDeleteRows="False" CanUserSortColumns="False" HeadersVisibility="Column"
@@ -186,7 +200,7 @@
                                                 <DataGrid.Columns>
                                                     <DataGridTextColumn Header="Lado" Binding="{Binding Lado, Mode=OneWay}" IsReadOnly="True" Width="70"/>
                                                     <DataGridTextColumn Header="Laje" Binding="{Binding Rotulo, Mode=OneWay}" IsReadOnly="True" Width="110"/>
-                                                    <DataGridTemplateColumn Header="Modelo" Width="80">
+                                                    <DataGridTemplateColumn Header="Modelo (0 = sem)" Width="100">
                                                         <DataGridTemplateColumn.CellTemplate>
                                                             <DataTemplate>
                                                                 <ComboBox SelectedItem="{Binding Modelo, UpdateSourceTrigger=PropertyChanged}" IsEnabled="{Binding Manual}"

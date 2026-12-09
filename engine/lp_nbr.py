@@ -32,6 +32,11 @@ KGF_KN = 0.01                           # kgf/m² → kN/m² (2500 → 25, plani
 G3_PADRAO = 200.0                       # kgf/m² — sobrecarga permanente (revestimento), RC2; q = SC − g3
 FATOR_DECISAO = 0.98                    # E34: crítica ≥ 0,98·(q + g3)
 METODO = "calculadora NBR 14861 (PREENCHIM+CONT)"
+# Continuidade automática (usuário 2026-12-08): o plugin procura o MENOR engaste que passa (γM,A = γM,B), de 0 a 0,80 em passos
+# de 0,05 (planilha: engaste parcial < 0,85); o usuário pode editar e então vale o valor digitado.
+GAMA_PASSO = 0.05
+GAMA_MAX = 0.80
+GAMAS_AUTO = tuple(round(GAMA_PASSO * i, 2) for i in range(int(round(GAMA_MAX / GAMA_PASSO)) + 1))
 VERIFICACOES = (("C!E97", "fendilhamento"), ("C!E103", "tração no topo (ato da protensão)"),
                 ("C!E142", "contraflecha inicial"), ("C!E143", "contraflecha 30 dias"),
                 ("C!E144", "contraflecha 15 dias"), ("C!E147", "flecha final"))
@@ -93,28 +98,35 @@ def verificar(lp: str, escolha: str, vao: float, capa: float, sc: float, n_alveo
 
 
 def resolver(lp: str, e: EntradaLP, det: dict, gama_a: float = 0.0, gama_b: float = 0.0,
-             g3: float = G3_PADRAO, fck_capa: Optional[float] = None) -> Optional[SolucaoAlveolos]:
+             g3: float = G3_PADRAO, fck_capa: Optional[float] = None,
+             auto_continuidade: bool = False) -> Optional[SolucaoAlveolos]:
     """g3 (kgf/m²) e fck_capa (MPa; None = 40 da planilha) — padrões editáveis por marca (usuário 2026-12-08).
-    det = resultado da LP no motor J2 com a mesma entrada `e`. Devolve a 1ª configuração/nº de alvéolos que passa."""
+    det = resultado da LP no motor J2 com a mesma entrada `e`. Devolve a 1ª configuração (menor → maior) / nº de alvéolos
+    (0, 2, …) que passa com gama_a/gama_b.
+    auto_continuidade (usuário 2026-12-08: "encontrar o valor mínimo de continuidade pra passar"): ignora gama_a/gama_b; para
+    cada γM de GAMAS_AUTO (= nos dois apoios, do menor para o maior) faz a busca acima — γM = 0 primeiro, então sem continuidade
+    o resultado é o mesmo de antes (LA01 SC 2500 = planilha do Marcelo)."""
     lp = normalizar_lp(lp)
     if lp not in SECOES:
         return None
     t, sec = TABELAS[lp], SECOES_CORTANTE[lp]
-    for k in t.testadas:                                                 # menor → maior
-        cfg = t.configs[k]
-        n, phi = cabos(cfg.texto)
-        n95, n127 = (n, 0) if phi == 9.5 else (0, n)
-        base = entrada_padrao(lp, e.capa, n95, n127, 0, q=det["q"], vao=det["vao"])
-        rc = calcular_cortante(base)
-        for na in [0] + list(range(MIN_ALVEOLOS, sec.n_alveolos + 1)):
-            ver = verificar(lp, cfg.texto, e.vao, e.capa, e.sc, na, gama_a, gama_b, g3, fck_capa)
-            if not ver.passou:
-                continue
-            if na == 0:
-                comp, vrk = 0.0, rc["vrk1"]
-            else:
-                ra = calcular_cortante(com_alveolos(base, na))
-                comp, vrk = max(ra["lpreenc"], COMPRIMENTO_MIN), ra["vrk1_a1"]
-            return SolucaoAlveolos(cfg.texto, n, phi, na, sec.n_alveolos, comp, det["vsd"], rc["vrk1"], vrk,
-                                   metodo=METODO, nbr=ver)
+    gamas = [(g, g) for g in GAMAS_AUTO] if auto_continuidade else [(gama_a, gama_b)]
+    for ga, gb in gamas:
+        for k in t.testadas:                                             # menor → maior
+            cfg = t.configs[k]
+            n, phi = cabos(cfg.texto)
+            for na in [0] + list(range(MIN_ALVEOLOS, sec.n_alveolos + 1)):
+                ver = verificar(lp, cfg.texto, e.vao, e.capa, e.sc, na, ga, gb, g3, fck_capa)
+                if not ver.passou:
+                    continue
+                n95, n127 = (n, 0) if phi == 9.5 else (0, n)
+                base = entrada_padrao(lp, e.capa, n95, n127, 0, q=det["q"], vao=det["vao"])
+                rc = calcular_cortante(base)
+                if na == 0:
+                    comp, vrk = 0.0, rc["vrk1"]
+                else:
+                    ra = calcular_cortante(com_alveolos(base, na))
+                    comp, vrk = max(ra["lpreenc"], COMPRIMENTO_MIN), ra["vrk1_a1"]
+                return SolucaoAlveolos(cfg.texto, n, phi, na, sec.n_alveolos, comp, det["vsd"], rc["vrk1"], vrk,
+                                       metodo=METODO, nbr=ver)
     return None

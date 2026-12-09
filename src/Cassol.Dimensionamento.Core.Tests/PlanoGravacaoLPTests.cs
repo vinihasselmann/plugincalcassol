@@ -9,8 +9,8 @@ public class PlanoGravacaoLPTests
     private static readonly TipoPisoLP La03 = new(6674737, "LA03-LP20 SC=500", 5, 12.7, 780, 500, "LP20");
 
     private static List<GravacaoTipoLP> Plano(ResultadoMarcaLP r, IReadOnlyList<TipoPisoLP> tipos, bool gravar = true,
-                                              bool aceitar = false, bool vao = false, bool alveolos = false) =>
-        PlanoGravacaoLP.Montar(new[] { new MarcaParaGravar(r, tipos, gravar, aceitar, alveolos) }, vao);
+                                              bool aceitar = false, bool vao = false, bool alveolos = false, bool continuidade = false) =>
+        PlanoGravacaoLP.Montar(new[] { new MarcaParaGravar(r, tipos, gravar, aceitar, alveolos, continuidade) }, vao);
 
     [Fact]
     public void Passa_grava_cabos_em_todos_os_tipos_da_marca_e_vao_so_se_pedido()
@@ -123,6 +123,24 @@ public class PlanoGravacaoLPTests
         var g0 = Assert.Single(Plano(r0, new[] { La01 }, gravar: false, alveolos: true));
         Assert.Equal(0, g0.TaxaCa);
         Assert.False(g0.MudaTaxaCa);
+    }
+
+    [Fact]
+    public void Continuidade_simples_aceita_grava_cabos_e_TAXA_CA()
+    {
+        // JK2: LP32 SC 800 vão 13 falha só por momento → continuidade P1 (automático) resolve
+        var r = OtimizadorLP.DimensionarMarca("LA32", "LP32", 800, 5, new[] { 13.0 });
+        var k = r.Continuidade!;
+        var t = new TipoPisoLP(5, "LA32-LP32 SC=800", null, null, null, 800, "LP32", Pisos: new long[] { 51 });
+        var g = Assert.Single(Plano(r, new[] { t }, gravar: false, continuidade: true));
+        Assert.Equal((k.NCabos, k.Diametro, Math.Round(k.TaxaCa, 2)), (g.NCabos, g.DiametroMm, g.TaxaCa!.Value));
+        Assert.True(g.MudaTaxaCa && g.Muda && !g.ComAlveolos && !g.TrocaLp && g.NomeDestino is null);
+        Assert.Empty(Plano(r, new[] { t }, gravar: false));                                   // não aceita → nada
+        // pisos num tipo com alvéolos voltam para o tipo normal
+        var ap = t with { Nome = "LA32-LP32+2AP80cm", NAlveolosAtual = 2, CompAlveolosAtualCm = 80, TipoAlveolosAtualCm = 32 };
+        Assert.True(Assert.Single(Plano(r, new[] { ap }, gravar: false, continuidade: true)).VoltarSemAlveolos);
+        // troca de LP aceita junto → vale a troca (J15)
+        Assert.True(Assert.Single(Plano(r, new[] { t }, gravar: false, aceitar: true, continuidade: true)).TrocaLp);
     }
 
     [Fact]

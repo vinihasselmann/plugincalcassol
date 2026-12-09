@@ -81,4 +81,9 @@ public sealed record EntradaVPT
     public double Frete { get; init; } = 0;           // C354
     /// <summary>Até 2 cargas pontuais (M2 — extensão nossa; a planilha não calcula). Vazias = sem carga.</summary>
     public CargaPontualT[] Pontuais { get; init; } = { new(), new() };
+    /// <summary>SL-c (2026-12-08) — cargas distribuídas digitadas, EXTENSÃO NOSSA (a planilha T não tem as células);
+    /// convenção da I: g1 → C121, g2 → C123, q → C125. Padrão 0 = cálculo de antes.</summary>
+    public double ScG1 { get; init; } = 0;            // tf/m
+    public double ScG2 { get; init; } = 0;            // tf/m
+    public double ScQ { get; init; } = 0;             // tf/m
 }

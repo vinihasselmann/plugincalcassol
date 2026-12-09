@@ -63,7 +63,12 @@ public class DimensionarLajesCmd : IExternalCommand
             finally { j.Visibility = System.Windows.Visibility.Visible; j.Activate(); }
         };
         new WindowInteropHelper(j).Owner = uiapp.MainWindowHandle;
+        // P1 (2026-12-09): entradas digitadas (vão, SC, capa, γM, P1, g3, fck capa) salvas no projeto por marca
+        var sessao = Persistencia.SessoesJanelas.Lajes(doc, vm);
+        vm.Salvas = sessao;
         j.ShowDialog();
+        if (sessao.Gravar() is { Length: > 0 } erroSalvas)
+            TaskDialog.Show(Titulo, $"As entradas não puderam ser gravadas no projeto (valeram só nesta sessão):\n{erroSalvas}");
 
         if (lpTrocada.Count > 0)
         {

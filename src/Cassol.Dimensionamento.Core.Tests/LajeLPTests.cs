@@ -53,7 +53,9 @@ public class LajeLPTests
         var r = OtimizadorLP.DimensionarMarca(e["marca"]!.GetValue<string>(), e["modelo"]!.GetValue<string>(),
             e["sc"]!.GetValue<double>(), e["capa"]!.GetValue<double>(),
             e["vaos"]!.AsArray().Select(v => v!.GetValue<double>()).ToList(),
-            e["gama_a"]?.GetValue<double>() ?? 0, e["gama_b"]?.GetValue<double>() ?? 0);
+            e["gama_a"]?.GetValue<double>() ?? 0, e["gama_b"]?.GetValue<double>() ?? 0,
+                fckCapa: e["fck_capa"]?.GetValue<double>(), autoContinuidade: e["auto_continuidade"]?.GetValue<bool>() ?? false,
+                p1: e["p1"]?.GetValue<double>());
         Assert.Equal(s["lp"]!.GetValue<string>(), r.Lp);
         Assert.Equal(s["vao"]!.GetValue<double>(), r.Vao);
         Assert.Equal(s["passou"]!.GetValue<bool>(), r.Passou);
@@ -73,10 +75,24 @@ public class LajeLPTests
         Assert.Equal(s["avisos"]!.AsArray().Select(x => x!.GetValue<string>()), r.Avisos);
         Assert.Equal(s["vaos"]!.AsArray().Select(x => x!.GetValue<double>()), r.Vaos);
         Assert.Equal(s["mensagem"]!.GetValue<string>(), r.Mensagem);
+        var k = s["continuidade"];                                                   // JK2
+        if (k is null) Assert.Null(r.Continuidade);
+        else
+        {
+            var c = r.Continuidade!;
+            Assert.Equal(k["escolha"]!.GetValue<string>(), c.Escolha);
+            Assert.Equal(k["p1"]!.GetValue<double>(), c.P1);
+            Assert.Equal(k["automatico"]!.GetValue<bool>(), c.Automatico);
+            Assert.Equal(k["v"]!.GetValue<double>(), c.V, 1e-9);
+            Assert.Equal(k["m"]!.GetValue<double>(), c.M, 1e-9);
+            Assert.Equal(k["as_neg"]!.GetValue<double>(), c.AsNeg, 1e-12);
+            Assert.Equal(k["taxa_ca"]!.GetValue<double>(), c.TaxaCa, 1e-12);
+            Assert.Equal(k["texto"]!.GetValue<string>(), c.Texto);
+        }
     }
 
     [Fact]
-    public void Goldens_tem_40_e_27_casos() { Assert.Equal(40, GM.Count); Assert.Equal(27, GO.Count); }
+    public void Goldens_tem_40_e_43_casos() { Assert.Equal(40, GM.Count); Assert.Equal(43, GO.Count); }
 
     [Theory]
     [InlineData("11 x 12,7mm", 11, 12.7)]

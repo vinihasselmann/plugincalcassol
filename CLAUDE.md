@@ -60,7 +60,7 @@ aprovação do projetista) o novo tipo → relatório/memorial.
   **Fase I (VP-I) iniciada 2026-12-03:** planilha `referencias/VIGA 01 - VPI 50X90.xlsx` (caso real I3-90x50; mesma cópia em
   `planilha_mao/`). Plano, leitura inicial, geometria do catálogo I (formas 1–6 paramétricas, 59/63 áreas ok; forma 7 fora
   dos 5 trechos da planilha) e dúvidas **I1–I13** em `docs/09-plano-VPI.md`. Respostas I1–I12 ✅ (regras **RI1–RI10** em docs/03:
-  faixa σinf −5…+5; só formas 1/3/4/6; b.capa 40; ys 5/12/18). **I0 ✅** `engine/catalogo_vpi.json` (38 seções) · **I1 ✅** `docs/02-planilha-VPI.md`
+  faixa σinf −5…+5 → **−10…+10 desde 2026-12-09** (editável); só formas 1/3/4/6; b.capa 40; ys 5/12/18). **I0 ✅** `engine/catalogo_vpi.json` (38 seções) · **I1 ✅** `docs/02-planilha-VPI.md`
   (diff com a T: motor próprio; suspeitas SI1–SI9 em docs/05). **I2 ✅** `engine/vpi_engine.py` (VIGA 01 idêntica ao Excel;
   40 casos no Excel 16: 0 diferenças, 6e-16; goldens `tests/golden/vpi_*.json`). **I5 ✅** `engine/vpi_otimizador.py` (golden
   `otimizador_vpi_casos.json`, 23 casos; VIGA 01 → I3-95x50). **I14 ✅** teto CP da I = 50 (L/T 40).
@@ -79,7 +79,7 @@ aprovação do projetista) o novo tipo → relatório/memorial.
   **Renumerar elementos (2026-12-03):** botão novo que substitui a rotina Dynamo `referencias/RenomearElementos.dyn` —
   plano/decisões D1–D5 em `docs/11-renumerar.md`; N0/N1/N2 ✅ (`Core/Renumerar/Renumerador.cs`;
   nomes = código original do .dyn em 108/108 casos do modelo real). **N3 ✅** (botão "Renumerar elementos", painel Modelo).
-  **N4 ✅** testado no Revit. 692 xUnit.
+  **N4 ✅** testado no Revit. 692 xUnit. **D9–D11 (2026-12-08):** + viga J, viga U e pilar R+PL (tubo de drenagem); telha W fora.
   **Opção "Testar viga sem protensão" ✅ (2026-12-03, L e T, não I):** último recurso só quando a rodada 1 dá NÃO PASSA
   (só barras; sem exigir σinf montagem nem faixa) — código separado `engine/sem_protensao.py` + `Core/Vigas/SemProtensao/`;
   otimizadores/goldens antigos intocados; caixa geral + por marca (docs/03 §Último recurso). Fecha T22 (V08 da rampa).
@@ -113,7 +113,21 @@ aprovação do projetista) o novo tipo → relatório/memorial.
   → 🔶 teste no Revit. **JC1–JC4 ✅ / JC5 código ✅ (2026-12-08)**: calculadora NBR PREENCHIM+CONT (LP20/LP26,5) gerada das planilhas
   (`tests/gerar_lp_nbr.py` → `engine/lp_nbr_engine.py` + `MotorNbrLP.cs`, 0 dif. no Excel), LA01 SC 2500 passa como na planilha do
   Marcelo; γM,A/γM,B na janela; g3/fck capa editáveis, TAXA-CA gravada, memorial pela planilha PREENCHIM+CONT quando precisa dela (no git desde 2026-12-08;
-  sem ela o memorial cai na simples); regra de decisão (≠ E34) aceita — docs/17 §Onde paramos. Depois JK. Planilhas de lajes (PREENCHIM+CONT, cortante, tabela de esforços, referencias/teste/) no git desde 2026-12-08 (usuário). 950 pytest + 1 176 xUnit.
+  sem ela o memorial cai na simples); regra de decisão (≠ E34) aceita — docs/17 §Onde paramos. Depois JK. Planilhas de lajes (PREENCHIM+CONT, cortante, tabela de esforços, referencias/teste/) no git desde 2026-12-08 (usuário). γM automático (menor que passa, editável). **JK1 ✅ / JK2 código ✅ (2026-12-08): continuidade simples (bloco N:V) para todas as LP** — `engine/lp_continuidade.py` + `ContinuidadeLP.cs`, P1 automático (menor que passa) editável, coluna "Ou: continuidade?", TAXA-CA → 🔶 teste no Revit. 1 013 pytest + 1 238 xUnit.
+  **Viga sem laje (2026-12-08): docs/19-plano-sem-laje.md** — laje "0" em T e I (as planilhas já têm a linha 0); L exige laje;
+  capa 0 automática com os dois lados "0"; T ganha cargas distribuídas. **SL1 ✅** (motores Python T/I). **SL2 ✅** (Excel: 40 T + 40 I sem laje, 0 dif.; goldens `vpt/vpi_sem_laje_*`;
+  `_sub_excel` em C217/C210; T capa 0 sem laje quebra a planilha → CAPA_ZERO_T 0,001, SL-e aprovada 2026-12-09). **SL3 ✅** (otimizadores: capa
+  simbólica na T, SL-c `sc_g1/g2/q` no motor Python da T, goldens `otimizador_vpt/vpi_sem_laje.json`). **SL4 ✅** (porte C#, `SemLajeTests.cs`; 1 252 pytest + 1 472 xUnit).
+  **SL5 código ✅** (janela T/I: combo "0", zeros, botão "Sem laje", capa 0 auto, SC-G1/G2/Q na T; 1 477 xUnit) → 🔶 teste no Revit.
+  **SL6 ✅** (memorial: laje "0" = número 0, 80 memoriais no Excel 0 dif.; SC da T e capa 0,001 = observação na aba Plugin;
+  Compatibilizar/SOLIDARIZAÇÃO/gravação já tratavam). Próxima: SL8 (teste do usuário: T sem laje com SC-G1/G2/Q).
+  **Vigas calha J/U (2026-12-08): docs/18-plano-VPJ.md** — respostas QC1–QC11 (regras RCL1–RCL9); **CL1 ✅** planilha nova
+  `referencias/VIGA 00 - VPJ 00X00.xlsx` (cópia da L pelo Excel, `tests/gerar_planilha_vpj.py`; docs/02-planilha-VPJ.md);
+  **CL2 ✅** `engine/vpj_engine.py` (cópia da L + linhas "J:"; 40 casos no Excel: 0 dif.; golden `vpj_casos.json`). QC12 (bf.eq = bf)
+  e QC13 (hidráulica) abertas; seção da U pendente. **CL3 ✅** `engine/vpj_otimizador.py` (golden `otimizador_vpj_casos.json`;
+  propostas QC14 geometria mínima / QC15 ordem largura→altura). **CL4 ✅** `Core/Vigas/VPJ/` (MotorVPJ 40/40, OtimizadorVPJ
+  13/13). **CL5 código ✅** (aba **J** no "Dimensionar vigas": leitura do canal e das terças W apoiadas, entradas editáveis, gravação
+  com tipo novo; docs/18 §7) + **memorial J ✅** (planilha VPJ, 40 casos no Excel: 0 dif.) → 🔶 teste no Revit (CL6). 1 076 pytest + 1 303 xUnit.
   **▶ Para o PC da empresa (2026-12-04, fim do dia no PC de casa):** (1) `git pull` (os ícones
   `referencias/cassol-dimensionamento-icones-v2/` agora vêm pelo git); `.\build.ps1`.
   (2) **ME5** — testar memoriais: "Exportar memorial" (vigas e lajes) e "Gerar memoriais"; abrir 2 de cada tipologia no
@@ -121,6 +135,12 @@ aprovação do projetista) o novo tipo → relatório/memorial.
   (3) **Instalador** (etapa 10, docs/16-instalador.md): `.\ferramentas\instalador\gerar-instalador.ps1` gera
   `dist\InstalarCassolDimensionamento-<versão>-<data>.exe` (mandar esse; duplo clique) + ZIP alternativo com `Instalar.bat`.
   (4) J13/J14 (continuidade/alvéolos) seguem em standby — trazer as planilhas da empresa quando for retomar.
+- **▶ Próximo (2026-12-09): docs/20-plano-J-W-persistencia.md** — separar J × telha W, botão da W, entradas gravadas no projeto
+  (+ auto-preenchimento pelas W), viga U. DW1–DW4/DU1 respondidas (RW1/RW2). **W1 ✅** (motor da W, Excel 0 dif., porte C#).
+  **J1 ✅** (J sem a W: lajes dos 2 lados só como carga + capa + SC-G1/G2/Q; planilha VPJ regenerada, Excel 40 casos 0 dif.; W detectada
+  → SC pela planilha REAÇÃO; 1 297 pytest + 1 521 xUnit). **W2/W3 ✅** (testada no Revit; + SC-G1/G2/Q automáticas pelas W nas vigas **I** — `Core/Telhas/CargasW.cs`, docs/20 §W nas vigas I). **J2 código ✅** (lajes da J lidas do modelo, pior caso da marca; 1 532 xUnit) → 🔶 teste no Revit (botão "Dimensionar telhas W": leitura por marca,
+  apoios em qualquer viga, reação 1/2 lados, troca para tipo W existente — RW3; `Core/Telhas/LeituraW.cs`, `Revit/Telhas/`; 1 528 xUnit)
+  → 🔶 teste no Revit (J2). **P1 código ✅** (entradas gravadas no .rvt — Extensible Storage, só o que difere do modelo; docs/20 §P1; 1 536 xUnit) → 🔶 teste no Revit. **P2 código ✅** (SC pelas W na T/I/J; L/R só aviso — a carga não entra; docs/20 §P2; 1 538 xUnit). **W4 código ✅** (memorial da W, planilha REAÇÃO; "Gerar memoriais" reaplica as entradas salvas). **U1 código ✅** (viga U na aba J: canal em degrau → trapézio equivalente, `mapeamento_parametros_vpu.json`, tipo `U{h}-{bw}x{h}cm-{marca}`, memorial VPU; docs/20 §U1; 1 543 xUnit) → 🔶 teste no Revit (J2, P1, P2, W4, U1), depois SL8/ME5. CL6, JA5, JK2 ✅ no Revit; QC12–QC15 aceitas; SL-d fechada.
 - Trabalho em **dois computadores** (empresa e casa), sincronizados por git: registrar TUDO que for feito/decidido
   nos docs (CHANGELOG, docs/0x, CLAUDE.md) — nada pode ficar só na conversa. PC de casa: Excel 16 sim,
   LibreOffice não; `rvt-exemplo/`, `calcvigas-main/`, `CassolPreCalc/` existem só no PC da empresa.
@@ -128,7 +148,7 @@ aprovação do projetista) o novo tipo → relatório/memorial.
 ## Decisões de arquitetura
 - **REGRA (usuário, 2026-11-27): NUNCA usar o Fluxor** (nem nenhuma porta de plugin de terceiro) para acessar o
   Revit. Acesso ao Revit só pela ponte MCP própria `ferramentas/revit-mcp` (servidor `cassol-revit` no `.mcp.json`;
-  leitura livre, escrita com confirmação Sim/Não no Revit). Instalar em cada PC: `ferramentas\revit-mcp\instalar.ps1`.
+  leitura livre, escrita com confirmação Sim/Não no Revit). Instalada junto pelo `.\build.ps1` (desde 2026-12-08; só ela: `ferramentas\revit-mcp\instalar.ps1`).
 - **REGRA INVIOLÁVEL (usuário, 2026-11-26): a VP-L funciona e NÃO pode mudar.** *Esclarecido em 2026-11-27: a regra vale para os
   **motores de cálculo** (motor, otimizador, catálogo, goldens, config da L). Interface e integração Revit (janelas, comandos,
   leitura/gravação) podem ser alteradas/unificadas — ex.: um botão dimensiona L e T juntas, com abas — desde que o resultado
@@ -198,6 +218,8 @@ Paridade das regras: `tests/comparar_otimizador_app.py` (15/15 + 4 divergências
 - `docs/15-memoriais.md` — etapa 8, memoriais (decisões ME1–ME4, células por tipologia, validação no Excel, fases ME0–ME5)
 - `docs/14-compatibilizar-assento.md` — feature "Compatibilizar altura do assento" (decisões CA1–CA6, fases CA0–CA4)
 - `docs/16-instalador.md` — etapa 10, pacote de instalação para outros PCs (`ferramentas/instalador/`)
+- `docs/02-planilha-VPJ.md` — planilha nova da viga calha J (cópia da L; diferenças célula a célula)
+- `docs/18-plano-VPJ.md` — plano das vigas calha J/U (planilha nova = cópia da L, motor = cópia da L como a R; dúvidas QC1–QC11)
 - `docs/10-plano-VPR.md` — plano da viga R (motor da L, regras RR1–RR8, família R no Revit, fases R0–R4)
 - `config/mapeamento_parametros.json` — parâmetros Revit ↔ EntradaVPL (conferidos no rvt-exemplo)
 - `PROMPTS.md` — roteiro de implementação passo a passo

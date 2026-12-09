@@ -45,9 +45,9 @@ public sealed record GravacaoTipoLP(long TipoId, string Tipo, string Marca, int 
 }
 
 /// <summary>Uma marca para o plano: resultado do otimizador, tipos de piso e decisões da janela.
-/// AceitarTroca e AceitarAlveolos são exclusivos (a janela garante; se vierem os dois, vale a troca de LP — J15).</summary>
+/// AceitarTroca, AceitarContinuidade e AceitarAlveolos são exclusivos (a janela garante; se vierem juntos, vale nesta ordem — J15).</summary>
 public sealed record MarcaParaGravar(ResultadoMarcaLP R, IReadOnlyList<TipoPisoLP> Tipos, bool Gravar, bool AceitarTroca,
-                                     bool AceitarAlveolos = false);
+                                     bool AceitarAlveolos = false, bool AceitarContinuidade = false);
 
 /// <summary>
 /// J7b — plano de gravação das lajes (sem Revit), regras RJ5/RJ6 + decisões do usuário 2026-12-04 (docs/12 J17–J19) e
@@ -55,6 +55,7 @@ public sealed record MarcaParaGravar(ResultadoMarcaLP R, IReadOnlyList<TipoPisoL
 ///  - passa e "Gravar" marcado → LAJE-Número/Diâmetro dos Cabos em todos os tipos da marca;
 ///  - não passa e "Aumentar LP?" aceito → altera o tipo: LP sugerida (camada estrutural + Modelo) + cabos da sugestão (J17);
 ///    o assento das vigas fica só como aviso;
+///  - não passa e "Continuidade" aceita (JK2) → cabos da solução + TAXA-CA (kg/m², 2 casas) nos tipos da marca (tipo normal);
 ///  - não passa e "Alvéolos preenchidos" aceito → os pisos passam para o tipo próprio "LAxx-LPxx+nAPccm" (achado ou duplicado)
 ///    com os cabos da solução e ALVEOLO-Quantidade/Comprimento (cm, cada apoio, arredondado para cima)/Tipo (= espessura da LP);
 ///  - pisos num tipo com alvéolos e a marca passa (ou a LP é trocada) → voltam para o tipo normal da marca (aviso na janela);
@@ -69,7 +70,7 @@ public static class PlanoGravacaoLP
     public static List<GravacaoTipoLP> Montar(IEnumerable<MarcaParaGravar> marcas, bool gravarVao)
     {
         var r = new List<GravacaoTipoLP>();
-        foreach (var (res, tipos, gravar, aceitar, aceitarAlv) in marcas)
+        foreach (var (res, tipos, gravar, aceitar, aceitarAlv, aceitarCont) in marcas)
         {
             int n; double d; string? lpNova = null; double? espNova = null;
             SolucaoAlveolosLP? alv = null;
@@ -77,6 +78,8 @@ public static class PlanoGravacaoLP
             if (res.Passou && gravar && res.NCabos is int n0 && res.Diametro is double d0) (n, d) = (n0, d0);
             else if (!res.Passou && aceitar && res.SugestaoLp is string lp && res.SugestaoNCabos is int n1 && res.SugestaoDiametro is double d1)
                 (n, d, lpNova, espNova) = (n1, d1, lp, OtimizadorLP.Espessura(lp));
+            else if (!res.Passou && aceitarCont && res.Continuidade is { } k)
+                (n, d, taxaCa) = (k.NCabos, k.Diametro, Math.Round(k.TaxaCa, 2));   // JK2: tipo normal (pisos com AP voltam)
             else if (!res.Passou && aceitarAlv && res.Alveolos is { } a)
                 // JC5: a calculadora NBR pode passar sem preencher (n = 0) → só os cabos, tipo normal (sem tipo AP)
                 (n, d, alv, taxaCa) = (a.NCabos, a.Diametro, a.NAlveolos > 0 ? a : null, a.Nbr?.TaxaCa);

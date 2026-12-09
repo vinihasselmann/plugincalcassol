@@ -1,0 +1,730 @@
+[
+ {
+  "rotulo": "J60_padrao_LP20_esq",
+  "entrada": {},
+  "config": {},
+  "passou": true,
+  "modo": "CP",
+  "secao": "J70-40x70cm",
+  "secao_original": "J60-40x60cm",
+  "mensagem": "aumentar seção para J70-40x70cm",
+  "avisos": [
+   "torção (laje de um lado só) não verificada — como na planilha (RCL9)",
+   "σsup no ato da protensão excede (J112) — verificação dispensada (decisão do usuário 2026-12-07)"
+  ],
+  "secoes_testadas": [
+   "J40x45",
+   "J40x50",
+   "J40x55",
+   "J40x60",
+   "J40x65",
+   "J40x70"
+  ],
+  "segundos": 5.87,
+  "layout": {
+   "cord": [
+    6,
+    4,
+    0
+   ],
+   "barras": [
+    2,
+    0,
+    0
+   ],
+   "phi_barras": [
+    10.0,
+    10.0,
+    10.0
+   ]
+  },
+  "calc": {
+   "Msd": 85.44678759575001,
+   "MRU": 97.77247702836124,
+   "Vsd": 31.099831700000003,
+   "VRd2": 179.16369230769232,
+   "C143": -44.96002660997317,
+   "H140": -42.752077461369765,
+   "TX_passiva": 95.07133735722198,
+   "TX_prot": 36.08474434199497
+  }
+ },
+ {
+  "rotulo": "J_beirada_so_W37",
+  "entrada": {
+   "laje_e": "0",
+   "vao_laje_e": 0,
+   "rev_e": 0,
+   "acd_e": 0,
+   "sc_g1": 0.6668,
+   "sc_g2": 0.58,
+   "sc_q": 0.25
+  },
+  "config": {},
+  "passou": true,
+  "modo": "CP",
+  "secao": "J50-40x50cm",
+  "secao_original": "J60-40x60cm",
+  "mensagem": "reduzir seção para J50-40x50cm",
+  "avisos": [],
+  "secoes_testadas": [
+   "J40x45",
+   "J40x50"
+  ],
+  "segundos": 1.9,
+  "layout": {
+   "cord": [
+    4,
+    3,
+    0
+   ],
+   "barras": [
+    4,
+    0,
+    0
+   ],
+   "phi_barras": [
+    20.0,
+    10.0,
+    10.0
+   ]
+  },
+  "calc": {
+   "Msd": 39.287501903125,
+   "MRU": 67.45573581332192,
+   "Vsd": 14.29936375,
+   "VRd2": 112.32237362637363,
+   "C143": -52.696690495416306,
+   "H140": -42.752077461369765,
+   "TX_passiva": 168.2780297570992,
+   "TX_prot": 39.64237074401009
+  }
+ },
+ {
+  "rotulo": "U_lajes_dois_lados_e_W",
+  "entrada": {
+   "laje_d": "LP20",
+   "vao_laje_d": 7.5,
+   "rev_d": 200,
+   "acd_d": 300,
+   "sc_g1": 1.3336,
+   "sc_g2": 1.16,
+   "sc_q": 0.5
+  },
+  "config": {},
+  "passou": true,
+  "modo": "CP",
+  "secao": "J105-40x105cm",
+  "secao_original": "J60-40x60cm",
+  "mensagem": "aumentar seção para J105-40x105cm",
+  "avisos": [
+   "σsup no ato da protensão excede (J112) — verificação dispensada (decisão do usuário 2026-12-07)"
+  ],
+  "secoes_testadas": [
+   "J40x45",
+   "J40x50",
+   "J40x55",
+   "J40x60",
+   "J40x65",
+   "J40x70",
+   "J40x75",
+   "J40x80",
+   "J40x85",
+   "J40x90",
+   "J40x95",
+   "J40x100",
+   "J40x105"
+  ],
+  "segundos": 11.95,
+  "layout": {
+   "cord": [
+    6,
+    9,
+    2
+   ],
+   "barras": [
+    2,
+    0,
+    0
+   ],
+   "phi_barras": [
+    16.0,
+    10.0,
+    10.0
+   ]
+  },
+  "calc": {
+   "Msd": 226.44140000737505,
+   "MRU": 249.75761108767412,
+   "Vsd": 82.41725205,
+   "VRd2": 290.6236018099548,
+   "C143": -51.24007291113304,
+   "H140": -42.752077461369765,
+   "TX_passiva": 110.76518487262103,
+   "TX_prot": 37.055150554675116
+  }
+ },
+ {
+  "rotulo": "vao15_so_W",
+  "entrada": {
+   "vao": 15,
+   "laje_e": "0",
+   "vao_laje_e": 0,
+   "rev_e": 0,
+   "acd_e": 0,
+   "sc_g1": 0.6668,
+   "sc_g2": 0.58,
+   "sc_q": 0.25
+  },
+  "config": {},
+  "passou": true,
+  "modo": "CP",
+  "secao": "J70-40x70cm",
+  "secao_original": "J60-40x60cm",
+  "mensagem": "aumentar seção para J70-40x70cm",
+  "avisos": [],
+  "secoes_testadas": [
+   "J40x45",
+   "J40x50",
+   "J40x55",
+   "J40x60",
+   "J40x65",
+   "J40x70"
+  ],
+  "segundos": 5.59,
+  "layout": {
+   "cord": [
+    6,
+    4,
+    0
+   ],
+   "barras": [
+    2,
+    0,
+    0
+   ],
+   "phi_barras": [
+    25.0,
+    10.0,
+    10.0
+   ]
+  },
+  "calc": {
+   "Msd": 80.50078125000003,
+   "MRU": 117.63780553443067,
+   "Vsd": 21.466875000000005,
+   "VRd2": 179.16369230769232,
+   "C143": -52.54519095510571,
+   "H140": -42.752077461369765,
+   "TX_passiva": 122.20312428850224,
+   "TX_prot": 36.08474434199497
+  }
+ },
+ {
+  "rotulo": "lado_maior_90",
+  "entrada": {
+   "vao": 8,
+   "h": 80,
+   "h_maior": 90
+  },
+  "config": {},
+  "passou": true,
+  "modo": "CP",
+  "secao": "J60-40x50cm",
+  "secao_original": "J90-40x80cm",
+  "mensagem": "reduzir seção para J60-40x50cm",
+  "avisos": [
+   "torção (laje de um lado só) não verificada — como na planilha (RCL9)"
+  ],
+  "secoes_testadas": [
+   "J40x45",
+   "J40x50"
+  ],
+  "segundos": 2.01,
+  "layout": {
+   "cord": [
+    4,
+    3,
+    0
+   ],
+   "barras": [
+    4,
+    0,
+    0
+   ],
+   "phi_barras": [
+    16.0,
+    10.0,
+    10.0
+   ]
+  },
+  "calc": {
+   "Msd": 43.405280000000005,
+   "MRU": 60.11316584030774,
+   "Vsd": 21.702640000000002,
+   "VRd2": 112.32237362637363,
+   "C143": -52.38798077973857,
+   "H140": -42.752077461369765,
+   "TX_passiva": 145.88675399658277,
+   "TX_prot": 39.64237074401009
+  }
+ },
+ {
+  "rotulo": "canal_largo_modelada_fora",
+  "entrada": {
+   "canal_topo": 30,
+   "canal_fundo": 26,
+   "canal_prof": 25,
+   "bw": 45,
+   "h": 70,
+   "h_maior": 70
+  },
+  "config": {},
+  "passou": true,
+  "modo": "CP",
+  "secao": "J65-50x65cm",
+  "secao_original": "J70-45x70cm",
+  "mensagem": "aumentar seção para J65-50x65cm",
+  "avisos": [
+   "torção (laje de um lado só) não verificada — como na planilha (RCL9)",
+   "seção modelada J70-45x70cm fora da geometria mínima (parede ≥ 8, maciço ≥ 25 cm ou bw sem limites de camada) — não testada"
+  ],
+  "secoes_testadas": [
+   "J50x50",
+   "J50x55",
+   "J50x60",
+   "J50x65"
+  ],
+  "segundos": 10.53,
+  "layout": {
+   "cord": [
+    8,
+    2,
+    0
+   ],
+   "barras": [
+    2,
+    0,
+    0
+   ],
+   "phi_barras": [
+    25.0,
+    10.0,
+    10.0
+   ]
+  },
+  "calc": {
+   "Msd": 86.85598941250001,
+   "MRU": 115.27282432600025,
+   "Vsd": 31.612735000000004,
+   "VRd2": 191.3469230769231,
+   "C143": -50.4535087379565,
+   "H140": -42.752077461369765,
+   "TX_passiva": 127.98793679287792,
+   "TX_prot": 33.764
+  }
+ },
+ {
+  "rotulo": "vao6",
+  "entrada": {
+   "vao": 6
+  },
+  "config": {},
+  "passou": true,
+  "modo": "CP",
+  "secao": "J45-40x45cm",
+  "secao_original": "J60-40x60cm",
+  "mensagem": "reduzir seção para J45-40x45cm",
+  "avisos": [
+   "torção (laje de um lado só) não verificada — como na planilha (RCL9)"
+  ],
+  "secoes_testadas": [
+   "J40x45"
+  ],
+  "segundos": 0.99,
+  "layout": {
+   "cord": [
+    4,
+    0,
+    0
+   ],
+   "barras": [
+    2,
+    0,
+    0
+   ],
+   "phi_barras": [
+    20.0,
+    10.0,
+    10.0
+   ]
+  },
+  "calc": {
+   "Msd": 24.00597000000001,
+   "MRU": 28.303656288921093,
+   "Vsd": 16.003980000000002,
+   "VRd2": 101.40369230769232,
+   "C143": -34.46367473785179,
+   "H140": -42.752077461369765,
+   "TX_passiva": 148.62865949434456,
+   "TX_prot": 28.605627705627708
+  }
+ },
+ {
+  "rotulo": "LP26_dir_vao10",
+  "entrada": {
+   "vao": 10,
+   "laje_e": "0",
+   "vao_laje_e": 0,
+   "rev_e": 0,
+   "acd_e": 0,
+   "laje_d": "LP26,5",
+   "vao_laje_d": 9,
+   "rev_d": 150,
+   "acd_d": 500
+  },
+  "config": {},
+  "passou": true,
+  "modo": "CP",
+  "secao": "J70-40x70cm",
+  "secao_original": "J60-40x60cm",
+  "mensagem": "aumentar seção para J70-40x70cm",
+  "avisos": [
+   "torção (laje de um lado só) não verificada — como na planilha (RCL9)",
+   "σsup no ato da protensão excede (J112) — verificação dispensada (decisão do usuário 2026-12-07)"
+  ],
+  "secoes_testadas": [
+   "J40x45",
+   "J40x50",
+   "J40x55",
+   "J40x60",
+   "J40x65",
+   "J40x70"
+  ],
+  "segundos": 5.67,
+  "layout": {
+   "cord": [
+    6,
+    4,
+    0
+   ],
+   "barras": [
+    2,
+    0,
+    0
+   ],
+   "phi_barras": [
+    25.0,
+    10.0,
+    10.0
+   ]
+  },
+  "calc": {
+   "Msd": 98.280125,
+   "MRU": 117.63780553443067,
+   "Vsd": 39.31205,
+   "VRd2": 179.16369230769232,
+   "C143": -51.79073321368665,
+   "H140": -42.752077461369765,
+   "TX_passiva": 122.20312428850224,
+   "TX_prot": 36.08474434199497
+  }
+ },
+ {
+  "rotulo": "zero_com_vao_capa7",
+  "entrada": {
+   "vao": 9,
+   "laje_e": "0",
+   "vao_laje_e": 6,
+   "capa_laje": 7
+  },
+  "config": {},
+  "passou": true,
+  "modo": "CP",
+  "secao": "J45-40x45cm",
+  "secao_original": "J60-40x60cm",
+  "mensagem": "reduzir seção para J45-40x45cm",
+  "avisos": [],
+  "secoes_testadas": [
+   "J40x45"
+  ],
+  "segundos": 1.06,
+  "layout": {
+   "cord": [
+    6,
+    0,
+    0
+   ],
+   "barras": [
+    2,
+    0,
+    0
+   ],
+   "phi_barras": [
+    16.0,
+    10.0,
+    10.0
+   ]
+  },
+  "calc": {
+   "Msd": 34.91515125,
+   "MRU": 43.59819299054916,
+   "Vsd": 15.517845000000001,
+   "VRd2": 101.40369230769232,
+   "C143": -34.558236485515124,
+   "H140": -42.752077461369765,
+   "TX_passiva": 135.81748945243294,
+   "TX_prot": 39.777056277056275
+  }
+ },
+ {
+  "rotulo": "caa3_garagem",
+  "entrada": {
+   "caa": "III",
+   "uso": "garagem",
+   "vao": 9
+  },
+  "config": {},
+  "passou": true,
+  "modo": "CP",
+  "secao": "J60-40x60cm",
+  "secao_original": "J60-40x60cm",
+  "mensagem": "",
+  "avisos": [
+   "torção (laje de um lado só) não verificada — como na planilha (RCL9)",
+   "σsup no ato da protensão excede (J112) — verificação dispensada (decisão do usuário 2026-12-07)"
+  ],
+  "secoes_testadas": [
+   "J40x45",
+   "J40x50",
+   "J40x55",
+   "J40x60"
+  ],
+  "segundos": 4.63,
+  "layout": {
+   "cord": [
+    6,
+    2,
+    0
+   ],
+   "barras": [
+    2,
+    0,
+    0
+   ],
+   "phi_barras": [
+    12.5,
+    10.0,
+    10.0
+   ]
+  },
+  "calc": {
+   "Msd": 55.987807499999995,
+   "MRU": 70.4131445877953,
+   "Vsd": 24.88347,
+   "VRd2": 147.92676923076925,
+   "C143": -52.642780632207234,
+   "H140": -42.752077461369765,
+   "TX_passiva": 106.0639483969584,
+   "TX_prot": 35.55619335347431
+  }
+ },
+ {
+  "rotulo": "pontual",
+  "entrada": {
+   "vao": 10,
+   "pontuais": [
+    {
+     "x": 4,
+     "g1": 1.0,
+     "g2": 0.5,
+     "q": 0.5
+    },
+    {
+     "x": 0,
+     "g1": 0,
+     "g2": 0,
+     "q": 0
+    }
+   ]
+  },
+  "config": {},
+  "passou": true,
+  "modo": "CP",
+  "secao": "J65-40x65cm",
+  "secao_original": "J60-40x60cm",
+  "mensagem": "aumentar seção para J65-40x65cm",
+  "avisos": [
+   "torção (laje de um lado só) não verificada — como na planilha (RCL9)",
+   "σsup no ato da protensão excede (J112) — verificação dispensada (decisão do usuário 2026-12-07)"
+  ],
+  "secoes_testadas": [
+   "J40x45",
+   "J40x50",
+   "J40x55",
+   "J40x60",
+   "J40x65"
+  ],
+  "segundos": 4.9,
+  "layout": {
+   "cord": [
+    6,
+    3,
+    0
+   ],
+   "barras": [
+    2,
+    0,
+    0
+   ],
+   "phi_barras": [
+    25.0,
+    10.0,
+    10.0
+   ]
+  },
+  "calc": {
+   "Msd": 75.43749225958324,
+   "MRU": 100.97236904642476,
+   "Vsd": 29.5933,
+   "VRd2": 163.43446153846153,
+   "C143": -52.421006705383746,
+   "H140": -42.752077461369765,
+   "TX_passiva": 128.0924181510194,
+   "TX_prot": 35.84464775846294
+  }
+ },
+ {
+  "rotulo": "capa5_bcapa40",
+  "entrada": {
+   "capa": 5,
+   "b_capa": 40,
+   "h": 65,
+   "h_maior": 65
+  },
+  "config": {},
+  "passou": true,
+  "modo": "CP",
+  "secao": "J65-40x65cm",
+  "secao_original": "J65-40x65cm",
+  "mensagem": "",
+  "avisos": [
+   "torção (laje de um lado só) não verificada — como na planilha (RCL9)",
+   "σsup no ato da protensão excede (J112) — verificação dispensada (decisão do usuário 2026-12-07)"
+  ],
+  "secoes_testadas": [
+   "J40x50",
+   "J40x55",
+   "J40x60",
+   "J40x65"
+  ],
+  "segundos": 4.29,
+  "layout": {
+   "cord": [
+    6,
+    3,
+    0
+   ],
+   "barras": [
+    2,
+    2,
+    0
+   ],
+   "phi_barras": [
+    12.5,
+    25.0,
+    10.0
+   ]
+  },
+  "calc": {
+   "Msd": 83.9011797535625,
+   "MRU": 109.41362628424518,
+   "Vsd": 30.537281075,
+   "VRd2": 153.88061538461537,
+   "C143": -46.267506421127166,
+   "H140": -42.752077461369765,
+   "TX_passiva": 143.27842360336035,
+   "TX_prot": 37.83505552873008
+  }
+ },
+ {
+  "rotulo": "parede26",
+  "entrada": {
+   "vao": 9,
+   "h_par": 2.6
+  },
+  "config": {},
+  "passou": true,
+  "modo": "CP",
+  "secao": "J60-40x60cm",
+  "secao_original": "J60-40x60cm",
+  "mensagem": "",
+  "avisos": [
+   "torção (laje de um lado só) não verificada — como na planilha (RCL9)",
+   "σsup no ato da protensão excede (J112) — verificação dispensada (decisão do usuário 2026-12-07)"
+  ],
+  "secoes_testadas": [
+   "J40x45",
+   "J40x50",
+   "J40x55",
+   "J40x60"
+  ],
+  "segundos": 4.34,
+  "layout": {
+   "cord": [
+    6,
+    3,
+    0
+   ],
+   "barras": [
+    2,
+    0,
+    0
+   ],
+   "phi_barras": [
+    10.0,
+    10.0,
+    10.0
+   ]
+  },
+  "calc": {
+   "Msd": 64.8330075,
+   "MRU": 75.36772975614484,
+   "Vsd": 28.814669999999996,
+   "VRd2": 146.81907692307695,
+   "C143": -51.221748631635535,
+   "H140": -42.752077461369765,
+   "TX_passiva": 102.57147733426771,
+   "TX_prot": 39.45438066465257
+  }
+ },
+ {
+  "rotulo": "nao_passa_limitado",
+  "entrada": {
+   "vao": 18,
+   "laje_d": "LP26,5",
+   "vao_laje_d": 10,
+   "rev_d": 200,
+   "acd_d": 500
+  },
+  "config": {
+   "bw_max": 40,
+   "h_max": 60
+  },
+  "passou": false,
+  "modo": "",
+  "secao": null,
+  "secao_original": "J60-40x60cm",
+  "mensagem": "Nenhuma seção J (bw 30–40, h 40–60) passou com taxa CA <= 200 e taxa CP <= 40, MRU/Msd >= 1.1 e H140 - 10 <= C143 <= H140 + 10.",
+  "avisos": [
+   "Nenhuma seção J (bw 30–40, h 40–60) passou com taxa CA <= 200 e taxa CP <= 40, MRU/Msd >= 1.1 e H140 - 10 <= C143 <= H140 + 10."
+  ],
+  "secoes_testadas": [
+   "J40x45",
+   "J40x50",
+   "J40x55",
+   "J40x60"
+  ],
+  "segundos": 4.27
+ }
+]

@@ -58,7 +58,18 @@ public static class EditorEntradasI
 {
     public static readonly IReadOnlyList<string> Caas = new[] { "I", "II", "III", "IV" };
     public static IReadOnlyList<string> Usos => TabelasVPI.Psi.Keys.ToList();
+    /// <summary>Modelos do combo: "0" = sem laje (linha 0 da planilha — SL5, docs/19) + LPxx.</summary>
     public static IReadOnlyList<string> ModelosLaje => TabelasVPI.Lajes.Keys.ToList();
+    public const string SemLaje = "0";
+
+    /// <summary>"Sem laje" (SL5): lados informados à mão viram "0" com vão/rev./acd 0; com os dois lados "0" a capa vira 0
+    /// (SL-b, editável — na T o otimizador calcula com a capa simbólica 0,001, SL-e).</summary>
+    public static EntradasParI SemLajeNosLadosManuais(EntradasParI p)
+    {
+        EntradasLadoI Z(EntradasLadoI l) => l.Manual ? l with { Modelo = SemLaje, VaoLajeCm = 0, Rev = 0, Acd = 0 } : l;
+        var r = p with { Esq = Z(p.Esq), Dir = Z(p.Dir) };
+        return r.Esq.Modelo == SemLaje && r.Dir.Modelo == SemLaje ? r with { Capa = 0 } : r;
+    }
 
     public static EntradasMarcaI Inicial(GrupoVigaI g, EntradasObra obra, PadroesProjeto padroes)
     {
@@ -134,9 +145,9 @@ public static class EditorEntradasI
             if (!(p.Capa >= 0)) e.Add($"{p.Rotulo}: capa {F(p.Capa)} cm negativa");
             foreach (var (l, lado) in new[] { (p.Esq, "esquerda"), (p.Dir, "direita") })
             {
-                if (string.IsNullOrWhiteSpace(l.Modelo)) e.Add($"{p.Rotulo}: escolha a laje do lado {lado} (LPxx)");
+                if (string.IsNullOrWhiteSpace(l.Modelo)) e.Add($"{p.Rotulo}: escolha a laje do lado {lado} (LPxx, ou 0 = sem laje)");
                 else if (!TabelasVPI.Lajes.ContainsKey(l.Modelo)) e.Add($"{p.Rotulo}: modelo \"{l.Modelo}\" ({lado}) inválido");
-                if (l.VaoLajeCm <= 0) e.Add($"{p.Rotulo}: informe o vão da laje ({lado})");
+                if (l.VaoLajeCm < 0) e.Add($"{p.Rotulo}: vão da laje negativo ({lado})");   // 0 vale (SL5)
                 if (l.Rev < 0 || l.Acd < 0) e.Add($"{p.Rotulo}: revestimento/acidental negativo ({lado})");
             }
         }
@@ -175,8 +186,15 @@ public static class EditorEntradasI
                 if (m.EngE > 0 || m.EngD > 0)
                     avisos.Add("cargas pontuais calculadas como viga biapoiada (a marca tem engaste > 0)");
             }
+            bool semE = p.Esq.Modelo == SemLaje, semD = p.Dir.Modelo == SemLaje;
+            if (semE && semD)
+                avisos.Add($"{p.Rotulo}: sem laje nos dois lados — só peso próprio, capa, parede e cargas digitadas");
             foreach (var (l, lado) in new[] { (p.Esq, "esquerda"), (p.Dir, "direita") })
-                if (l.Manual) avisos.Add($"{p.Rotulo}: laje do lado {lado} informada à mão ({l.Modelo})");
+            {
+                if (l.Modelo == SemLaje) { if (!(semE && semD)) avisos.Add($"{p.Rotulo}: lado {lado} sem laje"); }
+                else if (l.Manual) avisos.Add($"{p.Rotulo}: laje do lado {lado} informada à mão ({l.Modelo})");
+                if (l.Modelo != SemLaje && l.VaoLajeCm == 0) avisos.Add($"{p.Rotulo}: laje {l.Modelo} ({lado}) com vão 0 — não carrega a viga");
+            }
             LajeLida Lida(EntradasLadoI l, LajeLida? det) =>
                 det ?? new LajeLida { Marca = l.Rotulo, Modelo = l.Modelo, CapaCm = p.Capa, VaoLajeCm = l.VaoLajeCm };
             cenarios.Add(new CenarioI(Lida(p.Esq, orig?.LajeE), Lida(p.Dir, orig?.LajeD), p.NPecas, entrada, avisos));

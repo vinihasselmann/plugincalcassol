@@ -1,5 +1,171 @@
 # Changelog
 
+## 2026-12-09 (U1 — viga U)
+- Viga **U** (`CASSOL-PREO-Viga-U`) entra na aba J do "Dimensionar vigas" com a mesma pilha da J (motor, otimizador, planilha VPJ):
+  canal em degrau convertido em trapézio equivalente (mesmo topo, profundidade e área — 24/20/10 → fundo 17,667). Canal fixo pela
+  família; tipo novo `U{h}-{bw}x{h}cm-{marca}` grava só largura/altura; memorial `VIGA XX - VPU …` com observação do canal.
+  `config/mapeamento_parametros_vpu.json`. 1 543 xUnit. Detalhes: docs/20 §U1.
+
+## 2026-12-09 (W4 — memorial da telha W)
+- Planilha `REAÇÃO - TERÇAS W.xlsx` embutida; memorial por marca W (`TERÇA W XX - W53E VÃO=24,34M.xlsx`), botão "Exportar
+  memorial" na janela das W e W no "Gerar memoriais", que agora reaplica as entradas salvas (P1). Detalhes: docs/20 §W4.
+
+## 2026-12-09 (P2 — SC-G1/G2/Q automáticas pelas telhas W)
+- Vigas **T** passam a receber SC-G1/SC-G2/SC-Q pela reação das W apoiadas (como a I; J já tinha), editáveis; o valor salvo (P1)
+  prevalece. **L e R**: a planilha não tem a carga e o motor da L não muda → barra vermelha na janela com a reação das W que
+  NÃO entra no cálculo. Helper `LeitorTelhasW.CargasPorMarca`. 1 538 xUnit. Detalhes: docs/20 §P2.
+
+## 2026-12-09 (P1 — entradas gravadas no projeto)
+- O que o usuário digita nas janelas (vigas L/T/I/R/J, padrões da obra, configuração do otimizador de cada aba — faixa σinf da I —,
+  telhas W e lajes LP) fica gravado **dentro do .rvt** (Extensible Storage) e volta ao reabrir. Só o que difere do modelo é
+  guardado; o resto segue o modelo. Barra amarela nas janelas com o que veio do salvo + "voltar ao modelo" (marca / tudo).
+  `Core/Persistencia/EntradasSalvas.cs`, `Revit/Persistencia/*`. 1 536 xUnit. Detalhes: docs/20 §P1.
+
+## 2026-12-09 (calha J — J2: lajes lidas do modelo)
+- A J detecta os pisos apoiados dos dois lados (mesmo DetectorPisos da L/T) e preenche modelo LP, vão, revestimento/acidental e capa
+  (a maior); pares diferentes na marca → peça de maior carga das lajes; editável na janela. `AgrupadorVigasJ.Lajes/ComLajes`,
+  `LeitorVigasJ`. 1 532 xUnit. Detalhes: docs/20 §J2.
+
+## 2026-12-09 (vigas I — SC-G1/G2/Q automáticas pelas terças W)
+- Pedido do usuário após testar a W3: as vigas **I** onde apoiam terças W recebem SC-G1/SC-G2/SC-Q pela planilha REAÇÃO (maior
+  reação por lado, soma dos lados; pior peça da marca), com aviso "cobertura: …", editáveis. `Core/Telhas/CargasW.cs`,
+  `AgrupadorVigasI.Agrupar(..., cargasW)`, `LeitorVigasI`. Demais tipologias no P2. Detalhes: docs/20 §W nas vigas I.
+
+## 2026-12-09 (telha W — W2/W3: leitura e botão "Dimensionar telhas W")
+- Botão novo no painel Vigas: telhas W por Marca de tipo (seleção ou modelo inteiro), entradas editáveis (vão, tipo, peso, cargas da
+  planilha REAÇÃO), reação 1/2 lados, vão ≤ máximo, apoios detectados em qualquer viga Cassol. Aplicar troca o tipo das peças para
+  um tipo W já existente no projeto (RW3, aceita; nada mais é gravado na W). `Core/Telhas/LeituraW.cs` + `Revit/Telhas/*`;
+  7 testes novos (1 528 xUnit). Detalhes: docs/20 §W2/W3.
+
+## 2026-12-09 (calha J — J1: J separada da telha W)
+- A J perde a cobertura W (telha, lados, vão da terça, peso/largura/espaçamento, telha metálica, sobrecargas, acidental) e ganha
+  **lajes dos dois lados** (só carga, modelo LP ou 0), **capa das lajes** e **SC-G1/SC-G2/SC-Q** (convenção da I). Planilha VPJ
+  regenerada (linha 41 = laje direita; K43:K46; tabela de lajes da L de volta), motor Python, **Excel 16: 40 casos, 0 dif.**,
+  goldens `vpj_casos.json`/`otimizador_vpj_casos.json` regenerados; porte C# (motor/otimizador/leitura/janela/memorial).
+- Leitura: terças W detectadas → SC-G1/G2/Q pela planilha REAÇÃO (`MotorTelhaW`), editáveis; lajes da J ainda não lidas (J2).
+- Torção (RCL9): aviso quando há laje de um lado só. 1 297 pytest + 1 521 xUnit. Detalhes: docs/20 §J1, docs/02-planilha-VPJ.md.
+
+## 2026-12-09 (telha W — W1: motor)
+- Respostas DW1–DW4/DU1 → regras RW1/RW2 (docs/20). `engine/telha_w.py` = planilha "REAÇÃO - TERÇAS W" (reação 1/2 lados) + tipo
+  pelo vão máximo (fica se atende; senão o mais leve que atende). Excel 16: 40 casos, 0 dif. Porte C# `Core/Telhas/MotorTelhaW.cs`.
+
+## 2026-12-09 (plano J × W × entradas gravadas)
+- `docs/20-plano-J-W-persistencia.md`: separar a J da telha W (J com lajes/cargas distribuídas/pontuais), botão próprio da W
+  (reação + vão máximo + memorial), entradas gravadas no projeto e auto-preenchimento pelas W; dúvidas DW1–DW4, DU1 (seção U).
+- Registrado: CL6, JA5 e JK2 funcionam no Revit; QC12–QC15 aceitas; SL-d fechada (in loco fora do plugin).
+
+## 2026-12-09 (viga I — faixa RI2 −10…+10)
+- Teste do usuário (VIGA 01 - VPI 40X105): o plugin punha 2Ø25+2Ø25+2Ø20 (taxa CA 185) só para levar C221 de −6,6 para −5;
+  cada cordoalha move C221 ≈ 15,6 kgf/cm² e a faixa −5…+5 (10 de largura) muitas vezes não tem solução só com cordoalhas.
+  Decisão do usuário: faixa configurável, **padrão −10…+10** (já editável na Configuração do otimizador, aba I). Nessa viga: 2Ø12,5,
+  taxa CA 107. Golden `otimizador_vpi_casos.json` e `otimizador_vpi_sem_laje.json` regenerados (Python e C# iguais); docs/03 RI2.
+- Também regenerado `pontuais_ti.json` (só a parte otimizador_i muda; motor T/I e otimizador T idênticos). `OtimizadorVPITests` e
+  `PontuaisTITests` na coleção `ColecaoPesadosR` (o teste de tempo da L falhava com eles em paralelo). Build OK, 1 478 xUnit.
+
+## 2026-12-09 (viga sem laje — SL6 parte 2)
+- Memorial da T: SC-G1/G2/Q e capa simbólica 0,001 viram observações na aba Plugin (a planilha T não tem as células).
+- Compatibilizar assento / SOLIDARIZAÇÃO / gravação: conferidos, já tratam lado sem laje — sem mudança. +1 teste do memorial.
+
+## 2026-12-09 (viga sem laje — SL6 parte 1: memorial)
+- Memorial T/I: laje "0" gravada como número 0 (texto dava #N/D no PROCV — teste do usuário VIGA 01 - VPI 40X100). Excel 16:
+  80 memoriais sem laje, 0 diferenças; o memorial do usuário recalculado = resultado do plugin.
+- Investigação planilha à mão × plugin: motor idêntico ao Excel; diferença só de entradas (SC-G2/SC-Q ≈ 2×, ba 11 × 10,
+  b.capa 170 × 40, ys 4 × 5) — docs/19 §SL6.
+
+## 2026-12-09 (viga sem laje — SL5: janela T/I)
+- Combo Modelo com "0" (sem laje); escolher "0" zera vão/rev./acd do lado; os dois lados "0" → capa 0; botão "Sem laje";
+  zeros aceitos na validação; avisos de lado sem laje / vão 0; T com cargas distribuídas SC-G1/SC-G2/SC-Q na janela.
+- `EditorEntradasT/I.SemLajeNosLadosManuais`; `Core.Tests/JanelaSemLajeTests.cs` (5). 1 477 xUnit. Falta testar no Revit.
+- `SemLajeTests`/`JanelaSemLajeTests` na coleção `ColecaoPesadosR` (sem paralelismo): rodando em paralelo derrubavam o teste
+  de tempo da L (`Pior_caso…< 1 s`) no build. Build + instalação OK (1 477 xUnit).
+
+## 2026-12-09 (viga sem laje — SL4: porte C#)
+- `TabelasVPT/VPI` com a linha "0"; `TabelasVPT.CapaZero`; `MotorVPT` com `ScG1/ScG2/ScQ` (SL-c) e `SubExcel` em C217/H217;
+  `MotorVPI` com `SubExcel` em C210/H210; `OtimizadorVPT` com a capa simbólica (SL-e). Combo da janela ainda sem "0" (SL5).
+- `Core.Tests/SemLajeTests.cs` (169 testes: Excel, motor Python e otimizadores sem laje). 1 252 pytest + 1 472 xUnit.
+
+## 2026-12-09 (viga sem laje — SL3: otimizadores)
+- SL-e aprovada: `CAPA_ZERO_T = 0,001` em `engine/vpt_engine.py`; `dimensionar_t` usa essa capa (com aviso) quando os dois lados
+  são "0" e a capa é 0. Regras dos otimizadores T/I não dependem da laje (nada mais muda).
+- SL-c no motor Python da T: `sc_g1/sc_g2/sc_q` (extensão, convenção da I → C121/C123/C125; padrão 0 = bit a bit igual).
+- Golden próprio `otimizador_vpt_sem_laje.json` / `otimizador_vpi_sem_laje.json` (3 + 3 casos, todos passam;
+  `tests/gerar_golden_otimizador_sem_laje.py`); +9 testes em `tests/test_sem_laje.py`. Goldens antigos intocados.
+
+## 2026-12-08 (viga sem laje — SL2: Excel)
+- Validadores T/I com `--sem-laje`: 40 + 40 casos no Excel 16, 0 diferenças; goldens `vpt_sem_laje_*` / `vpi_sem_laje_*`;
+  `tests/test_sem_laje.py` (167 testes). Motores T/I: `_sub_excel` em C217/H217 (T) e C210/H210 (I) — casos antigos bit a bit iguais.
+- T sem laje nos dois lados com capa 0 = #DIV/0! na própria planilha → proposta capa 0,001 cm (SL-e, docs/19 e docs/05).
+
+## 2026-12-08 (viga sem laje — SL0/SL1)
+- Plano `docs/19-plano-sem-laje.md` + decisões (L exige laje; capa 0 automática sem laje; T ganha cargas distribuídas).
+- SL1: linha "0" (sem laje) nas tabelas de laje de `engine/vpt_engine.py` e `engine/vpi_engine.py` = linha 0 que as planilhas
+  já têm (N66:Q66 / N62:Q62). Goldens T/I intocados (validadores sorteiam só entre as LP: 40/40 casos idênticos).
+  `tests/test_sem_laje.py` (5). Pendência SL-d (T com hc > 0 e um lado sem laje → hs negativo, como a planilha) em docs/05.
+
+## 2026-12-08 (vigas calha J — memorial)
+- Memorial da calha J = planilha `VIGA 00 - VPJ 00X00.xlsx` preenchida (aba VP-J), em "Exportar memorial" e "Gerar memoriais"
+  (que agora também lê as J). Peso da W digitado sobrescreve K44 (única fórmula permitida) e o calcChain é removido para o Excel
+  abrir. Aceite: 40 casos no Excel 16, 1 160 células, 0 diferenças (docs/15 §Calha J). 1 303 xUnit.
+
+## 2026-12-08 (vigas calha J — CL5: Revit)
+- Aba **J** no botão "Dimensionar vigas" (janelas unificadas L | T | I | R | J; Aplicar grava tudo junto). Leitura da família
+  `CASSOL-PREO-Viga-J` (canal pela CALHA-Altura do Fundo) e das terças W apoiadas (detecção geométrica: telha, lados, vão,
+  largura e espaçamento); entradas editáveis por marca; gravação de TAXA-CA/CP e, se a seção ou o canal mudam, tipo novo
+  `J{h}-{bw}x{menor}cm-{marca}`. Config `config/mapeamento_parametros_vpj.json`. Regras em docs/18 §7. L intocada (trava ok).
+  7 xUnit novos (`LeituraVPJTests`): 1 302 xUnit + 1 076 pytest. Falta: teste no Revit (CL6) e memorial J.
+
+## 2026-12-08 (vigas calha J — CL4: porte C#)
+- `src/Cassol.Dimensionamento.Core/Vigas/VPJ/` (Entrada/Tabelas/Motor/Resultado = cópias da L com as linhas "J:"; OtimizadorVPJ = porte
+  de engine/vpj_otimizador.py). 57 xUnit novos (40 casos do Excel + 13 do golden do otimizador): 1 295 xUnit (o teste de tempo da L
+  só falha na suíte inteira por disputa de CPU; sozinho passa).
+
+## 2026-12-08 (vigas calha J — CL3: otimizador)
+- `engine/vpj_otimizador.py` (arquivo próprio; layouts/aprovação/pontuação = cópias das regras da L): seções de 5 em 5 com o
+  canal fixo, ordem largura → altura (QC15), geometria mínima parede 8 / maciço 25 (QC14), camadas até bw 70 (14/15/14),
+  aviso de torção (1 lado). Golden `tests/golden/otimizador_vpj_casos.json` (13 casos) + `tests/test_vpj_otimizador.py`.
+
+## 2026-12-08 (vigas calha J — CL2: motor Python)
+- `engine/vpj_engine.py` = cópia do motor da L (L intocada) com as linhas "J:" da planilha VP-J (canal → bf/lp, bf.eq = bf,
+  terça W × lados, parede do lado maior, água no canal). `tests/validar_excel_vpj.py`: 40 casos no Excel 16, 0 diferenças (7e-14);
+  golden `tests/golden/vpj_casos.json`; `tests/test_vpj.py` (44 testes, inclui a trava "só difere da L nas linhas J:"). 1 057 pytest.
+
+## 2026-12-08 (vigas calha J — CL1: planilha VPJ)
+- Respostas QC1–QC11 (docs/18 §5b, regras RCL1–RCL9). Planilhas novas `REAÇÃO - TERÇAS W.xlsx` e `VIGA 00 - DIMENSIONAMENTO DE CALHAS.xlsx`.
+- `referencias/VIGA 00 - VPJ 00X00.xlsx` gerada pelo Excel (`tests/gerar_planilha_vpj.py`) de uma cópia da planilha da L (L intocada):
+  canal → bf/hsup, terça W apoiada (1 ou 2 lados) + água no canal, J assimétrica (h = lado menor + peso da parede maior),
+  tabela W37/W53/W53E; diferenças e conferência à mão em `docs/02-planilha-VPJ.md`. Protegida sem senha (a da L é desconhecida).
+
+## 2026-12-08 (vigas calha J/U — plano CL0)
+- `docs/18-plano-VPJ.md`: calha = duas faixas do motor da L (maciço bw × hinf + paredes como bf equivalente × profundidade,
+  linha "CALHA" na tabela de lajes como a "0" da R); planilha nova VPJ = cópia da L; fases CL0–CL7; dúvidas QC1–QC11 abertas.
+
+## 2026-12-08 (lajes LP — JK1/JK2: continuidade simples para todas as LP)
+- Pedido do usuário: "resolva a continuidade simples para todas as LP". `engine/lp_continuidade.py` = bloco N:V da planilha simples
+  (P1 no apoio, fck capa L6) — 40 casos × 48 células no Excel 16, 0 diferenças (golden `lp_continuidade_casos.json`).
+- Plugin: quando NÃO PASSA, procura o **menor P1** (passos de 100 kgf·m/m) com P ≤ Mmáx e N ≤ Vmáx na capa real (configurações da
+  planilha, menor → maior); P1 digitado vale o digitado. Janela: colunas "P1 (kgf·m/m)" e "Ou: continuidade?"; Aplicar grava cabos +
+  TAXA-CA (R da planilha); memorial pela planilha simples com P1/L6. C#: `ContinuidadeLP.cs`. Golden do otimizador 33 → 43 casos.
+- Aviso "continuidade em standby (JK)" removido; novo aviso quando a continuidade não resolve (só ajuda em falta de momento).
+- 1 013 pytest + 1 238 xUnit.
+
+## 2026-12-08 (Renumerar — viga J/U e pilar com condutor pluvial)
+- Pedido do usuário: o Renumerar trata também `CASSOL-PREO-Viga-J` (J{h}-{b}x{lado menor}cm), `CASSOL-PREO-Viga-U`
+  (U{h}-{b}x{h}cm) e `CASSOL-PREO-Pilar-R+PL` (R-{b}x{h}cm Ø{mm}mm) — docs/11 D9–D11. Telha W (cobertura) e domo ficam de fora.
+  Golden da rotina (108 casos) inalterado; + teste `Viga_J_U_e_pilar_com_condutor_pluvial`.
+
+## 2026-12-08 (instalação — ponte MCP junto)
+- A ponte própria `cassol-revit` não estava instalada no PC da empresa (add-in ausente e SDK `mcp` fora do `.venv` → "Connection closed").
+  Instalada; e o `build.ps1` agora instala também a ponte (`ferramentas/revit-mcp/instalar.ps1`) — `-SemPonte` pula.
+
+## 2026-12-08 (lajes LP — continuidade automática)
+- Pedido do usuário: o plugin acha sozinho o **menor γM que passa** e preenche γM,A/γM,B; o usuário pode editar e então vale o
+  valor digitado (apagar um campo volta ao automático). `lp_nbr.resolver(..., auto_continuidade)` / `NbrLP.Resolver(...,
+  autoContinuidade)`: γM = γM,A = γM,B de 0 a 0,80 em passos de 0,05 no laço de fora (γ = 0 primeiro → sem continuidade o
+  resultado não muda: LA01 SC 2500 = Marcelo); dentro, configurações menor → maior e 0, 2, … alvéolos. Ex.: LA01 vão 7,90 capa 7
+  SC 3000 → 10 × 12,7 + 2 alvéolos + γ 0,15.
+- Texto da solução mostra "+ continuidade γM,A x / γM,B y". Golden do otimizador 27 → 33 casos (+6 automáticos).
+- Corrigido o tooltip de γM na janela (um `sed` tinha trocado o `&lt;`).
+
 ## 2026-12-08 (lajes LP — JC1–JC5: calculadora NBR 14861 PREENCHIM+CONT)
 - Motivo: a planilha do Marcelo passa a LA01 do 30.352-01 com SC 2500 (10 × 12,7 + 2 alvéolos) pela calculadora; o plugin só passava
   com SC 2000. Detalhes e pendências em docs/17 §Onde paramos.

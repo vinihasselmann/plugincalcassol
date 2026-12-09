@@ -7,8 +7,8 @@ namespace Cassol.Dimensionamento.Core.Vigas.VPI;
 /// <summary>Configuração do otimizador VP-I (engine/vpi_otimizador.py::ConfigI — regras RI1–RI10, docs/03).</summary>
 public sealed record ConfigOtimizadorI
 {
-    public double FaixaMin { get; init; } = -5.0;                        // RI2
-    public double FaixaMax { get; init; } = 5.0;
+    public double FaixaMin { get; init; } = -10.0;                       // RI2 (2026-12-09: −10…+10, era −5…+5; editável na janela)
+    public double FaixaMax { get; init; } = 10.0;
     public double PhiCord { get; init; } = 12.7;                         // RI5
     public double[] PhiBarraInf { get; init; } = { 10.0, 12.5, 16.0, 20.0, 25.0 };
     public double[] YsBarras { get; init; } = { 5.0, 12.0, 18.0 };       // RI6

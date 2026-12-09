@@ -9,7 +9,7 @@ sys.path.insert(0, os.path.join(AQUI, "..", "engine"))
 from lp_alveolos import COMPRIMENTO_MIN, MIN_ALVEOLOS, TIPO_FABRICA, resolver  # noqa: E402
 from lp_cortante_engine import SECOES, calcular as calcular_cortante, com_alveolos, entrada_padrao  # noqa: E402
 from lp_engine import TABELAS, EntradaLP, calcular, mmax_vmax  # noqa: E402
-from lp_otimizador import AVISO_STANDBY, dimensionar_marca  # noqa: E402
+from lp_otimizador import AVISO_CONTINUIDADE, dimensionar_marca  # noqa: E402
 
 
 def test_la01_resolve_com_2_alveolos_na_fabrica():
@@ -24,8 +24,8 @@ def test_la01_resolve_com_2_alveolos_na_fabrica():
     # W7 = L/2 − (L/2)·VRk1/V + 0,15 (VRk1 SEM preenchimento — SJ12)
     assert a.comprimento == pytest.approx(3.9 - 3.9 * a.vrk_sem / a.v + 0.15)
     assert a.texto == "10 x 12,7mm + 2 alvéolos preenchidos (fábrica) em 0,68 m em cada apoio"
-    assert "JK" in AVISO_STANDBY
-    assert AVISO_STANDBY in dimensionar_marca("X", "LP40", 2000, 5, [10.0]).avisos     # LP fora da calculadora NBR
+    r40 = dimensionar_marca("X", "LP40", 2000, 5, [10.0])                    # cortante: a continuidade (JK) não resolve
+    assert r40.continuidade is None and AVISO_CONTINUIDADE in r40.avisos and r40.alveolos is not None
 
 
 def test_passa_sem_alveolos_nao_calcula():

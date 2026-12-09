@@ -85,38 +85,48 @@ public static class NbrLP
         return ent;
     }
 
-    /// <summary>det = resultado da LP no motor J2 com a mesma entrada. Devolve a 1ª configuração/nº de alvéolos que passa.</summary>
+    /// <summary>Continuidade automática (usuário 2026-12-08): menor γM (= nos dois apoios) de 0 a 0,80 em passos de 0,05
+    /// (planilha: engaste parcial &lt; 0,85). O usuário pode editar na janela e então vale o valor digitado.</summary>
+    public const double GamaPasso = 0.05, GamaMax = 0.80;
+    public static readonly IReadOnlyList<double> GamasAuto =
+        Enumerable.Range(0, (int)Math.Round(GamaMax / GamaPasso) + 1).Select(i => Math.Round(GamaPasso * i, 2)).ToList();
+
+    /// <summary>det = resultado da LP no motor J2 com a mesma entrada. Devolve a 1ª configuração (menor → maior) / nº de alvéolos
+    /// (0, 2, …) que passa com gamaA/gamaB. autoContinuidade: ignora gamaA/gamaB e repete a busca para cada γM de GamasAuto
+    /// (γM = 0 primeiro — sem continuidade o resultado é o mesmo de antes). Porte de lp_nbr.resolver.</summary>
     public static SolucaoAlveolosLP? Resolver(string lp, EntradaLP e, ResultadoLinhaLP det, double gamaA = 0, double gamaB = 0,
-                                             double g3 = G3Padrao, double? fckCapa = null)
+                                             double g3 = G3Padrao, double? fckCapa = null, bool autoContinuidade = false)
     {
         lp = MotorLP.NormalizarLp(lp);
         if (!Secoes.Contains(lp)) return null;
         var t = MotorLP.Tabelas[lp];
         var sec = MotorCortanteLP.Secoes[lp];
-        foreach (var k in t.Testadas)                                           // menor → maior
-        {
-            var cfg = t.Configs[k];
-            var (n, phi) = MotorLP.Cabos(cfg.Texto)!.Value;
-            var (n95, n127) = phi == 9.5 ? (n, 0) : (0, n);
-            var base0 = MotorCortanteLP.EntradaPadrao(lp, e.Capa, n95, n127, 0, det.Q, det.Vao);
-            double vrkSem = MotorCortanteLP.Calcular(base0)["vrk1"]!.Value;
-            foreach (int na in new[] { 0 }.Concat(Enumerable.Range(AlveolosLP.MinAlveolos, sec.NAlveolos - AlveolosLP.MinAlveolos + 1)))
+        var gamas = autoContinuidade ? GamasAuto.Select(g => (g, g)).ToList() : new List<(double, double)> { (gamaA, gamaB) };
+        foreach (var (ga, gb) in gamas)
+            foreach (var k in t.Testadas)                                       // menor → maior
             {
-                var ver = Verificar(lp, cfg.Texto, e.Vao, e.Capa, e.Sc, na, gamaA, gamaB, g3, fckCapa);
-                if (!ver.Passou) continue;
-                double comp, vrk;
-                if (na == 0) (comp, vrk) = (0.0, vrkSem);
-                else
+                var cfg = t.Configs[k];
+                var (n, phi) = MotorLP.Cabos(cfg.Texto)!.Value;
+                foreach (int na in new[] { 0 }.Concat(Enumerable.Range(AlveolosLP.MinAlveolos, sec.NAlveolos - AlveolosLP.MinAlveolos + 1)))
                 {
-                    var ra = MotorCortanteLP.Calcular(base0 with { NAlv = na });
-                    (comp, vrk) = (Math.Max(ra["lpreenc"]!.Value, AlveolosLP.ComprimentoMin), ra["vrk1_a1"]!.Value);
+                    var ver = Verificar(lp, cfg.Texto, e.Vao, e.Capa, e.Sc, na, ga, gb, g3, fckCapa);
+                    if (!ver.Passou) continue;
+                    var (n95, n127) = phi == 9.5 ? (n, 0) : (0, n);
+                    var base0 = MotorCortanteLP.EntradaPadrao(lp, e.Capa, n95, n127, 0, det.Q, det.Vao);
+                    double vrkSem = MotorCortanteLP.Calcular(base0)["vrk1"]!.Value;
+                    double comp, vrk;
+                    if (na == 0) (comp, vrk) = (0.0, vrkSem);
+                    else
+                    {
+                        var ra = MotorCortanteLP.Calcular(base0 with { NAlv = na });
+                        (comp, vrk) = (Math.Max(ra["lpreenc"]!.Value, AlveolosLP.ComprimentoMin), ra["vrk1_a1"]!.Value);
+                    }
+                    return new SolucaoAlveolosLP(cfg.Texto, n, phi, na, sec.NAlveolos, comp, det.Vsd, vrkSem, vrk)
+                    {
+                        Metodo = Metodo, Nbr = ver,
+                    };
                 }
-                return new SolucaoAlveolosLP(cfg.Texto, n, phi, na, sec.NAlveolos, comp, det.Vsd, vrkSem, vrk)
-                {
-                    Metodo = Metodo, Nbr = ver,
-                };
             }
-        }
         return null;
     }
 }

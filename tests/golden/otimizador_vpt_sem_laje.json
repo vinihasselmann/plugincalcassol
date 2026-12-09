@@ -1,0 +1,178 @@
+[
+ {
+  "rotulo": "t_sem_laje_capa0_cargas",
+  "entrada": {
+   "vao": 8.0,
+   "bw": 40,
+   "h1": 35,
+   "h3": 10,
+   "capa": 0,
+   "sc_g1": 1.0,
+   "sc_g2": 0.5,
+   "sc_q": 1.5,
+   "laje_e": "0",
+   "vao_laje_e": 0,
+   "rev_e": 0,
+   "acd_e": 0,
+   "laje_d": "0",
+   "vao_laje_d": 0,
+   "rev_d": 0,
+   "acd_d": 0
+  },
+  "passou": true,
+  "modo": "CP",
+  "secao": "T45/25x40",
+  "secao_original": "T55/35x40",
+  "mensagem": "reduzir seção para T45/25x40",
+  "secoes_testadas": [
+   "T45/25x40"
+  ],
+  "avisos": [
+   "Viga sem laje dos dois lados com capa 0: calculada com capa simbólica 0,001 cm (a planilha T divide por zero com capa 0 — docs/19 SL-e)"
+  ],
+  "segundos": 1.88,
+  "layout": {
+   "cord": [
+    4,
+    2,
+    0
+   ],
+   "barras": [
+    4,
+    0,
+    0
+   ],
+   "phi_barras": [
+    16.0,
+    10.0,
+    10.0
+   ]
+  },
+  "calc": {
+   "Msd": 39.040223999999995,
+   "MRU": 46.39259644816513,
+   "Vsd": 19.520111999999997,
+   "VRd2": 129.70523076923075,
+   "C228": -36.36018733076307,
+   "H223": -42.752077461369765,
+   "TX_passiva": 86.7432085242907,
+   "TX_prot": 22.97125,
+   "MRU_Msd": 1.1883281317280643
+  },
+  "capa_calculo": 0.001
+ },
+ {
+  "rotulo": "t_sem_laje_capa5",
+  "entrada": {
+   "vao": 10.0,
+   "bw": 40,
+   "h1": 45,
+   "h3": 15,
+   "capa": 5,
+   "sc_g1": 0.8,
+   "sc_g2": 0.3,
+   "sc_q": 1.0,
+   "laje_e": "0",
+   "vao_laje_e": 0,
+   "rev_e": 0,
+   "acd_e": 0,
+   "laje_d": "0",
+   "vao_laje_d": 0,
+   "rev_d": 0,
+   "acd_d": 0
+  },
+  "passou": true,
+  "modo": "CP",
+  "secao": "T45/25x40",
+  "secao_original": "T70/45x40",
+  "mensagem": "reduzir seção para T45/25x40",
+  "secoes_testadas": [
+   "T45/25x40"
+  ],
+  "avisos": [],
+  "segundos": 1.85,
+  "layout": {
+   "cord": [
+    4,
+    3,
+    0
+   ],
+   "barras": [
+    4,
+    0,
+    0
+   ],
+   "phi_barras": [
+    16.0,
+    10.0,
+    10.0
+   ]
+  },
+  "calc": {
+   "Msd": 47.249999999999986,
+   "MRU": 53.30685499238307,
+   "Vsd": 18.9,
+   "VRd2": 128.43929670329672,
+   "C228": -49.08472425641532,
+   "H223": -42.752077461369765,
+   "TX_passiva": 89.43942312825502,
+   "TX_prot": 26.197000000000003,
+   "MRU_Msd": 1.128187407246203
+  },
+  "capa_calculo": 5
+ },
+ {
+  "rotulo": "t_um_lado_sem_laje",
+  "entrada": {
+   "vao": 9.0,
+   "bw": 30,
+   "h1": 35,
+   "h3": 10,
+   "laje_e": "LP26,5",
+   "vao_laje_e": 9.0,
+   "laje_d": "0",
+   "vao_laje_d": 0,
+   "rev_d": 0,
+   "acd_d": 0
+  },
+  "passou": true,
+  "modo": "CP",
+  "secao": "T45/25x30",
+  "secao_original": "T55/35x30",
+  "mensagem": "reduzir seção para T45/25x30",
+  "secoes_testadas": [
+   "T45/25x30"
+  ],
+  "avisos": [],
+  "segundos": 0.54,
+  "layout": {
+   "cord": [
+    4,
+    3,
+    0
+   ],
+   "barras": [
+    2,
+    0,
+    0
+   ],
+   "phi_barras": [
+    25.0,
+    10.0,
+    10.0
+   ]
+  },
+  "calc": {
+   "Msd": 77.21325000000002,
+   "MRU": 94.18736600243578,
+   "Vsd": 34.31700000000001,
+   "VRd2": 163.62178021978025,
+   "C228": -50.56350890031947,
+   "H223": -42.752077461369765,
+   "TX_passiva": 74.74245327769438,
+   "TX_prot": 19.052363636363637,
+   "MRU_Msd": 1.2198342383261391
+  },
+  "capa_calculo": 5
+ }
+]

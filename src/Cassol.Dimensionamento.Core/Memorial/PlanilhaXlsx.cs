@@ -237,6 +237,21 @@ public sealed class PlanilhaXlsx : IDisposable
         return Celula(SheetData(aba), celula, criar: false)?.Element(Ns + "f") is not null;
     }
 
+    /// <summary>Apaga a cadeia de cálculo (xl/calcChain.xml + relação + content type). Necessário quando uma fórmula da
+    /// planilha-modelo é trocada por valor: o Excel recusa abrir um calcChain que aponta para célula sem fórmula; sem ele, o
+    /// Excel refaz a cadeia ao abrir.</summary>
+    public void RemoverCadeiaDeCalculo()
+    {
+        const string cc = "xl/calcChain.xml";
+        if (_zip.GetEntry(cc) is null) return;
+        _zip.GetEntry(cc)!.Delete();
+        _partes.Remove(cc);
+        var rels = Parte("xl/_rels/workbook.xml.rels").Root!;
+        rels.Elements().Where(e => ((string?)e.Attribute("Target") ?? "").EndsWith("calcChain.xml", StringComparison.Ordinal)).Remove();
+        var tipos = Parte("[Content_Types].xml").Root!;
+        tipos.Elements().Where(e => (string?)e.Attribute("PartName") == "/" + cc).Remove();
+    }
+
     /// <summary>Excel recalcula tudo ao abrir (os valores em cache da cópia ficam velhos até lá).</summary>
     public void RecalcularAoAbrir()
     {

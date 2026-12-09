@@ -61,6 +61,8 @@ public sealed class ResultadoOtimizacaoT
 /// </summary>
 public static class OtimizadorVPT
 {
+    public const string AvisoCapaZero = "Viga sem laje dos dois lados com capa 0: calculada com capa simbólica 0,001 cm " +
+                                        "(a planilha T divide por zero com capa 0 — docs/19 SL-e)";
     public const string AvisoAtoSup = "σsup no ato da protensão excede (J112) — verificação dispensada (decisão do usuário 2026-12-07)";
 
     public static readonly IReadOnlyDictionary<int, (int C1, int C2, int C3)> MaxCamada =
@@ -286,6 +288,11 @@ public static class OtimizadorVPT
             res.Mensagem = $"Capa {G(b.Capa)} cm inválida (negativa)";
             res.Avisos.Add(res.Mensagem);
             return res;
+        }
+        if (b.LajeE == "0" && b.LajeD == "0" && b.Capa == 0)   // SL-e (docs/19): capa simbólica — capa 0 divide por zero
+        {
+            b = b with { Capa = TabelasVPT.CapaZero };
+            res.Avisos.Add(AvisoCapaZero);
         }
         if (!MaxCamada.ContainsKey((int)Math.Round(b.Bw, MidpointRounding.ToEven)))
         {

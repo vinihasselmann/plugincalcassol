@@ -43,9 +43,19 @@ class SolucaoAlveolos:
     @property
     def texto(self) -> str:
         if self.n_alveolos == 0:
-            return f"{self.escolha} pela {self.metodo}, sem preenchimento"
-        return (f"{self.escolha} + {self.n_alveolos} alvéolos preenchidos ({self.tipo.lower()}) "
-                f"em {self.comprimento:.2f} m em cada apoio".replace(".", ","))
+            t = f"{self.escolha} pela {self.metodo}, sem preenchimento"
+        else:
+            t = (f"{self.escolha} + {self.n_alveolos} alvéolos preenchidos ({self.tipo.lower()}) "
+                 f"em {self.comprimento:.2f} m em cada apoio".replace(".", ","))
+        return t + self.texto_continuidade
+
+    @property
+    def texto_continuidade(self) -> str:
+        """Continuidade da calculadora NBR (γM,A / γM,B), quando houver."""
+        nbr = self.nbr
+        if nbr is None or (nbr.gama_a <= 0 and nbr.gama_b <= 0):
+            return ""
+        return f" + continuidade γM,A {nbr.gama_a:g} / γM,B {nbr.gama_b:g}".replace(".", ",")
 
 
 def resolver(lp: str, e: EntradaLP, det: dict) -> Optional[SolucaoAlveolos]:

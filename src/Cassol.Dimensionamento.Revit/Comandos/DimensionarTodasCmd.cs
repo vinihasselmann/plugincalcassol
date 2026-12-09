@@ -1,4 +1,4 @@
-using System.Windows.Interop;
+﻿using System.Windows.Interop;
 using Autodesk.Revit.Attributes;
 using Autodesk.Revit.DB;
 using Autodesk.Revit.UI;
@@ -8,6 +8,8 @@ using Cassol.Dimensionamento.Revit.UI;
 using Cassol.Dimensionamento.Revit.UI.Unificada;
 using Cassol.Dimensionamento.Revit.VPI;
 using Cassol.Dimensionamento.Revit.VPI.UI;
+using Cassol.Dimensionamento.Revit.VPJ;
+using Cassol.Dimensionamento.Revit.VPJ.UI;
 using Cassol.Dimensionamento.Revit.VPR;
 using Cassol.Dimensionamento.Revit.VPR.UI;
 using Cassol.Dimensionamento.Revit.VPT;
@@ -25,7 +27,7 @@ namespace Cassol.Dimensionamento.Revit.Comandos;
 public class DimensionarTodasCmd : IExternalCommand
 {
     private const string Titulo = "Cassol — Dimensionar vigas";
-    public const string NomeGrupo = "Cassol - Dimensionamento de vigas (L, T, I e R)";
+    public const string NomeGrupo = "Cassol - Dimensionamento de vigas (L, T, I, R e J)";
 
     public Result Execute(ExternalCommandData dadosComando, ref string mensagem, ElementSet elementos)
     {
@@ -80,10 +82,21 @@ public class DimensionarTodasCmd : IExternalCommand
         }
         catch (Exception ex) { erroR = ex.Message; }
 
-        int nT = rT?.NVigas ?? 0, nI = rI?.NVigas ?? 0, nR = rR?.NVigas ?? 0;
-        if (rL.NVigas == 0 && nT == 0 && nI == 0 && nR == 0)
+        ConfigJ? cfgJ = null;
+        ResultadoLeituraJ? rJ = null;
+        string erroJ = "";
+        try
         {
-            TaskDialog.Show(Titulo, $"Nenhuma viga VP-L, VP-T, VP-I ou VP-R na {rL.Origem}." +
+            cfgJ = LeitorVigasJ.CarregarConfig();
+            rJ = LeitorVigasJ.Ler(uidoc, cfgJ, modeloInteiro: true);
+        }
+        catch (Exception ex) { erroJ = ex.Message; }
+
+        int nT = rT?.NVigas ?? 0, nI = rI?.NVigas ?? 0, nR = rR?.NVigas ?? 0, nJ = rJ?.NVigas ?? 0;
+        if (rL.NVigas == 0 && nT == 0 && nI == 0 && nR == 0 && nJ == 0)
+        {
+            TaskDialog.Show(Titulo, $"Nenhuma viga VP-L, VP-T, VP-I, VP-R ou calha J na {rL.Origem}." +
+                                    (erroJ.Length > 0 ? $"\n\nLeitura das calhas J falhou: {erroJ}" : "") +
                                     (erroT.Length > 0 ? $"\n\nLeitura das vigas T falhou: {erroT}" : "") +
                                     (erroI.Length > 0 ? $"\n\nLeitura das vigas I falhou: {erroI}" : "") +
                                     (erroR.Length > 0 ? $"\n\nLeitura das vigas R falhou: {erroR}" : ""));
@@ -95,34 +108,41 @@ public class DimensionarTodasCmd : IExternalCommand
             TaskDialog.Show(Titulo, $"As vigas I não puderam ser lidas e ficam de fora:\n{erroI}");
         if (erroR.Length > 0)
             TaskDialog.Show(Titulo, $"As vigas R não puderam ser lidas e ficam de fora:\n{erroR}");
+        if (erroJ.Length > 0)
+            TaskDialog.Show(Titulo, $"As calhas J não puderam ser lidas e ficam de fora:\n{erroJ}");
 
-        string origem = $"{rL.NVigas} viga(s) L + {nT} T + {nI} I + {nR} R ({rL.Origem}) · {doc.Title}";
+        string origem = $"{rL.NVigas} viga(s) L + {nT} T + {nI} I + {nR} R + {nJ} J ({rL.Origem}) · {doc.Title}";
         var vmL = rL.NVigas > 0 ? new VmEntradas(rL.Grupos, padroes, origem) : null;
         var vmT = nT > 0 ? new VmEntradasT(rT!.Grupos, cfgT!.Obra, origem, vmL?.Config.Limites) : null;
         var vmI = nI > 0 ? new VmEntradasI(rI!.Grupos, cfgI!.Obra, cfgI.Padroes, origem, vmL?.Config.Limites ?? vmT?.Config.Limites) : null;
         var vmR = nR > 0 ? new VmEntradasR(rR!.Grupos, cfgR!.Obra, origem, vmL?.Config.Limites ?? vmT?.Config.Limites ?? vmI?.Config.Limites) : null;
-        var vm = new VmTodas(vmL, vmT, origem, vmI, vmR) { AlturasLModelo = alturasL };
+        var vmJ = nJ > 0 ? new VmEntradasJ(rJ!.Grupos, cfgJ!.Obra, origem,
+                                           vmL?.Config.Limites ?? vmT?.Config.Limites ?? vmI?.Config.Limites ?? vmR?.Config.Limites) : null;
+        var vm = new VmTodas(vmL, vmT, origem, vmI, vmR, vmJ) { AlturasLModelo = alturasL };
         // vigas apoiadas em vigas (2026-12-07, só informativo; falha → sem o texto)
         vm.Apoios = Apoios.LeitorApoios.Ler(uidoc, mapaL, padroes, cfgT, cfgI, cfgR, rL, rT, rI, rR);
         Apoios.ApoiosJanela.Atual = vm.Apoios;
-        try { return Executar(uiapp, uidoc, doc, vm, mapaL, cfgT, cfgI, cfgR); }
+        vm.Salvas = SessaoVigas(doc, vm);   // P1: entradas salvas no projeto reaplicadas
+        vm.AvisoCoberturaLR = CoberturaLR(doc, rL, rR);   // P2: W apoiadas em L/R — a planilha não tem a carga
+        try { return Executar(uiapp, uidoc, doc, vm, mapaL, cfgT, cfgI, cfgR, cfgJ); }
         finally { Apoios.ApoiosJanela.Atual = null; }
     }
 
     private static Result Executar(UIApplication uiapp, UIDocument uidoc, Document doc, VmTodas vm, Core.Mapeamento.MapeamentoParametros mapaL,
-                                   ConfigT? cfgT, ConfigI? cfgI, ConfigR? cfgR)
+                                   ConfigT? cfgT, ConfigI? cfgI, ConfigR? cfgR, ConfigJ? cfgJ)
     {
         var dono = uiapp.MainWindowHandle;
         var jE = new JanelaEntradasTodas(vm);
         new WindowInteropHelper(jE).Owner = dono;
         if (jE.ShowDialog() != true) return Result.Cancelled;
+        GravarSalvas(vm);   // P1: ao Dimensionar
 
         vm.CriarDimensionamento();
-        vm.Gravador = (altL, altT, altI, altR) =>
+        vm.Gravador = (altL, altT, altI, altR, altJ) =>
         {
             using var tg = new TransactionGroup(doc, NomeGrupo);
             tg.Start();
-            ResultadoGravacao? gl = null, gt = null, gi = null, gr = null;
+            ResultadoGravacao? gl = null, gt = null, gi = null, gr = null, gj = null;
             if (altL.Count > 0)
             {
                 gl = GravadorResultados.Gravar(doc, mapaL, altL);
@@ -158,8 +178,18 @@ public class DimensionarTodasCmd : IExternalCommand
                         (gl is not null || gt is not null || gi is not null ? "\n(as gravações das outras vigas também foram desfeitas; os logs CSV podem ter linhas desta tentativa)" : ""), gi, gr);
                 }
             }
+            if (altJ.Count > 0)
+            {
+                gj = GravadorResultadosJ.Gravar(doc, cfgJ!.MapaJ, altJ, cfgJ.MapaU);
+                if (!gj.Ok)
+                {
+                    tg.RollBack();
+                    return new ResultadoGravacaoTodas(false, gl, gt, $"calhas J: {gj.Erro}" +
+                        (gl is not null || gt is not null || gi is not null || gr is not null ? "\n(as gravações das outras vigas também foram desfeitas; os logs CSV podem ter linhas desta tentativa)" : ""), gi, gr, gj);
+                }
+            }
             tg.Assimilate();
-            return new ResultadoGravacaoTodas(true, gl, gt, "", gi, gr);
+            return new ResultadoGravacaoTodas(true, gl, gt, "", gi, gr, gj);
         };
         var jD = new JanelaDimensionamentoTodas(vm) { Obra = doc.Title, CaminhoModelo = doc.PathName };
         new WindowInteropHelper(jD).Owner = dono;
@@ -183,6 +213,44 @@ public class DimensionarTodasCmd : IExternalCommand
         };
         try { jD.ShowDialog(); }
         finally { PecasNoModelo.Mostrar = null; }
+        GravarSalvas(vm);   // P1: de novo ao fechar (configuração do otimizador mexida no dimensionamento)
         return Result.Succeeded;
+    }
+
+    /// <summary>P1 (2026-12-09): rastreia obra, configurações das abas e as marcas (com marca) de cada aba; reaplica o salvo.</summary>
+    private static Persistencia.SessaoEntradas SessaoVigas(Document doc, VmTodas vm)
+    {
+        try { return Persistencia.SessoesJanelas.Vigas(doc, vm); }
+        catch (Exception ex)
+        {
+            TaskDialog.Show(Titulo, $"As entradas salvas no projeto não puderam ser reaplicadas:\n{ex.Message}");
+            return new Persistencia.SessaoEntradas(doc);
+        }
+    }
+
+    /// <summary>P2 (2026-12-09): a planilha da L (e a R, cópia do motor da L) não tem carga distribuída extra — o motor da L não
+    /// pode mudar. W apoiada em L/R → aviso com a reação (para o projetista conferir/levar em conta), sem entrar no cálculo.</summary>
+    private static string CoberturaLR(Document doc, ResultadoLeitura rL, ResultadoLeituraR? rR)
+    {
+        if (rL.NVigas == 0 && (rR?.NVigas ?? 0) == 0) return "";
+        var av = new List<string>();
+        var porViga = Telhas.LeitorTelhasW.CargasPorViga(doc, av);
+        if (porViga.Count == 0) return string.Join("; ", av);
+        var linhas = new List<string>();
+        foreach (var g in rL.Grupos)
+            if (Core.Telhas.CargasW.PorMarca(g.Instancias.Select(v => v.Id), porViga) is { } c)
+                linhas.Add($"L {g.Rotulo}: G1/G2/Q = {c.G1:0.###} / {c.G2:0.###} / {c.Q:0.###} tf/m");
+        foreach (var g in rR?.Grupos ?? Enumerable.Empty<Core.Vigas.VPR.Leitura.GrupoVigaR>())
+            if (Core.Telhas.CargasW.PorMarca(g.Instancias.Select(v => v.Id), porViga) is { } c)
+                linhas.Add($"R {g.Rotulo}: G1/G2/Q = {c.G1:0.###} / {c.G2:0.###} / {c.Q:0.###} tf/m");
+        if (linhas.Count == 0) return "";
+        return "ATENÇÃO — terças W apoiadas em vigas L/R: a planilha da L (e da R) não tem carga distribuída extra, então a reação das W " +
+               "NÃO entra no cálculo dessas marcas. Reação (planilha REAÇÃO, cargas padrão): " + string.Join("; ", linhas) + ".";
+    }
+
+    private static void GravarSalvas(VmTodas vm)
+    {
+        if (vm.Salvas?.Gravar() is { Length: > 0 } erro)
+            TaskDialog.Show(Titulo, $"As entradas não puderam ser gravadas no projeto (continuam valendo só nesta sessão):\n{erro}");
     }
 }

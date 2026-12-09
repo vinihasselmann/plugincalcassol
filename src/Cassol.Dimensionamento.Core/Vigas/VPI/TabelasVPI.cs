@@ -8,6 +8,7 @@ public static class TabelasVPI
     public static readonly IReadOnlyDictionary<string, (double PP, double Esp, double Apoio)> Lajes =
         new Dictionary<string, (double, double, double)>
         {
+            ["0"] = (0, 0, 0),            // N62:Q62 — sem laje (SL1, docs/19)
             ["LP15"] = (250, 15, 8),
             ["LP20"] = (290, 20, 10),
             ["LP26,5"] = (370, 27, 14),

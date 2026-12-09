@@ -5,12 +5,14 @@
 .EXAMPLE
   .\build.ps1                 # Release: build + testes + instala
   .\build.ps1 -SemInstalar    # só build + testes
+  .\build.ps1 -SemPonte       # instala o add-in sem a ponte MCP (ferramentas/revit-mcp)
   .\build.ps1 -Configuracao Debug
 #>
 param(
     [ValidateSet("Debug", "Release")]
     [string]$Configuracao = "Release",
     [switch]$SemInstalar,
+    [switch]$SemPonte,
     [string]$VersaoRevit = "2025"
 )
 
@@ -43,5 +45,9 @@ try {
 }
 catch {
     throw "Não foi possível copiar (o Revit ${VersaoRevit} está aberto com o add-in carregado?). Feche o Revit e rode de novo. Detalhe: $_"
+}
+# Ponte MCP própria (cassol-revit) junto, para nunca faltar num PC (2026-12-08). -SemPonte pula.
+if (-not $SemPonte) {
+    & (Join-Path $raiz "ferramentas\revit-mcp\instalar.ps1") -VersaoRevit $VersaoRevit
 }
 Write-Host "OK. Abra (ou reabra) o Revit ${VersaoRevit}: aba 'Cassol' > 'Dimensionar vigas'." -ForegroundColor Green

@@ -102,7 +102,8 @@ public sealed record ResumoResultadoI
     private static readonly CultureInfo Br = CultureInfo.GetCultureInfo("pt-BR");
 
     public static bool Informativo(string aviso) =>
-        aviso.StartsWith("comprimentos diferentes", StringComparison.Ordinal) || aviso.StartsWith("pior caso:", StringComparison.Ordinal);
+        aviso.StartsWith("comprimentos diferentes", StringComparison.Ordinal) || aviso.StartsWith("pior caso:", StringComparison.Ordinal)
+        || aviso.StartsWith("cobertura:", StringComparison.Ordinal);
 
     public static string? MotivoNaoPronto(GrupoVigaI g) =>
         g.Bloqueio is { } b ? $"{b} — não dimensionada"

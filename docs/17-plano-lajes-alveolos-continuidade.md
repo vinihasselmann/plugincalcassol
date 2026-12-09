@@ -9,9 +9,34 @@ Retoma J13/J14 (standby em docs/12). Planilhas recebidas em 2026-12-07 (`referen
 
 Prefixos: **JA** = alvéolos preenchidos (planilha de cortante) · **JC** = preenchimento + continuidade (calculadora).
 Estado: **JA0/JC0 ✅ 2026-12-07** (este plano + respostas JQ1–JQ9, JQ11) · **JA1 ✅ 2026-12-07** (docs/02-planilha-LP-cortante.md).
-**JA2 ✅ 2026-12-07** (motor da cortante, 0 diferenças no Excel). **JT ✅ 2026-12-07** (JQ10: tabela de esforços na capa real). **JA3 ✅ 2026-12-07** (otimizador dos alvéolos). **JA4 ✅ 2026-12-07** (porte C#). **JA5 código ✅ 2026-12-08** (janela + gravação `ALVEOLO-*`) → 🔶 teste no Revit. **JC1–JC4 ✅ 2026-12-08** (calculadora NBR traduzida automaticamente, 0 diferenças no Excel; otimizador; porte C#). **JC5 código ✅ 2026-12-08** (γM,A/γM,B na janela) → 🔶 teste no Revit. Prefixo **JK** = continuidade simples (bloco N:V).
+**JA2 ✅ 2026-12-07** (motor da cortante, 0 diferenças no Excel). **JT ✅ 2026-12-07** (JQ10: tabela de esforços na capa real). **JA3 ✅ 2026-12-07** (otimizador dos alvéolos). **JA4 ✅ 2026-12-07** (porte C#). **JA5 código ✅ 2026-12-08** (janela + gravação `ALVEOLO-*`) → 🔶 teste no Revit. **JC1–JC4 ✅ 2026-12-08** (calculadora NBR traduzida automaticamente, 0 diferenças no Excel; otimizador; porte C#). **JC5 código ✅ 2026-12-08** (γM,A/γM,B na janela) → 🔶 teste no Revit. Prefixo **JK** = continuidade simples (bloco N:V). **JK1 ✅ / JK2 código ✅ 2026-12-08** → 🔶 teste no Revit.
 
-## ▶ Onde paramos (2026-12-08, tarde) — calculadora NBR (JC1–JC5)
+## ▶ Onde paramos (2026-12-08, noite) — continuidade simples (JK1–JK2)
+Pedido do usuário: "resolva a continuidade simples para todas as LP". Feito do mesmo jeito do γM automático:
+- **JK1 ✅** `engine/lp_continuidade.py` (arquivo próprio; réplica J3:J8 intocada): bloco N:V da Plan1 (N cortante, O, P momento
+  positivo, T d, U Σbw/1,25, V linha neutra, Q As⁻, R taxa) com P1 (célula P1) e fck capa (L6). `tests/validar_excel_lp_continuidade.py`:
+  **40 casos × 48 células no Excel 16 → 0 diferenças, erro 0** (74 células #NUM! = SJ14 → None no motor); golden
+  `tests/golden/lp_continuidade_casos.json`; `tests/test_lp_continuidade.py`.
+- **Regra do plugin (a planilha só pinta de vermelho):** com P1, a configuração testada (menor → maior) passa se **P ≤ Mmáx e N ≤ Vmáx**
+  (tabela na capa real, JQ10), vão ≤ vão máximo (não na LP15, SJ2) e As⁻ calculável (SJ14). **Automático = menor P1 que passa**
+  (passos de 100 kgf·m/m, P1 no laço de fora); digitado → vale o digitado; apagar → automático. Continuidade aumenta a cortante
+  (SJ15): só resolve falta de momento (LA01, que falha por cortante, continua nos alvéolos).
+- **Ordem J15:** aumentar LP → **continuidade simples (todas as LP)** → alvéolos (cortante; LP20/LP26,5 pela calculadora NBR com γM).
+  A calculadora NBR continua como está (independente do P1). O aviso "continuidade em standby" saiu; no lugar, quando a continuidade
+  não resolve: `AVISO_CONTINUIDADE`.
+- **TAXA-CA** = R da planilha (0,2 × As⁻, kg/m², 2 casas — um apoio, "1 CONTINUIDADE" da planilha), gravada no tipo ao aceitar.
+- **JK2 código ✅** `Core/LajeAlveolar/ContinuidadeLP.cs` (= Python, 40/40 Excel); `OtimizadorLP.DimensionarMarca(..., p1)`,
+  `ResultadoMarcaLP.Continuidade`; janela: coluna **P1 (kgf·m/m)** (preenchida com o menor que passa) e **"Ou: continuidade?"**
+  (exclusiva com "Aumentar LP?" e alvéolos); fck capa liberado para todas as LP; `PlanoGravacaoLP` (cabos + TAXA-CA, tipo normal);
+  memorial = planilha simples com **P1 e L6** preenchidos. Golden do otimizador 33 → 43 casos. 1 013 pytest + 1 238 xUnit.
+- **Próximo:** build com o Revit fechado → testar numa laje que falha por momento (ex.: LP32 SC 800 vão 13 → 11 × 12,7 + P1 1 600,
+  TAXA-CA 0,31), aceitar, Aplicar (TAXA-CA no tipo) e "Exportar memorial" (P1 na planilha).
+
+## Sessão 2026-12-08, tarde — calculadora NBR (JC1–JC5)
+**Continuidade automática (usuário 2026-12-08):** "o plugin deveria encontrar o valor mínimo de continuidade pra passar e inserir
+esses valores; editável para o usuário aumentar". Busca: γM = γM,A = γM,B ∈ {0; 0,05; …; 0,80} (laço de fora, menor primeiro),
+dentro configurações menor → maior e 0, 2, … alvéolos. Janela: campos preenchidos com o γ achado; digitado → vale o digitado;
+apagar → automático. Continuidade simétrica nos dois apoios (o plugin não sabe se há laje vizinha em cada lado — o usuário ajusta).
 **Motivo:** o usuário testou no 30.352-01 e a LA01 (LP26,5, vão 7,80, capa 8) só passava baixando a SC para 2000, mas a planilha
 do Marcelo (`referencias/teste/LAJE 01 - LP26,5 SC2500 LMÁX=07,80M_PLANILHA MARCELO.xlsx`, no git desde 2026-12-08) passa a LA01 com **SC 2500**
 pela calculadora PREENCHIM+CONT (10 × 12,7 + 2 alvéolos). Pedido: "implementar o motor de cálculo de lajes de forma que passe conforme
@@ -201,8 +226,8 @@ As⁻ 3,57, taxa **0,71 kg/m²**; P1 = 8 000 → As⁻ 10,60, taxa 2,12.
 | JA3 | `engine/lp_alveolos.py`: RA1–RA4 (menor n de alvéolos + Lpreenc) ligado ao `lp_otimizador` (motivo = cortante); golden do otimizador | ✅ 2026-12-07 — `ResultadoLP.alveolos` (`SolucaoAlveolos`: configuração, nº de alvéolos/máx., comprimento, V, VRk sem/fábrica, texto); configurações testadas da menor para a maior que passam no momento e no vão (capa real); comprimento mínimo 0,15 m (SJ17); aviso de standby só para a continuidade. LA01 → 10×12,7 + 2 alvéolos, 0,68 m; LP40 SC 2000 vão 10 → 11×12,7 + 2 alvéolos. `tests/test_lp_alveolos.py` (varredura RA2–RA4); golden `otimizador_lp_casos.json` com o campo `alveolos` (C# lê na JA4) |
 | JA4 | porte C# `Core/LajeAlveolar/` (`MotorCortanteLP`, `AlveolosLP`), bit a bit com os goldens | ✅ 2026-12-07 — `MotorCortanteLP.cs` (motor + `AlveolosLP` + `SolucaoAlveolosLP`); `ResultadoMarcaLP.Alveolos`; `CortanteLPTests`: 240 pares caso × aba = golden do Excel (rel ≤ 1e-15) e alvéolos = golden do otimizador; memorial da laje mostra a alternativa com alvéolos |
 | JA5 | Revit: janela "Dimensionar lajes" — ao recusar "Aumentar LP?", opção "Resolver com alvéolos preenchidos" (n, comprimento, VRk); gravação RA5 + log; memorial | 🔶 teste no Revit |
-| JK1 | continuidade simples (JQ11): replicar o bloco N:V da planilha simples em `engine/lp_engine.py` como função separada (`continuidade(entrada, p1)` → N, O, P, As⁻, taxa, checks vermelhos; SJ14 = NÃO PASSA) + 40 casos no Excel com P1 ≠ 0 → golden; não muda J3:J8 | |
-| JK2 | porte C# + Revit: P1 por marca na janela, passo "continuidade" da J15 (antes dos alvéolos), `TAXA-CA` (kg/m²) | 🔶 teste no Revit |
+| JK1 | continuidade simples (JQ11): bloco N:V da planilha simples em `engine/lp_continuidade.py` (arquivo próprio) + 40 casos no Excel → golden `lp_continuidade_casos.json`; SJ14 = NÃO PASSA; não muda J3:J8 | ✅ 2026-12-08 (0 dif.) |
+| JK2 | porte C# (`ContinuidadeLP.cs`) + Revit: P1 por marca na janela (automático = menor que passa, editável), passo "continuidade" da J15 (antes dos alvéolos), `TAXA-CA` (kg/m²), memorial com P1 | código ✅ 2026-12-08 → 🔶 teste no Revit |
 | JC1 | fecho das saídas e diff LP20 × LP26,5 — feito por `tests/planilha_formulas.py`/`gerar_lp_nbr.py` (no lugar do doc 02) | ✅ 2026-12-08 |
 | JC2 | `engine/lp_nbr_engine.py` (gerado) + 40 casos **por arquivo** no Excel → `tests/golden/lp_nbr_casos.json` | ✅ 2026-12-08 (0 dif.) |
 | JC3 | `engine/lp_nbr.py` + otimizador (γM → continuidade; preenchimento D74 = 2, 3, …); `TAXA-CA` pendente | ✅ 2026-12-08 |

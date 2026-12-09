@@ -39,6 +39,9 @@ Erros da rotina (o tipo fica como está): parâmetro de seção/apoio ausente; l
 | D6 | ✅ **confirmado pelo usuário 2026-12-03.** Pisos com LAJE-Sobrecarga **vazia** (in loco, terreno) ficam **escondidos** por padrão; a caixa "Mostrar pisos com LAJE-Sobrecarga vazia (como a rotina)" os traz de volta. |
 | D7 | ✅ **usuário, 2026-12-04** — laje: **LP = Espessura-padrão − capa REAL** (camada de capeamento do tipo; capa 5 ou 7…). A rotina subtraía 5 fixo: LA01 (26,5 + capa 7 = 33,5) virava "LP28.5"; agora "LP26.5". Sem camada de capa lida → 5 (como a rotina; os 108 casos do golden seguem iguais). `Renumerador.CapaLaje` + `LeitorRenumerar` (camadas via `LeitorLajes.Camadas`). |
 | D8 | ✅ **usuário, 2026-12-08** (JA5) — laje com alvéolos preenchidos (`ALVEOLO-Quantidade Preenchida` inteiro ≥ 1 e `ALVEOLO-Comprimento Preenchido` > 0, em cm) = tipo próprio **`{marca}-LP{lp}+{n}AP{comp}cm`** (ex.: `LA01-LP26.5+2AP69cm`, sem SC). Golden da rotina inalterado. `Renumerador.NomeLajeAlveolos`. |
+| D9 | ✅ **usuário, 2026-12-08** (modelo 30.362 Paletrans) — **viga J (calha)** `CASSOL-PREO-Viga-J`: `J{SEÇÃO-Altura}-{SEÇÃO-Largura}x{SEÇÃO-Altura do Lado Menor}cm[-{marca}]` (como os tipos do catálogo da família: J150-60x110cm). *Extensão do plugin (não existe na rotina).* |
+| D10 | ✅ **usuário, 2026-12-08** — **viga U (calha)** `CASSOL-PREO-Viga-U`: `U{SEÇÃO-Altura}-{SEÇÃO-Largura}x{SEÇÃO-Altura}cm[-{marca}]` (como a R; tipos U70-40x70cm). J e U entram na numeração única **V** (ordem L→T→I→R→J→U). |
+| D11 | ✅ **usuário, 2026-12-08** — **pilar com tubo de drenagem** `CASSOL-PREO-Pilar-R+PL` (Modelo "R+PL"): `R-{SEÇÃO-Largura}x{SEÇÃO-Altura}cm Ø{CONDUTOR PLUVIAL-Diâmetro em mm}mm[-{marca}]` (modelo do nome na família: "R-00x00cm Ø000mm"); ex.: R-50x50cm Ø150mm-P02. Marca automática **P** com os outros pilares. **Telha W (`CASSOL-PREO-Viga-W`, cobertura) e domo NÃO entram.** |
 
 ## Fases
 | Etapa | Entrega | Estado |

@@ -29,6 +29,30 @@ public class RenumeradorTests
     public void Fmt_igual_ao_da_rotina(double v, string esperado) => Assert.Equal(esperado, Renumerador.Fmt(v));
 
     [Fact]
+    public void Viga_J_U_e_pilar_com_condutor_pluvial()   // D9–D11 (2026-12-08, modelo 30.362 Paletrans)
+    {
+        var j = T(10, "CASSOL-PREO-Viga-J", CategoriaElemento.Viga, "J", "J60-40x60cm", "V01",
+                  ("SEÇÃO-Altura", 150), ("SEÇÃO-Largura", 60), ("SEÇÃO-Altura do Lado Menor", 110));
+        Assert.Equal("J150-60x110cm-V01", Renumerador.Nome(j, "V01").Nome);
+        var j2 = T(11, "CASSOL-PREO-Viga-J", CategoriaElemento.Viga, "J", "x", "", ("SEÇÃO-Altura", 60), ("SEÇÃO-Largura", 40));
+        Assert.Contains("SEÇÃO-Altura do Lado Menor", Renumerador.Nome(j2, "V01").Erro);
+        var u = T(12, "CASSOL-PREO-Viga-U", CategoriaElemento.Viga, "U", "x", "", ("SEÇÃO-Altura", 70), ("SEÇÃO-Largura", 40));
+        Assert.Equal("U70-40x70cm-V02", Renumerador.Nome(u, "V02").Nome);
+        var p = T(13, "CASSOL-PREO-Pilar-R+PL", CategoriaElemento.Pilar, "R+PL", "R-00x00cm Ø000mm_PILAR 01", "P02",
+                  ("SEÇÃO-Altura", 50), ("SEÇÃO-Largura", 50), ("CONDUTOR PLUVIAL-Diâmetro", 15));
+        Assert.Equal("R-50x50cm Ø150mm-P02", Renumerador.Nome(p, "P02").Nome);
+        var p2 = T(14, "CASSOL-PREO-Pilar-R+PL", CategoriaElemento.Pilar, "R+PL", "x", "", ("SEÇÃO-Altura", 50), ("SEÇÃO-Largura", 40));
+        Assert.Contains("CONDUTOR PLUVIAL-Diâmetro", Renumerador.Nome(p2, "P03").Erro);
+        Assert.DoesNotContain(Renumerador.Familias, f => f.Nome.Contains("Viga-W"));      // telha W = cobertura, fora
+        Assert.Equal(new[] { "SEÇÃO-Altura", "SEÇÃO-Largura", "CONDUTOR PLUVIAL-Diâmetro" },
+                     Renumerador.ParametrosDe(Renumerador.Familias.Single(f => f.Modelo == "R+PL")));
+        // marca automática: J/U na numeração única das vigas (depois de L/T/I/R), pilar R+PL com os pilares
+        var auto = Renumerador.MarcasAutomaticas(new[] { (u, ""), (j, ""), (L(15, "x", "", 90, 40, 25), ""), (p, "") }, soVazias: false);
+        Assert.Equal(new[] { "V01", "V02", "V03" }, new[] { auto[15], auto[10], auto[12] });
+        Assert.Equal("P01", auto[13]);
+    }
+
+    [Fact]
     public void Nomes_de_vigas_pilar_e_laje_iguais_aos_da_rotina()
     {
         Assert.Equal("L90-40x65cm-V05", Renumerador.Nome(L(1, "x", "", 90, 40, 25), "V05").Nome);

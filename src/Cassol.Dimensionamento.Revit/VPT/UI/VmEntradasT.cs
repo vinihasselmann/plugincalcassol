@@ -15,8 +15,18 @@ public sealed class VmLadoT : Observavel
     public string Lado { get; init; } = "";
     public string Rotulo => Original.Rotulo;
     public bool Manual => Original.Manual;
-    public string Situacao => Manual ? "informar (peça de borda)" : "do modelo";
-    public string Modelo { get => _modelo; set => Definir(ref _modelo, value); }
+    public string Situacao => Modelo == EditorEntradasT.SemLaje ? "sem laje" : Manual ? "informar (peça de borda)" : "do modelo";
+    /// <summary>"0" = sem laje (SL5): ao escolher, zera vão/revestimento/acidental do lado (editáveis depois).</summary>
+    public string Modelo
+    {
+        get => _modelo;
+        set
+        {
+            if (!Definir(ref _modelo, value)) return;
+            if (value == EditorEntradasT.SemLaje) { VaoLajeCm = "0"; Rev = "0"; Acd = "0"; }
+            Avisar(nameof(Situacao));
+        }
+    }
     public string VaoLajeCm { get => _vao; set => Definir(ref _vao, value); }
     public string Rev { get => _rev; set => Definir(ref _rev, value); }
     public string Acd { get => _acd; set => Definir(ref _acd, value); }
@@ -44,12 +54,36 @@ public sealed class VmParT : Observavel
     public string Uso { get => _uso; set => Definir(ref _uso, value); }
     public Comando CopiarCmd { get; }
 
-    public VmParT() => CopiarCmd = new Comando(Copiar, () => TemManual);
+    public Comando SemLajeCmd { get; }
 
-    public static VmParT De(EntradasParT p) => new()
+    public VmParT()
     {
-        Original = p, Esq = VmLadoT.De("esquerda", p.Esq), Dir = VmLadoT.De("direita", p.Dir), Capa = Num.Txt(p.Capa), Uso = p.Uso,
-    };
+        CopiarCmd = new Comando(Copiar, () => TemManual);
+        SemLajeCmd = new Comando(SemLaje, () => TemManual);
+    }
+
+    /// <summary>SL-b: os dois lados "0" → capa 0 (editável). Ligado depois de montar (De).</summary>
+    private void LadoMudou(object? s, PropertyChangedEventArgs e)
+    {
+        if (e.PropertyName == nameof(VmLadoT.Modelo) && Esq.Modelo == EditorEntradasT.SemLaje && Dir.Modelo == EditorEntradasT.SemLaje)
+            Capa = "0";
+    }
+
+    /// <summary>Botão "Sem laje" (SL5): lados informados à mão viram "0" (vão/rev./acd 0; com os dois "0", capa 0).</summary>
+    private void SemLaje()
+    {
+        foreach (var l in Lados) if (l.Manual) l.Modelo = EditorEntradasT.SemLaje;
+    }
+
+    public static VmParT De(EntradasParT p)
+    {
+        var v = new VmParT
+        {
+            Original = p, Esq = VmLadoT.De("esquerda", p.Esq), Dir = VmLadoT.De("direita", p.Dir), Capa = Num.Txt(p.Capa), Uso = p.Uso,
+        };
+        v.Esq.PropertyChanged += v.LadoMudou; v.Dir.PropertyChanged += v.LadoMudou;
+        return v;
+    }
 
     /// <summary>"Usar a mesma laje do outro lado" (decisão 2026-11-27).</summary>
     private void Copiar()
@@ -67,7 +101,8 @@ public sealed class VmMarcaT : Observavel
 {
     private readonly VmEntradasT _dono;
     private bool _sobrescrever, _semProt = true;
-    private string _caa = "II", _fck = "", _fckj = "", _fckCp = "", _vao = "", _hPar = "", _engE = "", _engD = "", _bCapa = "";
+    private string _caa = "II", _fck = "", _fckj = "", _fckCp = "", _vao = "", _hPar = "", _engE = "", _engD = "", _bCapa = "",
+                   _scG1 = "", _scG2 = "", _scQ = "";
 
     public GrupoVigaT Grupo { get; }
     public ObservableCollection<VmParT> Pares { get; } = new();
@@ -122,6 +157,10 @@ public sealed class VmMarcaT : Observavel
     public string HPar { get => _hPar; set { if (Definir(ref _hPar, value)) Alterou(); } }
     public string EngE { get => _engE; set { if (Definir(ref _engE, value)) Alterou(); } }
     public string EngD { get => _engD; set { if (Definir(ref _engD, value)) Alterou(); } }
+    /// <summary>SC-G1/SC-G2/SC-Q (tf/m) — SL-c, extensão do plugin (convenção da I).</summary>
+    public string ScG1 { get => _scG1; set { if (Definir(ref _scG1, value)) Alterou(); } }
+    public string ScG2 { get => _scG2; set { if (Definir(ref _scG2, value)) Alterou(); } }
+    public string ScQ { get => _scQ; set { if (Definir(ref _scQ, value)) Alterou(); } }
     /// <summary>b.capa (C47, cm) — digitável (M1, 2026-12-03); padrão 40.</summary>
     public string BCapa { get => _bCapa; set { if (Definir(ref _bCapa, value)) Alterou(); } }
     /// <summary>Referência: largura colaborante máxima da planilha (H47 = bf + 20·trecho de M+), com as entradas atuais.</summary>
@@ -149,7 +188,7 @@ public sealed class VmMarcaT : Observavel
         _sobrescrever = m.SobrescreverObra;
         _caa = m.Caa; _fck = Num.Txt(m.Fck); _fckj = Num.Txt(m.Fckj); _fckCp = Num.Txt(m.FckCp);
         _vao = m.VaoCm > 0 ? Num.Txt(m.VaoCm) : ""; _hPar = Num.Txt(m.HPar); _engE = Num.Txt(m.EngE); _engD = Num.Txt(m.EngD);
-        _bCapa = Num.Txt(m.BCapa);
+        _bCapa = Num.Txt(m.BCapa); _scG1 = Num.Txt(m.ScG1); _scG2 = Num.Txt(m.ScG2); _scQ = Num.Txt(m.ScQ);
         foreach (var p in m.Pares) { var v = VmParT.De(p); Ligar(v); Pares.Add(v); }
         for (int i = 0; i < m.Pontuais.Length; i++)
         {
@@ -168,7 +207,7 @@ public sealed class VmMarcaT : Observavel
     public Action Instantaneo()
     {
         var c = (_sobrescrever, _caa, _fck, _fckj, _fckCp, _vao, _hPar, _engE, _engD);
-        var bc = _bCapa;
+        var bc = (_bCapa, _scG1, _scG2, _scQ);
         var sp = _semProt;
         var ps = Pares.Select(p => (p.Capa, p.Uso, p.Esq.Modelo, p.Esq.VaoLajeCm, p.Esq.Rev, p.Esq.Acd,
                                     p.Dir.Modelo, p.Dir.VaoLajeCm, p.Dir.Rev, p.Dir.Acd)).ToList();
@@ -177,13 +216,14 @@ public sealed class VmMarcaT : Observavel
         {
             for (int i = 0; i < pts.Count; i++) (Pontuais[i].X, Pontuais[i].G1, Pontuais[i].G2, Pontuais[i].Q) = pts[i];
             (_sobrescrever, _caa, _fck, _fckj, _fckCp, _vao, _hPar, _engE, _engD) = c;
-            _bCapa = bc;
+            (_bCapa, _scG1, _scG2, _scQ) = bc;
             _semProt = sp;
             for (int i = 0; i < ps.Count; i++)
             {
                 var p = Pares[i]; var s = ps[i];
                 (p.Capa, p.Uso, p.Esq.Modelo, p.Esq.VaoLajeCm, p.Esq.Rev, p.Esq.Acd) = (s.Item1, s.Item2, s.Item3, s.Item4, s.Item5, s.Item6);
                 (p.Dir.Modelo, p.Dir.VaoLajeCm, p.Dir.Rev, p.Dir.Acd) = (s.Item7, s.Item8, s.Item9, s.Item10);
+                p.Capa = s.Item1;   // de novo: o "0" nos dois lados (SL-b) não pode sobrescrever a capa restaurada
             }
             Avisar(string.Empty);
             Alterou();
@@ -203,7 +243,7 @@ public sealed class VmMarcaT : Observavel
     {
         Marca = Rotulo, SobrescreverObra = SobrescreverObra, Caa = Caa, Fck = Num.Ler(Fck), Fckj = Num.Ler(Fckj), FckCp = Num.Ler(FckCp),
         VaoCm = Num.TryLer(VaoCm, out var v) ? v : 0, HPar = Num.LerOuZero(HPar), EngE = Num.LerOuZero(EngE), EngD = Num.LerOuZero(EngD),
-        BCapa = Num.TryLer(BCapa, out var bc) ? bc : 0,
+        ScG1 = Num.LerOuZero(ScG1), ScG2 = Num.LerOuZero(ScG2), ScQ = Num.LerOuZero(ScQ), BCapa = Num.TryLer(BCapa, out var bc) ? bc : 0,
         Pares = Pares.Select(p => p.Entradas()).ToList(),
         Pontuais = Pontuais.Select(p => p.Carga()).Select(c => new CargaPontualT(c.X, c.G1, c.G2, c.Q)).ToArray(),
     };
@@ -221,7 +261,8 @@ public sealed class VmMarcaT : Observavel
             }
             if (SobrescreverObra) { N1("fck", Fck); N1("fckj", Fckj); N1("fck capa", FckCp); }
             if (!string.IsNullOrWhiteSpace(VaoCm)) N1("vão", VaoCm);
-            N1("parede", HPar, true); N1("engaste esq.", EngE, true); N1("engaste dir.", EngD, true); N1("b.capa", BCapa);
+            N1("parede", HPar, true); N1("engaste esq.", EngE, true); N1("engaste dir.", EngD, true);
+            N1("SC-G1", ScG1, true); N1("SC-G2", ScG2, true); N1("SC-Q", ScQ, true); N1("b.capa", BCapa);
             foreach (var p in Pontuais)
             { N1($"{p.Nome} x", p.X, true); N1($"{p.Nome} G1", p.G1, true); N1($"{p.Nome} G2", p.G2, true); N1($"{p.Nome} Q", p.Q, true); }
             foreach (var p in Pares)

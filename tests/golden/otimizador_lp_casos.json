@@ -12,7 +12,10 @@
     4.737
    ],
    "gama_a": 0.0,
-   "gama_b": 0.0
+   "gama_b": 0.0,
+   "auto_continuidade": false,
+   "p1": null,
+   "fck_capa": null
   },
   "saida": {
    "marca": "LA03",
@@ -41,6 +44,7 @@
     4.737
    ],
    "alveolos": null,
+   "continuidade": null,
    "mensagem": "LP20: 5 x 12,7mm"
   }
  },
@@ -57,7 +61,10 @@
     5.876
    ],
    "gama_a": 0.0,
-   "gama_b": 0.0
+   "gama_b": 0.0,
+   "auto_continuidade": false,
+   "p1": null,
+   "fck_capa": null
   },
   "saida": {
    "marca": "LA02",
@@ -86,6 +93,7 @@
     5.876
    ],
    "alveolos": null,
+   "continuidade": null,
    "mensagem": "LP20: 7 x 12,7mm"
   }
  },
@@ -100,7 +108,10 @@
     7.8
    ],
    "gama_a": 0.0,
-   "gama_b": 0.0
+   "gama_b": 0.0,
+   "auto_continuidade": false,
+   "p1": null,
+   "fck_capa": null
   },
   "saida": {
    "marca": "LA01",
@@ -124,7 +135,9 @@
    "sugestao_diametro": 12.7,
    "assento_atual": 33.5,
    "assento_sugerido": 39.0,
-   "avisos": [],
+   "avisos": [
+    "continuidade simples (P1 no apoio, bloco N:V da planilha) não resolve — a continuidade aumenta a cortante; só ajuda quando falta momento"
+   ],
    "vaos": [
     7.8
    ],
@@ -161,6 +174,7 @@
     },
     "texto": "8 x 12,7mm + 2 alvéolos preenchidos (fábrica) em 1,06 m em cada apoio"
    },
+   "continuidade": null,
    "mensagem": "LP26,5 NÃO PASSA (cortante 10023 > 8299 kgf/m (10 x 12,7mm)) — sugestão: LP32 11 x 12,7mm, assento das vigas 33.5 → 39 cm"
   }
  },
@@ -175,7 +189,10 @@
     5.0
    ],
    "gama_a": 0.0,
-   "gama_b": 0.0
+   "gama_b": 0.0,
+   "auto_continuidade": false,
+   "p1": null,
+   "fck_capa": null
   },
   "saida": {
    "marca": "LA10",
@@ -202,6 +219,7 @@
     5.0
    ],
    "alveolos": null,
+   "continuidade": null,
    "mensagem": "LP15: 7 x 9,5mm"
   }
  },
@@ -216,7 +234,10 @@
     7.0
    ],
    "gama_a": 0.0,
-   "gama_b": 0.0
+   "gama_b": 0.0,
+   "auto_continuidade": false,
+   "p1": null,
+   "fck_capa": null
   },
   "saida": {
    "marca": "LA11",
@@ -243,6 +264,7 @@
     7.0
    ],
    "alveolos": null,
+   "continuidade": null,
    "mensagem": "LP15: 9 x 9,5mm"
   }
  },
@@ -257,7 +279,10 @@
     10.0
    ],
    "gama_a": 0.0,
-   "gama_b": 0.0
+   "gama_b": 0.0,
+   "auto_continuidade": false,
+   "p1": null,
+   "fck_capa": null
   },
   "saida": {
    "marca": "LA12",
@@ -281,13 +306,26 @@
    "sugestao_diametro": 12.7,
    "assento_atual": 15.0,
    "assento_sugerido": 20.0,
-   "avisos": [
-    "continuidade ainda não calculada pelo plugin (etapa JK) — verificar à mão se não for aumentar a LP nem preencher alvéolos"
-   ],
+   "avisos": [],
    "vaos": [
     10.0
    ],
    "alveolos": null,
+   "continuidade": {
+    "escolha": "9 x 9,5mm",
+    "n_cabos": 9,
+    "diametro": 9.5,
+    "p1": 1100.0,
+    "automatico": true,
+    "v": 1960.0,
+    "m": 4091.3513513513517,
+    "m_max": 4130,
+    "v_max": 4444,
+    "as_neg": 3.2820678367944067,
+    "taxa_ca": 0.6564135673588813,
+    "fck_capa": 40.0,
+    "texto": "9 x 9,5mm + continuidade P1 = 1100 kgf·m/m (As⁻ 3,28 cm²/m, TAXA-CA 0,66 kg/m²)"
+   },
    "mensagem": "LP15 NÃO PASSA (momento 4625 > 4130 kgf·m/m (9 x 9,5mm)) — sugestão: LP20 5 x 12,7mm, assento das vigas 15 → 20 cm"
   }
  },
@@ -302,7 +340,10 @@
     12.5
    ],
    "gama_a": 0.0,
-   "gama_b": 0.0
+   "gama_b": 0.0,
+   "auto_continuidade": false,
+   "p1": null,
+   "fck_capa": null
   },
   "saida": {
    "marca": "LA13",
@@ -327,12 +368,14 @@
    "assento_atual": 25.0,
    "assento_sugerido": 31.5,
    "avisos": [
+    "continuidade simples (P1 no apoio, bloco N:V da planilha) não resolve — a continuidade aumenta a cortante; só ajuda quando falta momento",
     "NÃO PASSA também pela calculadora NBR 14861 (PREENCHIM+CONT) com alvéolos preenchidos e a continuidade informada (γM,A/γM,B)"
    ],
    "vaos": [
     12.5
    ],
    "alveolos": null,
+   "continuidade": null,
    "mensagem": "LP20 NÃO PASSA (vão 12.5 > máximo 12 m) — sugestão: LP26,5 6 x 12,7mm, assento das vigas 25 → 31.5 cm"
   }
  },
@@ -348,7 +391,10 @@
     11.0
    ],
    "gama_a": 0.0,
-   "gama_b": 0.0
+   "gama_b": 0.0,
+   "auto_continuidade": false,
+   "p1": null,
+   "fck_capa": null
   },
   "saida": {
    "marca": "LA14",
@@ -376,6 +422,7 @@
     11.0
    ],
    "alveolos": null,
+   "continuidade": null,
    "mensagem": "LP20: 5 x 12,7mm"
   }
  },
@@ -390,7 +437,10 @@
     15.5
    ],
    "gama_a": 0.0,
-   "gama_b": 0.0
+   "gama_b": 0.0,
+   "auto_continuidade": false,
+   "p1": null,
+   "fck_capa": null
   },
   "saida": {
    "marca": "LA15",
@@ -415,12 +465,14 @@
    "assento_atual": 31.5,
    "assento_sugerido": 37.0,
    "avisos": [
+    "continuidade simples (P1 no apoio, bloco N:V da planilha) não resolve — a continuidade aumenta a cortante; só ajuda quando falta momento",
     "NÃO PASSA também pela calculadora NBR 14861 (PREENCHIM+CONT) com alvéolos preenchidos e a continuidade informada (γM,A/γM,B)"
    ],
    "vaos": [
     15.5
    ],
    "alveolos": null,
+   "continuidade": null,
    "mensagem": "LP26,5 NÃO PASSA (vão 15.5 > máximo 15 m) — sugestão: LP32 9 x 12,7mm, assento das vigas 31.5 → 37 cm"
   }
  },
@@ -435,7 +487,10 @@
     16.0
    ],
    "gama_a": 0.0,
-   "gama_b": 0.0
+   "gama_b": 0.0,
+   "auto_continuidade": false,
+   "p1": null,
+   "fck_capa": null
   },
   "saida": {
    "marca": "LA16",
@@ -462,6 +517,7 @@
     16.0
    ],
    "alveolos": null,
+   "continuidade": null,
    "mensagem": "LP32: 9 x 12,7mm"
   }
  },
@@ -476,7 +532,10 @@
     9.0
    ],
    "gama_a": 0.0,
-   "gama_b": 0.0
+   "gama_b": 0.0,
+   "auto_continuidade": false,
+   "p1": null,
+   "fck_capa": null
   },
   "saida": {
    "marca": "LA17",
@@ -502,13 +561,14 @@
    "assento_atual": 37.0,
    "assento_sugerido": null,
    "avisos": [
-    "continuidade ainda não calculada pelo plugin (etapa JK) — verificar à mão se não for aumentar a LP nem preencher alvéolos",
+    "continuidade simples (P1 no apoio, bloco N:V da planilha) não resolve — a continuidade aumenta a cortante; só ajuda quando falta momento",
     "nenhuma LP mais espessa passa com este vão e sobrecarga"
    ],
    "vaos": [
     9.0
    ],
    "alveolos": null,
+   "continuidade": null,
    "mensagem": "LP32 NÃO PASSA (momento 36045 > 27950 kgf·m/m (11 x 12,7mm), cortante 16020 > 9756 kgf/m (11 x 12,7mm)) — nenhuma LP mais espessa passa"
   }
  },
@@ -523,7 +583,10 @@
     17.5
    ],
    "gama_a": 0.0,
-   "gama_b": 0.0
+   "gama_b": 0.0,
+   "auto_continuidade": false,
+   "p1": null,
+   "fck_capa": null
   },
   "saida": {
    "marca": "LA18",
@@ -548,13 +611,14 @@
    "assento_atual": 45.0,
    "assento_sugerido": null,
    "avisos": [
-    "continuidade ainda não calculada pelo plugin (etapa JK) — verificar à mão se não for aumentar a LP nem preencher alvéolos",
+    "continuidade simples (P1 no apoio, bloco N:V da planilha) não resolve — a continuidade aumenta a cortante; só ajuda quando falta momento",
     "nenhuma LP mais espessa passa com este vão e sobrecarga"
    ],
    "vaos": [
     17.5
    ],
    "alveolos": null,
+   "continuidade": null,
    "mensagem": "LP40 NÃO PASSA (vão 17.5 > máximo 17 m) — nenhuma LP mais espessa passa"
   }
  },
@@ -569,7 +633,10 @@
     12.0
    ],
    "gama_a": 0.0,
-   "gama_b": 0.0
+   "gama_b": 0.0,
+   "auto_continuidade": false,
+   "p1": null,
+   "fck_capa": null
   },
   "saida": {
    "marca": "LA19",
@@ -595,13 +662,14 @@
    "assento_atual": 60.0,
    "assento_sugerido": null,
    "avisos": [
-    "continuidade ainda não calculada pelo plugin (etapa JK) — verificar à mão se não for aumentar a LP nem preencher alvéolos",
+    "continuidade simples (P1 no apoio, bloco N:V da planilha) não resolve — a continuidade aumenta a cortante; só ajuda quando falta momento",
     "nenhuma LP mais espessa passa com este vão e sobrecarga"
    ],
    "vaos": [
     12.0
    ],
    "alveolos": null,
+   "continuidade": null,
    "mensagem": "LP50 NÃO PASSA (momento 106650 > 61295 kgf·m/m (14 x 12,7mm), cortante 35550 > 15657 kgf/m (14 x 12,7mm)) — nenhuma LP mais espessa passa"
   }
  },
@@ -616,7 +684,10 @@
     9.0
    ],
    "gama_a": 0.0,
-   "gama_b": 0.0
+   "gama_b": 0.0,
+   "auto_continuidade": false,
+   "p1": null,
+   "fck_capa": null
   },
   "saida": {
    "marca": "LA20",
@@ -640,7 +711,9 @@
    "sugestao_diametro": 12.7,
    "assento_atual": 36.5,
    "assento_sugerido": 42.0,
-   "avisos": [],
+   "avisos": [
+    "continuidade simples (P1 no apoio, bloco N:V da planilha) não resolve — a continuidade aumenta a cortante; só ajuda quando falta momento"
+   ],
    "vaos": [
     9.0
    ],
@@ -677,6 +750,7 @@
     },
     "texto": "8 x 12,7mm pela calculadora NBR 14861 (PREENCHIM+CONT), sem preenchimento"
    },
+   "continuidade": null,
    "mensagem": "LP26,5 NÃO PASSA (cortante 9652 > 8929 kgf/m (10 x 12,7mm)) — sugestão: LP32 11 x 12,7mm, assento das vigas 36.5 → 42 cm"
   }
  },
@@ -691,7 +765,10 @@
     8.0
    ],
    "gama_a": 0.0,
-   "gama_b": 0.0
+   "gama_b": 0.0,
+   "auto_continuidade": false,
+   "p1": null,
+   "fck_capa": null
   },
   "saida": {
    "marca": "LA21",
@@ -718,6 +795,7 @@
     8.0
    ],
    "alveolos": null,
+   "continuidade": null,
    "mensagem": "LP20: 7 x 9,5mm"
   }
  },
@@ -734,7 +812,10 @@
     7.2
    ],
    "gama_a": 0.0,
-   "gama_b": 0.0
+   "gama_b": 0.0,
+   "auto_continuidade": false,
+   "p1": null,
+   "fck_capa": null
   },
   "saida": {
    "marca": "LA22",
@@ -763,6 +844,7 @@
     6.0
    ],
    "alveolos": null,
+   "continuidade": null,
    "mensagem": "LP20: 7 x 12,7mm"
   }
  },
@@ -777,7 +859,10 @@
     11.0
    ],
    "gama_a": 0.0,
-   "gama_b": 0.0
+   "gama_b": 0.0,
+   "auto_continuidade": false,
+   "p1": null,
+   "fck_capa": null
   },
   "saida": {
    "marca": "LA23",
@@ -804,6 +889,7 @@
     11.0
    ],
    "alveolos": null,
+   "continuidade": null,
    "mensagem": "LP26,5: 8 x 12,7mm"
   }
  },
@@ -818,7 +904,10 @@
     10.0
    ],
    "gama_a": 0.0,
-   "gama_b": 0.0
+   "gama_b": 0.0,
+   "auto_continuidade": false,
+   "p1": null,
+   "fck_capa": null
   },
   "saida": {
    "marca": "LA24",
@@ -843,7 +932,7 @@
    "assento_atual": 45.0,
    "assento_sugerido": 55.0,
    "avisos": [
-    "continuidade ainda não calculada pelo plugin (etapa JK) — verificar à mão se não for aumentar a LP nem preencher alvéolos"
+    "continuidade simples (P1 no apoio, bloco N:V da planilha) não resolve — a continuidade aumenta a cortante; só ajuda quando falta momento"
    ],
    "vaos": [
     10.0
@@ -863,6 +952,7 @@
     "nbr": null,
     "texto": "11 x 12,7mm + 2 alvéolos preenchidos (fábrica) em 1,09 m em cada apoio"
    },
+   "continuidade": null,
    "mensagem": "LP40 NÃO PASSA (cortante 13100 > 12514 kgf/m (14 x 12,7mm)) — sugestão: LP50 13 x 12,7mm, assento das vigas 45 → 55 cm"
   }
  },
@@ -877,7 +967,10 @@
     7.2
    ],
    "gama_a": 0.0,
-   "gama_b": 0.0
+   "gama_b": 0.0,
+   "auto_continuidade": false,
+   "p1": null,
+   "fck_capa": null
   },
   "saida": {
    "marca": "LA25",
@@ -904,6 +997,7 @@
     7.2
    ],
    "alveolos": null,
+   "continuidade": null,
    "mensagem": "LP20: 5 x 12,7mm"
   }
  },
@@ -918,7 +1012,10 @@
     16.0
    ],
    "gama_a": 0.0,
-   "gama_b": 0.0
+   "gama_b": 0.0,
+   "auto_continuidade": false,
+   "p1": null,
+   "fck_capa": null
   },
   "saida": {
    "marca": "LA26",
@@ -943,13 +1040,27 @@
    "assento_atual": 55.0,
    "assento_sugerido": null,
    "avisos": [
-    "continuidade ainda não calculada pelo plugin (etapa JK) — verificar à mão se não for aumentar a LP nem preencher alvéolos",
     "nenhuma LP mais espessa passa com este vão e sobrecarga"
    ],
    "vaos": [
     16.0
    ],
    "alveolos": null,
+   "continuidade": {
+    "escolha": "14 x 12,7mm",
+    "n_cabos": 14,
+    "diametro": 12.7,
+    "p1": 3600.0,
+    "automatico": true,
+    "v": 14625.0,
+    "m": 55814.0625,
+    "m_max": 55820,
+    "v_max": 14697,
+    "as_neg": 2.256074613492858,
+    "taxa_ca": 0.45121492269857166,
+    "fck_capa": 40.0,
+    "texto": "14 x 12,7mm + continuidade P1 = 3600 kgf·m/m (As⁻ 2,26 cm²/m, TAXA-CA 0,45 kg/m²)"
+   },
    "mensagem": "LP50 NÃO PASSA (momento 57600 > 55820 kgf·m/m (14 x 12,7mm)) — nenhuma LP mais espessa passa"
   }
  },
@@ -964,7 +1075,10 @@
     7.9
    ],
    "gama_a": 0.0,
-   "gama_b": 0.0
+   "gama_b": 0.0,
+   "auto_continuidade": false,
+   "p1": null,
+   "fck_capa": null
   },
   "saida": {
    "marca": "LA01",
@@ -989,7 +1103,9 @@
    "sugestao_diametro": 12.7,
    "assento_atual": 33.5,
    "assento_sugerido": 47.0,
-   "avisos": [],
+   "avisos": [
+    "continuidade simples (P1 no apoio, bloco N:V da planilha) não resolve — a continuidade aumenta a cortante; só ajuda quando falta momento"
+   ],
    "vaos": [
     7.9
    ],
@@ -1026,6 +1142,7 @@
     },
     "texto": "10 x 12,7mm + 2 alvéolos preenchidos (fábrica) em 1,28 m em cada apoio"
    },
+   "continuidade": null,
    "mensagem": "LP26,5 NÃO PASSA (momento 23950 > 22710 kgf·m/m (10 x 12,7mm), cortante 12126 > 8299 kgf/m (10 x 12,7mm)) — sugestão: LP40 14 x 12,7mm, assento das vigas 33.5 → 47 cm"
   }
  },
@@ -1040,7 +1157,10 @@
     7.8
    ],
    "gama_a": 0.0,
-   "gama_b": 0.0
+   "gama_b": 0.0,
+   "auto_continuidade": false,
+   "p1": null,
+   "fck_capa": null
   },
   "saida": {
    "marca": "LA01",
@@ -1065,7 +1185,9 @@
    "sugestao_diametro": 12.7,
    "assento_atual": 34.5,
    "assento_sugerido": 48.0,
-   "avisos": [],
+   "avisos": [
+    "continuidade simples (P1 no apoio, bloco N:V da planilha) não resolve — a continuidade aumenta a cortante; só ajuda quando falta momento"
+   ],
    "vaos": [
     7.8
    ],
@@ -1102,6 +1224,7 @@
     },
     "texto": "10 x 12,7mm + 2 alvéolos preenchidos (fábrica) em 1,19 m em cada apoio"
    },
+   "continuidade": null,
    "mensagem": "LP26,5 NÃO PASSA (momento 23537 > 23140 kgf·m/m (10 x 12,7mm), cortante 12070 > 8509 kgf/m (10 x 12,7mm)) — sugestão: LP40 13 x 12,7mm, assento das vigas 34.5 → 48 cm"
   }
  },
@@ -1116,7 +1239,10 @@
     7.9
    ],
    "gama_a": 0.0,
-   "gama_b": 0.0
+   "gama_b": 0.0,
+   "auto_continuidade": false,
+   "p1": null,
+   "fck_capa": null
   },
   "saida": {
    "marca": "LA27",
@@ -1142,6 +1268,7 @@
    "assento_atual": 33.5,
    "assento_sugerido": null,
    "avisos": [
+    "continuidade simples (P1 no apoio, bloco N:V da planilha) não resolve — a continuidade aumenta a cortante; só ajuda quando falta momento",
     "NÃO PASSA também pela calculadora NBR 14861 (PREENCHIM+CONT) com alvéolos preenchidos e a continuidade informada (γM,A/γM,B)",
     "nenhuma LP mais espessa passa com este vão e sobrecarga"
    ],
@@ -1149,6 +1276,7 @@
     7.9
    ],
    "alveolos": null,
+   "continuidade": null,
    "mensagem": "LP26,5 NÃO PASSA (momento 31751 > 22710 kgf·m/m (10 x 12,7mm), cortante 16076 > 8299 kgf/m (10 x 12,7mm)) — nenhuma LP mais espessa passa"
   }
  },
@@ -1163,7 +1291,10 @@
     7.9
    ],
    "gama_a": 0.5,
-   "gama_b": 0.5
+   "gama_b": 0.5,
+   "auto_continuidade": false,
+   "p1": null,
+   "fck_capa": null
   },
   "saida": {
    "marca": "LA27",
@@ -1189,6 +1320,7 @@
    "assento_atual": 33.5,
    "assento_sugerido": null,
    "avisos": [
+    "continuidade simples (P1 no apoio, bloco N:V da planilha) não resolve — a continuidade aumenta a cortante; só ajuda quando falta momento",
     "nenhuma LP mais espessa passa com este vão e sobrecarga"
    ],
    "vaos": [
@@ -1225,8 +1357,9 @@
      "falhas": [],
      "avisos": []
     },
-    "texto": "10 x 12,7mm + 3 alvéolos preenchidos (fábrica) em 1,97 m em cada apoio"
+    "texto": "10 x 12,7mm + 3 alvéolos preenchidos (fábrica) em 1,97 m em cada apoio + continuidade γM,A 0,5 / γM,B 0,5"
    },
+   "continuidade": null,
    "mensagem": "LP26,5 NÃO PASSA (momento 31751 > 22710 kgf·m/m (10 x 12,7mm), cortante 16076 > 8299 kgf/m (10 x 12,7mm)) — nenhuma LP mais espessa passa"
   }
  },
@@ -1241,7 +1374,10 @@
     8.0
    ],
    "gama_a": 0.0,
-   "gama_b": 0.0
+   "gama_b": 0.0,
+   "auto_continuidade": false,
+   "p1": null,
+   "fck_capa": null
   },
   "saida": {
    "marca": "LA28",
@@ -1265,7 +1401,9 @@
    "sugestao_diametro": 12.7,
    "assento_atual": 31.5,
    "assento_sugerido": 37.0,
-   "avisos": [],
+   "avisos": [
+    "continuidade simples (P1 no apoio, bloco N:V da planilha) não resolve — a continuidade aumenta a cortante; só ajuda quando falta momento"
+   ],
    "vaos": [
     8.0
    ],
@@ -1302,6 +1440,7 @@
     },
     "texto": "8 x 12,7mm pela calculadora NBR 14861 (PREENCHIM+CONT), sem preenchimento"
    },
+   "continuidade": null,
    "mensagem": "LP26,5 NÃO PASSA (cortante 8080 > 7879 kgf/m (10 x 12,7mm)) — sugestão: LP32 9 x 12,7mm, assento das vigas 31.5 → 37 cm"
   }
  },
@@ -1316,7 +1455,10 @@
     8.0
    ],
    "gama_a": 0.0,
-   "gama_b": 0.0
+   "gama_b": 0.0,
+   "auto_continuidade": false,
+   "p1": null,
+   "fck_capa": null
   },
   "saida": {
    "marca": "LA03",
@@ -1342,12 +1484,14 @@
    "assento_atual": 25.0,
    "assento_sugerido": 37.0,
    "avisos": [
+    "continuidade simples (P1 no apoio, bloco N:V da planilha) não resolve — a continuidade aumenta a cortante; só ajuda quando falta momento",
     "NÃO PASSA também pela calculadora NBR 14861 (PREENCHIM+CONT) com alvéolos preenchidos e a continuidade informada (γM,A/γM,B)"
    ],
    "vaos": [
     8.0
    ],
    "alveolos": null,
+   "continuidade": null,
    "mensagem": "LP20 NÃO PASSA (momento 15480 > 11900 kgf·m/m (7 x 12,7mm), cortante 7740 > 6087 kgf/m (7 x 12,7mm)) — sugestão: LP32 9 x 12,7mm, assento das vigas 25 → 37 cm"
   }
  },
@@ -1362,7 +1506,10 @@
     8.5
    ],
    "gama_a": 0.3,
-   "gama_b": 0.0
+   "gama_b": 0.0,
+   "auto_continuidade": false,
+   "p1": null,
+   "fck_capa": null
   },
   "saida": {
    "marca": "LA29",
@@ -1387,7 +1534,9 @@
    "sugestao_diametro": 12.7,
    "assento_atual": 25.0,
    "assento_sugerido": 31.5,
-   "avisos": [],
+   "avisos": [
+    "continuidade simples (P1 no apoio, bloco N:V da planilha) não resolve — a continuidade aumenta a cortante; só ajuda quando falta momento"
+   ],
    "vaos": [
     8.5
    ],
@@ -1422,9 +1571,1195 @@
      "falhas": [],
      "avisos": []
     },
+    "texto": "7 x 12,7mm pela calculadora NBR 14861 (PREENCHIM+CONT), sem preenchimento + continuidade γM,A 0,3 / γM,B 0"
+   },
+   "continuidade": null,
+   "mensagem": "LP20 NÃO PASSA (momento 12960 > 11900 kgf·m/m (7 x 12,7mm), cortante 6099 > 6087 kgf/m (7 x 12,7mm)) — sugestão: LP26,5 8 x 12,7mm, assento das vigas 25 → 31.5 cm"
+  }
+ },
+ {
+  "nome": "auto: LA01 SC 2500 → γ 0 (= Marcelo)",
+  "entrada": {
+   "marca": "LA01",
+   "modelo": "LP26,5",
+   "sc": 2500,
+   "capa": 7,
+   "vaos": [
+    7.9
+   ],
+   "gama_a": 0.0,
+   "gama_b": 0.0,
+   "auto_continuidade": true,
+   "p1": null,
+   "fck_capa": null
+  },
+  "saida": {
+   "marca": "LA01",
+   "lp": "LP26,5",
+   "vao": 7.9,
+   "sc": 2500,
+   "capa": 7,
+   "passou": false,
+   "escolha": "NÃO PASSA",
+   "n_cabos": null,
+   "diametro": null,
+   "q": 3070.0,
+   "msd": 23949.8375,
+   "vsd": 12126.5,
+   "motivos": [
+    "momento 23950 > 22710 kgf·m/m (10 x 12,7mm)",
+    "cortante 12126 > 8299 kgf/m (10 x 12,7mm)"
+   ],
+   "sugestao_lp": "LP40",
+   "sugestao_escolha": "14 x 12,7mm",
+   "sugestao_n_cabos": 14,
+   "sugestao_diametro": 12.7,
+   "assento_atual": 33.5,
+   "assento_sugerido": 47.0,
+   "avisos": [
+    "continuidade simples (P1 no apoio, bloco N:V da planilha) não resolve — a continuidade aumenta a cortante; só ajuda quando falta momento"
+   ],
+   "vaos": [
+    7.9
+   ],
+   "alveolos": {
+    "escolha": "10 x 12,7mm",
+    "n_cabos": 10,
+    "diametro": 12.7,
+    "n_alveolos": 2,
+    "n_alveolos_max": 5,
+    "comprimento": 1.2799067791471694,
+    "v": 12126.5,
+    "vrk_sem": 8657.68618801819,
+    "vrk_fabrica": 11674.497094340928,
+    "tipo": "Fábrica",
+    "metodo": "calculadora NBR 14861 (PREENCHIM+CONT)",
+    "nbr": {
+     "lp": "LP26,5",
+     "escolha": "10 x 12,7mm",
+     "n_alveolos": 2,
+     "gama_a": 0.0,
+     "gama_b": 0.0,
+     "q": 23.0,
+     "g3": 2.0,
+     "vrd_sem": 20.535192379623897,
+     "vrd_com": 29.67387178868903,
+     "mrd": 26.67543169664188,
+     "mr": 29.924528318806477,
+     "critica": 26.67543169664188,
+     "as_neg_a": 0.0,
+     "as_neg_b": 0.0,
+     "passou": true,
+     "falhas": [],
+     "avisos": []
+    },
+    "texto": "10 x 12,7mm + 2 alvéolos preenchidos (fábrica) em 1,28 m em cada apoio"
+   },
+   "continuidade": null,
+   "mensagem": "LP26,5 NÃO PASSA (momento 23950 > 22710 kgf·m/m (10 x 12,7mm), cortante 12126 > 8299 kgf/m (10 x 12,7mm)) — sugestão: LP40 14 x 12,7mm, assento das vigas 33.5 → 47 cm"
+  }
+ },
+ {
+  "nome": "auto: LA01 SC 3000 → γ mínimo",
+  "entrada": {
+   "marca": "LA01",
+   "modelo": "LP26,5",
+   "sc": 3000,
+   "capa": 7,
+   "vaos": [
+    7.9
+   ],
+   "gama_a": 0.0,
+   "gama_b": 0.0,
+   "auto_continuidade": true,
+   "p1": null,
+   "fck_capa": null
+  },
+  "saida": {
+   "marca": "LA01",
+   "lp": "LP26,5",
+   "vao": 7.9,
+   "sc": 3000,
+   "capa": 7,
+   "passou": false,
+   "escolha": "NÃO PASSA",
+   "n_cabos": null,
+   "diametro": null,
+   "q": 3570.0,
+   "msd": 27850.4625,
+   "vsd": 14101.5,
+   "motivos": [
+    "momento 27850 > 22710 kgf·m/m (10 x 12,7mm)",
+    "cortante 14102 > 8299 kgf/m (10 x 12,7mm)"
+   ],
+   "sugestao_lp": null,
+   "sugestao_escolha": null,
+   "sugestao_n_cabos": null,
+   "sugestao_diametro": null,
+   "assento_atual": 33.5,
+   "assento_sugerido": null,
+   "avisos": [
+    "continuidade simples (P1 no apoio, bloco N:V da planilha) não resolve — a continuidade aumenta a cortante; só ajuda quando falta momento",
+    "nenhuma LP mais espessa passa com este vão e sobrecarga"
+   ],
+   "vaos": [
+    7.9
+   ],
+   "alveolos": {
+    "escolha": "10 x 12,7mm",
+    "n_cabos": 10,
+    "diametro": 12.7,
+    "n_alveolos": 2,
+    "n_alveolos_max": 5,
+    "comprimento": 1.6748778184822997,
+    "v": 14101.5,
+    "vrk_sem": 8657.68618801819,
+    "vrk_fabrica": 11674.497094340928,
+    "tipo": "Fábrica",
+    "metodo": "calculadora NBR 14861 (PREENCHIM+CONT)",
+    "nbr": {
+     "lp": "LP26,5",
+     "escolha": "10 x 12,7mm",
+     "n_alveolos": 2,
+     "gama_a": 0.15,
+     "gama_b": 0.15,
+     "q": 28.0,
+     "g3": 2.0,
+     "vrd_sem": 20.535192379623897,
+     "vrd_com": 29.67387178868903,
+     "mrd": 29.63936855182431,
+     "mr": 33.532450172846964,
+     "critica": 29.63936855182431,
+     "as_neg_a": 250.17851298681973,
+     "as_neg_b": 250.17851298681973,
+     "passou": true,
+     "falhas": [],
+     "avisos": []
+    },
+    "texto": "10 x 12,7mm + 2 alvéolos preenchidos (fábrica) em 1,67 m em cada apoio + continuidade γM,A 0,15 / γM,B 0,15"
+   },
+   "continuidade": null,
+   "mensagem": "LP26,5 NÃO PASSA (momento 27850 > 22710 kgf·m/m (10 x 12,7mm), cortante 14102 > 8299 kgf/m (10 x 12,7mm)) — nenhuma LP mais espessa passa"
+  }
+ },
+ {
+  "nome": "auto: LA27 SC 3500 → γ mínimo",
+  "entrada": {
+   "marca": "LA27",
+   "modelo": "LP26,5",
+   "sc": 3500,
+   "capa": 7,
+   "vaos": [
+    7.9
+   ],
+   "gama_a": 0.0,
+   "gama_b": 0.0,
+   "auto_continuidade": true,
+   "p1": null,
+   "fck_capa": null
+  },
+  "saida": {
+   "marca": "LA27",
+   "lp": "LP26,5",
+   "vao": 7.9,
+   "sc": 3500,
+   "capa": 7,
+   "passou": false,
+   "escolha": "NÃO PASSA",
+   "n_cabos": null,
+   "diametro": null,
+   "q": 4070.0,
+   "msd": 31751.0875,
+   "vsd": 16076.5,
+   "motivos": [
+    "momento 31751 > 22710 kgf·m/m (10 x 12,7mm)",
+    "cortante 16076 > 8299 kgf/m (10 x 12,7mm)"
+   ],
+   "sugestao_lp": null,
+   "sugestao_escolha": null,
+   "sugestao_n_cabos": null,
+   "sugestao_diametro": null,
+   "assento_atual": 33.5,
+   "assento_sugerido": null,
+   "avisos": [
+    "continuidade simples (P1 no apoio, bloco N:V da planilha) não resolve — a continuidade aumenta a cortante; só ajuda quando falta momento",
+    "nenhuma LP mais espessa passa com este vão e sobrecarga"
+   ],
+   "vaos": [
+    7.9
+   ],
+   "alveolos": {
+    "escolha": "10 x 12,7mm",
+    "n_cabos": 10,
+    "diametro": 12.7,
+    "n_alveolos": 3,
+    "n_alveolos_max": 5,
+    "comprimento": 1.9728043764083072,
+    "v": 16076.5,
+    "vrk_sem": 8657.68618801819,
+    "vrk_fabrica": 13067.693521035093,
+    "tipo": "Fábrica",
+    "metodo": "calculadora NBR 14861 (PREENCHIM+CONT)",
+    "nbr": {
+     "lp": "LP26,5",
+     "escolha": "10 x 12,7mm",
+     "n_alveolos": 3,
+     "gama_a": 0.35,
+     "gama_b": 0.35,
+     "q": 33.0,
+     "g3": 2.0,
+     "vrd_sem": 20.535192379623897,
+     "vrd_com": 35.26846818275499,
+     "mrd": 34.79404134344593,
+     "mr": 39.60494015229353,
+     "critica": 34.79404134344593,
+     "as_neg_a": 681.0415075752317,
+     "as_neg_b": 681.0415075752317,
+     "passou": true,
+     "falhas": [],
+     "avisos": []
+    },
+    "texto": "10 x 12,7mm + 3 alvéolos preenchidos (fábrica) em 1,97 m em cada apoio + continuidade γM,A 0,35 / γM,B 0,35"
+   },
+   "continuidade": null,
+   "mensagem": "LP26,5 NÃO PASSA (momento 31751 > 22710 kgf·m/m (10 x 12,7mm), cortante 16076 > 8299 kgf/m (10 x 12,7mm)) — nenhuma LP mais espessa passa"
+  }
+ },
+ {
+  "nome": "auto: LP26,5 SC 5000: nada passa",
+  "entrada": {
+   "marca": "LA30",
+   "modelo": "LP26,5",
+   "sc": 5000,
+   "capa": 7,
+   "vaos": [
+    7.9
+   ],
+   "gama_a": 0.0,
+   "gama_b": 0.0,
+   "auto_continuidade": true,
+   "p1": null,
+   "fck_capa": null
+  },
+  "saida": {
+   "marca": "LA30",
+   "lp": "LP26,5",
+   "vao": 7.9,
+   "sc": 5000,
+   "capa": 7,
+   "passou": false,
+   "escolha": "NÃO PASSA",
+   "n_cabos": null,
+   "diametro": null,
+   "q": 5570.0,
+   "msd": 43452.9625,
+   "vsd": 22001.5,
+   "motivos": [
+    "momento 43453 > 22710 kgf·m/m (10 x 12,7mm)",
+    "cortante 22002 > 8299 kgf/m (10 x 12,7mm)"
+   ],
+   "sugestao_lp": null,
+   "sugestao_escolha": null,
+   "sugestao_n_cabos": null,
+   "sugestao_diametro": null,
+   "assento_atual": 33.5,
+   "assento_sugerido": null,
+   "avisos": [
+    "continuidade simples (P1 no apoio, bloco N:V da planilha) não resolve — a continuidade aumenta a cortante; só ajuda quando falta momento",
+    "NÃO PASSA também pela calculadora NBR 14861 (PREENCHIM+CONT) com alvéolos preenchidos e a continuidade informada (γM,A/γM,B)",
+    "nenhuma LP mais espessa passa com este vão e sobrecarga"
+   ],
+   "vaos": [
+    7.9
+   ],
+   "alveolos": null,
+   "continuidade": null,
+   "mensagem": "LP26,5 NÃO PASSA (momento 43453 > 22710 kgf·m/m (10 x 12,7mm), cortante 22002 > 8299 kgf/m (10 x 12,7mm)) — nenhuma LP mais espessa passa"
+  }
+ },
+ {
+  "nome": "auto: LP20 SC 1500 vão 8",
+  "entrada": {
+   "marca": "LA03",
+   "modelo": "LP20",
+   "sc": 1500,
+   "capa": 5,
+   "vaos": [
+    8.0
+   ],
+   "gama_a": 0.0,
+   "gama_b": 0.0,
+   "auto_continuidade": true,
+   "p1": null,
+   "fck_capa": null
+  },
+  "saida": {
+   "marca": "LA03",
+   "lp": "LP20",
+   "vao": 8.0,
+   "sc": 1500,
+   "capa": 5,
+   "passou": false,
+   "escolha": "NÃO PASSA",
+   "n_cabos": null,
+   "diametro": null,
+   "q": 1935.0,
+   "msd": 15480.0,
+   "vsd": 7740.0,
+   "motivos": [
+    "momento 15480 > 11900 kgf·m/m (7 x 12,7mm)",
+    "cortante 7740 > 6087 kgf/m (7 x 12,7mm)"
+   ],
+   "sugestao_lp": "LP32",
+   "sugestao_escolha": "9 x 12,7mm",
+   "sugestao_n_cabos": 9,
+   "sugestao_diametro": 12.7,
+   "assento_atual": 25.0,
+   "assento_sugerido": 37.0,
+   "avisos": [
+    "continuidade simples (P1 no apoio, bloco N:V da planilha) não resolve — a continuidade aumenta a cortante; só ajuda quando falta momento"
+   ],
+   "vaos": [
+    8.0
+   ],
+   "alveolos": {
+    "escolha": "7 x 12,7mm",
+    "n_cabos": 7,
+    "diametro": 12.7,
+    "n_alveolos": 0,
+    "n_alveolos_max": 6,
+    "comprimento": 0.0,
+    "v": 7740.0,
+    "vrk_sem": 6368.6870569730745,
+    "vrk_fabrica": 6368.6870569730745,
+    "tipo": "Fábrica",
+    "metodo": "calculadora NBR 14861 (PREENCHIM+CONT)",
+    "nbr": {
+     "lp": "LP20",
+     "escolha": "7 x 12,7mm",
+     "n_alveolos": 0,
+     "gama_a": 0.25,
+     "gama_b": 0.25,
+     "q": 13.0,
+     "g3": 2.0,
+     "vrd_sem": 14.769659578418702,
+     "vrd_com": null,
+     "mrd": 14.825341387215465,
+     "mr": 17.36975244432038,
+     "critica": 14.769659578418702,
+     "as_neg_a": 285.3145795523291,
+     "as_neg_b": 285.3145795523291,
+     "passou": true,
+     "falhas": [],
+     "avisos": []
+    },
+    "texto": "7 x 12,7mm pela calculadora NBR 14861 (PREENCHIM+CONT), sem preenchimento + continuidade γM,A 0,25 / γM,B 0,25"
+   },
+   "continuidade": null,
+   "mensagem": "LP20 NÃO PASSA (momento 15480 > 11900 kgf·m/m (7 x 12,7mm), cortante 7740 > 6087 kgf/m (7 x 12,7mm)) — sugestão: LP32 9 x 12,7mm, assento das vigas 25 → 37 cm"
+  }
+ },
+ {
+  "nome": "auto: LP20 SC 1000 vão 8,5",
+  "entrada": {
+   "marca": "LA29",
+   "modelo": "LP20",
+   "sc": 1000,
+   "capa": 5,
+   "vaos": [
+    8.5
+   ],
+   "gama_a": 0.0,
+   "gama_b": 0.0,
+   "auto_continuidade": true,
+   "p1": null,
+   "fck_capa": null
+  },
+  "saida": {
+   "marca": "LA29",
+   "lp": "LP20",
+   "vao": 8.5,
+   "sc": 1000,
+   "capa": 5,
+   "passou": false,
+   "escolha": "NÃO PASSA",
+   "n_cabos": null,
+   "diametro": null,
+   "q": 1435.0,
+   "msd": 12959.84375,
+   "vsd": 6098.75,
+   "motivos": [
+    "momento 12960 > 11900 kgf·m/m (7 x 12,7mm)",
+    "cortante 6099 > 6087 kgf/m (7 x 12,7mm)"
+   ],
+   "sugestao_lp": "LP26,5",
+   "sugestao_escolha": "8 x 12,7mm",
+   "sugestao_n_cabos": 8,
+   "sugestao_diametro": 12.7,
+   "assento_atual": 25.0,
+   "assento_sugerido": 31.5,
+   "avisos": [
+    "continuidade simples (P1 no apoio, bloco N:V da planilha) não resolve — a continuidade aumenta a cortante; só ajuda quando falta momento"
+   ],
+   "vaos": [
+    8.5
+   ],
+   "alveolos": {
+    "escolha": "7 x 12,7mm",
+    "n_cabos": 7,
+    "diametro": 12.7,
+    "n_alveolos": 0,
+    "n_alveolos_max": 6,
+    "comprimento": 0.0,
+    "v": 6098.75,
+    "vrk_sem": 6368.6870569730745,
+    "vrk_fabrica": 6368.6870569730745,
+    "tipo": "Fábrica",
+    "metodo": "calculadora NBR 14861 (PREENCHIM+CONT)",
+    "nbr": {
+     "lp": "LP20",
+     "escolha": "7 x 12,7mm",
+     "n_alveolos": 0,
+     "gama_a": 0.0,
+     "gama_b": 0.0,
+     "q": 8.0,
+     "g3": 2.0,
+     "vrd_sem": 13.636184768195802,
+     "vrd_com": null,
+     "mrd": 10.412286226008748,
+     "mr": 11.477491608129844,
+     "critica": 10.412286226008748,
+     "as_neg_a": 0.0,
+     "as_neg_b": 0.0,
+     "passou": true,
+     "falhas": [],
+     "avisos": []
+    },
     "texto": "7 x 12,7mm pela calculadora NBR 14861 (PREENCHIM+CONT), sem preenchimento"
    },
+   "continuidade": null,
    "mensagem": "LP20 NÃO PASSA (momento 12960 > 11900 kgf·m/m (7 x 12,7mm), cortante 6099 > 6087 kgf/m (7 x 12,7mm)) — sugestão: LP26,5 8 x 12,7mm, assento das vigas 25 → 31.5 cm"
+  }
+ },
+ {
+  "nome": "JK auto: LP40 SC 2000 vão 10 (cortante: não resolve)",
+  "entrada": {
+   "marca": "LA24",
+   "modelo": "LP40",
+   "sc": 2000,
+   "capa": 5,
+   "vaos": [
+    10.0
+   ],
+   "gama_a": 0.0,
+   "gama_b": 0.0,
+   "auto_continuidade": true,
+   "p1": null,
+   "fck_capa": null
+  },
+  "saida": {
+   "marca": "LA24",
+   "lp": "LP40",
+   "vao": 10.0,
+   "sc": 2000,
+   "capa": 5,
+   "passou": false,
+   "escolha": "NÃO PASSA",
+   "n_cabos": null,
+   "diametro": null,
+   "q": 2620.0,
+   "msd": 32750.0,
+   "vsd": 13100.0,
+   "motivos": [
+    "cortante 13100 > 12514 kgf/m (14 x 12,7mm)"
+   ],
+   "sugestao_lp": "LP50",
+   "sugestao_escolha": "13 x 12,7mm",
+   "sugestao_n_cabos": 13,
+   "sugestao_diametro": 12.7,
+   "assento_atual": 45.0,
+   "assento_sugerido": 55.0,
+   "avisos": [
+    "continuidade simples (P1 no apoio, bloco N:V da planilha) não resolve — a continuidade aumenta a cortante; só ajuda quando falta momento"
+   ],
+   "vaos": [
+    10.0
+   ],
+   "alveolos": {
+    "escolha": "11 x 12,7mm",
+    "n_cabos": 11,
+    "diametro": 12.7,
+    "n_alveolos": 2,
+    "n_alveolos_max": 4,
+    "comprimento": 1.0893642526106029,
+    "v": 13100.0,
+    "vrk_sem": 10638.86565816022,
+    "vrk_fabrica": 14378.465449274523,
+    "tipo": "Fábrica",
+    "metodo": "planilha de cortante",
+    "nbr": null,
+    "texto": "11 x 12,7mm + 2 alvéolos preenchidos (fábrica) em 1,09 m em cada apoio"
+   },
+   "continuidade": null,
+   "mensagem": "LP40 NÃO PASSA (cortante 13100 > 12514 kgf/m (14 x 12,7mm)) — sugestão: LP50 13 x 12,7mm, assento das vigas 45 → 55 cm"
+  }
+ },
+ {
+  "nome": "JK auto: LP15 momento",
+  "entrada": {
+   "marca": "LA11",
+   "modelo": "LP15",
+   "sc": 800,
+   "capa": 5,
+   "vaos": [
+    7.0
+   ],
+   "gama_a": 0.0,
+   "gama_b": 0.0,
+   "auto_continuidade": true,
+   "p1": null,
+   "fck_capa": null
+  },
+  "saida": {
+   "marca": "LA11",
+   "lp": "LP15",
+   "vao": 7.0,
+   "sc": 800,
+   "capa": 5,
+   "passou": false,
+   "escolha": "NÃO PASSA",
+   "n_cabos": null,
+   "diametro": null,
+   "q": 1195.0,
+   "msd": 7319.375,
+   "vsd": 4182.5,
+   "motivos": [
+    "momento 7319 > 6490 kgf·m/m (9 x 9,5mm)"
+   ],
+   "sugestao_lp": "LP20",
+   "sugestao_escolha": "5 x 12,7mm",
+   "sugestao_n_cabos": 5,
+   "sugestao_diametro": 12.7,
+   "assento_atual": 20.0,
+   "assento_sugerido": 25.0,
+   "avisos": [],
+   "vaos": [
+    7.0
+   ],
+   "alveolos": null,
+   "continuidade": {
+    "escolha": "9 x 9,5mm",
+    "n_cabos": 9,
+    "diametro": 9.5,
+    "p1": 1800.0,
+    "automatico": true,
+    "v": 4439.642857142857,
+    "m": 6447.04129664418,
+    "m_max": 6490,
+    "v_max": 6000,
+    "as_neg": 3.706925083950895,
+    "taxa_ca": 0.7413850167901791,
+    "fck_capa": 40.0,
+    "texto": "9 x 9,5mm + continuidade P1 = 1800 kgf·m/m (As⁻ 3,71 cm²/m, TAXA-CA 0,74 kg/m²)"
+   },
+   "mensagem": "LP15 NÃO PASSA (momento 7319 > 6490 kgf·m/m (9 x 9,5mm)) — sugestão: LP20 5 x 12,7mm, assento das vigas 20 → 25 cm"
+  }
+ },
+ {
+  "nome": "JK auto: LP32 SC 1500 vão 11 (momento e cortante)",
+  "entrada": {
+   "marca": "LA31",
+   "modelo": "LP32",
+   "sc": 1500,
+   "capa": 5,
+   "vaos": [
+    11.0
+   ],
+   "gama_a": 0.0,
+   "gama_b": 0.0,
+   "auto_continuidade": true,
+   "p1": null,
+   "fck_capa": null
+  },
+  "saida": {
+   "marca": "LA31",
+   "lp": "LP32",
+   "vao": 11.0,
+   "sc": 1500,
+   "capa": 5,
+   "passou": false,
+   "escolha": "NÃO PASSA",
+   "n_cabos": null,
+   "diametro": null,
+   "q": 2060.0,
+   "msd": 31157.5,
+   "vsd": 11330.0,
+   "motivos": [
+    "momento 31158 > 27950 kgf·m/m (11 x 12,7mm)",
+    "cortante 11330 > 9756 kgf/m (11 x 12,7mm)"
+   ],
+   "sugestao_lp": "LP40",
+   "sugestao_escolha": "13 x 12,7mm",
+   "sugestao_n_cabos": 13,
+   "sugestao_diametro": 12.7,
+   "assento_atual": 37.0,
+   "assento_sugerido": 45.0,
+   "avisos": [
+    "continuidade simples (P1 no apoio, bloco N:V da planilha) não resolve — a continuidade aumenta a cortante; só ajuda quando falta momento"
+   ],
+   "vaos": [
+    11.0
+   ],
+   "alveolos": null,
+   "continuidade": null,
+   "mensagem": "LP32 NÃO PASSA (momento 31158 > 27950 kgf·m/m (11 x 12,7mm), cortante 11330 > 9756 kgf/m (11 x 12,7mm)) — sugestão: LP40 13 x 12,7mm, assento das vigas 37 → 45 cm"
+  }
+ },
+ {
+  "nome": "JK auto: LP32 SC 800 vão 13",
+  "entrada": {
+   "marca": "LA32",
+   "modelo": "LP32",
+   "sc": 800,
+   "capa": 5,
+   "vaos": [
+    13.0
+   ],
+   "gama_a": 0.0,
+   "gama_b": 0.0,
+   "auto_continuidade": true,
+   "p1": null,
+   "fck_capa": null
+  },
+  "saida": {
+   "marca": "LA32",
+   "lp": "LP32",
+   "vao": 13.0,
+   "sc": 800,
+   "capa": 5,
+   "passou": false,
+   "escolha": "NÃO PASSA",
+   "n_cabos": null,
+   "diametro": null,
+   "q": 1360.0,
+   "msd": 28730.0,
+   "vsd": 8840.0,
+   "motivos": [
+    "momento 28730 > 27950 kgf·m/m (11 x 12,7mm)"
+   ],
+   "sugestao_lp": "LP40",
+   "sugestao_escolha": "11 x 12,7mm",
+   "sugestao_n_cabos": 11,
+   "sugestao_diametro": 12.7,
+   "assento_atual": 37.0,
+   "assento_sugerido": 45.0,
+   "avisos": [],
+   "vaos": [
+    13.0
+   ],
+   "alveolos": null,
+   "continuidade": {
+    "escolha": "11 x 12,7mm",
+    "n_cabos": 11,
+    "diametro": 12.7,
+    "p1": 1600.0,
+    "automatico": true,
+    "v": 8963.076923076922,
+    "m": 27935.569091541933,
+    "m_max": 27950,
+    "v_max": 9756,
+    "as_neg": 1.5427784145033843,
+    "taxa_ca": 0.30855568290067686,
+    "fck_capa": 40.0,
+    "texto": "11 x 12,7mm + continuidade P1 = 1600 kgf·m/m (As⁻ 1,54 cm²/m, TAXA-CA 0,31 kg/m²)"
+   },
+   "mensagem": "LP32 NÃO PASSA (momento 28730 > 27950 kgf·m/m (11 x 12,7mm)) — sugestão: LP40 11 x 12,7mm, assento das vigas 37 → 45 cm"
+  }
+ },
+ {
+  "nome": "JK auto: LP20 SC 800 vão 9",
+  "entrada": {
+   "marca": "LA33",
+   "modelo": "LP20",
+   "sc": 800,
+   "capa": 5,
+   "vaos": [
+    9.0
+   ],
+   "gama_a": 0.0,
+   "gama_b": 0.0,
+   "auto_continuidade": true,
+   "p1": null,
+   "fck_capa": null
+  },
+  "saida": {
+   "marca": "LA33",
+   "lp": "LP20",
+   "vao": 9.0,
+   "sc": 800,
+   "capa": 5,
+   "passou": false,
+   "escolha": "NÃO PASSA",
+   "n_cabos": null,
+   "diametro": null,
+   "q": 1235.0,
+   "msd": 12504.375,
+   "vsd": 5557.5,
+   "motivos": [
+    "momento 12504 > 11900 kgf·m/m (7 x 12,7mm)"
+   ],
+   "sugestao_lp": "LP26,5",
+   "sugestao_escolha": "8 x 12,7mm",
+   "sugestao_n_cabos": 8,
+   "sugestao_diametro": 12.7,
+   "assento_atual": 25.0,
+   "assento_sugerido": 31.5,
+   "avisos": [],
+   "vaos": [
+    9.0
+   ],
+   "alveolos": {
+    "escolha": "7 x 12,7mm",
+    "n_cabos": 7,
+    "diametro": 12.7,
+    "n_alveolos": 0,
+    "n_alveolos_max": 6,
+    "comprimento": 0.0,
+    "v": 5557.5,
+    "vrk_sem": 6368.6870569730745,
+    "vrk_fabrica": 6368.6870569730745,
+    "tipo": "Fábrica",
+    "metodo": "calculadora NBR 14861 (PREENCHIM+CONT)",
+    "nbr": {
+     "lp": "LP20",
+     "escolha": "7 x 12,7mm",
+     "n_alveolos": 0,
+     "gama_a": 0.0,
+     "gama_b": 0.0,
+     "q": 6.0,
+     "g3": 2.0,
+     "vrd_sem": 12.632994418918058,
+     "vrd_com": null,
+     "mrd": 8.79525415491328,
+     "mr": 9.184441533752077,
+     "critica": 8.79525415491328,
+     "as_neg_a": 0.0,
+     "as_neg_b": 0.0,
+     "passou": true,
+     "falhas": [],
+     "avisos": []
+    },
+    "texto": "7 x 12,7mm pela calculadora NBR 14861 (PREENCHIM+CONT), sem preenchimento"
+   },
+   "continuidade": {
+    "escolha": "7 x 12,7mm",
+    "n_cabos": 7,
+    "diametro": 12.7,
+    "p1": 1300.0,
+    "automatico": true,
+    "v": 5701.944444444444,
+    "m": 11862.82204353476,
+    "m_max": 11900,
+    "v_max": 6087,
+    "as_neg": 1.974018529902008,
+    "taxa_ca": 0.39480370598040165,
+    "fck_capa": 40.0,
+    "texto": "7 x 12,7mm + continuidade P1 = 1300 kgf·m/m (As⁻ 1,97 cm²/m, TAXA-CA 0,39 kg/m²)"
+   },
+   "mensagem": "LP20 NÃO PASSA (momento 12504 > 11900 kgf·m/m (7 x 12,7mm)) — sugestão: LP26,5 8 x 12,7mm, assento das vigas 25 → 31.5 cm"
+  }
+ },
+ {
+  "nome": "JK auto: LP26,5 SC 500 vão 14",
+  "entrada": {
+   "marca": "LA34",
+   "modelo": "LP26,5",
+   "sc": 500,
+   "capa": 5,
+   "vaos": [
+    14.0
+   ],
+   "gama_a": 0.0,
+   "gama_b": 0.0,
+   "auto_continuidade": true,
+   "p1": null,
+   "fck_capa": null
+  },
+  "saida": {
+   "marca": "LA34",
+   "lp": "LP26,5",
+   "vao": 14.0,
+   "sc": 500,
+   "capa": 5,
+   "passou": false,
+   "escolha": "NÃO PASSA",
+   "n_cabos": null,
+   "diametro": null,
+   "q": 1020.0,
+   "msd": 24990.0,
+   "vsd": 7140.0,
+   "motivos": [
+    "momento 24990 > 21850 kgf·m/m (10 x 12,7mm)"
+   ],
+   "sugestao_lp": "LP32",
+   "sugestao_escolha": "11 x 12,7mm",
+   "sugestao_n_cabos": 11,
+   "sugestao_diametro": 12.7,
+   "assento_atual": 31.5,
+   "assento_sugerido": 37.0,
+   "avisos": [],
+   "vaos": [
+    14.0
+   ],
+   "alveolos": {
+    "escolha": "10 x 12,7mm",
+    "n_cabos": 10,
+    "diametro": 12.7,
+    "n_alveolos": 0,
+    "n_alveolos_max": 5,
+    "comprimento": 0.0,
+    "v": 7140.0,
+    "vrk_sem": 8258.290605033475,
+    "vrk_fabrica": 8258.290605033475,
+    "tipo": "Fábrica",
+    "metodo": "calculadora NBR 14861 (PREENCHIM+CONT)",
+    "nbr": {
+     "lp": "LP26,5",
+     "escolha": "10 x 12,7mm",
+     "n_alveolos": 0,
+     "gama_a": 0.65,
+     "gama_b": 0.65,
+     "q": 3.0,
+     "g3": 2.0,
+     "vrd_sem": 8.75236904130056,
+     "vrd_com": null,
+     "mrd": 7.74036343427047,
+     "mr": 5.029932755867672,
+     "critica": 5.029932755867672,
+     "as_neg_a": 617.5497854335374,
+     "as_neg_b": 617.5497854335374,
+     "passou": true,
+     "falhas": [],
+     "avisos": [
+      "Vibração para Laje Biapoiada"
+     ]
+    },
+    "texto": "10 x 12,7mm pela calculadora NBR 14861 (PREENCHIM+CONT), sem preenchimento + continuidade γM,A 0,65 / γM,B 0,65"
+   },
+   "continuidade": {
+    "escolha": "10 x 12,7mm",
+    "n_cabos": 10,
+    "diametro": 12.7,
+    "p1": 6500.0,
+    "automatico": true,
+    "v": 7604.285714285714,
+    "m": 21845.66726690676,
+    "m_max": 21850,
+    "v_max": 7879,
+    "as_neg": 8.30384843246961,
+    "taxa_ca": 1.6607696864939225,
+    "fck_capa": 40.0,
+    "texto": "10 x 12,7mm + continuidade P1 = 6500 kgf·m/m (As⁻ 8,30 cm²/m, TAXA-CA 1,66 kg/m²)"
+   },
+   "mensagem": "LP26,5 NÃO PASSA (momento 24990 > 21850 kgf·m/m (10 x 12,7mm)) — sugestão: LP32 11 x 12,7mm, assento das vigas 31.5 → 37 cm"
+  }
+ },
+ {
+  "nome": "JK P1 digitado 3000: LP32 SC 800 vão 13",
+  "entrada": {
+   "marca": "LA32",
+   "modelo": "LP32",
+   "sc": 800,
+   "capa": 5,
+   "vaos": [
+    13.0
+   ],
+   "gama_a": 0.0,
+   "gama_b": 0.0,
+   "auto_continuidade": true,
+   "p1": 3000,
+   "fck_capa": null
+  },
+  "saida": {
+   "marca": "LA32",
+   "lp": "LP32",
+   "vao": 13.0,
+   "sc": 800,
+   "capa": 5,
+   "passou": false,
+   "escolha": "NÃO PASSA",
+   "n_cabos": null,
+   "diametro": null,
+   "q": 1360.0,
+   "msd": 28730.0,
+   "vsd": 8840.0,
+   "motivos": [
+    "momento 28730 > 27950 kgf·m/m (11 x 12,7mm)"
+   ],
+   "sugestao_lp": "LP40",
+   "sugestao_escolha": "11 x 12,7mm",
+   "sugestao_n_cabos": 11,
+   "sugestao_diametro": 12.7,
+   "assento_atual": 37.0,
+   "assento_sugerido": 45.0,
+   "avisos": [],
+   "vaos": [
+    13.0
+   ],
+   "alveolos": null,
+   "continuidade": {
+    "escolha": "11 x 12,7mm",
+    "n_cabos": 11,
+    "diametro": 12.7,
+    "p1": 3000,
+    "automatico": false,
+    "v": 9070.76923076923,
+    "m": 27249.578837452136,
+    "m_max": 27950,
+    "v_max": 9756,
+    "as_neg": 2.941057880970103,
+    "taxa_ca": 0.5882115761940206,
+    "fck_capa": 40.0,
+    "texto": "11 x 12,7mm + continuidade P1 = 3000 kgf·m/m (As⁻ 2,94 cm²/m, TAXA-CA 0,59 kg/m²)"
+   },
+   "mensagem": "LP32 NÃO PASSA (momento 28730 > 27950 kgf·m/m (11 x 12,7mm)) — sugestão: LP40 11 x 12,7mm, assento das vigas 37 → 45 cm"
+  }
+ },
+ {
+  "nome": "JK P1 digitado pequeno: LP32 SC 800 vão 13",
+  "entrada": {
+   "marca": "LA32",
+   "modelo": "LP32",
+   "sc": 800,
+   "capa": 5,
+   "vaos": [
+    13.0
+   ],
+   "gama_a": 0.0,
+   "gama_b": 0.0,
+   "auto_continuidade": true,
+   "p1": 500,
+   "fck_capa": null
+  },
+  "saida": {
+   "marca": "LA32",
+   "lp": "LP32",
+   "vao": 13.0,
+   "sc": 800,
+   "capa": 5,
+   "passou": false,
+   "escolha": "NÃO PASSA",
+   "n_cabos": null,
+   "diametro": null,
+   "q": 1360.0,
+   "msd": 28730.0,
+   "vsd": 8840.0,
+   "motivos": [
+    "momento 28730 > 27950 kgf·m/m (11 x 12,7mm)"
+   ],
+   "sugestao_lp": "LP40",
+   "sugestao_escolha": "11 x 12,7mm",
+   "sugestao_n_cabos": 11,
+   "sugestao_diametro": 12.7,
+   "assento_atual": 37.0,
+   "assento_sugerido": 45.0,
+   "avisos": [
+    "continuidade simples (P1 no apoio, bloco N:V da planilha) não resolve — a continuidade aumenta a cortante; só ajuda quando falta momento"
+   ],
+   "vaos": [
+    13.0
+   ],
+   "alveolos": null,
+   "continuidade": null,
+   "mensagem": "LP32 NÃO PASSA (momento 28730 > 27950 kgf·m/m (11 x 12,7mm)) — sugestão: LP40 11 x 12,7mm, assento das vigas 37 → 45 cm"
+  }
+ },
+ {
+  "nome": "JK fck capa 30: LP20 SC 800 vão 9",
+  "entrada": {
+   "marca": "LA33",
+   "modelo": "LP20",
+   "sc": 800,
+   "capa": 5,
+   "vaos": [
+    9.0
+   ],
+   "gama_a": 0.0,
+   "gama_b": 0.0,
+   "auto_continuidade": true,
+   "p1": null,
+   "fck_capa": 30
+  },
+  "saida": {
+   "marca": "LA33",
+   "lp": "LP20",
+   "vao": 9.0,
+   "sc": 800,
+   "capa": 5,
+   "passou": false,
+   "escolha": "NÃO PASSA",
+   "n_cabos": null,
+   "diametro": null,
+   "q": 1235.0,
+   "msd": 12504.375,
+   "vsd": 5557.5,
+   "motivos": [
+    "momento 12504 > 11900 kgf·m/m (7 x 12,7mm)"
+   ],
+   "sugestao_lp": "LP26,5",
+   "sugestao_escolha": "8 x 12,7mm",
+   "sugestao_n_cabos": 8,
+   "sugestao_diametro": 12.7,
+   "assento_atual": 25.0,
+   "assento_sugerido": 31.5,
+   "avisos": [],
+   "vaos": [
+    9.0
+   ],
+   "alveolos": {
+    "escolha": "7 x 12,7mm",
+    "n_cabos": 7,
+    "diametro": 12.7,
+    "n_alveolos": 0,
+    "n_alveolos_max": 6,
+    "comprimento": 0.0,
+    "v": 5557.5,
+    "vrk_sem": 6368.6870569730745,
+    "vrk_fabrica": 6368.6870569730745,
+    "tipo": "Fábrica",
+    "metodo": "calculadora NBR 14861 (PREENCHIM+CONT)",
+    "nbr": {
+     "lp": "LP20",
+     "escolha": "7 x 12,7mm",
+     "n_alveolos": 0,
+     "gama_a": 0.0,
+     "gama_b": 0.0,
+     "q": 6.0,
+     "g3": 2.0,
+     "vrd_sem": 12.632994418918058,
+     "vrd_com": null,
+     "mrd": 8.255186362411457,
+     "mr": 8.363362775067891,
+     "critica": 8.255186362411457,
+     "as_neg_a": 0.0,
+     "as_neg_b": 0.0,
+     "passou": true,
+     "falhas": [],
+     "avisos": []
+    },
+    "texto": "7 x 12,7mm pela calculadora NBR 14861 (PREENCHIM+CONT), sem preenchimento"
+   },
+   "continuidade": {
+    "escolha": "7 x 12,7mm",
+    "n_cabos": 7,
+    "diametro": 12.7,
+    "p1": 1300.0,
+    "automatico": true,
+    "v": 5701.944444444444,
+    "m": 11862.82204353476,
+    "m_max": 11900,
+    "v_max": 6087,
+    "as_neg": 2.0003334625863554,
+    "taxa_ca": 0.4000666925172711,
+    "fck_capa": 30,
+    "texto": "7 x 12,7mm + continuidade P1 = 1300 kgf·m/m (As⁻ 2,00 cm²/m, TAXA-CA 0,40 kg/m²)"
+   },
+   "mensagem": "LP20 NÃO PASSA (momento 12504 > 11900 kgf·m/m (7 x 12,7mm)) — sugestão: LP26,5 8 x 12,7mm, assento das vigas 25 → 31.5 cm"
+  }
+ },
+ {
+  "nome": "JK capa 7: LP20 SC 300 vão 12",
+  "entrada": {
+   "marca": "LA35",
+   "modelo": "LP20",
+   "sc": 300,
+   "capa": 7,
+   "vaos": [
+    12.0
+   ],
+   "gama_a": 0.0,
+   "gama_b": 0.0,
+   "auto_continuidade": true,
+   "p1": null,
+   "fck_capa": null
+  },
+  "saida": {
+   "marca": "LA35",
+   "lp": "LP20",
+   "vao": 12.0,
+   "sc": 300,
+   "capa": 7,
+   "passou": false,
+   "escolha": "NÃO PASSA",
+   "n_cabos": null,
+   "diametro": null,
+   "q": 785.0,
+   "msd": 14130.0,
+   "vsd": 4710.0,
+   "motivos": [
+    "momento 14130 > 12600 kgf·m/m (7 x 12,7mm)"
+   ],
+   "sugestao_lp": "LP26,5",
+   "sugestao_escolha": "8 x 12,7mm",
+   "sugestao_n_cabos": 8,
+   "sugestao_diametro": 12.7,
+   "assento_atual": 27.0,
+   "assento_sugerido": 33.5,
+   "avisos": [],
+   "vaos": [
+    12.0
+   ],
+   "alveolos": {
+    "escolha": "7 x 12,7mm",
+    "n_cabos": 7,
+    "diametro": 12.7,
+    "n_alveolos": 0,
+    "n_alveolos_max": 6,
+    "comprimento": 0.0,
+    "v": 4710.0,
+    "vrk_sem": 6795.896894814701,
+    "vrk_fabrica": 6795.896894814701,
+    "tipo": "Fábrica",
+    "metodo": "calculadora NBR 14861 (PREENCHIM+CONT)",
+    "nbr": {
+     "lp": "LP20",
+     "escolha": "7 x 12,7mm",
+     "n_alveolos": 0,
+     "gama_a": 0.8,
+     "gama_b": 0.8,
+     "q": 1.0,
+     "g3": 2.0,
+     "vrd_sem": 9.232843277968831,
+     "vrd_com": null,
+     "mrd": 6.7620410637758654,
+     "mr": 3.1125106982517723,
+     "critica": 3.1125106982517723,
+     "as_neg_a": 386.4609800362976,
+     "as_neg_b": 386.4609800362976,
+     "passou": true,
+     "falhas": [],
+     "avisos": [
+      "Vibração para Laje Biapoiada"
+     ]
+    },
+    "texto": "7 x 12,7mm pela calculadora NBR 14861 (PREENCHIM+CONT), sem preenchimento + continuidade γM,A 0,8 / γM,B 0,8"
+   },
+   "continuidade": {
+    "escolha": "7 x 12,7mm",
+    "n_cabos": 7,
+    "diametro": 12.7,
+    "p1": 3200.0,
+    "automatico": true,
+    "v": 4976.666666666666,
+    "m": 12575.293701344652,
+    "m_max": 12600,
+    "v_max": 6529,
+    "as_neg": 4.657053832638824,
+    "taxa_ca": 0.9314107665277649,
+    "fck_capa": 40.0,
+    "texto": "7 x 12,7mm + continuidade P1 = 3200 kgf·m/m (As⁻ 4,66 cm²/m, TAXA-CA 0,93 kg/m²)"
+   },
+   "mensagem": "LP20 NÃO PASSA (momento 14130 > 12600 kgf·m/m (7 x 12,7mm)) — sugestão: LP26,5 8 x 12,7mm, assento das vigas 27 → 33.5 cm"
   }
  }
 ]

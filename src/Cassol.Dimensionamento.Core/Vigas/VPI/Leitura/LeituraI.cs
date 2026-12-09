@@ -160,16 +160,20 @@ public static class AgrupadorVigasI
         return (e, d);
     }
 
-    public static List<GrupoVigaI> Agrupar(IEnumerable<VigaLidaI> vigas, PadroesProjeto obra, PadroesVPI pi)
+    /// <param name="cargasW">Telhas W apoiadas (2026-12-09): peças da marca → SC-G1/SC-G2/SC-Q vindas das W (pior peça), ou null.
+    /// Preenche a entrada-base (e os cenários) com aviso; editável na janela.</param>
+    public static List<GrupoVigaI> Agrupar(IEnumerable<VigaLidaI> vigas, PadroesProjeto obra, PadroesVPI pi,
+                                           Func<IReadOnlyList<long>, Telhas.CargaTelhasW?>? cargasW = null)
     {
         var grupos = new List<GrupoVigaI>();
         foreach (var g in vigas.GroupBy(v => MarcaVazia(v.Marca) ? "" : v.Marca.Trim())
                                .OrderBy(g => g.Key.Length == 0 ? 1 : 0).ThenBy(g => g.Key, StringComparer.Ordinal))
-            grupos.Add(Montar(g.Key, g.ToList(), obra, pi));
+            grupos.Add(Montar(g.Key, g.ToList(), obra, pi, cargasW));
         return grupos;
     }
 
-    private static GrupoVigaI Montar(string marca, List<VigaLidaI> inst, PadroesProjeto obra, PadroesVPI pi)
+    private static GrupoVigaI Montar(string marca, List<VigaLidaI> inst, PadroesProjeto obra, PadroesVPI pi,
+                                     Func<IReadOnlyList<long>, Telhas.CargaTelhasW?>? cargasW)
     {
         var avisos = new List<string>();
         if (marca.Length == 0)
@@ -209,6 +213,11 @@ public static class AgrupadorVigasI
                 Vao = (vao ?? 0) / 100.0, Bs = secao.Bs!.Value, Bw = secao.Bw!.Value, Ba = secao.Ba!.Value,
                 H1 = secao.H1!.Value, H2 = secao.H2!.Value, H3 = secao.H3!.Value, H4 = secao.H4!.Value, H5 = secao.H5!.Value,
             };
+            if (cargasW?.Invoke(inst.Select(v => v.Id).ToList()) is { } cw)
+            {
+                baseE = baseE with { ScG1 = cw.G1, ScG2 = cw.G2, ScQ = cw.Q };
+                avisos.Add(cw.Texto);
+            }
             var sec = OtimizadorVPI.SecaoDaEntrada(baseE);
             if (sec.Tipo == "modelada")
                 avisos.Add($"tipo {secao.NomeTipo}: geometria fora do catálogo I ({sec.Nome}) — conferir a forma");

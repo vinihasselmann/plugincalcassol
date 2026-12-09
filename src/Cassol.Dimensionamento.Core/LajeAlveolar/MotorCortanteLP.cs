@@ -106,9 +106,14 @@ public sealed record SolucaoAlveolosLP(string Escolha, int NCabos, double Diamet
     /// <summary>JC4: verificação pela calculadora NBR, quando é o método.</summary>
     public VerificacaoNbrLP? Nbr { get; init; }
 
-    public string Texto => NAlveolos == 0
+    public string Texto => (NAlveolos == 0
         ? $"{Escolha} pela {Metodo}, sem preenchimento"
-        : $"{Escolha} + {NAlveolos} alvéolos preenchidos ({Tipo.ToLowerInvariant()}) em {Comprimento.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture).Replace('.', ',')} m em cada apoio";
+        : $"{Escolha} + {NAlveolos} alvéolos preenchidos ({Tipo.ToLowerInvariant()}) em {Comprimento.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture).Replace('.', ',')} m em cada apoio")
+        + TextoContinuidade;
+
+    /// <summary>Continuidade da calculadora NBR (γM,A / γM,B), quando houver.</summary>
+    public string TextoContinuidade => Nbr is not { } n || (n.GamaA <= 0 && n.GamaB <= 0) ? ""
+        : $" + continuidade γM,A {n.GamaA.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture)} / γM,B {n.GamaB.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture)}".Replace('.', ',');
 }
 
 /// <summary>

@@ -78,7 +78,7 @@ public sealed class VmRenumerar : Observavel
         RenumerarTodasCmd = new Comando(() => Automatico(false));
     }
 
-    private static int Ordem(string m) => m switch { "L" => 0, "T" => 1, "I" => 2, "R" => 3, _ => 4 };
+    private static int Ordem(string m) => m switch { "L" => 0, "T" => 1, "I" => 2, "R" => 3, "J" => 4, "U" => 5, "R+PL" => 6, _ => 7 };
 
     public Comando PreencherVaziasCmd { get; }
     public Comando RenumerarTodasCmd { get; }

@@ -110,6 +110,32 @@ public static class MontadorMemoriais
             };
             itens.Add(new ItemMemorial(TipologiaMemorial.R, info, i => Memoriais.Gerar(e, i), Memoriais.NomeArquivoViga(info.Marca, TipologiaMemorial.R, e.Bw, e.H)));
         }
+        // calha J (CL5, 2026-12-08): planilha nova VPJ; arquivo "VIGA XX - VPJ {bw}X{maior lado}.xlsx"
+        foreach (var l in vm.DJ?.Linhas ?? Enumerable.Empty<VPJ.UI.VmLinhaJ>())
+        {
+            var r = l.R;
+            if (l.Resultado?.Resultado?.Entrada is not { } e) { ignoradas.Add($"J {l.Rotulo}: {r.StatusTexto} {r.Mensagem}".TrimEnd()); continue; }
+            var (at, pa) = Memoriais.Armaduras(e);
+            var info = new InfoMemorial
+            {
+                Obra = obra, Marca = l.Grupo.Marca, NPecas = l.NPecas, Secao = r.SecaoFinal,
+                Laje = $"{e.LajeE} / {e.LajeD} · SC-G1/G2/Q {Memoriais.F(e.ScG1)}/{Memoriais.F(e.ScG2)}/{Memoriais.F(e.ScQ)} tf/m",
+                VaoM = e.Vao, ArmaduraAtiva = at, ArmaduraPassiva = pa, TaxaCP = r.TaxaCP, TaxaCA = r.TaxaCA,
+                Resultado = Resultado(r.Status, r.StatusTexto, r.Protensao), Avisos = r.TodosAvisos, Observacoes = Obs(r.Status, r.Mensagem),
+                Versao = Versao,
+            };
+            if (l.Grupo.EhU && l.Grupo.Secao is { } su)
+            {
+                // U1: viga U = planilha VP-J com o canal em degrau como trapézio equivalente; arquivo "VIGA XX - VPU {bw}X{h}.xlsx"
+                string canal = $"topo {Memoriais.F(su.CanalTopo ?? 0)} → meio {Memoriais.F(su.LarguraMeio ?? 0)} em {Memoriais.F(su.ProfBorda ?? 0)} cm → " +
+                               $"fundo {Memoriais.F(su.CanalFundo ?? 0)}, profundidade {Memoriais.F(su.CanalProf ?? 0)} cm";
+                itens.Add(new ItemMemorial(TipologiaMemorial.U, info, i => Memoriais.GerarU(e, i, canal),
+                                           Memoriais.NomeArquivoViga(info.Marca, TipologiaMemorial.U, e.Bw, Math.Max(e.H, e.HMaior))));
+                continue;
+            }
+            itens.Add(new ItemMemorial(TipologiaMemorial.J, info, i => Memoriais.Gerar(e, i),
+                                       Memoriais.NomeArquivoViga(info.Marca, TipologiaMemorial.J, e.Bw, Math.Max(e.H, e.HMaior))));
+        }
         return itens;
     }
 
@@ -127,8 +153,9 @@ public static class MontadorMemoriais
             // Usuário 2026-12-08: passa sem a calculadora → planilha simples; precisa da calculadora NBR (alvéolos/continuidade,
             // LP20/LP26,5) → o memorial é a planilha PREENCHIM+CONT preenchida (se embutida neste build).
             var nbr = !r.Passou ? r.Alveolos?.Nbr : null;
-            bool usaNbr = nbr is not null && Memoriais.TemModeloNbr(r.Lp);
-            if (!r.Passou && r.Alveolos is { } alv)
+            var cont = !r.Passou && m.AceitarContinuidade ? r.Continuidade : null;   // JK2: aceita → planilha simples com P1
+            bool usaNbr = cont is null && nbr is not null && Memoriais.TemModeloNbr(r.Lp);
+            if (!r.Passou && cont is null && r.Alveolos is { } alv)
             {
                 if (nbr is not null)
                     obs.Add($"Solução pela {alv.Metodo}: {alv.Texto} — sobrecarga crítica {Memoriais.F(Math.Round(nbr.Critica, 2))} ≥ " +
@@ -142,7 +169,13 @@ public static class MontadorMemoriais
                     obs.Add($"Alternativa com alvéolos preenchidos: {alv.Texto} — VRk {Memoriais.F(alv.VrkFabrica)} ≥ V {Memoriais.F(alv.V)} kgf/m " +
                             "(planilha \"LAJES DIMENSIONAMENTO A CORTANTE\").");
             }
-            if (nbr is null) obs.Add("Continuidade não considerada (só pela calculadora NBR, LP20/LP26,5, quando a tabela não passa).");
+            if (cont is not null)                         // JK2: planilha simples com P1 (e fck capa) preenchidos
+            {
+                obs.Add($"Solução com continuidade simples (bloco N:V da planilha, P1 na célula P1): {cont.Texto} — M+ {Memoriais.F(Math.Round(cont.M))} ≤ " +
+                        $"{Memoriais.F(Math.Round(cont.MMax))} kgf·m/m e V {Memoriais.F(Math.Round(cont.V))} ≤ {Memoriais.F(Math.Round(cont.VMax))} kgf/m " +
+                        "(capa real). A célula J da planilha não considera a continuidade.");
+            }
+            else if (nbr is null) obs.Add("Continuidade não considerada (tabela sem P1; calculadora NBR só para LP20/LP26,5).");
             if (r.Capa != 5 || r.Lp == "LP32")   // JQ10 (2026-12-07): plugin usa a tabela de esforços na capa real
                 obs.Add($"A escolha do plugin usa a tabela de esforços da Cassol na capa real ({Memoriais.F(r.Capa)} cm); a planilha escolhe " +
                         "pela tabela de capa 5 (LP32: capa 7) — a célula J da planilha pode divergir.");
@@ -150,14 +183,46 @@ public static class MontadorMemoriais
             {
                 Obra = obra, Marca = m.Marca.Marca, NPecas = m.NPisos, Secao = r.Lp, Laje = $"{r.Lp} SC {Memoriais.F(r.Sc)} kgf/m² · capa {Memoriais.F(r.Capa)} cm",
                 VaoM = r.Vao,
-                ArmaduraAtiva = usaNbr ? $"{r.Alveolos!.NCabos} cabos Ø{Memoriais.F(r.Alveolos.Diametro)}" +
+                ArmaduraAtiva = cont is not null ? $"{cont.NCabos} cabos Ø{Memoriais.F(cont.Diametro)} + continuidade P1 {Memoriais.F(cont.P1)} kgf·m/m" :
+                                usaNbr ? $"{r.Alveolos!.NCabos} cabos Ø{Memoriais.F(r.Alveolos.Diametro)}" +
                                          (r.Alveolos.NAlveolos > 0 ? $" + {r.Alveolos.NAlveolos} alvéolos preenchidos" : "")
                               : r.NCabos is int n ? $"{n} cabos Ø{Memoriais.F(r.Diametro ?? 0)}" : "—",
-                TaxaCA = usaNbr && nbr!.TaxaCa > 0 ? nbr.TaxaCa : null,
-                Resultado = r.Passou ? $"PASSA ({r.Escolha})" : usaNbr ? "PASSA pela calculadora NBR (tabela não passa)" : "NÃO PASSA", Avisos = r.Avisos.Concat(m.Marca.Avisos).ToList(), Observacoes = obs,
+                TaxaCA = cont is not null ? Math.Round(cont.TaxaCa, 2) : usaNbr && nbr!.TaxaCa > 0 ? nbr.TaxaCa : null,
+                Resultado = r.Passou ? $"PASSA ({r.Escolha})" : cont is not null ? "PASSA com continuidade simples (tabela biapoiada não passa)" : usaNbr ? "PASSA pela calculadora NBR (tabela não passa)" : "NÃO PASSA", Avisos = r.Avisos.Concat(m.Marca.Avisos).ToList(), Observacoes = obs,
                 Versao = Versao,
             };
-            itens.Add(new ItemMemorial(TipologiaMemorial.LP, info, i => usaNbr ? Memoriais.GerarNbr(nbr!, i) : Memoriais.Gerar(e, i), Memoriais.NomeArquivoLaje(info.Marca, r.Lp, r.Sc, r.Vao)));
+            itens.Add(new ItemMemorial(TipologiaMemorial.LP, info, i => usaNbr ? Memoriais.GerarNbr(nbr!, i)
+                                                       : cont is not null ? Memoriais.Gerar(e, i, cont.P1, cont.FckCapa) : Memoriais.Gerar(e, i), Memoriais.NomeArquivoLaje(info.Marca, r.Lp, r.Sc, r.Vao)));
+        }
+        return itens;
+    }
+
+    /// <summary>W4 (2026-12-09): terças W — planilha REAÇÃO preenchida com as entradas da linha (tipo final: o mais leve que
+    /// atende, RW2). Linha com erro de digitação fica fora (listada).</summary>
+    public static List<ItemMemorial> DeTelhasW(Telhas.VmTelhasW vm, string obra, List<string> ignoradas)
+    {
+        var itens = new List<ItemMemorial>();
+        foreach (var l in vm.Linhas)
+        {
+            if (l.Resultado is not { } r || l.Erros.Count > 0)
+            {
+                ignoradas.Add($"W {l.Marca}: " + (l.Erros.Count > 0 ? string.Join("; ", l.Erros) : "sem resultado"));
+                continue;
+            }
+            var e = r.Entrada;
+            var obs = new List<string>();
+            if (!r.Passou) obs.Add($"NÃO PASSA: {r.Mensagem}");
+            else if (r.Tipo != r.TipoOriginal) obs.Add($"Tipo modelado {r.TipoOriginal} não atende o vão — memorial com o {r.Tipo} ({r.Mensagem}).");
+            if (r.Calc?.VaoMax is double vm2) obs.Add($"Vão máximo do {e.Tipo} (tabela G23:M25 da planilha): {Memoriais.F(vm2)} m.");
+            var (um, dois) = r.Calc is { } c ? Memoriais.TextosReacao(c) : ("—", "—");
+            var info = new InfoMemorial
+            {
+                Obra = obra, Marca = l.Grupo.Marca, NPecas = l.NPecas, Secao = e.Tipo, Laje = l.Apoios, VaoM = e.Vao,
+                ArmaduraAtiva = um, ArmaduraPassiva = dois,
+                Resultado = !r.Passou ? "NÃO PASSA" : r.Tipo != r.TipoOriginal ? $"PASSA trocando para {r.Tipo}" : "PASSA",
+                Avisos = l.Grupo.Avisos.ToList(), Observacoes = obs, Versao = Versao,
+            };
+            itens.Add(new ItemMemorial(TipologiaMemorial.W, info, i => Memoriais.Gerar(e, i), Memoriais.NomeArquivoW(info.Marca, e.Tipo, e.Vao)));
         }
         return itens;
     }

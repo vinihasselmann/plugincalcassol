@@ -49,7 +49,9 @@ public class CortanteLPTests
             var e = g!["entrada"]!;
             var r = OtimizadorLP.DimensionarMarca(e["marca"]!.GetValue<string>(), e["modelo"]!.GetValue<string>(),
                 e["sc"]!.GetValue<double>(), e["capa"]!.GetValue<double>(), e["vaos"]!.AsArray().Select(v => v!.GetValue<double>()).ToList(),
-                e["gama_a"]?.GetValue<double>() ?? 0, e["gama_b"]?.GetValue<double>() ?? 0);
+                e["gama_a"]?.GetValue<double>() ?? 0, e["gama_b"]?.GetValue<double>() ?? 0,
+                fckCapa: e["fck_capa"]?.GetValue<double>(), autoContinuidade: e["auto_continuidade"]?.GetValue<bool>() ?? false,
+                p1: e["p1"]?.GetValue<double>());
             var a = g["saida"]!["alveolos"];
             if (a is null) { Assert.Null(r.Alveolos); continue; }
             com++;

@@ -3,7 +3,7 @@ using System.Windows.Markup;
 
 namespace Cassol.Dimensionamento.Revit.UI.Unificada;
 
-/// <summary>Janela de dimensionamento unificada: contadores gerais, abas L, T e I, Aplicar grava todas juntas.</summary>
+/// <summary>Janela de dimensionamento unificada: contadores gerais, abas L, T, I, R e J, Aplicar grava todas juntas.</summary>
 public partial class JanelaDimensionamentoTodas : Window
 {
     private readonly VmTodas _vm;
@@ -30,7 +30,7 @@ public partial class JanelaDimensionamentoTodas : Window
     {
         if (!_vm.PodeGravar) return;
         var plano = _vm.PlanoAplicar();
-        int n = plano.L.Count + plano.T.Count + plano.I.Count + plano.R.Count;
+        int n = plano.L.Count + plano.T.Count + plano.I.Count + plano.R.Count + plano.J.Count;
         if (n == 0) { MessageBox.Show(this, "Nenhuma linha aprovada marcada para aplicar.", Title); return; }
 
         var sb = new System.Text.StringBuilder();
@@ -67,6 +67,14 @@ public partial class JanelaDimensionamentoTodas : Window
                 sb.Append($"\n     seção {a.SecaoAntes} → {a.SecaoDepois}: tipo {a.NomeTipoNovo} (SEÇÃO-Largura {a.Bw:0.#}, SEÇÃO-Altura {a.H:0.#} cm)");
             sb.AppendLine();
         }
+        foreach (var (_, a) in plano.J)
+        {
+            sb.Append($"• J {a.Marca} ({a.Instancias.Count} peça(s)): TAXA-CA {a.TaxaCA:0} · TAXA-CP {a.TaxaCP:0}");
+            if (a.TrocaSecao)
+                sb.Append($"\n     seção {a.SecaoAntes} → {a.SecaoDepois}: tipo {a.NomeTipoNovo} (SEÇÃO-Largura {a.Bw:0.#}, lados {a.HMenor:0.#}/{a.HMaior:0.#}; " +
+                          $"canal topo {a.CanalTopo:0.#}, fundo {a.CanalFundo:0.#}, altura do fundo {a.AlturaFundo:0.#} cm)");
+            sb.AppendLine();
+        }
         if (MessageBox.Show(this, sb.ToString(), Title, MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes) return;
 
         var r = _vm.Gravar(plano);
@@ -76,10 +84,10 @@ public partial class JanelaDimensionamentoTodas : Window
             return;
         }
         var avisos = (r.L?.Avisos ?? Array.Empty<string>()).Concat(r.T?.Avisos ?? Array.Empty<string>())
-                     .Concat(r.I?.Avisos ?? Array.Empty<string>()).Concat(r.R?.Avisos ?? Array.Empty<string>()).ToList();
-        var logs = new[] { r.L?.Log, r.T?.Log, r.I?.Log, r.R?.Log }.Where(l => !string.IsNullOrEmpty(l)).ToList();
-        var msg = $"{n} marca(s) gravada(s): {(r.L?.TiposCriados ?? 0) + (r.T?.TiposCriados ?? 0) + (r.I?.TiposCriados ?? 0) + (r.R?.TiposCriados ?? 0)} tipo(s) criado(s), " +
-                  $"{(r.L?.InstanciasTrocadas ?? 0) + (r.T?.InstanciasTrocadas ?? 0) + (r.I?.InstanciasTrocadas ?? 0) + (r.R?.InstanciasTrocadas ?? 0)} peça(s) trocada(s) de tipo." +
+                     .Concat(r.I?.Avisos ?? Array.Empty<string>()).Concat(r.R?.Avisos ?? Array.Empty<string>()).Concat(r.J?.Avisos ?? Array.Empty<string>()).ToList();
+        var logs = new[] { r.L?.Log, r.T?.Log, r.I?.Log, r.R?.Log, r.J?.Log }.Where(l => !string.IsNullOrEmpty(l)).ToList();
+        var msg = $"{n} marca(s) gravada(s): {(r.L?.TiposCriados ?? 0) + (r.T?.TiposCriados ?? 0) + (r.I?.TiposCriados ?? 0) + (r.R?.TiposCriados ?? 0) + (r.J?.TiposCriados ?? 0)} tipo(s) criado(s), " +
+                  $"{(r.L?.InstanciasTrocadas ?? 0) + (r.T?.InstanciasTrocadas ?? 0) + (r.I?.InstanciasTrocadas ?? 0) + (r.R?.InstanciasTrocadas ?? 0) + (r.J?.InstanciasTrocadas ?? 0)} peça(s) trocada(s) de tipo." +
                   (logs.Count > 0 ? "\n\nLog:\n" + string.Join("\n", logs) : "") +
                   (avisos.Count > 0 ? "\n\nAvisos:\n" + string.Join("\n", avisos.Take(15).Select(x => "• " + x)) +
                                       (avisos.Count > 15 ? $"\n… e mais {avisos.Count - 15} no log" : "") : "");

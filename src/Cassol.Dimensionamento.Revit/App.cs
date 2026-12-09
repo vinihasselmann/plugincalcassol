@@ -55,6 +55,21 @@ public class App : IExternalApplication
         };
         painel.AddItem(compat);
 
+        // "Dimensionar telhas W" (2026-12-09, W3 — docs/20-plano-J-W-persistencia.md)
+        var telhasW = new PushButtonData(
+            "Cassol.DimensionarTelhasW",
+            "Dimensionar\ntelhas W",
+            typeof(App).Assembly.Location,
+            typeof(DimensionarTelhasWCmd).FullName)
+        {
+            ToolTip = "Telhas W da seleção (ou do modelo inteiro) por Marca de tipo: reação nas vigas de apoio (planilha REAÇÃO - TERÇAS W), " +
+                      "vão ≤ vão máximo e troca para o tipo mais leve que atende (W37 → W53 → W53E). Cargas editáveis.",
+            LongDescription = "Só troca o tipo das peças, para um tipo W já existente no projeto; um Ctrl+Z desfaz. Log CSV ao lado do .rvt.",
+            LargeImage = Icones.Para("dimensionar-telhas-w", 32, "W"),
+            Image = Icones.Para("dimensionar-telhas-w", 16, "W"),
+        };
+        painel.AddItem(telhasW);
+
         var conferir = new PushButtonData(
             "Cassol.ConferirParametros",
             "Conferir\nparâmetros",

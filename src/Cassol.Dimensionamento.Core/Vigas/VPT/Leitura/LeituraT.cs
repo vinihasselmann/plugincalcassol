@@ -127,16 +127,19 @@ public static class AgrupadorVigasT
         return (e, d);
     }
 
-    public static List<GrupoVigaT> Agrupar(IEnumerable<VigaLidaT> vigas, PadroesProjeto obra, PadroesVPT pt)
+    /// <param name="cargasW">P2 (2026-12-09): peças da marca → SC-G1/SC-G2/SC-Q vindas das telhas W apoiadas (pior peça), ou null.</param>
+    public static List<GrupoVigaT> Agrupar(IEnumerable<VigaLidaT> vigas, PadroesProjeto obra, PadroesVPT pt,
+                                           Func<IReadOnlyList<long>, Telhas.CargaTelhasW?>? cargasW = null)
     {
         var grupos = new List<GrupoVigaT>();
         foreach (var g in vigas.GroupBy(v => MarcaVazia(v.Marca) ? "" : v.Marca.Trim())
                                .OrderBy(g => g.Key.Length == 0 ? 1 : 0).ThenBy(g => g.Key, StringComparer.Ordinal))
-            grupos.Add(Montar(g.Key, g.ToList(), obra, pt));
+            grupos.Add(Montar(g.Key, g.ToList(), obra, pt, cargasW));
         return grupos;
     }
 
-    private static GrupoVigaT Montar(string marca, List<VigaLidaT> inst, PadroesProjeto obra, PadroesVPT pt)
+    private static GrupoVigaT Montar(string marca, List<VigaLidaT> inst, PadroesProjeto obra, PadroesVPT pt,
+                                     Func<IReadOnlyList<long>, Telhas.CargaTelhasW?>? cargasW)
     {
         var avisos = new List<string>();
         if (marca.Length == 0)
@@ -174,6 +177,11 @@ public static class AgrupadorVigasT
                 Vao = (vao ?? 0) / 100.0, Bw = secao.Bw!.Value, H1 = secao.Hinf!.Value, H2 = secao.H2!.Value,
                 H3 = secao.H3!.Value, Hc = 0,
             };
+        if (baseE is not null && cargasW?.Invoke(inst.Select(v => v.Id).ToList()) is { } cw)
+        {
+            baseE = baseE with { ScG1 = cw.G1, ScG2 = cw.G2, ScQ = cw.Q };   // P2: vale em todos os cenários (editável)
+            avisos.Add(cw.Texto);
+        }
 
         var pares = inst.Select(v => ParDaInstancia(v, avisos)).ToList();
         var cenarios = new List<CenarioT>();

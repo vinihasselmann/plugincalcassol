@@ -17,12 +17,25 @@
             <Setter Property="Padding" Value="3,2"/>
             <Setter Property="HorizontalContentAlignment" Value="Right"/>
         </Style>
+        <BooleanToVisibilityConverter x:Key="BoolVisP1"/>
     </Window.Resources>
     <DockPanel Margin="12">
         <TextBlock DockPanel.Dock="Top" Margin="0,0,0,8" Foreground="#555" TextWrapping="Wrap">
             <Run Text="{Binding Origem, Mode=OneWay}"/>
             <Run Text=" — vão de cálculo = maior comprimento de peça entre vigas, medido na geometria (editável). Tabela da planilha de laje, por metro de largura; só as 3 configurações de cabos da planilha."/>
         </TextBlock>
+
+        <!-- P1 (2026-12-09): entradas salvas no projeto reaplicadas ao abrir -->
+        <Border DockPanel.Dock="Top" Margin="0,0,0,8" Padding="8,5" Background="#FFF7E0" BorderBrush="#E0C060" BorderThickness="1"
+                Visibility="{Binding TemSalvos, Converter={StaticResource BoolVisP1}}">
+            <DockPanel>
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Top">
+                    <Button Content="Selecionada: voltar ao modelo" Height="24" Padding="8,0" Margin="8,0,0,0" Command="{Binding VoltarSelecionadaCmd}"/>
+                    <Button Content="Tudo: voltar ao modelo" Height="24" Padding="8,0" Margin="8,0,0,0" Command="{Binding Salvas.VoltarTudoCmd}"/>
+                </StackPanel>
+                <TextBlock Text="{Binding Salvas.Texto}" TextWrapping="Wrap" Foreground="#6A4A00" MaxHeight="64"/>
+            </DockPanel>
+        </Border>
 
         <!-- rodapé -->
         <DockPanel DockPanel.Dock="Bottom" Margin="0,8,0,0">
@@ -91,13 +104,13 @@
                     <DataGridTemplateColumn Header="γM,A" Width="44">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate><TextBox Style="{StaticResource Edit}" Text="{Binding GamaA, UpdateSourceTrigger=PropertyChanged}" IsEnabled="{Binding UsaNbr}"
-                                                   ToolTip="Continuidade no apoio A (0 = biapoiada; engaste parcial (0 = biapoiada … 1 = engastada)lt; 0,85) — calculadora NBR, só LP20/LP26,5"/></DataTemplate>
+                                                   ToolTip="Continuidade no apoio A (0 = biapoiada; engaste parcial &lt; 0,85). O plugin preenche com o MENOR valor que passa (automático); digite para calcular com o seu valor; apague para voltar ao automático — calculadora NBR, só LP20/LP26,5"/></DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
                     </DataGridTemplateColumn>
                     <DataGridTemplateColumn Header="γM,B" Width="44">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate><TextBox Style="{StaticResource Edit}" Text="{Binding GamaB, UpdateSourceTrigger=PropertyChanged}" IsEnabled="{Binding UsaNbr}"
-                                                   ToolTip="Continuidade no apoio B (0 = biapoiada; engaste parcial (0 = biapoiada … 1 = engastada)lt; 0,85) — calculadora NBR, só LP20/LP26,5"/></DataTemplate>
+                                                   ToolTip="Continuidade no apoio B (0 = biapoiada; engaste parcial &lt; 0,85). O plugin preenche com o MENOR valor que passa (automático); digite para calcular com o seu valor; apague para voltar ao automático — calculadora NBR, só LP20/LP26,5"/></DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
                     </DataGridTemplateColumn>
                     <DataGridTemplateColumn Header="g3 (kgf/m²)" Width="70">
@@ -108,8 +121,14 @@
                     </DataGridTemplateColumn>
                     <DataGridTemplateColumn Header="fck capa" Width="56">
                         <DataGridTemplateColumn.CellTemplate>
-                            <DataTemplate><TextBox Style="{StaticResource Edit}" Text="{Binding FckCapa, UpdateSourceTrigger=PropertyChanged}" IsEnabled="{Binding UsaNbr}"
-                                                   ToolTip="fck da capa (MPa) da calculadora NBR — padrão 40. Só LP20/LP26,5."/></DataTemplate>
+                            <DataTemplate><TextBox Style="{StaticResource Edit}" Text="{Binding FckCapa, UpdateSourceTrigger=PropertyChanged}"
+                                                   ToolTip="fck da capa (MPa) — padrão 40. Usado pela continuidade simples (todas as LP) e pela calculadora NBR (LP20/LP26,5)."/></DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                    <DataGridTemplateColumn Header="P1 (kgf·m/m)" Width="70">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate><TextBox Style="{StaticResource Edit}" Text="{Binding P1, UpdateSourceTrigger=PropertyChanged}"
+                                                   ToolTip="Continuidade simples: momento negativo no apoio (bloco N:V da planilha de laje, todas as LP). O plugin preenche com o MENOR valor que passa (automático, de 100 em 100); digite para calcular com o seu valor; apague para voltar ao automático. A continuidade aumenta a cortante — só ajuda quando falta momento."/></DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
                     </DataGridTemplateColumn>
                     <DataGridTextColumn Header="Cabos atuais" Binding="{Binding CabosAtuais, Mode=OneWay}" IsReadOnly="True" Width="86"/>
@@ -122,6 +141,17 @@
                                           VerticalAlignment="Center"
                                           ToolTip="Aplicar altera o próprio tipo do piso: camada estrutural e Modelo = LP sugerida, cabos da sugestão. O assento das vigas NÃO é alterado (ajuste no modelo) e o nome do tipo é refeito pelo Renumerar.">
                                     <TextBlock Text="{Binding Sugestao}" TextTrimming="CharacterEllipsis"/>
+                                </CheckBox>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                    <DataGridTemplateColumn Header="Ou: continuidade?" Width="2*">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <CheckBox IsChecked="{Binding AceitarContinuidade, UpdateSourceTrigger=PropertyChanged}" IsEnabled="{Binding TemContinuidade}"
+                                          VerticalAlignment="Center"
+                                          ToolTip="Alternativa a aumentar a LP (exclusiva com as outras): Aplicar grava os cabos da solução e a TAXA-CA (kg/m²) da armadura negativa na capa nos tipos do piso.">
+                                    <TextBlock Text="{Binding ContinuidadeTexto}" TextTrimming="CharacterEllipsis"/>
                                 </CheckBox>
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>

@@ -110,7 +110,8 @@ public static class LeitorLajes
             var p0 = lista[0];
             if (vaos.Count == 0) avisos.Add("nenhum vão medido (sem vigas de apoio na altura da laje)");
             else if (p0.Sc is null || p0.CapaCm is null) avisos.Add("sobrecarga ou capa não lidas");
-            else res = OtimizadorLP.DimensionarMarca(g.Key, p0.Lp, p0.Sc.Value, p0.CapaCm.Value, vaos);
+            else res = OtimizadorLP.DimensionarMarca(g.Key, p0.Lp, p0.Sc.Value, p0.CapaCm.Value, vaos,
+                                                       autoContinuidade: true);
             var m = new MarcaLP { Marca = g.Key, Pisos = lista, Resultado = res };
             m.Avisos.AddRange(avisos);
             marcas.Add(m);

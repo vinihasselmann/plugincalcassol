@@ -8,8 +8,15 @@ namespace Cassol.Dimensionamento.Core.Renumerar;
 
 public enum CategoriaElemento { Viga, Pilar, Laje }
 
-/// <summary>Família tratada pela rotina (FAMILIES do .dyn).</summary>
-public sealed record FamiliaRenumerar(string Nome, CategoriaElemento Categoria, string Modelo, string Largura, IReadOnlyList<string> Apoio);
+/// <summary>Família tratada pela rotina (FAMILIES do .dyn) + as extensões do plugin (D9–D11, 2026-12-08).</summary>
+/// <param name="Terceiro">Parâmetro do 3º número do nome (null = SEÇÃO-Altura − Apoio, como a rotina). Viga J: lado menor.</param>
+/// <param name="Diametro">Parâmetro (cm) do tubo embutido → sufixo " Ø{mm}mm" (pilar com condutor pluvial).</param>
+/// <param name="PrefixoNome">Prefixo do nome quando difere do Modelo (pilar R+PL → "R").</param>
+public sealed record FamiliaRenumerar(string Nome, CategoriaElemento Categoria, string Modelo, string Largura, IReadOnlyList<string> Apoio,
+                                      string? Terceiro = null, string? Diametro = null, string? PrefixoNome = null)
+{
+    public string Prefixo => PrefixoNome ?? Modelo;
+}
 
 /// <summary>Um tipo usado no modelo (≥ 1 instância). Parâmetros já convertidos: comprimento em cm; outros na unidade de
 /// exibição (sobrecarga em kgf/m²); ausente = null.</summary>
@@ -52,6 +59,8 @@ public static class Renumerador
     public const string MesaSupAltura = "MESA SUPERIOR-Altura";
     public const string MesaSupLargura = "MESA SUPERIOR-Largura";
     public const string FamiliaPiso = "Piso";
+    public const string AlturaLadoMenor = "SEÇÃO-Altura do Lado Menor";
+    public const string DiametroCondutor = "CONDUTOR PLUVIAL-Diâmetro";
 
     /// <summary>Caracteres que o Revit não aceita em nomes de tipo.</summary>
     public static readonly char[] CaracteresProibidos = { '\\', ':', '{', '}', '[', ']', '|', ';', '<', '>', '?', '`', '~' };
@@ -63,11 +72,17 @@ public static class Renumerador
         new FamiliaRenumerar("CASSOL-PREO-Viga-R", CategoriaElemento.Viga, "R", "SEÇÃO-Largura", Array.Empty<string>()),
         new FamiliaRenumerar("CASSOL-PREO-Viga-I", CategoriaElemento.Viga, "I", "MESA INFERIOR-Largura", Array.Empty<string>()),
         new FamiliaRenumerar("CASSOL-PREO-Pilar-R", CategoriaElemento.Pilar, "R", "SEÇÃO-Largura", Array.Empty<string>()),
+        // Extensões do plugin (não existem na rotina Dynamo; docs/11 D9–D11, 2026-12-08). Telha W e domo NÃO entram.
+        new FamiliaRenumerar("CASSOL-PREO-Viga-J", CategoriaElemento.Viga, "J", "SEÇÃO-Largura", Array.Empty<string>(), Terceiro: AlturaLadoMenor),
+        new FamiliaRenumerar("CASSOL-PREO-Viga-U", CategoriaElemento.Viga, "U", "SEÇÃO-Largura", Array.Empty<string>()),
+        new FamiliaRenumerar("CASSOL-PREO-Pilar-R+PL", CategoriaElemento.Pilar, "R+PL", "SEÇÃO-Largura", Array.Empty<string>(),
+                             Diametro: DiametroCondutor, PrefixoNome: "R"),
     };
 
     /// <summary>Parâmetros a ler de cada tipo da família (o leitor do Revit usa esta lista).</summary>
     public static IReadOnlyList<string> ParametrosDe(FamiliaRenumerar f) =>
-        new[] { SecaoAltura, f.Largura }.Concat(f.Apoio).Concat(f.Modelo == "I" && f.Categoria == CategoriaElemento.Viga
+        new[] { SecaoAltura, f.Largura }.Concat(f.Apoio)
+            .Concat(new[] { f.Terceiro, f.Diametro }.OfType<string>()).Concat(f.Modelo == "I" && f.Categoria == CategoriaElemento.Viga
             ? new[] { MesaSupAltura, MesaSupLargura } : Array.Empty<string>()).Distinct().ToList();
 
     public static readonly IReadOnlyList<string> ParametrosLaje = new[] { Espessura, Sobrecarga, AlvQuantidade, AlvComprimento };
@@ -114,8 +129,19 @@ public static class Renumerador
         if (t.P(SecaoAltura) is not double h || t.P(f.Largura) is not double b)
             return (null, $"parametro de secao ausente (SECAO-Altura / {f.Largura})");
         string sufMarca = marca.Length > 0 ? "-" + marca : "";
+        string tubo = "";
+        if (f.Diametro is not null)                                                       // D11: " Ø150mm"
+        {
+            if (t.P(f.Diametro) is not double d || d <= 0) return (null, $"parametro ausente ({f.Diametro})");
+            tubo = $" Ø{Fmt(d * 10)}mm";
+        }
         if (f.Categoria == CategoriaElemento.Pilar)
-            return ($"{f.Modelo}-{Fmt(b)}x{Fmt(h)}cm{sufMarca}", null);
+            return ($"{f.Prefixo}-{Fmt(b)}x{Fmt(h)}cm{tubo}{sufMarca}", null);
+        if (f.Terceiro is not null)                                                       // D9: viga J = lado menor
+        {
+            if (t.P(f.Terceiro) is not double h3) return (null, $"parametro de secao ausente ({f.Terceiro})");
+            return ($"{f.Prefixo}{Fmt(h)}-{Fmt(b)}x{Fmt(h3)}cm{tubo}{sufMarca}", null);
+        }
         double apoio = h;
         foreach (var p in f.Apoio)
         {
@@ -169,7 +195,7 @@ public static class Renumerador
     /// <summary>Prefixo da marca automática (D3).</summary>
     public static string Prefixo(CategoriaElemento c) => Grupo(c);
 
-    private static int OrdemModelo(string m) => m switch { "L" => 0, "T" => 1, "I" => 2, "R" => 3, _ => 4 };
+    private static int OrdemModelo(string m) => m switch { "L" => 0, "T" => 1, "I" => 2, "R" => 3, "J" => 4, "U" => 5, "R+PL" => 6, _ => 7 };
 
     /// <summary>
     /// Marca automática (D3/D4): V (todas as vigas), P (pilares), LA (lajes), 2 dígitos. <paramref name="soVazias"/> = só

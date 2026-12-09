@@ -228,11 +228,11 @@ public static class MotorVPT
         double vao = e.Vao;
         double C120 = (pp_viga * P(vao, 2) / 8) * 100000;
         double E120 = C120 / 1000;
-        double g1 = (pp_e * e.VaoLajeE + pp_d * e.VaoLajeD) / 2000 + pp_viga;                             // C121
+        double g1 = (pp_e * e.VaoLajeE + pp_d * e.VaoLajeD) / 2000 + pp_viga + e.ScG1;                   // C121 (+ SL-c)
         double g2 = (E67 * e.VaoLajeE + E68 * e.VaoLajeD) / 2000 + (bf * (capa + hs) - a0) * 2.5 / 10000;  // C122
-        double g3 = (e.RevE * 0.5 * (e.VaoLajeE + bf_m) + e.RevD * 0.5 * (e.VaoLajeD + bf_m)) / 1000 + C82;  // C123
+        double g3 = (e.RevE * 0.5 * (e.VaoLajeE + bf_m) + e.RevD * 0.5 * (e.VaoLajeD + bf_m)) / 1000 + C82 + e.ScG2;  // C123 (+ SL-c)
         double qm = e.Qm;                                                                                  // C124
-        double q = (e.AcdE * e.VaoLajeE + e.AcdD * e.VaoLajeD) / 2000 + bf_m * (e.AcdE + e.AcdD) / 2000;    // C125
+        double q = (e.AcdE * e.VaoLajeE + e.AcdD * e.VaoLajeD) / 2000 + bf_m * (e.AcdE + e.AcdD) / 2000 + e.ScQ;    // C125 (+ SL-c)
         var (psi1, psi2) = Psi[e.Uso];                                                                     // E129, G129
         S("C82", C82); S("C119", pp_viga); S("C120", C120); S("E120", E120); S("C121", g1); S("C122", g2);
         S("C123", g3); S("C124", qm); S("C125", q); S("E129", psi1); S("G129", psi2);
@@ -348,7 +348,7 @@ public static class MotorVPT
         if (e.Caa is "I" or "II") { C216 = D135; H216 = D141; }
         else if (e.Caa is "III" or "IV") { C216 = D141; H216 = D147; }
         else throw new ArgumentException($"CAA inválida: {e.Caa} (Erro CAA)");
-        double C217 = C216 - C200, H217 = H216 - C200;
+        double C217 = SubExcel(C216, C200), H217 = SubExcel(H216, C200);   // regra do Excel (SL2: sem laje dá 0 exato)
         double C218 = D(C217, ws_f), H218 = D(H217, ws_f);
         double C219 = D(C217, ws_f1), H219 = D(H217, ws_f1);
         double C220 = D(-C217, wi_f), H220 = D(-H217, wi_f);

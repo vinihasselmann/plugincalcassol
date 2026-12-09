@@ -129,7 +129,7 @@ Células da planilha I (`referencias/VIGA 01 - VPI 50X90.xlsx`): docs/02-planilh
 | # | Regra |
 |---|---|
 | RI1 | **Candidatas:** seção modelada + I do catálogo (`engine/catalogo_vpi.json`, só **formas 1, 3, 4 e 6**) com o **mesmo b** (mesa inferior), **qualquer forma**, da menor para a maior; a primeira aprovada vence (**pode reduzir**). Formas 2 e 5 (topo mais largo que a base) **não são usadas**; forma 7 (cavidade na mesa) fica **fora do automático** — se a modelada for forma 7, avisa e não dimensiona. Sem "I estendida". |
-| RI2 | **Faixa da tensão inferior perto de zero:** `−5 ≤ C221 ≤ +5` kgf/cm² (σinf ELS-D), com e sem protensão. E221 e J221 não exigidas (SI9, 2026-12-03). (L/T usam −fctf·10 ± 10 — não muda.) |
+| RI2 | **Faixa da tensão inferior perto de zero:** `−10 ≤ C221 ≤ +10` kgf/cm² (σinf ELS-D), com e sem protensão — **padrão −10…+10 desde 2026-12-09** (era −5…+5; editável na Configuração do otimizador, aba I). Motivo: cada cordoalha move C221 ≈ 15,6 kgf/cm², a faixa de 10 muitas vezes não tinha nenhuma quantidade de cordoalhas dentro e o otimizador enchia de barras só para corrigir 1–2 kgf/cm² (VIGA 01 - VPI 40X105: taxa CA 185 → 107). E221 e J221 não exigidas (SI9, 2026-12-03). (L/T usam −fctf·10 ± 10 — não muda.) |
 | RI3 | Camadas compartilhadas cordoalhas + barras, limite pela largura da mesa inferior: 40 → 8/9/8; 50 → 10/11/10; **55 → 10/11/10**. |
 | RI4 | Paridade igual a R4/R5 (nunca 1 por camada; barras pares; cam 1 ≥ 2 barras). |
 | RI5 | Cordoalha inferior só Ø12,7; barras Ø por camada ∈ {10; 12,5; 16; 20; 25}. |

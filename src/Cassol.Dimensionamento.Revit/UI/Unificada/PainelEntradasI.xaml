@@ -172,7 +172,7 @@
                         </DockPanel>
                     </GroupBox>
 
-                    <GroupBox Header="Lajes apoiadas nos dois lados (cada par é um cenário; vale o pior caso)">
+                    <GroupBox Header="Lajes apoiadas nos dois lados (cada par é um cenário; vale o pior caso; Modelo 0 = sem laje)">
                         <ItemsControl ItemsSource="{Binding Pares}">
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate>
@@ -188,6 +188,8 @@
                                                           ItemsSource="{Binding DataContext.Usos, RelativeSource={RelativeSource AncestorType=UserControl}}"/>
                                                 <Button Content="Usar a mesma laje do outro lado" Padding="8,2" Command="{Binding CopiarCmd}"
                                                         ToolTip="Peça de borda: copia a laje detectada para o lado sem laje"/>
+                                                <Button Content="Sem laje" Padding="8,2" Margin="8,0,0,0" Command="{Binding SemLajeCmd}"
+                                                        ToolTip="Lados informados à mão ficam com Modelo 0 (sem laje), vão, revestimento e acidental 0. Com os dois lados sem laje a capa vira 0 (editável) — a viga leva só peso próprio, capa, parede e as cargas digitadas."/>
                                             </StackPanel>
                                             <DataGrid ItemsSource="{Binding Lados}" AutoGenerateColumns="False" CanUserAddRows="False"
                                                       CanUserDeleteRows="False" CanUserSortColumns="False" HeadersVisibility="Column"
@@ -196,7 +198,7 @@
                                                 <DataGrid.Columns>
                                                     <DataGridTextColumn Header="Lado" Binding="{Binding Lado, Mode=OneWay}" IsReadOnly="True" Width="70"/>
                                                     <DataGridTextColumn Header="Laje" Binding="{Binding Rotulo, Mode=OneWay}" IsReadOnly="True" Width="110"/>
-                                                    <DataGridTemplateColumn Header="Modelo" Width="80">
+                                                    <DataGridTemplateColumn Header="Modelo (0 = sem)" Width="100">
                                                         <DataGridTemplateColumn.CellTemplate>
                                                             <DataTemplate>
                                                                 <ComboBox SelectedItem="{Binding Modelo, UpdateSourceTrigger=PropertyChanged}" IsEnabled="{Binding Manual}"

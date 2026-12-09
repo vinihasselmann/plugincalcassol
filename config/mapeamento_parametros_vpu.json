@@ -1,0 +1,31 @@
+{
+  "_status": "rev. 1 — U1 (2026-12-09): família CASSOL-PREO-Viga-U conferida pela ponte MCP própria (tipos U60/65/70-40, docs/20 §U1). Arquivo próprio da viga U; lido pela mesma classe MapeamentoParametros (mesma pilha da J).",
+  "_convencao": "Mesmo formato do mapeamento da J. Canal em degrau (topo → meio na borda → fundo) convertido em trapézio equivalente (mesma área e profundidade) para a planilha VP-J. O canal da U NÃO é gravado (vem da família); só SEÇÃO-Largura/SEÇÃO-Altura, marca e taxas.",
+  "vigas": {
+    "_descricao": "Categoria Quadro estrutural. Viga U = família CASSOL-PREO-Viga-U (parâmetro de tipo Modelo = 'U'). Seção e canal paramétricos no TIPO.",
+    "filtro": {
+      "categoria": "OST_StructuralFraming",
+      "familia": "CASSOL-PREO-Viga-U",
+      "modelo": { "parametro": "Modelo", "nivel": "tipo", "builtin": "ALL_MODEL_MODEL", "valor": "U" }
+    },
+    "identificacao": {
+      "marca_tipo": { "parametro": "Marca de tipo", "nivel": "tipo", "builtin": "ALL_MODEL_TYPE_MARK", "exemplo": "V01" },
+      "nome_tipo": { "parametro": "Nome do tipo", "nivel": "tipo", "builtin": "SYMBOL_NAME_PARAM", "exemplo": "U60-40x60cm",
+                     "obs": "Padrão 'U{h}-{bw}x{h}cm' (+ '-{marca}') — Renumerar D10." }
+    },
+    "entradas": {
+      "bw": { "campo": "EntradaVPJ.bw", "celula": "C29", "parametro": "SEÇÃO-Largura", "nivel": "tipo", "unidade_revit": "cm", "exemplo": "40" },
+      "h": { "campo": "EntradaVPJ.h = h_maior", "celula": "C32/K41", "parametro": "SEÇÃO-Altura", "nivel": "tipo", "unidade_revit": "cm", "exemplo": "60" },
+      "canal_topo": { "campo": "EntradaVPJ.canal_topo", "celula": "K38", "parametro": "CALHA-Largura do Topo", "nivel": "tipo", "unidade_revit": "cm", "exemplo": "24" },
+      "canal_meio": { "campo": "(trapézio equivalente)", "parametro": "CALHA-Largura do Meio", "nivel": "tipo", "unidade_revit": "cm", "exemplo": "20" },
+      "canal_fundo": { "campo": "(trapézio equivalente) → EntradaVPJ.canal_fundo", "celula": "K39", "parametro": "CALHA-Largura do Fundo", "nivel": "tipo", "unidade_revit": "cm", "exemplo": "10" },
+      "canal_prof": { "campo": "EntradaVPJ.canal_prof", "celula": "K40", "parametro": "CALHA-Profundidade", "nivel": "tipo", "unidade_revit": "cm", "exemplo": "18" },
+      "canal_prof_borda": { "campo": "(trapézio equivalente)", "parametro": "CALHA-Profundidade da Borda", "nivel": "tipo", "unidade_revit": "cm", "exemplo": "15" },
+      "vao": { "campo": "EntradaVPJ.vao", "celula": "C3", "parametro": "PEÇA-Comprimento", "nivel": "instancia", "unidade_revit": "cm", "exemplo": "800" }
+    },
+    "saidas": {
+      "taxa_passiva": { "campo": "ResultadoVPJ.TxPassiva", "celula": "C233", "parametro": "TAXA-CA", "nivel": "tipo", "unidade_revit": "kg/m³" },
+      "taxa_protendida": { "campo": "ResultadoVPJ.TxProt", "celula": "C235", "parametro": "TAXA-CP", "nivel": "tipo", "unidade_revit": "kg/m³" }
+    }
+  }
+}

@@ -152,7 +152,7 @@ Tx.asw C334 = peso/(ac/100²).
 | E200 | σsup montagem C200 ≤ C197 | `montagem_sup` | exigida |
 | E201 | σinf montagem C201 ≥ C198 (0) | `montagem_inf` | exigida |
 | E218 / E219 / E220 | σsup ELS-D (capa, pré, pré total) ≤ 5fck | `elsd_sup_*` | exigidas |
-| **E221** | σinf ELS-D C221 ≥ C216 (0) | `elsd_inf` | **substituída pela faixa RI2** (−5 ≤ C221 ≤ +5) |
+| **E221** | σinf ELS-D C221 ≥ C216 (0) | `elsd_inf` | **substituída pela faixa RI2** (−10 ≤ C221 ≤ +10; era ±5 até 2026-12-09) |
 | J218 / J219 / J220 | idem ELS-F ≤ 5fck | `elsf_sup_*` | exigidas |
 | **J221** | σinf ELS-F H221 ≥ H216 (−fctf·10) | `elsf_inf` | **não exigida** (como E228/J228 da T — usuário 2026-12-03) |
 | B295 | texto começa com "Para a armadura imposta a seção" (domínio II/III) | `dominio` | exigida |

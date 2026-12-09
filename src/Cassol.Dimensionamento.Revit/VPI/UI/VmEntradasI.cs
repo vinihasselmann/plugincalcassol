@@ -15,8 +15,18 @@ public sealed class VmLadoI : Observavel
     public string Lado { get; init; } = "";
     public string Rotulo => Original.Rotulo;
     public bool Manual => Original.Manual;
-    public string Situacao => Manual ? "informar (peça de borda)" : "do modelo";
-    public string Modelo { get => _modelo; set => Definir(ref _modelo, value); }
+    public string Situacao => Modelo == EditorEntradasI.SemLaje ? "sem laje" : Manual ? "informar (peça de borda)" : "do modelo";
+    /// <summary>"0" = sem laje (SL5): ao escolher, zera vão/revestimento/acidental do lado (editáveis depois).</summary>
+    public string Modelo
+    {
+        get => _modelo;
+        set
+        {
+            if (!Definir(ref _modelo, value)) return;
+            if (value == EditorEntradasI.SemLaje) { VaoLajeCm = "0"; Rev = "0"; Acd = "0"; }
+            Avisar(nameof(Situacao));
+        }
+    }
     public string VaoLajeCm { get => _vao; set => Definir(ref _vao, value); }
     public string Rev { get => _rev; set => Definir(ref _rev, value); }
     public string Acd { get => _acd; set => Definir(ref _acd, value); }
@@ -44,12 +54,36 @@ public sealed class VmParI : Observavel
     public string Uso { get => _uso; set => Definir(ref _uso, value); }
     public Comando CopiarCmd { get; }
 
-    public VmParI() => CopiarCmd = new Comando(Copiar, () => TemManual);
+    public Comando SemLajeCmd { get; }
 
-    public static VmParI De(EntradasParI p) => new()
+    public VmParI()
     {
-        Original = p, Esq = VmLadoI.De("esquerda", p.Esq), Dir = VmLadoI.De("direita", p.Dir), Capa = Num.Txt(p.Capa), Uso = p.Uso,
-    };
+        CopiarCmd = new Comando(Copiar, () => TemManual);
+        SemLajeCmd = new Comando(SemLaje, () => TemManual);
+    }
+
+    /// <summary>SL-b: os dois lados "0" → capa 0 (editável). Ligado depois de montar (De).</summary>
+    private void LadoMudou(object? s, PropertyChangedEventArgs e)
+    {
+        if (e.PropertyName == nameof(VmLadoI.Modelo) && Esq.Modelo == EditorEntradasI.SemLaje && Dir.Modelo == EditorEntradasI.SemLaje)
+            Capa = "0";
+    }
+
+    /// <summary>Botão "Sem laje" (SL5): lados informados à mão viram "0" (vão/rev./acd 0; com os dois "0", capa 0).</summary>
+    private void SemLaje()
+    {
+        foreach (var l in Lados) if (l.Manual) l.Modelo = EditorEntradasI.SemLaje;
+    }
+
+    public static VmParI De(EntradasParI p)
+    {
+        var v = new VmParI
+        {
+            Original = p, Esq = VmLadoI.De("esquerda", p.Esq), Dir = VmLadoI.De("direita", p.Dir), Capa = Num.Txt(p.Capa), Uso = p.Uso,
+        };
+        v.Esq.PropertyChanged += v.LadoMudou; v.Dir.PropertyChanged += v.LadoMudou;
+        return v;
+    }
 
     private void Copiar()
     {
@@ -187,6 +221,7 @@ public sealed class VmMarcaI : Observavel
                 var p = Pares[i]; var s = ps[i];
                 (p.Capa, p.Uso, p.Esq.Modelo, p.Esq.VaoLajeCm, p.Esq.Rev, p.Esq.Acd) = (s.Item1, s.Item2, s.Item3, s.Item4, s.Item5, s.Item6);
                 (p.Dir.Modelo, p.Dir.VaoLajeCm, p.Dir.Rev, p.Dir.Acd) = (s.Item7, s.Item8, s.Item9, s.Item10);
+                p.Capa = s.Item1;   // de novo: o "0" nos dois lados (SL-b) não pode sobrescrever a capa restaurada
             }
             Avisar(string.Empty);
             Alterou();

@@ -51,7 +51,9 @@ public static class LeitorVigasI
         if (vigas.Count == 0) return new ResultadoLeituraI(Array.Empty<GrupoVigaI>(), 0, origem, 0, avisos);
         var pisos = LeitorPisos.Coletar(doc, cfg.MapaPisos);
         var lidas = vigas.Select(v => LerViga(v, cfg.MapaI, pisos)).ToList();
-        return new ResultadoLeituraI(AgrupadorVigasI.Agrupar(lidas, cfg.Obra, cfg.Padroes), vigas.Count, origem, pisos.Count, avisos);
+        // telhas W apoiadas (2026-12-09): SC-G1/SC-G2/SC-Q da marca pela reação das W (planilha REAÇÃO) — editável na janela
+        var cargasW = Telhas.LeitorTelhasW.CargasPorMarca(doc, avisos);
+        return new ResultadoLeituraI(AgrupadorVigasI.Agrupar(lidas, cfg.Obra, cfg.Padroes, cargasW), vigas.Count, origem, pisos.Count, avisos);
     }
 
     private static (List<FamilyInstance> Vigas, string Origem, int Outras) Coletar(UIDocument uidoc, MapeamentoParametros mapaI, bool modeloInteiro)

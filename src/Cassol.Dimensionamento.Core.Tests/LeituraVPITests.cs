@@ -34,6 +34,22 @@ public class LeituraVPITests
     };
 
     [Fact]
+    public void Telhas_W_apoiadas_preenchem_SC_da_marca_e_os_cenarios()   // 2026-12-09 (pedido do usuário)
+    {
+        var cw = new Telhas.CargaTelhasW(1.1, 0.7, 0.3, "cobertura: SC-G1/SC-G2/SC-Q = … vindas das telhas W");
+        var g = Assert.Single(AgrupadorVigasI.Agrupar(new[] { Viga(1, LE, LD), Viga(2, LE, LD) }, Obra, Pi,
+                                                      ids => ids.Contains(2) ? cw : null));
+        Assert.Equal((1.1, 0.7, 0.3), (g.EntradaBase!.ScG1, g.EntradaBase.ScG2, g.EntradaBase.ScQ));
+        Assert.All(g.Cenarios, c => Assert.Equal((1.1, 0.7, 0.3), (c.Entrada.ScG1, c.Entrada.ScG2, c.Entrada.ScQ)));
+        Assert.Contains(cw.Texto, g.Avisos);
+        Assert.True(ResumoResultadoI.Informativo(cw.Texto));
+        var m = EditorEntradasI.Inicial(g, EntradasObra.De(Obra.Base), Obra);
+        Assert.Equal((1.1, 0.7, 0.3), (m.ScG1, m.ScG2, m.ScQ));            // editável na janela
+        var sem = Assert.Single(AgrupadorVigasI.Agrupar(new[] { Viga(1, LE, LD) }, Obra, Pi, _ => null));
+        Assert.Equal((0.0, 0.0, 0.0), (sem.EntradaBase!.ScG1, sem.EntradaBase.ScG2, sem.EntradaBase.ScQ));
+    }
+
+    [Fact]
     public void Padroes_da_I_lidos_do_arquivo()
     {
         Assert.Equal(2.5, Pi.Fixos.Cob);           // planilha I
@@ -168,7 +184,7 @@ public class LeituraVPITests
         var plano = PlanoGravacaoI.Montar(g, rg);
         if (linha.Status == StatusLinha.Passa)
         {
-            Assert.InRange(linha.C221!.Value, -5, 5);
+            Assert.InRange(linha.C221!.Value, -10, 10);
             Assert.NotNull(plano);
             Assert.Equal(new long[] { 1, 2 }, plano!.Instancias);
             Assert.Equal(0, plano.TaxaCA % 5);

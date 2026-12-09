@@ -28,6 +28,8 @@ public sealed class ResultadoMarcaLP
     public required IReadOnlyList<double> Vaos { get; init; }
     /// <summary>JA3/JA4: solução com alvéolos preenchidos na fábrica (só quando NÃO PASSA pela tabela).</summary>
     public SolucaoAlveolosLP? Alveolos { get; internal set; }
+    /// <summary>JK2: continuidade simples (bloco N:V; só quando NÃO PASSA pela tabela).</summary>
+    public SolucaoContinuidadeLP? Continuidade { get; internal set; }
 
     public string Mensagem =>
         Passou ? $"{Lp}: {Escolha}"
@@ -40,13 +42,13 @@ public sealed class ResultadoMarcaLP
 /// <summary>
 /// Otimizador / decisão da laje LP (etapa J6) — porte de engine/lp_otimizador.py (golden tests/golden/otimizador_lp_casos.json).
 /// Regras RJ1–RJ7 (docs/03 §Laje LP): maior vão da marca; 3 configurações da planilha; não passa → motivo + sugestão da
-/// próxima LP mais espessa que passa + assento das vigas (LP + capa); continuidade/alvéolos em standby (aviso).
+/// próxima LP mais espessa que passa + assento das vigas (LP + capa); alternativas: continuidade simples (JK) e alvéolos (JA/JC).
 /// </summary>
 public static class OtimizadorLP
 {
-    public const string AvisoStandby =
-        "continuidade ainda não calculada pelo plugin (etapa JK) — verificar à mão se não for aumentar a LP " +
-        "nem preencher alvéolos";
+    public const string AvisoContinuidade =
+        "continuidade simples (P1 no apoio, bloco N:V da planilha) não resolve — a continuidade aumenta a " +
+        "cortante; só ajuda quando falta momento";
     public const string AvisoNbr =
         "NÃO PASSA também pela calculadora NBR 14861 (PREENCHIM+CONT) com alvéolos preenchidos e a continuidade " +
         "informada (γM,A/γM,B)";
@@ -78,9 +80,11 @@ public static class OtimizadorLP
     }
 
     /// <summary>vaos = vão (m) de cada piso da marca, medido no modelo. Vale o maior (RJ2). gamaA/gamaB = engaste parcial nos
-    /// apoios (continuidade, calculadora NBR — só LP20/LP26,5; 0 = biapoiada).</summary>
+    /// apoios (continuidade, calculadora NBR — só LP20/LP26,5; 0 = biapoiada). p1 = continuidade simples (JK, kgf·m/m no apoio;
+    /// null = automático, menor P1 que passa); fckCapa também vale para ela.</summary>
     public static ResultadoMarcaLP DimensionarMarca(string marca, string modelo, double sc, double capa, IReadOnlyCollection<double> vaos,
-                                                    double gamaA = 0, double gamaB = 0, double? g3 = null, double? fckCapa = null)
+                                                    double gamaA = 0, double gamaB = 0, double? g3 = null, double? fckCapa = null,
+                                                    bool autoContinuidade = false, double? p1 = null)
     {
         string lp = MotorLP.NormalizarLp(modelo);
         if (!MotorLP.Tabelas.ContainsKey(lp)) throw new KeyNotFoundException($"{marca}: LP desconhecida '{modelo}'");
@@ -107,15 +111,16 @@ public static class OtimizadorLP
             res.AssentoSugerido = Assento(outra, capa);
             break;
         }
+        res.Continuidade = ContinuidadeLP.Resolver(lp, e, p1, fckCapa);    // JK (J15: antes dos alvéolos)
+        if (res.Continuidade is null) res.Avisos.Add(AvisoContinuidade);
         if (NbrLP.Secoes.Contains(lp))                                  // JC4: calculadora NBR (alvéolos + continuidade)
         {
-            res.Alveolos = NbrLP.Resolver(lp, e, det, gamaA, gamaB, g3 ?? NbrLP.G3Padrao, fckCapa);   // g3/fck capa: padrão ou o do usuário
+            res.Alveolos = NbrLP.Resolver(lp, e, det, gamaA, gamaB, g3 ?? NbrLP.G3Padrao, fckCapa, autoContinuidade);   // g3/fck capa: padrão ou o do usuário
             if (res.Alveolos is null) res.Avisos.Add(AvisoNbr);
         }
         else
         {
             res.Alveolos = AlveolosLP.Resolver(lp, e, det);            // JA3 (J15: alternativa a aumentar a LP)
-            res.Avisos.Add(AvisoStandby);
         }
         if (res.SugestaoLp is null) res.Avisos.Add("nenhuma LP mais espessa passa com este vão e sobrecarga");
         return res;

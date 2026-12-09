@@ -87,10 +87,12 @@ def test_modelada_fora_do_catalogo():
 
 def test_faixa_ri2():
     cfg = ConfigI()
-    assert distancia_faixa_i({"C221": -5.0}, cfg) == 0
-    assert distancia_faixa_i({"C221": 5.0}, cfg) == 0
-    assert distancia_faixa_i({"C221": -18.65}, cfg) == pytest.approx(13.65)   # VIGA 01 à mão
-    assert distancia_faixa_i({"C221": 5.75}, cfg) == pytest.approx(0.75)
+    assert (cfg.faixa_min, cfg.faixa_max) == (-10, 10)          # RI2 desde 2026-12-09 (era ±5)
+    assert distancia_faixa_i({"C221": -10.0}, cfg) == 0
+    assert distancia_faixa_i({"C221": 10.0}, cfg) == 0
+    assert distancia_faixa_i({"C221": -6.59}, cfg) == 0           # VIGA 01 - VPI 40X105 (teste do usuário 2026-12-09)
+    assert distancia_faixa_i({"C221": -18.65}, cfg) == pytest.approx(8.65)   # VIGA 01 à mão
+    assert distancia_faixa_i({"C221": 10.75}, cfg) == pytest.approx(0.75)
 
 
 def test_sem_limite_de_camada():
@@ -115,4 +117,4 @@ def test_paridade_golden(caso):
             assert val == pytest.approx(v, rel=1e-9)
     if res.passou:
         assert aprovado_i(res.calc, res.layout, ConfigI())
-        assert -5 <= res.calc["C221"] <= 5
+        assert -10 <= res.calc["C221"] <= 10

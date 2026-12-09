@@ -17,6 +17,8 @@ importado; a parte igual — geração de layouts, paridade, pontuação — foi
   RT7  Aprovação: verificações da planilha T + MRU/Msd ≥ 1,10 + RT2 + tetos limites_taxas.T (200/160/40).
   RT8  Escolha: mesma ordem lexicográfica da VP-L; custo fora.
   RT9  Entradas fixas: b.capa 40, hc 0, engaste 0 (editável), σinf montagem ≥ 0, PP LP26,5 = 370.
+  SL3  Sem laje (laje "0", docs/19): nada muda nas regras; com os DOIS lados "0" e capa 0 calcula com a capa
+       simbólica CAPA_ZERO_T = 0,001 cm (SL-e — a planilha T divide por zero com capa 0). hc 0 (RT9) evita a SL-d.
 """
 from __future__ import annotations
 
@@ -25,7 +27,7 @@ import os
 from dataclasses import dataclass, field, replace
 from typing import List, Optional, Tuple
 
-from vpt_engine import CORD_ZERO_T, CamadaBarraT, CamadaCordT, EntradaVPT, calcular
+from vpt_engine import CAPA_ZERO_T, CORD_ZERO_T, CamadaBarraT, CamadaCordT, EntradaVPT, calcular
 
 MAX_CAMADA_T = {25: (4, 5, 4), 30: (6, 7, 6), 40: (8, 9, 8), 50: (10, 11, 10)}
 MISULA = 10.0            # h.2 de todo o catálogo T
@@ -273,6 +275,8 @@ def _mensagem_troca(original: SecaoT, escolhida: SecaoT) -> str:
     return f"{acao} seção para {escolhida.nome}"
 
 
+AVISO_CAPA_ZERO_T = ("Viga sem laje dos dois lados com capa 0: calculada com capa simbólica 0,001 cm "
+                     "(a planilha T divide por zero com capa 0 — docs/19 SL-e)")
 AVISO_ATO_SUP = "σsup no ato da protensão excede (J112) — verificação dispensada (decisão do usuário 2026-12-07)"
 
 
@@ -291,6 +295,9 @@ def dimensionar_t(base: EntradaVPT, cfg: Optional[ConfigT] = None, catalogo=None
         res.mensagem = f"Capa {base.capa:g} cm inválida (negativa)"
         res.avisos.append(res.mensagem)
         return res
+    if base.laje_e == "0" and base.laje_d == "0" and base.capa == 0:
+        base = replace(base, capa=CAPA_ZERO_T)
+        res.avisos.append(AVISO_CAPA_ZERO_T)
     if int(round(base.bw)) not in MAX_CAMADA_T:
         res.mensagem = f"bw {base.bw:g} sem limites de camada cadastrados"
         res.avisos.append(res.mensagem)

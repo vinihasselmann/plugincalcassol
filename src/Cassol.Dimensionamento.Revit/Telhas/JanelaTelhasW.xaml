@@ -1,0 +1,138 @@
+<!-- Dimensionar telhas W (W3, docs/20-plano-J-W-persistencia.md). -->
+<Window x:Class="Cassol.Dimensionamento.Revit.Telhas.JanelaTelhasW"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Cassol — Dimensionar telhas W" Width="1400" Height="620" MinWidth="900" MinHeight="360"
+        WindowStartupLocation="CenterOwner" FontFamily="Segoe UI" FontSize="12" Background="#F4F5F7">
+    <Window.Resources>
+        <Style x:Key="Botao" TargetType="Button">
+            <Setter Property="Height" Value="28"/>
+            <Setter Property="MinWidth" Value="100"/>
+            <Setter Property="Padding" Value="10,0"/>
+            <Setter Property="Margin" Value="8,0,0,0"/>
+        </Style>
+        <Style x:Key="Ed" TargetType="TextBox">
+            <Setter Property="TextAlignment" Value="Right"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Background" Value="#FFFDF2"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+        <BooleanToVisibilityConverter x:Key="BoolVisP1"/>
+    </Window.Resources>
+    <DockPanel Margin="12">
+        <TextBlock DockPanel.Dock="Top" Margin="0,0,0,8" TextWrapping="Wrap" Foreground="#444"
+                   Text="Planilha REAÇÃO - TERÇAS W: reação por metro na viga de apoio (tf/m) = (telha metálica + peso da W × 1,25/3) · vão/2 (G1), sobrecargas permanentes · vão/2 (G2), acidental · vão/2 (Q); 2 lados = o dobro. Campos amarelos são editáveis (peso vazio = tabela do tipo). O tipo modelado fica se o vão ≤ vão máximo; senão o mais leve que atende (W37 → W53 → W53E). Aplicar só troca o tipo das peças, para um tipo W que já existe no projeto (a W não tem parâmetros de resultado)."/>
+
+        <!-- P1 (2026-12-09): entradas salvas no projeto reaplicadas ao abrir -->
+        <Border DockPanel.Dock="Top" Margin="0,0,0,8" Padding="8,5" Background="#FFF7E0" BorderBrush="#E0C060" BorderThickness="1"
+                Visibility="{Binding TemSalvos, Converter={StaticResource BoolVisP1}}">
+            <DockPanel>
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Top">
+                    <Button Content="Selecionada: voltar ao modelo" Height="24" Padding="8,0" Margin="8,0,0,0" Command="{Binding VoltarSelecionadaCmd}"/>
+                    <Button Content="Tudo: voltar ao modelo" Height="24" Padding="8,0" Margin="8,0,0,0" Command="{Binding Salvas.VoltarTudoCmd}"/>
+                </StackPanel>
+                <TextBlock Text="{Binding Salvas.Texto}" TextWrapping="Wrap" Foreground="#6A4A00" MaxHeight="64"/>
+            </DockPanel>
+        </Border>
+
+        <DockPanel DockPanel.Dock="Bottom" Margin="0,8,0,0">
+            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                <Button Style="{StaticResource Botao}" Content="Exportar memorial" Click="Memorial_Click"
+                        ToolTip="Planilha REAÇÃO - TERÇAS W preenchida por marca + Resumo memoriais.xlsx (não altera o modelo)."/>
+                <Button Style="{StaticResource Botao}" Content="Peças no modelo" Click="Pecas_Click"
+                        ToolTip="Seleciona no Revit as peças da marca selecionada e enquadra a vista (Esc volta)."/>
+                <Button Style="{StaticResource Botao}" Content="Aplicar" FontWeight="SemiBold" Click="Aplicar_Click"
+                        ToolTip="Troca o tipo das peças das marcas marcadas (um Ctrl+Z desfaz tudo; log CSV ao lado do .rvt)."/>
+                <Button Style="{StaticResource Botao}" Content="Fechar" IsCancel="True" Click="Fechar_Click"/>
+            </StackPanel>
+            <StackPanel>
+                <TextBlock Text="{Binding Resumo}" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                <TextBlock Text="{Binding Origem}" Foreground="#777" TextWrapping="Wrap"/>
+            </StackPanel>
+        </DockPanel>
+
+        <DataGrid ItemsSource="{Binding Linhas}" SelectedItem="{Binding Selecionada}" AutoGenerateColumns="False"
+                  CanUserAddRows="False" CanUserDeleteRows="False" HeadersVisibility="Column" GridLinesVisibility="Horizontal"
+                  HorizontalGridLinesBrush="#E3E6EA" RowHeight="26" BorderBrush="#D0D4DA" Background="White" SelectionMode="Single">
+            <DataGrid.RowStyle>
+                <Style TargetType="DataGridRow">
+                    <Setter Property="ToolTip" Value="{Binding Mensagens}"/>
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding Status}" Value="PASSA"><Setter Property="Background" Value="#E3F1E4"/></DataTrigger>
+                        <DataTrigger Binding="{Binding Status}" Value="TROCA"><Setter Property="Background" Value="#FFF3D6"/></DataTrigger>
+                        <DataTrigger Binding="{Binding Status}" Value="NÃO PASSA"><Setter Property="Background" Value="#F9D6D3"/></DataTrigger>
+                        <DataTrigger Binding="{Binding Status}" Value="ERRO"><Setter Property="Background" Value="#F9D6D3"/></DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </DataGrid.RowStyle>
+            <DataGrid.Columns>
+                <DataGridTemplateColumn Header="✓" Width="30">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <CheckBox IsChecked="{Binding Incluir, UpdateSourceTrigger=PropertyChanged}" IsEnabled="{Binding PodeIncluir}"
+                                      HorizontalAlignment="Center" VerticalAlignment="Center" ToolTip="Trocar o tipo ao Aplicar"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+                <DataGridTextColumn Header="Marca" Binding="{Binding Marca, Mode=OneWay}" IsReadOnly="True" Width="55"/>
+                <DataGridTextColumn Header="Peças" Binding="{Binding NPecas, Mode=OneWay}" IsReadOnly="True" Width="45"/>
+                <DataGridTextColumn Header="Tipo no modelo" Binding="{Binding TipoModelo, Mode=OneWay}" IsReadOnly="True" Width="170"/>
+                <DataGridTemplateColumn Header="Vão (cm)" Width="70">
+                    <DataGridTemplateColumn.CellTemplate><DataTemplate>
+                        <TextBox Style="{StaticResource Ed}" Text="{Binding VaoCm, UpdateSourceTrigger=PropertyChanged}"/>
+                    </DataTemplate></DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+                <DataGridTemplateColumn Header="Tipo calc." Width="72">
+                    <DataGridTemplateColumn.CellTemplate><DataTemplate>
+                        <ComboBox SelectedItem="{Binding Tipo, UpdateSourceTrigger=PropertyChanged}"
+                                  ItemsSource="{Binding DataContext.Tipos, RelativeSource={RelativeSource AncestorType=Window}}"
+                                  ToolTip="Tipo de partida (o do modelo); se o vão passar do máximo, o resultado sugere o mais leve que atende"/>
+                    </DataTemplate></DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+                <DataGridTemplateColumn Header="Peso W (kgf/m²)" Width="90">
+                    <DataGridTemplateColumn.CellTemplate><DataTemplate>
+                        <TextBox Style="{StaticResource Ed}" Text="{Binding PesoW, UpdateSourceTrigger=PropertyChanged}" ToolTip="vazio = tabela do tipo"/>
+                    </DataTemplate></DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+                <DataGridTemplateColumn Header="Telha met." Width="62">
+                    <DataGridTemplateColumn.CellTemplate><DataTemplate>
+                        <TextBox Style="{StaticResource Ed}" Text="{Binding TelhaMet, UpdateSourceTrigger=PropertyChanged}" ToolTip="kgf/m² (planilha: 0,015)"/>
+                    </DataTemplate></DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+                <DataGridTemplateColumn Header="Ilumin." Width="52">
+                    <DataGridTemplateColumn.CellTemplate><DataTemplate>
+                        <TextBox Style="{StaticResource Ed}" Text="{Binding Iluminacao, UpdateSourceTrigger=PropertyChanged}" ToolTip="iluminação/fiação, kgf/m²"/>
+                    </DataTemplate></DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+                <DataGridTemplateColumn Header="Dutos" Width="52">
+                    <DataGridTemplateColumn.CellTemplate><DataTemplate>
+                        <TextBox Style="{StaticResource Ed}" Text="{Binding Dutos, UpdateSourceTrigger=PropertyChanged}" ToolTip="dutos de ar condicionado, kgf/m²"/>
+                    </DataTemplate></DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+                <DataGridTemplateColumn Header="Sprinkler" Width="58">
+                    <DataGridTemplateColumn.CellTemplate><DataTemplate>
+                        <TextBox Style="{StaticResource Ed}" Text="{Binding Sprinkler, UpdateSourceTrigger=PropertyChanged}" ToolTip="rede de sprinkler, kgf/m²"/>
+                    </DataTemplate></DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+                <DataGridTemplateColumn Header="Forro" Width="52">
+                    <DataGridTemplateColumn.CellTemplate><DataTemplate>
+                        <TextBox Style="{StaticResource Ed}" Text="{Binding Forro, UpdateSourceTrigger=PropertyChanged}" ToolTip="forro suspenso, kgf/m²"/>
+                    </DataTemplate></DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+                <DataGridTemplateColumn Header="Acidental" Width="60">
+                    <DataGridTemplateColumn.CellTemplate><DataTemplate>
+                        <TextBox Style="{StaticResource Ed}" Text="{Binding Acidental, UpdateSourceTrigger=PropertyChanged}" ToolTip="sobrecarga acidental de cobertura, kgf/m²"/>
+                    </DataTemplate></DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+                <DataGridTextColumn Header="Status" Binding="{Binding Status, Mode=OneWay}" IsReadOnly="True" Width="72" FontWeight="SemiBold"/>
+                <DataGridTextColumn Header="Tipo final" Binding="{Binding TipoFinal, Mode=OneWay}" IsReadOnly="True" Width="62"/>
+                <DataGridTextColumn Header="Vão máx. (m)" Binding="{Binding VaoMax, Mode=OneWay}" IsReadOnly="True" Width="72"/>
+                <DataGridTextColumn Header="1 lado G1/G2/Q (tf/m)" Binding="{Binding Reacao1, Mode=OneWay}" IsReadOnly="True" Width="130"/>
+                <DataGridTextColumn Header="2 lados G1/G2/Q (tf/m)" Binding="{Binding Reacao2, Mode=OneWay}" IsReadOnly="True" Width="130"/>
+                <DataGridTextColumn Header="Novo tipo" Binding="{Binding NovoTipo, Mode=OneWay}" IsReadOnly="True" Width="160"/>
+                <DataGridTextColumn Header="Apoia em" Binding="{Binding Apoios, Mode=OneWay}" IsReadOnly="True" Width="170"/>
+                <DataGridTextColumn Header="Mensagens" Binding="{Binding Mensagens, Mode=OneWay}" IsReadOnly="True" Width="*"/>
+            </DataGrid.Columns>
+        </DataGrid>
+    </DockPanel>
+</Window>

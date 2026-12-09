@@ -17,7 +17,7 @@ public sealed class DesenhoSecaoT : DesenhoBase
     private static bool InfoLaje(string modelo, out double esp, out double apoio)
     {
         esp = apoio = 0;
-        if (!TabelasVPT.Lajes.TryGetValue(modelo ?? "", out var t)) return false;
+        if (modelo == "0" || !TabelasVPT.Lajes.TryGetValue(modelo ?? "", out var t)) return false;   // "0" = sem laje (SL5)
         esp = AgrupadorVigas.EspessuraNominal(modelo!);
         apoio = t.Apoio;
         return true;

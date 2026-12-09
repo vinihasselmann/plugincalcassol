@@ -48,8 +48,9 @@ def caso_aleatorio(i):
     e.capa = r.choice([5, 7, 10])
     e.b_capa = r.choice([40, 40, 100, 170])
     e.sc_g1 = r.choice([0, 0, 0.5]); e.sc_g2 = r.choice([0, 0, 0.3]); e.sc_q = r.choice([0, 0, 0.8])
-    e.laje_e = r.choice(list(LAJES_I))
-    e.laje_d = e.laje_e if r.random() < 0.5 else r.choice(list(LAJES_I))
+    lps = [k for k in LAJES_I if k != "0"]   # "0" (sem laje) tem casos próprios (docs/19)
+    e.laje_e = r.choice(lps)
+    e.laje_d = e.laje_e if r.random() < 0.5 else r.choice(lps)
     e.rev_e, e.rev_d = r.choice([100, 150, 200]), r.choice([100, 150, 200])
     e.acd_e, e.acd_d = r.choice([200, 300, 500, 800, 1000]), r.choice([200, 300, 500, 800, 1000])
     e.vao_laje_e, e.vao_laje_d = round(r.uniform(4, 12), 1), round(r.uniform(4, 12), 1)
@@ -72,6 +73,21 @@ def caso_aleatorio(i):
     return e
 
 
+def sem_laje(e, i):
+    """SL2 (docs/19): variantes sem laje — 0: os dois lados "0" e capa 0; 1: direita "0"; 2: esquerda "0";
+    3: os dois lados "0" com capa. Lado sem laje: vão, revestimento e acidental 0."""
+    k = i % 4
+    lados = ("e", "d") if k in (0, 3) else ("d",) if k == 1 else ("e",)
+    for l in lados:
+        setattr(e, f"laje_{l}", "0"); setattr(e, f"vao_laje_{l}", 0); setattr(e, f"rev_{l}", 0); setattr(e, f"acd_{l}", 0)
+    if k == 0:
+        e.capa = 0
+    if k in (0, 3):   # sem laje nos dois lados: cargas distribuídas digitadas (C56:C58) em metade dos casos
+        e.sc_g1, e.sc_g2, e.sc_q = (round(random.uniform(0.2, 1.5), 2), round(random.uniform(0, 0.8), 2),
+                                    round(random.uniform(0, 1.2), 2)) if i % 8 < 4 else (0, 0, 0)
+    return e
+
+
 def escrever(src, e, caminho):
     wb = openpyxl.load_workbook(src)
     ws = wb.worksheets[0]
@@ -82,8 +98,8 @@ def escrever(src, e, caminho):
     S("C44", e.h1); S("C45", e.h2); S("C46", e.h3); S("C47", e.h4); S("C48", e.h5)
     S("C51", e.capa); S("C52", e.b_capa)
     S("C56", e.sc_g1); S("C57", e.sc_g2); S("C58", e.sc_q)
-    S("C63", e.laje_e); S("F63", e.rev_e); S("G63", e.acd_e); S("H63", e.vao_laje_e)
-    S("C64", e.laje_d); S("F64", e.rev_d); S("G64", e.acd_d); S("H64", e.vao_laje_d)
+    S("C63", 0 if e.laje_e == "0" else e.laje_e); S("F63", e.rev_e); S("G63", e.acd_e); S("H63", e.vao_laje_e)
+    S("C64", 0 if e.laje_d == "0" else e.laje_d); S("F64", e.rev_d); S("G64", e.acd_d); S("H64", e.vao_laje_d)
     S("C67", e.eng_e); S("C68", e.eng_d); S("C76", e.h_par); S("C115", e.qm)
     S("B121", USO_TXT_I[e.uso])
     for k, c in enumerate(e.cord):
@@ -103,10 +119,11 @@ def main():
     ap.add_argument("n", nargs="?", type=int, default=40)
     ap.add_argument("--recalculador", choices=RECALCULADORES, default="auto")
     ap.add_argument("--gravar-golden", action="store_true")
+    ap.add_argument("--sem-laje", action="store_true", help="casos sem laje (docs/19, SL2): goldens *_sem_laje_*")
     a = ap.parse_args()
     os.makedirs(a.saida, exist_ok=True)
-    random.seed(13)
-    casos = [caso_aleatorio(i) for i in range(a.n)]
+    random.seed(213 if a.sem_laje else 13)
+    casos = [sem_laje(caso_aleatorio(i + 1), i) for i in range(a.n)] if a.sem_laje else [caso_aleatorio(i) for i in range(a.n)]
     arqs = []
     for i, e in enumerate(casos):
         p = os.path.join(a.saida, f"vpi_{i:03d}.xlsx"); escrever(a.planilha, e, p); arqs.append(p)
@@ -144,10 +161,10 @@ def main():
     print(f"motor x {usado}: {a.n} casos, {n_cmp} valores numéricos comparados; diferenças: {dif}; "
           f"maior erro relativo: {pior:.2e}; casos com erro no motor: {erros_motor}")
     if a.gravar_golden:
-        gp = os.path.join(AQUI, "golden", "vpi_casos.json")
+        gp = os.path.join(AQUI, "golden", "vpi_sem_laje_casos.json" if a.sem_laje else "vpi_casos.json")
         json.dump(golden, open(gp, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
         print("golden salvo em", gp)
-        gc = os.path.join(AQUI, "golden", "vpi_motor_completo.json")
+        gc = os.path.join(AQUI, "golden", "vpi_sem_laje_motor_completo.json" if a.sem_laje else "vpi_motor_completo.json")
         json.dump(completo, open(gc, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
         print("golden completo do motor (porte C#) salvo em", gc)
     else:

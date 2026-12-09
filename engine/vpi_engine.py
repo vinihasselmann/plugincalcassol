@@ -21,8 +21,10 @@ from typing import List
 # ----------------------------------------------------------------------------
 # Tabelas internas da planilha (iguais às da VP-T — copiadas)
 # ----------------------------------------------------------------------------
-# N63:Q68 — modelo LP -> (PP kgf/m², espessura cm, apoio cm)
+# N62:Q68 — modelo LP -> (PP kgf/m², espessura cm, apoio cm)
+# "0" = sem laje (linha N62:Q62 da planilha; número 0 em C63/C64 — docs/19, SL1).
 LAJES_I = {
+    "0": (0, 0, 0),
     "LP15": (250, 15, 8),
     "LP20": (290, 20, 10),
     "LP26,5": (370, 27, 14),
@@ -426,8 +428,8 @@ def calcular(e: EntradaVPI) -> dict:
         C209, H209 = D134, D140
     else:
         raise ValueError(f"CAA inválida: {e.caa!r} (Erro CAA)")
-    C210 = C209 - C193
-    H210 = H209 - C193
+    C210 = _sub_excel(C209, C193)   # sem laje: momento de serviço ≈ da fase pré-moldada → 0 exato como o Excel (SL2)
+    H210 = _sub_excel(H209, C193)
     C211, H211 = C210 / ws_f, H210 / ws_f
     C212, H212 = C210 / ws_f1, H210 / ws_f1
     C213, H213 = -C210 / wi_f, -H210 / wi_f

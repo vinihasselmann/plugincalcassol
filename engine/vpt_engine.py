@@ -19,8 +19,10 @@ from typing import List
 # ----------------------------------------------------------------------------
 # Tabelas internas da planilha
 # ----------------------------------------------------------------------------
-# N67:Q72 — modelo LP -> (PP kgf/m², espessura cm, apoio cm). ATENÇÃO: LP26,5 = 370 (VP-L usa 340).
+# N66:Q72 — modelo LP -> (PP kgf/m², espessura cm, apoio cm). ATENÇÃO: LP26,5 = 370 (VP-L usa 340).
+# "0" = sem laje (linha N66:Q66 da planilha; número 0 em C67/C68 — docs/19, SL1).
 LAJES_T = {
+    "0": (0, 0, 0),
     "LP15": (250, 15, 8),
     "LP20": (290, 20, 10),
     "LP26,5": (370, 27, 14),
@@ -50,6 +52,9 @@ PSI_T = {"residencial": (0.4, 0.3), "comercial": (0.6, 0.4), "garagem": (0.7, 0.
 
 # Valor usado no lugar de "0 cordoalhas" para evitar #DIV/0! (mesma convenção da VP-L)
 CORD_ZERO_T = 0.0001
+# SL-e (usuário 2026-12-09): T sem laje dos dois lados com capa 0 → a planilha divide por a.cap = 0 (C109; #DIV/0!).
+# O otimizador usa esta capa simbólica no lugar de 0 (como CORD_ZERO); a janela mostra 0. docs/19.
+CAPA_ZERO_T = 0.001
 N_PONTOS = 101   # colunas V…DR dos diagramas (x = 0 … vão, passo vão/100)
 
 
@@ -159,6 +164,11 @@ class EntradaVPT:
     n_ram: float = 2             # C334
     frete: float = 0             # C354
     pontuais: List[CargaPontualT] = field(default_factory=lambda: [CargaPontualT(), CargaPontualT()])   # M2 (extensão)
+    # SL-c (usuário 2026-12-08) — cargas distribuídas digitadas, EXTENSÃO NOSSA (a planilha T não tem as células; a I tem
+    # C56:C58). Mesma convenção da I: g1 → C121, g2 → C123, q → C125. Padrão 0 = cálculo de antes, bit a bit (x + 0 = x).
+    sc_g1: float = 0             # tf/m
+    sc_g2: float = 0             # tf/m
+    sc_q: float = 0              # tf/m
 
 
 def _ulps(x: float) -> int:
@@ -323,11 +333,11 @@ def calcular(e: EntradaVPT) -> dict:
     pp_viga = 2.5 * ac / 100 ** 2                                # C119
     C120 = (pp_viga * e.vao ** 2 / 8) * 10 ** 5                  # kgf·cm
     E120 = C120 / 1000                                           # tf·cm
-    g1 = (pp_e * e.vao_laje_e + pp_d * e.vao_laje_d) / 2000 + pp_viga                 # C121
+    g1 = (pp_e * e.vao_laje_e + pp_d * e.vao_laje_d) / 2000 + pp_viga + e.sc_g1       # C121 (+ SL-c)
     g2 = (E67 * e.vao_laje_e + E68 * e.vao_laje_d) / 2000 + (bf * (capa + hs) - a0) * 2.5 / 10000   # C122
-    g3 = (e.rev_e * 0.5 * (e.vao_laje_e + bf_m) + e.rev_d * 0.5 * (e.vao_laje_d + bf_m)) / 1000 + C82   # C123
+    g3 = (e.rev_e * 0.5 * (e.vao_laje_e + bf_m) + e.rev_d * 0.5 * (e.vao_laje_d + bf_m)) / 1000 + C82 + e.sc_g2   # C123 (+ SL-c)
     qm = e.qm                                                    # C124
-    q = (e.acd_e * e.vao_laje_e + e.acd_d * e.vao_laje_d) / 2000 + bf_m * (e.acd_e + e.acd_d) / 2000   # C125
+    q = (e.acd_e * e.vao_laje_e + e.acd_d * e.vao_laje_d) / 2000 + bf_m * (e.acd_e + e.acd_d) / 2000 + e.sc_q   # C125 (+ SL-c)
     psi1, psi2 = PSI_T[e.uso]                                    # E129, G129
     R.update(C82=C82, C119=pp_viga, C120=C120, E120=E120, C121=g1, C122=g2, C123=g3, C124=qm, C125=q,
              E129=psi1, G129=psi2)
@@ -439,8 +449,8 @@ def calcular(e: EntradaVPT) -> dict:
         C216, H216 = D141, D147
     else:
         raise ValueError(f"CAA inválida: {e.caa!r} (Erro CAA)")
-    C217 = C216 - C200
-    H217 = H216 - C200
+    C217 = _sub_excel(C216, C200)   # sem laje: momento de serviço ≈ da fase pré-moldada → 0 exato como o Excel (SL2)
+    H217 = _sub_excel(H216, C200)
     C218, H218 = C217 / ws_f, H217 / ws_f
     C219, H219 = C217 / ws_f1, H217 / ws_f1
     C220, H220 = -C217 / wi_f, -H217 / wi_f

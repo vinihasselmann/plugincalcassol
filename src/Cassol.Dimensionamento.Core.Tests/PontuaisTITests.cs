@@ -8,6 +8,7 @@ namespace Cassol.Dimensionamento.Core.Tests;
 
 /// <summary>M2 (2026-12-03) — cargas pontuais nas vigas T e I (extensão nossa): paridade com
 /// tests/golden/pontuais_ti.json (motor Python, todas as saídas, e otimizador) — tolerância 1e-9.</summary>
+[Collection(ColecaoPesadosR.Nome)]   // pesado (faixa RI2 −10…+10, 2026-12-09): sem disputar CPU com o teste de tempo da L
 public class PontuaisTITests
 {
     private static readonly JsonObject G = JsonNode.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "golden", "pontuais_ti.json")))!.AsObject();

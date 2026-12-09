@@ -34,7 +34,7 @@
     </Window.Resources>
 
     <DockPanel Margin="10">
-        <GroupBox DockPanel.Dock="Top" Header="Padrões da obra (config/padroes_projeto.json) — valem para vigas L, T e I sem sobrescrita">
+        <GroupBox DockPanel.Dock="Top" Header="Padrões da obra (config/padroes_projeto.json) — valem para vigas L, T, I, R e J sem sobrescrita">
             <StackPanel Orientation="Horizontal">
                 <TextBlock Style="{StaticResource Rot}" Text="CAA"/>
                 <ComboBox Width="60" Margin="0,0,14,0" ItemsSource="{Binding Caas}" SelectedItem="{Binding Caa}"/>
@@ -56,6 +56,26 @@
             <TextBlock Text="{Binding Resumo}" VerticalAlignment="Center" Foreground="#444" TextTrimming="CharacterEllipsis"/>
         </DockPanel>
 
+        <!-- P2 (2026-12-09): telhas W apoiadas em vigas L/R — a carga não entra no cálculo (planilha da L) -->
+        <Border DockPanel.Dock="Bottom" Margin="0,8,0,0" Padding="8,5" Background="#FDE8E4" BorderBrush="#D9826E" BorderThickness="1"
+                Visibility="{Binding TemAvisoCoberturaLR, Converter={StaticResource BoolVis}}">
+            <TextBlock Text="{Binding AvisoCoberturaLR}" TextWrapping="Wrap" Foreground="#8A2A14" MaxHeight="64"/>
+        </Border>
+
+        <!-- P1 (2026-12-09): entradas salvas no projeto (Extensible Storage) reaplicadas ao abrir -->
+        <Border DockPanel.Dock="Bottom" Margin="0,8,0,0" Padding="8,5" Background="#FFF7E0" BorderBrush="#E0C060" BorderThickness="1"
+                Visibility="{Binding TemSalvos, Converter={StaticResource BoolVis}}">
+            <DockPanel>
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Top">
+                    <Button Content="Marca da aba: voltar ao modelo" Height="24" Padding="8,0" Margin="8,0,0,0" Command="{Binding VoltarMarcaCmd}"
+                            ToolTip="Descarta os valores salvos da marca selecionada na aba atual e volta aos valores lidos do modelo"/>
+                    <Button Content="Tudo: voltar ao modelo" Height="24" Padding="8,0" Margin="8,0,0,0" Command="{Binding Salvas.VoltarTudoCmd}"
+                            ToolTip="Descarta todos os valores salvos (ao dimensionar, o projeto passa a guardar só o que estiver diferente do modelo)"/>
+                </StackPanel>
+                <TextBlock Text="{Binding Salvas.Texto}" TextWrapping="Wrap" Foreground="#6A4A00" MaxHeight="64"/>
+            </DockPanel>
+        </Border>
+
         <TabControl SelectedIndex="{Binding Aba}" Background="#F4F5F7">
             <TabItem Visibility="{Binding TemL, Converter={StaticResource BoolVis}}">
                 <TabItem.Header><TextBlock Text="{Binding TituloL}" FontWeight="SemiBold" Margin="6,2"/></TabItem.Header>
@@ -72,6 +92,10 @@
             <TabItem Visibility="{Binding TemR, Converter={StaticResource BoolVis}}">
                 <TabItem.Header><TextBlock Text="{Binding TituloR}" FontWeight="SemiBold" Margin="6,2"/></TabItem.Header>
                 <u:PainelEntradasR DataContext="{Binding R}" Margin="0,8,0,0"/>
+            </TabItem>
+            <TabItem Visibility="{Binding TemJ, Converter={StaticResource BoolVis}}">
+                <TabItem.Header><TextBlock Text="{Binding TituloJ}" FontWeight="SemiBold" Margin="6,2"/></TabItem.Header>
+                <u:PainelEntradasJ DataContext="{Binding J}" Margin="0,8,0,0"/>
             </TabItem>
         </TabControl>
     </DockPanel>

@@ -29,6 +29,8 @@ Iniciado 2026-12-04 (PC de casa). Etapa adiada desde 2026-11-26 para depois das 
 ## Detalhes de implementação
 - Marcas **NÃO PASSA** também geram memorial (melhor tentativa), com observação na aba Plugin; pendentes/erro ficam fora (listadas).
 - T/I com **cargas pontuais** (extensão do plugin): a planilha não tem onde pô-las → observação "NÃO representadas" na aba Plugin.
+- T com **cargas distribuídas SC-G1/G2/Q** (SL-c, extensão do plugin): idem — observação na aba Plugin. Laje "0" (sem laje) em T/I
+  vai como **número 0** em C67/C68 (T) / C63/C64 (I) — texto dava #N/D (docs/19 §SL6).
 - Lajes: observação de continuidade/alvéolos (J13/J14 standby). R: planilha da L com a linha de laje "0".
 - Os testes pesados de memorial rodam na coleção sem paralelismo (`ColecaoPesadosR`) para não derrubar o teste de tempo da L.
 - **A planilha LP (`referencias/LAJE 01 - LP26,5 …xlsx`) passou a ser necessária para compilar** (recurso embutido) — tem que estar no git.
@@ -46,3 +48,17 @@ Memoriais gerados pelo C# para os casos dos goldens, recalculados no Excel (`tes
 | ME3 | Revit `Memorial/MontadorMemoriais.cs` + `ExportadorMemoriais.cs`: botão **"Exportar memorial"** habilitado na janela do Dimensionar vigas (abas L/T/I/R) e novo na do Dimensionar lajes; pasta escolhida → "Memoriais AAAA-MM-DD HHMM" | ✅ código 2026-12-04 |
 | ME4 | `Comandos/GerarMemoriaisCmd` — botão **"Gerar memoriais"** (painel novo "Memoriais"): lê vigas + lajes, dimensiona com as entradas padrão numa janela de progresso, grava (não altera o modelo) | ✅ código 2026-12-04 |
 | ME5 | teste do usuário no Revit/Excel (abrir 2 memoriais de cada tipologia; conferir a aba "Plugin" e o resumo) | 🔶 próxima |
+
+## Telha W (W4, 2026-12-09 — docs/20 §W4)
+- Planilha-modelo = `referencias/REAÇÃO - TERÇAS W.xlsx` (aba Planilha1), embutida como `modelo_w.xlsx`; células C3, C5, C7:C11,
+  C13 (as de `tests/validar_excel_w.py`). Tipo final na aba Plugin. Nome `TERÇA W XX - W53E VÃO=24,34M.xlsx`.
+- "Gerar memoriais" inclui as W e reaplica as entradas salvas no projeto (P1) em todas as tipologias.
+
+## Calha J (2026-12-08, junto com a CL5 — docs/18)
+- Planilha-modelo = `referencias/VIGA 00 - VPJ 00X00.xlsx` (aba **VP-J**), embutida como `modelo_vpj.xlsx`. Células = as de
+  `tests/validar_excel_vpj.py`. **Desde o J1 (2026-12-09):** L + canal K38:K41, lajes C39/F39:H39 (esquerda) e C41/F41:H41
+  (direita; "0" = número 0, como na T/I), capa das lajes K43, SC-G1/SC-G2/SC-Q K44:K46 — tudo célula de entrada; C30 (bf), D39/D41,
+  E39/E41 continuam fórmulas. A J não tem mais o caso "K44 = PROCV sobrescrito" (peso da W): `FormulaSobrescrevivel` ficou vazio
+  (o mecanismo de remover o `xl/calcChain.xml` continua no código, sem uso).
+- Nome: `VIGA XX - VPJ {bw}X{maior lado}.xlsx`; aba Plugin "Viga J (calha, planilha VP-J)", coluna Laje = "LajeE / LajeD · SC-G1/G2/Q".
+- Aceite: 40 casos do golden `vpj_casos.json` (11 com peso digitado) recalculados no Excel 16 → **1 160 células, 0 diferenças**.

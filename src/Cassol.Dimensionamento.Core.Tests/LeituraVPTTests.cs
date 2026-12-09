@@ -16,6 +16,22 @@ public class LeituraVPTTests
     private static readonly LajeLida LA01 = new() { Id = 1, Marca = "LA01", Modelo = "LP26,5", VaoLajeCm = 720, SobrecargaTotal = 800, CapaCm = 7, EstruturaCm = 26.5 };
     private static readonly LajeLida LA00 = new() { Id = 2, Marca = "LA00", Modelo = "LP20", VaoLajeCm = 750, SobrecargaTotal = 400, CapaCm = 5, EstruturaCm = 20 };
 
+    [Fact]
+    public void P2_telhas_W_apoiadas_preenchem_SC_da_marca_e_os_cenarios()   // 2026-12-09
+    {
+        var cw = new Telhas.CargaTelhasW(1.1, 0.7, 0.3, "cobertura: SC-G1/SC-G2/SC-Q = … vindas das telhas W");
+        var g = Assert.Single(AgrupadorVigasT.Agrupar(new[] { Viga(1, LA01, LA00), Viga(2, LA01, LA00) }, Obra, Pt,
+                                                      ids => ids.Contains(2) ? cw : null));
+        Assert.Equal((1.1, 0.7, 0.3), (g.EntradaBase!.ScG1, g.EntradaBase.ScG2, g.EntradaBase.ScQ));
+        Assert.All(g.Cenarios, c => Assert.Equal((1.1, 0.7, 0.3), (c.Entrada.ScG1, c.Entrada.ScG2, c.Entrada.ScQ)));
+        Assert.Contains(cw.Texto, g.Avisos);
+        Assert.True(ResumoResultadoT.Informativo(cw.Texto));
+        var m = EditorEntradasT.Inicial(g, EntradasObra.De(Obra.Base), Obra);
+        Assert.Equal((1.1, 0.7, 0.3), (m.ScG1, m.ScG2, m.ScQ));            // editável na janela
+        var sem = Assert.Single(AgrupadorVigasT.Agrupar(new[] { Viga(1, LA01, LA00) }, Obra, Pt, _ => null));
+        Assert.Equal((0.0, 0.0, 0.0), (sem.EntradaBase!.ScG1, sem.EntradaBase.ScG2, sem.EntradaBase.ScQ));
+    }
+
     private static VigaLidaT Viga(long id, LajeLida? e, LajeLida? d, double comp = 622.46) => new()
     {
         Id = id, Marca = "V02", NomeTipo = "T45-40x25cm", Hp = 45, Bw = 40, H3 = 10, H2 = 10, Hc = 0,
