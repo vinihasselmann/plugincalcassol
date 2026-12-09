@@ -1,6 +1,6 @@
 {
   "_status": "rev. 1 — U1 (2026-12-09): família CASSOL-PREO-Viga-U conferida pela ponte MCP própria (tipos U60/65/70-40, docs/20 §U1). Arquivo próprio da viga U; lido pela mesma classe MapeamentoParametros (mesma pilha da J).",
-  "_convencao": "Mesmo formato do mapeamento da J. Canal em degrau (topo → meio na borda → fundo) convertido em trapézio equivalente (mesma área e profundidade) para a planilha VP-J. O canal da U NÃO é gravado (vem da família); só SEÇÃO-Largura/SEÇÃO-Altura, marca e taxas.",
+  "_convencao": "Mesmo formato do mapeamento da J. Canal em degrau (topo → meio na borda → fundo) convertido em trapézio equivalente (mesma área e profundidade) para a planilha VP-J. O canal da U é editável na janela; tipo novo grava SEÇÃO-Largura/SEÇÃO-Altura, as 5 medidas do degrau, marca e taxas.",
   "vigas": {
     "_descricao": "Categoria Quadro estrutural. Viga U = família CASSOL-PREO-Viga-U (parâmetro de tipo Modelo = 'U'). Seção e canal paramétricos no TIPO.",
     "filtro": {

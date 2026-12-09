@@ -51,7 +51,9 @@ public sealed record TelhaLidaW
 public static class ApoiosTelhaW
 {
     /// <summary>Uma ponta da W sobre o eixo da viga (distância ≤ bw/2 + tol, dentro do comprimento ± tol) e o fundo da W na cota do
-    /// topo da viga (± tol). Cada ponta apoia no máximo numa viga (a mais próxima do eixo).</summary>
+    /// topo da viga (± tol). Cada ponta apoia no máximo numa viga (a mais próxima do eixo). W inclinada (2026-12-09): o fundo é
+    /// avaliado em cada ponta = fundo mais baixo (bbox) + desnível do eixo naquela ponta — antes a cota única do fundo mais baixo
+    /// descartava o apoio da ponta alta (ex.: 30.362, W em J a 1465 e em I a 1505).</summary>
     public static List<ApoioW> Detectar(PontoCm wa, PontoCm wb, double zFundoCm, IReadOnlyList<VigaApoioW> vigas, double tolCm = 30)
     {
         var r = new List<ApoioW>();
@@ -59,11 +61,12 @@ public static class ApoiosTelhaW
         {
             var p = ponta == 0 ? wa : wb;
             var outra = ponta == 0 ? wb : wa;
+            double zPonta = zFundoCm + (p.Z - Math.Min(wa.Z, wb.Z));
             ApoioW? melhor = null;
             double dMelhor = double.MaxValue;
             foreach (var v in vigas)
             {
-                if (Math.Abs(zFundoCm - v.ZTopoCm) > tolCm) continue;
+                if (Math.Abs(zPonta - v.ZTopoCm) > tolCm) continue;
                 double dx = v.B.X - v.A.X, dy = v.B.Y - v.A.Y, comp = Math.Sqrt(dx * dx + dy * dy);
                 if (comp < 1) continue;
                 double ux = dx / comp, uy = dy / comp;

@@ -124,11 +124,11 @@ public static class MontadorMemoriais
                 Resultado = Resultado(r.Status, r.StatusTexto, r.Protensao), Avisos = r.TodosAvisos, Observacoes = Obs(r.Status, r.Mensagem),
                 Versao = Versao,
             };
-            if (l.Grupo.EhU && l.Grupo.Secao is { } su)
+            if (l.Grupo.EhU && l.Grupo.DegrauU is { } du)
             {
                 // U1: viga U = planilha VP-J com o canal em degrau como trapézio equivalente; arquivo "VIGA XX - VPU {bw}X{h}.xlsx"
-                string canal = $"topo {Memoriais.F(su.CanalTopo ?? 0)} → meio {Memoriais.F(su.LarguraMeio ?? 0)} em {Memoriais.F(su.ProfBorda ?? 0)} cm → " +
-                               $"fundo {Memoriais.F(su.CanalFundo ?? 0)}, profundidade {Memoriais.F(su.CanalProf ?? 0)} cm";
+                string canal = $"topo {Memoriais.F(e.CanalTopo)} → meio {Memoriais.F(du.Meio)} em {Memoriais.F(du.ProfBorda)} cm → " +
+                               $"fundo {Memoriais.F(du.Fundo)}, profundidade {Memoriais.F(e.CanalProf)} cm";
                 itens.Add(new ItemMemorial(TipologiaMemorial.U, info, i => Memoriais.GerarU(e, i, canal),
                                            Memoriais.NomeArquivoViga(info.Marca, TipologiaMemorial.U, e.Bw, Math.Max(e.H, e.HMaior))));
                 continue;

@@ -203,10 +203,17 @@ public class LeituraVPJTests
         Assert.Equal(2 * 375.0 / 18 - 24, e.CanalFundo, 9);
         Assert.Contains(g.Avisos, a => a.StartsWith("viga U: canal em degrau"));
 
+        // canal editável (2026-12-09): a janela mostra o degrau real; o cálculo usa o trapézio equivalente
         var m = EditorEntradasJ.Inicial(g, O, Obra);
-        Assert.Equal(e.CanalFundo, m.CanalFundo, 9);
+        Assert.Equal((24.0, 20.0, 10.0, 18.0, 15.0), (m.CanalTopo, m.CanalMeio, m.CanalFundo, m.CanalProf, m.CanalProfBorda));
         Assert.Empty(EditorEntradasJ.Validar(O, m, g));
-        Assert.Contains(EditorEntradasJ.Validar(O, m with { CanalTopo = 26 }, g), x => x.StartsWith("viga U:"));
+        Assert.Equal(e.CanalFundo, EditorEntradasJ.Aplicar(g, O, m).EntradaBase!.CanalFundo, 9);
+        Assert.Contains(EditorEntradasJ.Validar(O, m with { CanalProfBorda = 18 }, g), x => x.StartsWith("viga U:"));
+        Assert.Contains(EditorEntradasJ.Validar(O, m with { CanalMeio = 0 }, g), x => x.StartsWith("viga U:"));
+        var m2 = m with { CanalTopo = 26, CanalMeio = 22, CanalFundo = 12, CanalProf = 20, CanalProfBorda = 16 };
+        var g2e = EditorEntradasJ.Aplicar(g, O, m2);
+        Assert.Equal(PadroesVPJ.CanalEquivalenteU(26, 22, 12, 20, 16).FundoEq, g2e.EntradaBase!.CanalFundo, 9);
+        Assert.Equal(new CanalDegrauU(22, 12, 16), g2e.DegrauU);
 
         // falta a largura do meio → não monta a entrada
         var g2 = Assert.Single(AgrupadorVigasJ.Agrupar(new[] { U(3, 800) with { LarguraMeio = null } }, Obra));
@@ -215,7 +222,7 @@ public class LeituraVPJTests
     }
 
     [Fact]
-    public void U1_plano_de_gravacao_usa_nome_U_e_nao_troca_por_canal()
+    public void U1_plano_de_gravacao_usa_nome_U_e_grava_o_degrau()
     {
         Assert.Equal("U65-40x65cm-V07", PlanoGravacaoJ.NomeTipo(new SecaoJ(40, 65, 65), "V07", ehU: true));
         var g = Assert.Single(AgrupadorVigasJ.Agrupar(new[]
@@ -231,5 +238,16 @@ public class LeituraVPJTests
         Assert.StartsWith("U", a.SecaoDepois);
         if (a.TrocaSecao) Assert.StartsWith("U", a.NomeTipoNovo);
         Assert.Equal(a.SecaoAntes != a.SecaoDepois, a.TrocaSecao);   // o fundo equivalente não conta como "canal editado"
+        Assert.Equal((24.0, 20.0, 10.0, 18.0, 15.0), (a.CanalTopo, a.CanalMeio, a.CanalFundo, a.CanalProf, a.CanalProfBorda));
+
+        // degrau editado → tipo novo U com o canal novo
+        var m = EditorEntradasJ.Inicial(g, O, Obra) with { CanalMeio = 18, CanalFundo = 12 };
+        var g2 = EditorEntradasJ.Aplicar(g, O, m);
+        var rg2 = DimensionadorGrupoJ.Dimensionar(g2, DimensionadorGrupoJ.ComLimites(new ConfigOtimizadorJ(), PadroesVPJ.Limites(Obra)));
+        var a2 = PlanoGravacaoJ.Montar(g2, rg2)!;
+        Assert.True(a2.TrocaSecao);
+        Assert.StartsWith("U", a2.NomeTipoNovo);
+        Assert.EndsWith("-V07", a2.NomeTipoNovo);
+        Assert.Equal((18.0, 12.0, 15.0), (a2.CanalMeio, a2.CanalFundo, a2.CanalProfBorda));
     }
 }

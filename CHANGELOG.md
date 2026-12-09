@@ -1,9 +1,16 @@
 # Changelog
 
+## 2026-12-09 (correção — W inclinada não apoiava na viga I)
+- Relato do usuário: a I não recebia SC-G1/G2/Q das W (a J recebia). Causa (modelo 30.362): a W é inclinada (eixo de z 1518 a 1558);
+  o detector comparava o fundo **mais baixo** da W (1465, ponta da J) com o topo de todas as vigas → na ponta alta (I, topo 1505) a
+  diferença de 40 cm passava da tolerância de 30 cm. Agora o fundo é avaliado **em cada ponta** (fundo mais baixo + desnível do eixo)
+  em `ApoiosTelhaW.Detectar` (W/T/I) e no `LeitorVigasJ`. Teste `LeituraWTests.W_inclinada_…`. 1 544 xUnit.
+
 ## 2026-12-09 (U1 — viga U)
 - Viga **U** (`CASSOL-PREO-Viga-U`) entra na aba J do "Dimensionar vigas" com a mesma pilha da J (motor, otimizador, planilha VPJ):
-  canal em degrau convertido em trapézio equivalente (mesmo topo, profundidade e área — 24/20/10 → fundo 17,667). Canal fixo pela
-  família; tipo novo `U{h}-{bw}x{h}cm-{marca}` grava só largura/altura; memorial `VIGA XX - VPU …` com observação do canal.
+  canal em degrau convertido em trapézio equivalente (mesmo topo, profundidade e área — 24/20/10 → fundo 17,667). Canal **editável**
+  (5 medidas do degrau, como a J — pedido do usuário); tipo novo `U{h}-{bw}x{h}cm-{marca}` grava seção + degrau; memorial
+  `VIGA XX - VPU …` com observação do canal.
   `config/mapeamento_parametros_vpu.json`. 1 543 xUnit. Detalhes: docs/20 §U1.
 
 ## 2026-12-09 (W4 — memorial da telha W)

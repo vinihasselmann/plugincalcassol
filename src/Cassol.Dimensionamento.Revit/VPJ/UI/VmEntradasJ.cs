@@ -17,7 +17,7 @@ public sealed class VmMarcaJ : Observavel
     private readonly VmEntradasJ _dono;
     private bool _sobrescrever, _parede;
     private string _caa = "II", _fck = "", _fckj = "", _fckCp = "", _vao = "", _uso = "comercial", _hPar = "",
-                   _topo = "", _fundo = "", _prof = "",
+                   _topo = "", _fundo = "", _prof = "", _meio = "", _borda = "",
                    _lajeE = "0", _vaoE = "", _revE = "", _acdE = "", _lajeD = "0", _vaoD = "", _revD = "", _acdD = "",
                    _capaLaje = "", _scG1 = "", _scG2 = "", _scQ = "";
 
@@ -32,11 +32,24 @@ public sealed class VmMarcaJ : Observavel
     }
 
     public bool Editavel => Grupo.EntradaBase is not null;
-    /// <summary>U1: o canal da viga U vem da família (degrau → trapézio equivalente) e não é editável.</summary>
-    public bool CanalEditavel => Editavel && !Grupo.EhU;
+    /// <summary>Canal editável na J e na U (2026-12-09: o canal da J/U varia; na U, degrau → trapézio equivalente no cálculo).</summary>
+    public bool CanalEditavel => Editavel;
+    public bool EhU => Grupo.EhU;
+    public System.Windows.Visibility VisU => Grupo.EhU ? System.Windows.Visibility.Visible : System.Windows.Visibility.Collapsed;
     public string TituloCanal => Grupo.EhU
-        ? "Canal da viga U (cm) — fixo pela família; degrau convertido em trapézio equivalente de mesma área (fundo equivalente abaixo)"
+        ? "Canal da viga U em degrau (cm) — editar cria tipo novo; no cálculo vira trapézio equivalente de mesma área e profundidade"
         : "Canal da calha (cm) — editar cria tipo novo (a altura do fundo acompanha a profundidade)";
+    public string CanalEquivalenteTexto
+    {
+        get
+        {
+            if (!Grupo.EhU) return "";
+            double t = Num.LerOuZero(CanalTopo), m = Num.LerOuZero(CanalMeio), f = Num.LerOuZero(CanalFundo), p = Num.LerOuZero(CanalProf), b = Num.LerOuZero(CanalProfBorda);
+            if (t <= 0 || m <= 0 || f <= 0 || p <= 0 || b <= 0 || b >= p) return "trapézio equivalente: —";
+            var (fe, area) = PadroesVPJ.CanalEquivalenteU(t, m, f, p, b);
+            return $"trapézio equivalente: topo {Num.Txt(t)} / fundo {Num.Txt(Math.Round(fe, 2))} cm (área {Num.Txt(Math.Round(area, 1))} cm²)";
+        }
+    }
     public string Rotulo => Grupo.Rotulo;
     public int NPecas => Grupo.Instancias.Count;
     public string Tipo => Grupo.Secao?.NomeTipo ?? "";
@@ -75,6 +88,9 @@ public sealed class VmMarcaJ : Observavel
     public string CanalTopo { get => _topo; set { if (Definir(ref _topo, value)) Alterou(); } }
     public string CanalFundo { get => _fundo; set { if (Definir(ref _fundo, value)) Alterou(); } }
     public string CanalProf { get => _prof; set { if (Definir(ref _prof, value)) Alterou(); } }
+    /// <summary>Viga U: largura do meio e profundidade da borda do degrau.</summary>
+    public string CanalMeio { get => _meio; set { if (Definir(ref _meio, value)) Alterou(); } }
+    public string CanalProfBorda { get => _borda; set { if (Definir(ref _borda, value)) Alterou(); } }
     /// <summary>"0" = sem laje: ao escolher, zera vão/revestimento/acidental do lado (editáveis depois) — como na T/I.</summary>
     public string LajeE { get => _lajeE; set { if (Definir(ref _lajeE, value)) { if (value == EditorEntradasJ.SemLaje) { VaoLajeECm = "0"; RevE = "0"; AcdE = "0"; } Alterou(); } } }
     public string VaoLajeECm { get => _vaoE; set { if (Definir(ref _vaoE, value)) Alterou(); } }
@@ -99,6 +115,7 @@ public sealed class VmMarcaJ : Observavel
         _caa = m.Caa; _fck = Num.Txt(m.Fck); _fckj = Num.Txt(m.Fckj); _fckCp = Num.Txt(m.FckCp);
         _vao = m.VaoCm > 0 ? Num.Txt(m.VaoCm) : ""; _uso = m.Uso;
         _topo = Num.Txt(m.CanalTopo); _fundo = Num.Txt(m.CanalFundo); _prof = Num.Txt(m.CanalProf);
+        _meio = Num.Txt(m.CanalMeio); _borda = Num.Txt(m.CanalProfBorda);
         _lajeE = m.LajeE; _vaoE = Num.Txt(m.VaoLajeECm); _revE = Num.Txt(m.RevE); _acdE = Num.Txt(m.AcdE);
         _lajeD = m.LajeD; _vaoD = Num.Txt(m.VaoLajeDCm); _revD = Num.Txt(m.RevD); _acdD = Num.Txt(m.AcdD);
         _capaLaje = Num.Txt(m.CapaLaje); _scG1 = Num.Txt(m.ScG1); _scG2 = Num.Txt(m.ScG2); _scQ = Num.Txt(m.ScQ);
@@ -118,7 +135,7 @@ public sealed class VmMarcaJ : Observavel
     public Action Instantaneo()
     {
         var c = (_sobrescrever, _caa, _fck, _fckj, _fckCp, _vao, _uso);
-        var canal = (_topo, _fundo, _prof);
+        var canal = (_topo, _fundo, _prof, _meio, _borda);
         var lajes = (_lajeE, _vaoE, _revE, _acdE, _lajeD, _vaoD, _revD, _acdD);
         var cargas = (_capaLaje, _scG1, _scG2, _scQ, _parede, _hPar);
         var pts = Pontuais.Select(p => (p.X, p.G1, p.G2, p.Q)).ToList();
@@ -126,7 +143,7 @@ public sealed class VmMarcaJ : Observavel
         {
             for (int i = 0; i < pts.Count; i++) (Pontuais[i].X, Pontuais[i].G1, Pontuais[i].G2, Pontuais[i].Q) = pts[i];
             (_sobrescrever, _caa, _fck, _fckj, _fckCp, _vao, _uso) = c;
-            (_topo, _fundo, _prof) = canal;
+            (_topo, _fundo, _prof, _meio, _borda) = canal;
             (_lajeE, _vaoE, _revE, _acdE, _lajeD, _vaoD, _revD, _acdD) = lajes;
             (_capaLaje, _scG1, _scG2, _scQ, _parede, _hPar) = cargas;
             Avisar(string.Empty);
@@ -136,7 +153,7 @@ public sealed class VmMarcaJ : Observavel
 
     public void Alterou()
     {
-        Avisar(nameof(Erros)); Avisar(nameof(TemErros));
+        Avisar(nameof(Erros)); Avisar(nameof(TemErros)); Avisar(nameof(CanalEquivalenteTexto));
         Alterada?.Invoke(this, EventArgs.Empty);
     }
 
@@ -147,6 +164,7 @@ public sealed class VmMarcaJ : Observavel
         Marca = Rotulo, SobrescreverObra = SobrescreverObra, Caa = Caa, Fck = Num.Ler(Fck), Fckj = Num.Ler(Fckj), FckCp = Num.Ler(FckCp),
         VaoCm = Num.TryLer(VaoCm, out var v) ? v : 0, Uso = Uso,
         CanalTopo = Num.LerOuZero(CanalTopo), CanalFundo = Num.LerOuZero(CanalFundo), CanalProf = Num.LerOuZero(CanalProf),
+        CanalMeio = Num.LerOuZero(CanalMeio), CanalProfBorda = Num.LerOuZero(CanalProfBorda),
         LajeE = LajeE, VaoLajeECm = Num.LerOuZero(VaoLajeECm), RevE = Num.LerOuZero(RevE), AcdE = Num.LerOuZero(AcdE),
         LajeD = LajeD, VaoLajeDCm = Num.LerOuZero(VaoLajeDCm), RevD = Num.LerOuZero(RevD), AcdD = Num.LerOuZero(AcdD),
         CapaLaje = Num.LerOuZero(CapaLaje), ScG1 = Num.LerOuZero(ScG1), ScG2 = Num.LerOuZero(ScG2), ScQ = Num.LerOuZero(ScQ),
@@ -168,6 +186,7 @@ public sealed class VmMarcaJ : Observavel
             if (SobrescreverObra) { N1("fck", Fck); N1("fckj", Fckj); N1("fck capa", FckCp); }
             if (!string.IsNullOrWhiteSpace(VaoCm)) N1("vão", VaoCm);
             N1("largura do topo do canal", CanalTopo); N1("largura do fundo do canal", CanalFundo); N1("profundidade do canal", CanalProf);
+            if (Grupo.EhU) { N1("largura do meio do canal", CanalMeio); N1("profundidade da borda", CanalProfBorda); }
             N1("vão da laje esq.", VaoLajeECm, true); N1("revest. esq.", RevE, true); N1("acidental esq.", AcdE, true);
             N1("vão da laje dir.", VaoLajeDCm, true); N1("revest. dir.", RevD, true); N1("acidental dir.", AcdD, true);
             N1("capa das lajes", CapaLaje, true); N1("SC-G1", ScG1, true); N1("SC-G2", ScG2, true); N1("SC-Q", ScQ, true);

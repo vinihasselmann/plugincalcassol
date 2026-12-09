@@ -138,4 +138,17 @@ public class LeituraWTests
         Assert.Null(CargasW.PorMarca(new long[] { 99 }, pv));
         Assert.Null(CargasW.Reacao(new TelhaLidaW { NomeTipo = "X", ComprimentoCm = 2000 }));
     }
+
+    [Fact]
+    public void W_inclinada_apoia_nas_duas_pontas_com_o_fundo_de_cada_ponta()   // 30.362: J a 1465, I a 1505 (2026-12-09)
+    {
+        var jb = new VigaApoioW { Id = 1, Tipologia = "J", Marca = "V02", A = new(0, 2434, 0), B = new(1000, 2434, 0), ZTopoCm = 1465, BwCm = 40 };
+        var ia = new VigaApoioW { Id = 3, Tipologia = "I", Marca = "V01", A = new(0, 0, 0), B = new(1000, 0, 0), ZTopoCm = 1505, BwCm = 40 };
+        PontoCm a = new(300, 2434, 1518), b = new(300, 0, 1558);          // eixo no topo da W (53 cm): sobe 40 cm até a I
+        var apoios = ApoiosTelhaW.Detectar(a, b, 1465, new[] { jb, ia });
+        Assert.Equal(new[] { "I", "J" }, apoios.Select(x => x.Tipologia).OrderBy(t => t));
+        var porViga = CargasW.PorViga(new[] { new TelhaLidaW { Id = 9, NomeTipo = "W53E-125x53cm_TERÇA 02", ComprimentoCm = 2434, A = a, B = b,
+                                                               ZFundoCm = 1465, Apoios = apoios } });
+        Assert.True(porViga.ContainsKey(3) && porViga[3].G1 > 0);
+    }
 }

@@ -27,13 +27,17 @@ public static class GravadorResultadosJ
     public static ResultadoGravacao Gravar(Document doc, MapeamentoParametros mapa, IReadOnlyList<AlteracaoMarcaJ> alteracoes,
                                            MapeamentoParametros? mapaU = null)
     {
-        // U1: viga U grava só SEÇÃO-Largura/SEÇÃO-Altura, marca e taxas (o canal vem da família e não é alterado).
+        // U1: viga U grava SEÇÃO-Largura/SEÇÃO-Altura + canal em degrau (topo, meio, fundo, profundidade, profundidade da borda),
+        // marca e taxas.
         var pU = mapaU is null ? null : new
         {
             Bw = mapaU.Campo("viga", "bw"), H = mapaU.Campo("viga", "h"), Marca = mapaU.Campo("viga", "marca_tipo"),
             CA = mapaU.Campo("viga", "taxa_passiva"), CP = mapaU.Campo("viga", "taxa_protendida"),
+            Topo = mapaU.Campo("viga", "canal_topo"), Meio = mapaU.Campo("viga", "canal_meio"), Fundo = mapaU.Campo("viga", "canal_fundo"),
+            Prof = mapaU.Campo("viga", "canal_prof"), Borda = mapaU.Campo("viga", "canal_prof_borda"),
         };
-        if (alteracoes.Any(a => a.EhU) && (pU is null || pU.Bw is null || pU.H is null || pU.Marca is null || pU.CA is null || pU.CP is null))
+        if (alteracoes.Any(a => a.EhU) && (pU is null || pU.Bw is null || pU.H is null || pU.Marca is null || pU.CA is null || pU.CP is null
+                                           || pU.Topo is null || pU.Meio is null || pU.Fundo is null || pU.Prof is null || pU.Borda is null))
             return new ResultadoGravacao(false, 0, 0, 0, "", Array.Empty<string>(), "mapeamento da viga U (mapeamento_parametros_vpu.json) ausente ou incompleto");
         ParametroMapeado C(string campo) => mapa.Campo("viga", campo)
             ?? throw new InvalidOperationException($"mapeamento da J sem o campo \"{campo}\"");
@@ -79,6 +83,11 @@ public static class GravadorResultadosJ
                     {
                         DefinirCm(alvo, pU!.Bw!, a.Bw, a.Marca);
                         DefinirCm(alvo, pU.H!, a.HMenor, a.Marca);
+                        DefinirCm(alvo, pU.Topo!, a.CanalTopo, a.Marca);
+                        DefinirCm(alvo, pU.Meio!, a.CanalMeio, a.Marca);
+                        DefinirCm(alvo, pU.Fundo!, a.CanalFundo, a.Marca);
+                        DefinirCm(alvo, pU.Prof!, a.CanalProf, a.Marca);
+                        DefinirCm(alvo, pU.Borda!, a.CanalProfBorda, a.Marca);
                     }
                     else
                     {

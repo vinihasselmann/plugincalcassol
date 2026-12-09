@@ -21,6 +21,10 @@ public sealed record EntradasMarcaJ
     public double CanalTopo { get; init; }
     public double CanalFundo { get; init; }
     public double CanalProf { get; init; }
+    /// <summary>Viga U (2026-12-09, canal editável como na J): largura do meio e profundidade da borda do degrau. Na U,
+    /// <see cref="CanalFundo"/> é o fundo REAL do degrau; o trapézio equivalente é calculado em <see cref="EditorEntradasJ.Entrada"/>.</summary>
+    public double CanalMeio { get; init; }
+    public double CanalProfBorda { get; init; }
     // lajes apoiadas (C39:H39 esquerda, C41:H41 direita; vão em cm na janela) e capa das lajes (K43)
     public string LajeE { get; init; } = "0";
     public double VaoLajeECm { get; init; }
@@ -57,7 +61,8 @@ public static class EditorEntradasJ
         {
             Marca = g.Rotulo, Caa = obra.Caa, Fck = obra.Fck, Fckj = obra.Fckj, FckCp = obra.FckCp,
             VaoCm = Math.Round((g.EntradaBase?.Vao ?? 0) * 100, 2), Uso = padroes.Base.Uso,
-            CanalTopo = s?.CanalTopo ?? b.CanalTopo, CanalFundo = g.EhU ? b.CanalFundo : s?.CanalFundo ?? b.CanalFundo, CanalProf = s?.CanalProf ?? b.CanalProf,
+            CanalTopo = s?.CanalTopo ?? b.CanalTopo, CanalFundo = s?.CanalFundo ?? b.CanalFundo, CanalProf = s?.CanalProf ?? b.CanalProf,
+            CanalMeio = g.EhU ? s?.LarguraMeio ?? 0 : 0, CanalProfBorda = g.EhU ? s?.ProfBorda ?? 0 : 0,
             LajeE = b.LajeE, VaoLajeECm = Math.Round(b.VaoLajeE * 100, 2), RevE = b.RevE, AcdE = b.AcdE,
             LajeD = b.LajeD, VaoLajeDCm = Math.Round(b.VaoLajeD * 100, 2), RevD = b.RevD, AcdD = b.AcdD,
             CapaLaje = b.CapaLaje, ScG1 = b.ScG1, ScG2 = b.ScG2, ScQ = b.ScQ,
@@ -76,9 +81,13 @@ public static class EditorEntradasJ
         if (m.VaoCm <= 0) e.Add("informe o vão de cálculo");
         if (!TabelasVPJ.Usos.ContainsKey(m.Uso)) e.Add($"uso \"{m.Uso}\" inválido");
         if (m.CanalTopo <= 0 || m.CanalFundo <= 0 || m.CanalProf <= 0) e.Add("canal: larguras e profundidade precisam ser > 0");
-        if (g is { EhU: true, EntradaBase: { } bu }
-            && (Math.Abs(m.CanalTopo - bu.CanalTopo) > 1e-6 || Math.Abs(m.CanalFundo - bu.CanalFundo) > 1e-6 || Math.Abs(m.CanalProf - bu.CanalProf) > 1e-6))
-            e.Add("viga U: o canal em degrau vem da família (trapézio equivalente) — não é editável; altere o tipo no Revit");
+        if (g?.EhU == true)
+        {
+            if (m.CanalMeio <= 0 || m.CanalProfBorda <= 0) e.Add("viga U: largura do meio e profundidade da borda precisam ser > 0");
+            else if (m.CanalProfBorda >= m.CanalProf) e.Add($"viga U: profundidade da borda {F(m.CanalProfBorda)} ≥ profundidade do canal {F(m.CanalProf)}");
+            else if (m.CanalProf > 0 && PadroesVPJ.CanalEquivalenteU(m.CanalTopo, m.CanalMeio, m.CanalFundo, m.CanalProf, m.CanalProfBorda).FundoEq <= 0)
+                e.Add("viga U: canal em degrau sem trapézio equivalente (fundo equivalente ≤ 0) — confira as larguras");
+        }
         if (g?.Secao is { Bw: double bw } && m.CanalTopo >= bw) e.Add($"canal: largura do topo {F(m.CanalTopo)} ≥ largura da calha {F(bw)}");
         if (g?.Secao is { HMenor: double h } && m.CanalProf >= h) e.Add($"canal: profundidade {F(m.CanalProf)} ≥ lado menor {F(h)}");
         foreach (var (lado, mod, vao, rev, acd) in new[] { ("esquerda", m.LajeE, m.VaoLajeECm, m.RevE, m.AcdE),
@@ -101,13 +110,14 @@ public static class EditorEntradasJ
         return e;
     }
 
-    public static EntradaVPJ Entrada(EntradaVPJ baseE, EntradasObra obra, EntradasMarcaJ m)
+    public static EntradaVPJ Entrada(EntradaVPJ baseE, EntradasObra obra, EntradasMarcaJ m, bool ehU = false)
     {
+        double fundo = ehU ? PadroesVPJ.CanalEquivalenteU(m.CanalTopo, m.CanalMeio, m.CanalFundo, m.CanalProf, m.CanalProfBorda).FundoEq : m.CanalFundo;
         var o = m.SobrescreverObra ? new EntradasObra { Caa = m.Caa, Fck = m.Fck, Fckj = m.Fckj, FckCp = m.FckCp } : obra;
         return baseE with
         {
             Caa = o.Caa, Fck = o.Fck, Fckj = o.Fckj, FckCp = o.FckCp, Vao = m.VaoCm / 100.0, Uso = m.Uso,
-            CanalTopo = m.CanalTopo, CanalFundo = m.CanalFundo, CanalProf = m.CanalProf,
+            CanalTopo = m.CanalTopo, CanalFundo = fundo, CanalProf = m.CanalProf,
             LajeE = m.LajeE, VaoLajeE = m.VaoLajeECm / 100.0, RevE = m.RevE, AcdE = m.AcdE,
             LajeD = m.LajeD, VaoLajeD = m.VaoLajeDCm / 100.0, RevD = m.RevD, AcdD = m.AcdD,
             CapaLaje = m.CapaLaje, ScG1 = m.ScG1, ScG2 = m.ScG2, ScQ = m.ScQ,
@@ -125,7 +135,8 @@ public static class EditorEntradasJ
         return new GrupoVigaJ
         {
             Marca = g.Marca, Instancias = g.Instancias, Histograma = g.Histograma, VaoCm = m.VaoCm, Secao = g.Secao,
-            EntradaBase = Entrada(g.EntradaBase, obra, m), Cobertura = g.Cobertura, Avisos = g.Avisos,
+            EntradaBase = Entrada(g.EntradaBase, obra, m, g.EhU), Cobertura = g.Cobertura, Avisos = g.Avisos,
+            CanalU = g.EhU ? new CanalDegrauU(m.CanalMeio, m.CanalFundo, m.CanalProfBorda) : null,
         };
     }
 }

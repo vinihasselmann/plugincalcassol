@@ -78,9 +78,16 @@ public sealed class GrupoVigaJ
     public (LajeLida? E, LajeLida? D) Lajes { get; init; }
     public required IReadOnlyList<string> Avisos { get; init; }
     public bool Pronto => EntradaBase is { Vao: > 0 };
-    /// <summary>U1: marca de viga U (canal em degrau → trapézio equivalente; canal não editável).</summary>
+    /// <summary>U1: marca de viga U (canal em degrau → trapézio equivalente; editável como o da J).</summary>
     public bool EhU => Secao?.EhU == true;
+    /// <summary>U: degrau das entradas (largura do meio, fundo real, profundidade da borda); null = o do modelo (<see cref="Secao"/>).</summary>
+    public CanalDegrauU? CanalU { get; init; }
+    /// <summary>U: degrau em uso (editado ou do modelo).</summary>
+    public CanalDegrauU? DegrauU => !EhU ? null : CanalU ?? (Secao is { LarguraMeio: double m, CanalFundo: double f, ProfBorda: double b } ? new CanalDegrauU(m, f, b) : null);
 }
+
+/// <summary>Degrau do canal da viga U (cm): largura no fim da borda, largura do fundo real e profundidade da borda.</summary>
+public sealed record CanalDegrauU(double Meio, double Fundo, double ProfBorda);
 
 /// <summary>Padrões da J: obra (CAA, fck, fckj, fck capa, uso) + planilha VP-J (capa 0) + sem laje nos dois lados (as lajes
 /// detectadas no modelo entram no agrupamento — J2).</summary>

@@ -28,8 +28,12 @@ public sealed record AlteracaoMarcaJ
     public double TaxaCPCalculada { get; init; }
     public double TaxaCA { get; init; }
     public double TaxaCP { get; init; }
-    /// <summary>U1: viga U — grava só SEÇÃO-Largura/SEÇÃO-Altura (o canal em degrau é da família) e o nome "U{h}-{bw}x{h}cm".</summary>
+    /// <summary>U1: viga U — grava SEÇÃO-Largura/SEÇÃO-Altura e o canal em degrau (CALHA-Largura do Topo/Meio/Fundo,
+    /// CALHA-Profundidade, CALHA-Profundidade da Borda); nome "U{h}-{bw}x{h}cm". Na U, <see cref="CanalFundo"/> = fundo real.</summary>
     public bool EhU { get; init; }
+    public double CanalMeio { get; init; }
+    public double CanalProf { get; init; }
+    public double CanalProfBorda { get; init; }
 }
 
 /// <summary>Plano de gravação e log CSV da J (log próprio, como T/I/R).</summary>
@@ -51,7 +55,10 @@ public static class PlanoGravacaoJ
         if (r is null || !r.Passou || r.Secao is null || r.Calc is null || r.Entrada is null) return null;
         var e = r.Entrada;
         var s = g.Secao;
-        bool canalMudou = !g.EhU && s is not null && (s.CanalTopo != e.CanalTopo || s.CanalFundo != e.CanalFundo || s.CanalProf != e.CanalProf);
+        var u = g.DegrauU;
+        bool canalMudou = s is not null && (g.EhU
+            ? u is not null && (s.CanalTopo != e.CanalTopo || s.CanalProf != e.CanalProf || s.LarguraMeio != u.Meio || s.CanalFundo != u.Fundo || s.ProfBorda != u.ProfBorda)
+            : s.CanalTopo != e.CanalTopo || s.CanalFundo != e.CanalFundo || s.CanalProf != e.CanalProf);
         bool troca = (r.SecaoOriginal.Length > 0 && r.Secao.TipoRevit != r.SecaoOriginal) || canalMudou;
         return new AlteracaoMarcaJ
         {
@@ -61,7 +68,8 @@ public static class PlanoGravacaoJ
             SecaoAntes = g.EhU && r.SecaoOriginal.StartsWith('J') ? "U" + r.SecaoOriginal[1..] : r.SecaoOriginal,
             SecaoDepois = TipoRevit(r.Secao, g.EhU), TrocaSecao = troca, EhU = g.EhU,
             Bw = r.Secao.Bw, HMenor = r.Secao.H, HMaior = r.Secao.HMaior,
-            CanalTopo = e.CanalTopo, CanalFundo = e.CanalFundo, AlturaFundo = r.Secao.H - e.CanalProf,
+            CanalTopo = e.CanalTopo, CanalFundo = g.EhU && u is not null ? u.Fundo : e.CanalFundo, AlturaFundo = r.Secao.H - e.CanalProf,
+            CanalMeio = u?.Meio ?? 0, CanalProf = e.CanalProf, CanalProfBorda = u?.ProfBorda ?? 0,
             NomeTipoNovo = troca ? NomeTipo(r.Secao, g.Marca, g.EhU) : "",
             TaxaCACalculada = r.Calc.TxPassiva, TaxaCPCalculada = r.Calc.TxProt,
             TaxaCA = PlanoGravacao.ArredondarCA(r.Calc.TxPassiva),

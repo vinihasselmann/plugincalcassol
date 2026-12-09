@@ -162,6 +162,11 @@ a persistência antes do auto-preenchimento porque o valor salvo tem que prevale
   360 memoriais, 46 160 células comparadas, **0 diferenças** (pior erro relativo 5e-15; `tests/validar_memorial.py --recalculador excel`).
 - Testes: `MemoriaisTests.Telha_W_preenche_a_planilha_REACAO_e_a_aba_Plugin` + W nos casos dos goldens.
 
+## Correção — W inclinada (2026-12-09)
+- A I não recebia as cargas das W no 30.362: W inclinada, apoio da ponta alta descartado (fundo avaliado só na cota mais baixa).
+  Corrigido: fundo por ponta = fundo mais baixo (bbox) + desnível do eixo naquela ponta (`ApoiosTelhaW.Detectar` e `LeitorVigasJ`).
+  Vale para a janela das W (apoios), T/I (SC automáticas) e J.
+
 ## U1 — código feito (2026-12-09) → 🔶 teste no Revit
 - **Rota**: a U entra na **mesma pilha da J** (aba J do "Dimensionar vigas" — título "Vigas calha J / U" quando há U —, motor,
   otimizador, limites "J" e planilha VPJ). Nada da L/J mudou de resultado (goldens J intocados).
@@ -172,13 +177,16 @@ a persistência antes do auto-preenchimento porque o valor salvo tem que prevale
 - **Leitura**: família `CASSOL-PREO-Viga-U` (Modelo "U"), `config/mapeamento_parametros_vpu.json` (conferido pela ponte MCP:
   SEÇÃO-Largura, SEÇÃO-Altura, CALHA-Largura do Topo/Meio/Fundo, CALHA-Profundidade, CALHA-Profundidade da Borda; Espessura da
   Borda é fórmula). Altura única = lados menor e maior; altura do fundo = h − profundidade. Terças W e lajes como na J.
-- **Canal da U não editável** na janela (desvio consciente de DU1 "editável": o degrau tem 5 parâmetros e o trapézio
-  equivalente não volta para a família de forma única) — para outro canal, trocar o tipo no Revit. A validação recusa edição.
-- **Gravação**: TAXA-CA/TAXA-CP no tipo; seção trocada → tipo novo `U{h}-{bw}x{h}cm-{marca}` (duplicado do tipo da peça, grava
-  só SEÇÃO-Largura e SEÇÃO-Altura + Marca de tipo; o canal segue o tipo duplicado). Log CSV = o da J.
+- **Canal da U editável** (usuário 2026-12-09: "a J e a U são a mesma viga e podem ter diversos tipos de canal" — confirma DU1):
+  a janela mostra o degrau real (largura do topo, do meio, do fundo, profundidade, profundidade da borda) + o trapézio equivalente
+  calculado ao vivo; validação: meio/borda > 0, borda < profundidade, fundo equivalente > 0. `EntradasMarcaJ.CanalMeio/CanalProfBorda`,
+  `GrupoVigaJ.CanalU/DegrauU`. (Na 1ª versão do U1 o canal era fixo — revertido.)
+- **Gravação**: TAXA-CA/TAXA-CP no tipo; seção ou degrau trocados → tipo novo `U{h}-{bw}x{h}cm-{marca}` (duplicado do tipo da
+  peça) com SEÇÃO-Largura, SEÇÃO-Altura, CALHA-Largura do Topo/Meio/Fundo, CALHA-Profundidade, CALHA-Profundidade da Borda e Marca
+  de tipo. Log CSV = o da J.
 - **Memorial**: planilha VPJ (aba VP-J) com o fundo equivalente em K39; aba Plugin "Viga U (canal em degrau, planilha VP-J)" +
   observação com o canal real; arquivo `VIGA XX - VPU {bw}X{h}.xlsx`. Renumerar já tratava a U (D10/D11).
-- Testes: `LeituraVPJTests.U1_*` (3) + `MemoriaisTests.Viga_U_usa_a_planilha_VPJ_com_observacao_do_canal_equivalente`. 1 543 xUnit.
+- Testes: `LeituraVPJTests.U1_*` (3, com edição do degrau) + `MemoriaisTests.Viga_U_usa_a_planilha_VPJ_com_observacao_do_canal_equivalente`.
 - **Teste no Revit (U2)**: modelo com U (o 30.352-01 só tem os tipos U60/65/70-40, sem peças) — colocar uma U, rodar "Dimensionar
   vigas", conferir o aviso do canal, Aplicar (tipo novo U…-marca) e o memorial VPU.
 

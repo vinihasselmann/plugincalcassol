@@ -102,13 +102,22 @@
                     </GroupBox>
 
                     <GroupBox Header="{Binding TituloCanal}">
-                        <StackPanel Orientation="Horizontal" IsEnabled="{Binding CanalEditavel}">
-                            <TextBlock Style="{StaticResource Rot}" Text="largura do topo"/>
-                            <TextBox Style="{StaticResource Num}" Text="{Binding CanalTopo, UpdateSourceTrigger=PropertyChanged}"/>
-                            <TextBlock Style="{StaticResource Rot}" Text="largura do fundo"/>
-                            <TextBox Style="{StaticResource Num}" Text="{Binding CanalFundo, UpdateSourceTrigger=PropertyChanged}"/>
-                            <TextBlock Style="{StaticResource Rot}" Text="profundidade"/>
-                            <TextBox Style="{StaticResource Num}" Text="{Binding CanalProf, UpdateSourceTrigger=PropertyChanged}"/>
+                        <StackPanel IsEnabled="{Binding CanalEditavel}">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Style="{StaticResource Rot}" Text="largura do topo"/>
+                                <TextBox Style="{StaticResource Num}" Text="{Binding CanalTopo, UpdateSourceTrigger=PropertyChanged}"/>
+                                <TextBlock Style="{StaticResource Rot}" Text="largura do meio" Visibility="{Binding VisU}"/>
+                                <TextBox Style="{StaticResource Num}" Text="{Binding CanalMeio, UpdateSourceTrigger=PropertyChanged}" Visibility="{Binding VisU}"/>
+                                <TextBlock Style="{StaticResource Rot}" Text="largura do fundo"/>
+                                <TextBox Style="{StaticResource Num}" Text="{Binding CanalFundo, UpdateSourceTrigger=PropertyChanged}"/>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
+                                <TextBlock Style="{StaticResource Rot}" Text="profundidade"/>
+                                <TextBox Style="{StaticResource Num}" Text="{Binding CanalProf, UpdateSourceTrigger=PropertyChanged}"/>
+                                <TextBlock Style="{StaticResource Rot}" Text="profundidade da borda" Visibility="{Binding VisU}"/>
+                                <TextBox Style="{StaticResource Num}" Text="{Binding CanalProfBorda, UpdateSourceTrigger=PropertyChanged}" Visibility="{Binding VisU}"/>
+                            </StackPanel>
+                            <TextBlock Text="{Binding CanalEquivalenteTexto}" Foreground="#555" Margin="0,4,0,0" Visibility="{Binding VisU}"/>
                         </StackPanel>
                     </GroupBox>
 

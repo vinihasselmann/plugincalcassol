@@ -170,9 +170,10 @@ public static class LeitorVigasJ
         double zTopo = RevitParametros.PesParaCm(bb.Max.Z);
         foreach (var w in tercas)
         {
-            if (Math.Abs(w.ZFundoCm - zTopo) > tol) continue;
             foreach (var (p, outra) in new[] { (w.A, w.B), (w.B, w.A) })
             {
+                // W inclinada: fundo na ponta = fundo mais baixo + desnível do eixo (como ApoiosTelhaW.Detectar)
+                if (Math.Abs(w.ZFundoCm + (p.Z - Math.Min(w.A.Z, w.B.Z)) - zTopo) > tol) continue;
                 double px = p.X - a.X, py = p.Y - a.Y;
                 double s = px * ux + py * uy;                 // ao longo do eixo
                 double d = Math.Abs(px * uy - py * ux);       // distância ao eixo
