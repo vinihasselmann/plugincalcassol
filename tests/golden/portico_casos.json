@@ -11,7 +11,8 @@
      "h": 0.5,
      "y_base": 0.0,
      "carga_topo": 0.0,
-     "momento_topo": 0.0
+     "momento_topo": 0.0,
+     "faixa_vento": null
     },
     {
      "nome": "P2",
@@ -21,7 +22,8 @@
      "h": 0.5,
      "y_base": 0.0,
      "carga_topo": 0.0,
-     "momento_topo": 0.0
+     "momento_topo": 0.0,
+     "faixa_vento": null
     },
     {
      "nome": "P3",
@@ -31,7 +33,8 @@
      "h": 0.5,
      "y_base": 0.0,
      "carga_topo": 0.0,
-     "momento_topo": 0.0
+     "momento_topo": 0.0,
+     "faixa_vento": null
     }
    ],
    "faixa_vento": 9.0,
@@ -40,7 +43,9 @@
    "coef_sotavento": 0.4,
    "E": 37000000.0,
    "a_viga": 0.01,
-   "i_viga": 0.0008333333333333334
+   "i_viga": 0.0008333333333333334,
+   "vento_inicio": true,
+   "vento_fim": true
   },
   "q_vento": [
    4.94424,
@@ -139,7 +144,8 @@
      "h": 0.4,
      "y_base": 0.0,
      "carga_topo": 0.0,
-     "momento_topo": 0.0
+     "momento_topo": 0.0,
+     "faixa_vento": null
     },
     {
      "nome": "P2",
@@ -149,7 +155,8 @@
      "h": 0.3,
      "y_base": 0.0,
      "carga_topo": 81.11,
-     "momento_topo": 0.0
+     "momento_topo": 0.0,
+     "faixa_vento": null
     },
     {
      "nome": "P3",
@@ -159,7 +166,8 @@
      "h": 0.7,
      "y_base": 0.0,
      "carga_topo": 0.0,
-     "momento_topo": 0.0
+     "momento_topo": 0.0,
+     "faixa_vento": null
     },
     {
      "nome": "P4",
@@ -169,7 +177,8 @@
      "h": 0.7,
      "y_base": 0.77,
      "carga_topo": 181.33,
-     "momento_topo": 0.0
+     "momento_topo": 0.0,
+     "faixa_vento": null
     },
     {
      "nome": "P5",
@@ -179,7 +188,8 @@
      "h": 0.8,
      "y_base": 0.05,
      "carga_topo": 0.0,
-     "momento_topo": 0.0
+     "momento_topo": 0.0,
+     "faixa_vento": null
     }
    ],
    "faixa_vento": 10.9,
@@ -188,7 +198,9 @@
    "coef_sotavento": 0.4,
    "E": 37000000.0,
    "a_viga": 0.2,
-   "i_viga": 0.0008333333333333334
+   "i_viga": 0.0008333333333333334,
+   "vento_inicio": true,
+   "vento_fim": true
   },
   "q_vento": [
    4.491018,
@@ -335,7 +347,8 @@
      "h": 0.5,
      "y_base": -0.1,
      "carga_topo": 97.26,
-     "momento_topo": 0.0
+     "momento_topo": 0.0,
+     "faixa_vento": null
     },
     {
      "nome": "P2",
@@ -345,7 +358,8 @@
      "h": 0.5,
      "y_base": 0.0,
      "carga_topo": 190.82,
-     "momento_topo": 0.0
+     "momento_topo": 0.0,
+     "faixa_vento": null
     },
     {
      "nome": "P3",
@@ -355,7 +369,8 @@
      "h": 0.3,
      "y_base": 0.0,
      "carga_topo": 0.0,
-     "momento_topo": 0.84
+     "momento_topo": 0.84,
+     "faixa_vento": null
     },
     {
      "nome": "P4",
@@ -365,7 +380,8 @@
      "h": 0.3,
      "y_base": 0.0,
      "carga_topo": 0.0,
-     "momento_topo": 0.0
+     "momento_topo": 0.0,
+     "faixa_vento": null
     }
    ],
    "faixa_vento": 11.84,
@@ -374,7 +390,9 @@
    "coef_sotavento": 0.4,
    "E": 37000000.0,
    "a_viga": 0.01,
-   "i_viga": 0.0008333333333333334
+   "i_viga": 0.0008333333333333334,
+   "vento_inicio": true,
+   "vento_fim": true
   },
   "q_vento": [
    8.130528,
@@ -497,7 +515,8 @@
      "h": 0.6,
      "y_base": 0.42,
      "carga_topo": 0.0,
-     "momento_topo": 0.0
+     "momento_topo": 0.0,
+     "faixa_vento": null
     },
     {
      "nome": "P2",
@@ -507,7 +526,8 @@
      "h": 0.4,
      "y_base": 0.08,
      "carga_topo": 0.0,
-     "momento_topo": 0.0
+     "momento_topo": 0.0,
+     "faixa_vento": null
     },
     {
      "nome": "P3",
@@ -517,7 +537,8 @@
      "h": 0.4,
      "y_base": 0.0,
      "carga_topo": 0.0,
-     "momento_topo": 0.0
+     "momento_topo": 0.0,
+     "faixa_vento": null
     },
     {
      "nome": "P4",
@@ -527,7 +548,8 @@
      "h": 0.5,
      "y_base": 0.0,
      "carga_topo": 0.0,
-     "momento_topo": 0.0
+     "momento_topo": 0.0,
+     "faixa_vento": null
     }
    ],
    "faixa_vento": 11.49,
@@ -536,7 +558,9 @@
    "coef_sotavento": 0.4,
    "E": 37000000.0,
    "a_viga": 0.01,
-   "i_viga": 0.0008333333333333334
+   "i_viga": 0.0008333333333333334,
+   "vento_inicio": true,
+   "vento_fim": true
   },
   "q_vento": [
    7.8901829999999995,
@@ -659,7 +683,8 @@
      "h": 0.6,
      "y_base": 0.58,
      "carga_topo": 0.0,
-     "momento_topo": 2.45
+     "momento_topo": 2.45,
+     "faixa_vento": null
     },
     {
      "nome": "P2",
@@ -669,7 +694,8 @@
      "h": 0.7,
      "y_base": 0.67,
      "carga_topo": 108.93,
-     "momento_topo": 0.0
+     "momento_topo": 0.0,
+     "faixa_vento": null
     },
     {
      "nome": "P3",
@@ -679,7 +705,8 @@
      "h": 0.6,
      "y_base": 0.0,
      "carga_topo": 35.66,
-     "momento_topo": 0.0
+     "momento_topo": 0.0,
+     "faixa_vento": null
     }
    ],
    "faixa_vento": 11.93,
@@ -688,7 +715,9 @@
    "coef_sotavento": 0.4,
    "E": 37000000.0,
    "a_viga": 0.01,
-   "i_viga": 0.0008333333333333334
+   "i_viga": 0.0008333333333333334,
+   "vento_inicio": true,
+   "vento_fim": true
   },
   "q_vento": [
    4.9153986,
@@ -787,7 +816,8 @@
      "h": 0.6,
      "y_base": 0.23,
      "carga_topo": 113.73,
-     "momento_topo": -3.94
+     "momento_topo": -3.94,
+     "faixa_vento": null
     },
     {
      "nome": "P2",
@@ -797,7 +827,8 @@
      "h": 0.3,
      "y_base": 0.0,
      "carga_topo": 0.0,
-     "momento_topo": 0.0
+     "momento_topo": 0.0,
+     "faixa_vento": null
     },
     {
      "nome": "P3",
@@ -807,7 +838,8 @@
      "h": 0.7,
      "y_base": 0.0,
      "carga_topo": 0.0,
-     "momento_topo": 0.0
+     "momento_topo": 0.0,
+     "faixa_vento": null
     },
     {
      "nome": "P4",
@@ -817,7 +849,8 @@
      "h": 0.5,
      "y_base": -0.65,
      "carga_topo": 133.92,
-     "momento_topo": 4.61
+     "momento_topo": 4.61,
+     "faixa_vento": null
     },
     {
      "nome": "P5",
@@ -827,7 +860,8 @@
      "h": 0.7,
      "y_base": 0.95,
      "carga_topo": 53.55,
-     "momento_topo": 0.0
+     "momento_topo": 0.0,
+     "faixa_vento": null
     }
    ],
    "faixa_vento": 9.5,
@@ -836,7 +870,9 @@
    "coef_sotavento": 0.4,
    "E": 37000000.0,
    "a_viga": 0.2,
-   "i_viga": 0.0008333333333333334
+   "i_viga": 0.0008333333333333334,
+   "vento_inicio": true,
+   "vento_fim": true
   },
   "q_vento": [
    5.21892,
@@ -983,7 +1019,8 @@
      "h": 0.7,
      "y_base": 0.0,
      "carga_topo": 87.3,
-     "momento_topo": 0.94
+     "momento_topo": 0.94,
+     "faixa_vento": null
     },
     {
      "nome": "P2",
@@ -993,7 +1030,8 @@
      "h": 0.4,
      "y_base": 0.0,
      "carga_topo": 0.0,
-     "momento_topo": 0.0
+     "momento_topo": 0.0,
+     "faixa_vento": null
     },
     {
      "nome": "P3",
@@ -1003,7 +1041,8 @@
      "h": 0.5,
      "y_base": 0.78,
      "carga_topo": 0.0,
-     "momento_topo": 0.0
+     "momento_topo": 0.0,
+     "faixa_vento": null
     }
    ],
    "faixa_vento": 10.76,
@@ -1012,7 +1051,9 @@
    "coef_sotavento": 0.4,
    "E": 37000000.0,
    "a_viga": 0.01,
-   "i_viga": 0.0008333333333333334
+   "i_viga": 0.0008333333333333334,
+   "vento_inicio": true,
+   "vento_fim": true
   },
   "q_vento": [
    4.4333352,
@@ -1111,7 +1152,8 @@
      "h": 0.6,
      "y_base": 0.0,
      "carga_topo": 0.0,
-     "momento_topo": 0.0
+     "momento_topo": 0.0,
+     "faixa_vento": null
     },
     {
      "nome": "P2",
@@ -1121,7 +1163,8 @@
      "h": 0.4,
      "y_base": -0.6,
      "carga_topo": 0.0,
-     "momento_topo": 0.0
+     "momento_topo": 0.0,
+     "faixa_vento": null
     },
     {
      "nome": "P3",
@@ -1131,7 +1174,8 @@
      "h": 0.4,
      "y_base": 0.45,
      "carga_topo": 0.0,
-     "momento_topo": 0.0
+     "momento_topo": 0.0,
+     "faixa_vento": null
     },
     {
      "nome": "P4",
@@ -1141,7 +1185,8 @@
      "h": 0.4,
      "y_base": 0.0,
      "carga_topo": 132.23,
-     "momento_topo": 0.0
+     "momento_topo": 0.0,
+     "faixa_vento": null
     },
     {
      "nome": "P5",
@@ -1151,7 +1196,8 @@
      "h": 0.6,
      "y_base": -0.29,
      "carga_topo": 0.0,
-     "momento_topo": 0.0
+     "momento_topo": 0.0,
+     "faixa_vento": null
     }
    ],
    "faixa_vento": 9.27,
@@ -1160,7 +1206,9 @@
    "coef_sotavento": 0.4,
    "E": 37000000.0,
    "a_viga": 1.0,
-   "i_viga": 0.0008333333333333334
+   "i_viga": 0.0008333333333333334,
+   "vento_inicio": true,
+   "vento_fim": true
   },
   "q_vento": [
    3.8194253999999996,
@@ -1307,7 +1355,8 @@
      "h": 0.4,
      "y_base": 0.0,
      "carga_topo": 0.0,
-     "momento_topo": 0.0
+     "momento_topo": 0.0,
+     "faixa_vento": null
     },
     {
      "nome": "P2",
@@ -1317,7 +1366,8 @@
      "h": 0.6,
      "y_base": 0.0,
      "carga_topo": 82.42,
-     "momento_topo": 0.0
+     "momento_topo": 0.0,
+     "faixa_vento": null
     },
     {
      "nome": "P3",
@@ -1327,7 +1377,8 @@
      "h": 0.6,
      "y_base": 0.0,
      "carga_topo": 0.0,
-     "momento_topo": 0.0
+     "momento_topo": 0.0,
+     "faixa_vento": null
     },
     {
      "nome": "P4",
@@ -1337,7 +1388,8 @@
      "h": 0.7,
      "y_base": 0.0,
      "carga_topo": 0.0,
-     "momento_topo": 3.93
+     "momento_topo": 3.93,
+     "faixa_vento": null
     },
     {
      "nome": "P5",
@@ -1347,7 +1399,8 @@
      "h": 0.6,
      "y_base": 0.0,
      "carga_topo": 122.53,
-     "momento_topo": 0.0
+     "momento_topo": 0.0,
+     "faixa_vento": null
     }
    ],
    "faixa_vento": 6.12,
@@ -1356,7 +1409,9 @@
    "coef_sotavento": 0.4,
    "E": 37000000.0,
    "a_viga": 0.2,
-   "i_viga": 0.0008333333333333334
+   "i_viga": 0.0008333333333333334,
+   "vento_inicio": true,
+   "vento_fim": true
   },
   "q_vento": [
    2.5215624,
@@ -1503,7 +1558,8 @@
      "h": 0.7,
      "y_base": 0.19,
      "carga_topo": 76.1,
-     "momento_topo": 0.0
+     "momento_topo": 0.0,
+     "faixa_vento": null
     },
     {
      "nome": "P2",
@@ -1513,7 +1569,8 @@
      "h": 0.5,
      "y_base": 0.0,
      "carga_topo": 0.0,
-     "momento_topo": 0.0
+     "momento_topo": 0.0,
+     "faixa_vento": null
     },
     {
      "nome": "P3",
@@ -1523,7 +1580,8 @@
      "h": 0.5,
      "y_base": 0.0,
      "carga_topo": 67.18,
-     "momento_topo": 0.0
+     "momento_topo": 0.0,
+     "faixa_vento": null
     },
     {
      "nome": "P4",
@@ -1533,7 +1591,8 @@
      "h": 0.6,
      "y_base": 0.0,
      "carga_topo": 173.1,
-     "momento_topo": 0.0
+     "momento_topo": 0.0,
+     "faixa_vento": null
     },
     {
      "nome": "P5",
@@ -1543,7 +1602,8 @@
      "h": 0.7,
      "y_base": 0.0,
      "carga_topo": 151.83,
-     "momento_topo": 2.84
+     "momento_topo": 2.84,
+     "faixa_vento": null
     }
    ],
    "faixa_vento": 11.2,
@@ -1552,7 +1612,9 @@
    "coef_sotavento": 0.4,
    "E": 37000000.0,
    "a_viga": 0.01,
-   "i_viga": 0.0008333333333333334
+   "i_viga": 0.0008333333333333334,
+   "vento_inicio": true,
+   "vento_fim": true
   },
   "q_vento": [
    6.152831999999999,
@@ -1699,7 +1761,8 @@
      "h": 0.6,
      "y_base": 0.0,
      "carga_topo": 13.92,
-     "momento_topo": -3.86
+     "momento_topo": -3.86,
+     "faixa_vento": null
     },
     {
      "nome": "P2",
@@ -1709,7 +1772,8 @@
      "h": 0.6,
      "y_base": 0.0,
      "carga_topo": 83.37,
-     "momento_topo": 0.0
+     "momento_topo": 0.0,
+     "faixa_vento": null
     },
     {
      "nome": "P3",
@@ -1719,7 +1783,8 @@
      "h": 0.8,
      "y_base": 0.0,
      "carga_topo": 0.0,
-     "momento_topo": -2.88
+     "momento_topo": -2.88,
+     "faixa_vento": null
     },
     {
      "nome": "P4",
@@ -1729,7 +1794,8 @@
      "h": 0.6,
      "y_base": 0.0,
      "carga_topo": 0.0,
-     "momento_topo": 0.0
+     "momento_topo": 0.0,
+     "faixa_vento": null
     },
     {
      "nome": "P5",
@@ -1739,7 +1805,8 @@
      "h": 0.5,
      "y_base": 0.71,
      "carga_topo": 0.0,
-     "momento_topo": 0.0
+     "momento_topo": 0.0,
+     "faixa_vento": null
     }
    ],
    "faixa_vento": 5.81,
@@ -1748,7 +1815,9 @@
    "coef_sotavento": 0.4,
    "E": 37000000.0,
    "a_viga": 1.0,
-   "i_viga": 0.0008333333333333334
+   "i_viga": 0.0008333333333333334,
+   "vento_inicio": true,
+   "vento_fim": true
   },
   "q_vento": [
    3.989727,
@@ -1895,7 +1964,8 @@
      "h": 0.7,
      "y_base": 0.0,
      "carga_topo": 80.83,
-     "momento_topo": 0.0
+     "momento_topo": 0.0,
+     "faixa_vento": null
     },
     {
      "nome": "P2",
@@ -1905,7 +1975,8 @@
      "h": 0.5,
      "y_base": 0.0,
      "carga_topo": 0.0,
-     "momento_topo": 0.0
+     "momento_topo": 0.0,
+     "faixa_vento": null
     },
     {
      "nome": "P3",
@@ -1915,7 +1986,8 @@
      "h": 0.4,
      "y_base": 0.0,
      "carga_topo": 0.0,
-     "momento_topo": 0.37
+     "momento_topo": 0.37,
+     "faixa_vento": null
     },
     {
      "nome": "P4",
@@ -1925,7 +1997,8 @@
      "h": 0.8,
      "y_base": -0.36,
      "carga_topo": 0.0,
-     "momento_topo": 0.0
+     "momento_topo": 0.0,
+     "faixa_vento": null
     }
    ],
    "faixa_vento": 6.15,
@@ -1934,7 +2007,9 @@
    "coef_sotavento": 0.4,
    "E": 37000000.0,
    "a_viga": 0.01,
-   "i_viga": 0.0008333333333333334
+   "i_viga": 0.0008333333333333334,
+   "vento_inicio": true,
+   "vento_fim": true
   },
   "q_vento": [
    3.378564,
@@ -2057,7 +2132,8 @@
      "h": 0.7,
      "y_base": 0.0,
      "carga_topo": 0.0,
-     "momento_topo": 0.0
+     "momento_topo": 0.0,
+     "faixa_vento": null
     },
     {
      "nome": "P2",
@@ -2067,7 +2143,8 @@
      "h": 0.4,
      "y_base": 0.0,
      "carga_topo": 0.0,
-     "momento_topo": 2.72
+     "momento_topo": 2.72,
+     "faixa_vento": null
     }
    ],
    "faixa_vento": 9.31,
@@ -2076,7 +2153,9 @@
    "coef_sotavento": 0.4,
    "E": 37000000.0,
    "a_viga": 1.0,
-   "i_viga": 0.0008333333333333334
+   "i_viga": 0.0008333333333333334,
+   "vento_inicio": true,
+   "vento_fim": true
   },
   "q_vento": [
    6.393177,
@@ -2151,7 +2230,8 @@
      "h": 0.6,
      "y_base": 0.0,
      "carga_topo": 0.0,
-     "momento_topo": 0.0
+     "momento_topo": 0.0,
+     "faixa_vento": null
     },
     {
      "nome": "P2",
@@ -2161,7 +2241,8 @@
      "h": 0.7,
      "y_base": 0.0,
      "carga_topo": 179.76,
-     "momento_topo": 0.0
+     "momento_topo": 0.0,
+     "faixa_vento": null
     }
    ],
    "faixa_vento": 9.37,
@@ -2170,7 +2251,9 @@
    "coef_sotavento": 0.4,
    "E": 37000000.0,
    "a_viga": 1.0,
-   "i_viga": 0.0008333333333333334
+   "i_viga": 0.0008333333333333334,
+   "vento_inicio": true,
+   "vento_fim": true
   },
   "q_vento": [
    6.434378999999999,
@@ -2245,7 +2328,8 @@
      "h": 0.6,
      "y_base": 0.0,
      "carga_topo": 10.14,
-     "momento_topo": 2.72
+     "momento_topo": 2.72,
+     "faixa_vento": null
     },
     {
      "nome": "P2",
@@ -2255,7 +2339,8 @@
      "h": 0.6,
      "y_base": 0.0,
      "carga_topo": 0.0,
-     "momento_topo": -3.18
+     "momento_topo": -3.18,
+     "faixa_vento": null
     }
    ],
    "faixa_vento": 5.46,
@@ -2264,7 +2349,9 @@
    "coef_sotavento": 0.4,
    "E": 37000000.0,
    "a_viga": 0.01,
-   "i_viga": 0.0008333333333333334
+   "i_viga": 0.0008333333333333334,
+   "vento_inicio": true,
+   "vento_fim": true
   },
   "q_vento": [
    2.9995056,
@@ -2339,7 +2426,8 @@
      "h": 0.7,
      "y_base": 0.0,
      "carga_topo": 101.31,
-     "momento_topo": -4.9
+     "momento_topo": -4.9,
+     "faixa_vento": null
     },
     {
      "nome": "P2",
@@ -2349,7 +2437,8 @@
      "h": 0.4,
      "y_base": 0.0,
      "carga_topo": 48.51,
-     "momento_topo": 0.15
+     "momento_topo": 0.15,
+     "faixa_vento": null
     },
     {
      "nome": "P3",
@@ -2359,7 +2448,8 @@
      "h": 0.4,
      "y_base": 0.0,
      "carga_topo": 0.0,
-     "momento_topo": 0.0
+     "momento_topo": 0.0,
+     "faixa_vento": null
     },
     {
      "nome": "P4",
@@ -2369,7 +2459,8 @@
      "h": 0.6,
      "y_base": 0.0,
      "carga_topo": 0.0,
-     "momento_topo": 0.0
+     "momento_topo": 0.0,
+     "faixa_vento": null
     }
    ],
    "faixa_vento": 10.4,
@@ -2378,7 +2469,9 @@
    "coef_sotavento": 0.4,
    "E": 37000000.0,
    "a_viga": 0.01,
-   "i_viga": 0.0008333333333333334
+   "i_viga": 0.0008333333333333334,
+   "vento_inicio": true,
+   "vento_fim": true
   },
   "q_vento": [
    5.713344,
@@ -2501,7 +2594,8 @@
      "h": 0.3,
      "y_base": 0.0,
      "carga_topo": 159.73,
-     "momento_topo": 0.0
+     "momento_topo": 0.0,
+     "faixa_vento": null
     },
     {
      "nome": "P2",
@@ -2511,7 +2605,8 @@
      "h": 0.7,
      "y_base": 0.0,
      "carga_topo": 0.0,
-     "momento_topo": 0.0
+     "momento_topo": 0.0,
+     "faixa_vento": null
     },
     {
      "nome": "P3",
@@ -2521,7 +2616,8 @@
      "h": 0.7,
      "y_base": 0.0,
      "carga_topo": 0.0,
-     "momento_topo": -3.98
+     "momento_topo": -3.98,
+     "faixa_vento": null
     }
    ],
    "faixa_vento": 6.68,
@@ -2530,7 +2626,9 @@
    "coef_sotavento": 0.4,
    "E": 37000000.0,
    "a_viga": 0.01,
-   "i_viga": 0.0008333333333333334
+   "i_viga": 0.0008333333333333334,
+   "vento_inicio": true,
+   "vento_fim": true
   },
   "q_vento": [
    3.6697247999999996,
@@ -2629,7 +2727,8 @@
      "h": 0.8,
      "y_base": 0.0,
      "carga_topo": 163.84,
-     "momento_topo": -2.35
+     "momento_topo": -2.35,
+     "faixa_vento": null
     },
     {
      "nome": "P2",
@@ -2639,7 +2738,8 @@
      "h": 0.6,
      "y_base": 0.0,
      "carga_topo": 0.0,
-     "momento_topo": 0.0
+     "momento_topo": 0.0,
+     "faixa_vento": null
     },
     {
      "nome": "P3",
@@ -2649,7 +2749,8 @@
      "h": 0.4,
      "y_base": 0.0,
      "carga_topo": 12.84,
-     "momento_topo": 0.0
+     "momento_topo": 0.0,
+     "faixa_vento": null
     }
    ],
    "faixa_vento": 7.16,
@@ -2658,7 +2759,9 @@
    "coef_sotavento": 0.4,
    "E": 37000000.0,
    "a_viga": 0.2,
-   "i_viga": 0.0008333333333333334
+   "i_viga": 0.0008333333333333334,
+   "vento_inicio": true,
+   "vento_fim": true
   },
   "q_vento": [
    2.9500632,
@@ -2757,7 +2860,8 @@
      "h": 0.6,
      "y_base": 0.03,
      "carga_topo": 0.0,
-     "momento_topo": -0.94
+     "momento_topo": -0.94,
+     "faixa_vento": null
     },
     {
      "nome": "P2",
@@ -2767,7 +2871,8 @@
      "h": 0.8,
      "y_base": 0.87,
      "carga_topo": 0.0,
-     "momento_topo": 1.54
+     "momento_topo": 1.54,
+     "faixa_vento": null
     },
     {
      "nome": "P3",
@@ -2777,7 +2882,8 @@
      "h": 0.6,
      "y_base": 0.32,
      "carga_topo": 198.98,
-     "momento_topo": 0.0
+     "momento_topo": 0.0,
+     "faixa_vento": null
     },
     {
      "nome": "P4",
@@ -2787,7 +2893,8 @@
      "h": 0.4,
      "y_base": 0.0,
      "carga_topo": 0.0,
-     "momento_topo": 0.0
+     "momento_topo": 0.0,
+     "faixa_vento": null
     },
     {
      "nome": "P5",
@@ -2797,7 +2904,8 @@
      "h": 0.6,
      "y_base": -0.65,
      "carga_topo": 0.0,
-     "momento_topo": 0.0
+     "momento_topo": 0.0,
+     "faixa_vento": null
     }
    ],
    "faixa_vento": 11.32,
@@ -2806,7 +2914,9 @@
    "coef_sotavento": 0.4,
    "E": 37000000.0,
    "a_viga": 1.0,
-   "i_viga": 0.0008333333333333334
+   "i_viga": 0.0008333333333333334,
+   "vento_inicio": true,
+   "vento_fim": true
   },
   "q_vento": [
    6.2187551999999995,
@@ -2953,7 +3063,8 @@
      "h": 0.7,
      "y_base": 0.0,
      "carga_topo": 0.0,
-     "momento_topo": 0.0
+     "momento_topo": 0.0,
+     "faixa_vento": null
     },
     {
      "nome": "P2",
@@ -2963,7 +3074,8 @@
      "h": 0.5,
      "y_base": 0.0,
      "carga_topo": 0.0,
-     "momento_topo": 3.38
+     "momento_topo": 3.38,
+     "faixa_vento": null
     },
     {
      "nome": "P3",
@@ -2973,7 +3085,8 @@
      "h": 0.7,
      "y_base": 0.0,
      "carga_topo": 0.0,
-     "momento_topo": 0.0
+     "momento_topo": 0.0,
+     "faixa_vento": null
     },
     {
      "nome": "P4",
@@ -2983,7 +3096,8 @@
      "h": 0.8,
      "y_base": 0.0,
      "carga_topo": 0.0,
-     "momento_topo": 0.0
+     "momento_topo": 0.0,
+     "faixa_vento": null
     }
    ],
    "faixa_vento": 9.79,
@@ -2992,7 +3106,9 @@
    "coef_sotavento": 0.4,
    "E": 37000000.0,
    "a_viga": 0.01,
-   "i_viga": 0.0008333333333333334
+   "i_viga": 0.0008333333333333334,
+   "vento_inicio": true,
+   "vento_fim": true
   },
   "q_vento": [
    4.033675799999999,
@@ -3115,7 +3231,8 @@
      "h": 0.3,
      "y_base": -0.71,
      "carga_topo": 89.63,
-     "momento_topo": 0.0
+     "momento_topo": 0.0,
+     "faixa_vento": null
     },
     {
      "nome": "P2",
@@ -3125,7 +3242,8 @@
      "h": 0.6,
      "y_base": 0.0,
      "carga_topo": 0.0,
-     "momento_topo": 0.0
+     "momento_topo": 0.0,
+     "faixa_vento": null
     },
     {
      "nome": "P3",
@@ -3135,7 +3253,8 @@
      "h": 0.7,
      "y_base": 0.0,
      "carga_topo": 36.53,
-     "momento_topo": 0.0
+     "momento_topo": 0.0,
+     "faixa_vento": null
     },
     {
      "nome": "P4",
@@ -3145,7 +3264,8 @@
      "h": 0.6,
      "y_base": 0.0,
      "carga_topo": 0.0,
-     "momento_topo": 2.92
+     "momento_topo": 2.92,
+     "faixa_vento": null
     },
     {
      "nome": "P5",
@@ -3155,7 +3275,8 @@
      "h": 0.4,
      "y_base": 0.0,
      "carga_topo": 137.06,
-     "momento_topo": 1.31
+     "momento_topo": 1.31,
+     "faixa_vento": null
     }
    ],
    "faixa_vento": 9.72,
@@ -3164,7 +3285,9 @@
    "coef_sotavento": 0.4,
    "E": 37000000.0,
    "a_viga": 1.0,
-   "i_viga": 0.0008333333333333334
+   "i_viga": 0.0008333333333333334,
+   "vento_inicio": true,
+   "vento_fim": true
   },
   "q_vento": [
    6.674724,
@@ -3311,7 +3434,8 @@
      "h": 0.6,
      "y_base": 0.0,
      "carga_topo": 0.0,
-     "momento_topo": 0.0
+     "momento_topo": 0.0,
+     "faixa_vento": null
     },
     {
      "nome": "P2",
@@ -3321,7 +3445,8 @@
      "h": 0.6,
      "y_base": 0.0,
      "carga_topo": 0.0,
-     "momento_topo": 0.0
+     "momento_topo": 0.0,
+     "faixa_vento": null
     }
    ],
    "faixa_vento": 8.35,
@@ -3330,7 +3455,9 @@
    "coef_sotavento": 0.4,
    "E": 37000000.0,
    "a_viga": 1.0,
-   "i_viga": 0.0008333333333333334
+   "i_viga": 0.0008333333333333334,
+   "vento_inicio": true,
+   "vento_fim": true
   },
   "q_vento": [
    4.587156,
@@ -3405,7 +3532,8 @@
      "h": 0.6,
      "y_base": 0.0,
      "carga_topo": 0.0,
-     "momento_topo": 0.0
+     "momento_topo": 0.0,
+     "faixa_vento": null
     },
     {
      "nome": "P2",
@@ -3415,7 +3543,8 @@
      "h": 0.6,
      "y_base": 0.0,
      "carga_topo": 0.0,
-     "momento_topo": 0.0
+     "momento_topo": 0.0,
+     "faixa_vento": null
     }
    ],
    "faixa_vento": 7.23,
@@ -3424,7 +3553,9 @@
    "coef_sotavento": 0.4,
    "E": 37000000.0,
    "a_viga": 1.0,
-   "i_viga": 0.0008333333333333334
+   "i_viga": 0.0008333333333333334,
+   "vento_inicio": true,
+   "vento_fim": true
   },
   "q_vento": [
    2.9789046000000003,
@@ -3499,7 +3630,8 @@
      "h": 0.3,
      "y_base": 0.77,
      "carga_topo": 0.0,
-     "momento_topo": 1.7
+     "momento_topo": 1.7,
+     "faixa_vento": null
     },
     {
      "nome": "P2",
@@ -3509,7 +3641,8 @@
      "h": 0.3,
      "y_base": 0.14,
      "carga_topo": 69.27,
-     "momento_topo": -2.55
+     "momento_topo": -2.55,
+     "faixa_vento": null
     }
    ],
    "faixa_vento": 10.18,
@@ -3518,7 +3651,9 @@
    "coef_sotavento": 0.4,
    "E": 37000000.0,
    "a_viga": 0.01,
-   "i_viga": 0.0008333333333333334
+   "i_viga": 0.0008333333333333334,
+   "vento_inicio": true,
+   "vento_fim": true
   },
   "q_vento": [
    5.5924848,
@@ -3593,7 +3728,8 @@
      "h": 0.8,
      "y_base": 0.0,
      "carga_topo": 156.62,
-     "momento_topo": -1.08
+     "momento_topo": -1.08,
+     "faixa_vento": null
     },
     {
      "nome": "P2",
@@ -3603,7 +3739,8 @@
      "h": 0.7,
      "y_base": 0.89,
      "carga_topo": 139.29,
-     "momento_topo": 0.0
+     "momento_topo": 0.0,
+     "faixa_vento": null
     },
     {
      "nome": "P3",
@@ -3613,7 +3750,8 @@
      "h": 0.3,
      "y_base": 0.0,
      "carga_topo": 0.0,
-     "momento_topo": 3.07
+     "momento_topo": 3.07,
+     "faixa_vento": null
     },
     {
      "nome": "P4",
@@ -3623,7 +3761,8 @@
      "h": 0.6,
      "y_base": 0.0,
      "carga_topo": 145.13,
-     "momento_topo": -3.32
+     "momento_topo": -3.32,
+     "faixa_vento": null
     }
    ],
    "faixa_vento": 9.9,
@@ -3632,7 +3771,9 @@
    "coef_sotavento": 0.4,
    "E": 37000000.0,
    "a_viga": 0.2,
-   "i_viga": 0.0008333333333333334
+   "i_viga": 0.0008333333333333334,
+   "vento_inicio": true,
+   "vento_fim": true
   },
   "q_vento": [
    4.0789979999999995,
@@ -3740,6 +3881,965 @@
     "M_base": -6.771790000585978,
     "M_topo": -3.32,
     "V_base": -2.906282225596575
+   }
+  ]
+ },
+ {
+  "id": "FACHADA-00",
+  "entrada": {
+   "pilares": [
+    {
+     "nome": "P1",
+     "x": 0.0,
+     "altura": 5.86,
+     "b": 0.4,
+     "h": 0.4,
+     "y_base": 0.0,
+     "carga_topo": 55.73,
+     "momento_topo": 0.0,
+     "faixa_vento": null
+    },
+    {
+     "nome": "P2",
+     "x": 10.77,
+     "altura": 7.03,
+     "b": 0.6,
+     "h": 0.6,
+     "y_base": 0.0,
+     "carga_topo": 42.46,
+     "momento_topo": 0.0,
+     "faixa_vento": null
+    }
+   ],
+   "faixa_vento": 15.21,
+   "pressao_vento": 80.0,
+   "coef_barlavento": 0.7,
+   "coef_sotavento": 0.4,
+   "E": 37000000.0,
+   "a_viga": 0.01,
+   "i_viga": 0.0008333333333333334,
+   "vento_inicio": true,
+   "vento_fim": true
+  },
+  "q_vento": [
+   8.3557656,
+   4.7747232
+  ],
+  "casos": {
+   "vento →": [
+    {
+     "nome": "P1",
+     "caso": "vento →",
+     "N": 55.84290130405913,
+     "M_base": 8.5344209146322,
+     "M_topo": 3.621522608359328e-16,
+     "V_base": 3.952042621609591
+    },
+    {
+     "nome": "P2",
+     "caso": "vento →",
+     "N": 42.34709869594087,
+     "M_base": 19.33314520208459,
+     "M_topo": 1.810761304179664e-15,
+     "V_base": 4.460912578390414
+    }
+   ],
+   "vento ←": [
+    {
+     "nome": "P1",
+     "caso": "vento ←",
+     "N": 55.705685197425346,
+     "M_base": -7.045294728604573,
+     "M_topo": 0.0,
+     "V_base": -2.628358325017845
+    },
+    {
+     "nome": "P2",
+     "caso": "vento ←",
+     "N": 42.48431480257467,
+     "M_base": -22.62083364312456,
+     "M_topo": 2.8972180866874623e-15,
+     "V_base": -6.211693674982158
+    }
+   ]
+  },
+  "pior": [
+   {
+    "nome": "P1",
+    "caso": "vento →",
+    "N": 55.84290130405913,
+    "M_base": 8.5344209146322,
+    "M_topo": 3.621522608359328e-16,
+    "V_base": 3.952042621609591
+   },
+   {
+    "nome": "P2",
+    "caso": "vento ←",
+    "N": 42.48431480257467,
+    "M_base": -22.62083364312456,
+    "M_topo": 2.8972180866874623e-15,
+    "V_base": -6.211693674982158
+   }
+  ]
+ },
+ {
+  "id": "FACHADA-01",
+  "entrada": {
+   "pilares": [
+    {
+     "nome": "P1",
+     "x": 0.0,
+     "altura": 6.03,
+     "b": 0.4,
+     "h": 0.6,
+     "y_base": 0.0,
+     "carga_topo": 30.86,
+     "momento_topo": 0.0,
+     "faixa_vento": 18.68
+    },
+    {
+     "nome": "P2",
+     "x": 24.51,
+     "altura": 11.16,
+     "b": 0.5,
+     "h": 0.7,
+     "y_base": 0.0,
+     "carga_topo": 60.35,
+     "momento_topo": 0.0,
+     "faixa_vento": 13.79
+    },
+    {
+     "nome": "P3",
+     "x": 31.87,
+     "altura": 10.43,
+     "b": 0.4,
+     "h": 0.4,
+     "y_base": 0.0,
+     "carga_topo": 40.31,
+     "momento_topo": 0.0,
+     "faixa_vento": 7.09
+    },
+    {
+     "nome": "P4",
+     "x": 58.68,
+     "altura": 11.39,
+     "b": 0.4,
+     "h": 0.4,
+     "y_base": 0.0,
+     "carga_topo": 53.29,
+     "momento_topo": 0.0,
+     "faixa_vento": 12.33
+    }
+   ],
+   "faixa_vento": 14.56,
+   "pressao_vento": 80.0,
+   "coef_barlavento": 0.7,
+   "coef_sotavento": 0.4,
+   "E": 37000000.0,
+   "a_viga": 0.01,
+   "i_viga": 0.0008333333333333334,
+   "vento_inicio": true,
+   "vento_fim": false
+  },
+  "q_vento": [
+   7.998681599999999,
+   4.5706752
+  ],
+  "casos": {
+   "vento →": [
+    {
+     "nome": "P1",
+     "caso": "vento →",
+     "N": 30.99586757142907,
+     "M_base": 15.103860403128577,
+     "M_topo": 1.810761304179664e-15,
+     "V_base": 5.6587173365055685
+    },
+    {
+     "nome": "P2",
+     "caso": "vento →",
+     "N": 60.19858898792983,
+     "M_base": 5.495553552429669,
+     "M_topo": -1.4486090433437312e-15,
+     "V_base": 0.49243311401699524
+    },
+    {
+     "nome": "P3",
+     "caso": "vento →",
+     "N": 40.32796844850072,
+     "M_base": 0.9281506067285069,
+     "M_topo": -3.621522608359328e-16,
+     "V_base": 0.08898855289822699
+    },
+    {
+     "nome": "P4",
+     "caso": "vento →",
+     "N": 53.287574992140385,
+     "M_base": 0.771369487037214,
+     "M_topo": 0.0,
+     "V_base": 0.06772339657921095
+    }
+   ],
+   "vento ←": [
+    {
+     "nome": "P1",
+     "caso": "vento ←",
+     "N": 30.784369274164412,
+     "M_base": -8.68862458067665,
+     "M_topo": -3.621522608359328e-16,
+     "V_base": -3.243145998785515
+    },
+    {
+     "nome": "P2",
+     "caso": "vento ←",
+     "N": 60.434342638553346,
+     "M_base": -3.052389750804527,
+     "M_topo": 0.0,
+     "V_base": -0.27351162641617605
+    },
+    {
+     "nome": "P3",
+     "caso": "vento ←",
+     "N": 40.299934577065144,
+     "M_base": -0.5218711220650978,
+     "M_topo": 0.0,
+     "V_base": -0.05003558217306789
+    },
+    {
+     "nome": "P4",
+     "caso": "vento ←",
+     "N": 53.291353510217085,
+     "M_base": -0.4305373600015193,
+     "M_topo": -1.810761304179664e-16,
+     "V_base": -0.037799592625243086
+    }
+   ]
+  },
+  "pior": [
+   {
+    "nome": "P1",
+    "caso": "vento →",
+    "N": 30.99586757142907,
+    "M_base": 15.103860403128577,
+    "M_topo": 1.810761304179664e-15,
+    "V_base": 5.6587173365055685
+   },
+   {
+    "nome": "P2",
+    "caso": "vento →",
+    "N": 60.19858898792983,
+    "M_base": 5.495553552429669,
+    "M_topo": -1.4486090433437312e-15,
+    "V_base": 0.49243311401699524
+   },
+   {
+    "nome": "P3",
+    "caso": "vento →",
+    "N": 40.32796844850072,
+    "M_base": 0.9281506067285069,
+    "M_topo": -3.621522608359328e-16,
+    "V_base": 0.08898855289822699
+   },
+   {
+    "nome": "P4",
+    "caso": "vento →",
+    "N": 53.287574992140385,
+    "M_base": 0.771369487037214,
+    "M_topo": 0.0,
+    "V_base": 0.06772339657921095
+   }
+  ]
+ },
+ {
+  "id": "FACHADA-02",
+  "entrada": {
+   "pilares": [
+    {
+     "nome": "P1",
+     "x": 0.0,
+     "altura": 8.6,
+     "b": 0.4,
+     "h": 0.4,
+     "y_base": 0.0,
+     "carga_topo": 47.18,
+     "momento_topo": 0.0,
+     "faixa_vento": null
+    },
+    {
+     "nome": "P2",
+     "x": 25.0,
+     "altura": 6.38,
+     "b": 0.5,
+     "h": 0.6,
+     "y_base": 0.0,
+     "carga_topo": 60.71,
+     "momento_topo": 0.0,
+     "faixa_vento": 15.77
+    },
+    {
+     "nome": "P3",
+     "x": 25.15,
+     "altura": 9.61,
+     "b": 0.4,
+     "h": 0.6,
+     "y_base": 0.0,
+     "carga_topo": 13.71,
+     "momento_topo": 0.0,
+     "faixa_vento": 10.44
+    }
+   ],
+   "faixa_vento": 9.9,
+   "pressao_vento": 80.0,
+   "coef_barlavento": 0.7,
+   "coef_sotavento": 0.4,
+   "E": 37000000.0,
+   "a_viga": 0.01,
+   "i_viga": 0.0008333333333333334,
+   "vento_inicio": true,
+   "vento_fim": false
+  },
+  "q_vento": [
+   5.438664,
+   3.1078080000000003
+  ],
+  "casos": {
+   "vento →": [
+    {
+     "nome": "P1",
+     "caso": "vento →",
+     "N": 47.03846040314628,
+     "M_base": 6.794048340744074,
+     "M_topo": 0.0,
+     "V_base": 3.173925621016753
+    },
+    {
+     "nome": "P2",
+     "caso": "vento →",
+     "N": 60.784461702305606,
+     "M_base": 10.189047900477384,
+     "M_topo": 0.0,
+     "V_base": 1.5970294514854821
+    },
+    {
+     "nome": "P3",
+     "caso": "vento →",
+     "N": 13.777077894548109,
+     "M_base": -0.029935846746471213,
+     "M_topo": 0.0,
+     "V_base": -0.0031150725022342585
+    }
+   ],
+   "vento ←": [
+    {
+     "nome": "P1",
+     "caso": "vento ←",
+     "N": 47.26157877464171,
+     "M_base": -3.8146169063200883,
+     "M_topo": 0.0,
+     "V_base": -1.805800105386057
+    },
+    {
+     "nome": "P2",
+     "caso": "vento ←",
+     "N": 58.30232745191706,
+     "M_base": -5.171991430056996,
+     "M_topo": 0.0,
+     "V_base": -0.8106569639587757
+    },
+    {
+     "nome": "P3",
+     "caso": "vento ←",
+     "N": 16.036093773441223,
+     "M_base": -1.0381003635961281,
+     "M_topo": 0.0,
+     "V_base": -0.1080229306551642
+    }
+   ]
+  },
+  "pior": [
+   {
+    "nome": "P1",
+    "caso": "vento →",
+    "N": 47.03846040314628,
+    "M_base": 6.794048340744074,
+    "M_topo": 0.0,
+    "V_base": 3.173925621016753
+   },
+   {
+    "nome": "P2",
+    "caso": "vento →",
+    "N": 60.784461702305606,
+    "M_base": 10.189047900477384,
+    "M_topo": 0.0,
+    "V_base": 1.5970294514854821
+   },
+   {
+    "nome": "P3",
+    "caso": "vento ←",
+    "N": 16.036093773441223,
+    "M_base": -1.0381003635961281,
+    "M_topo": 0.0,
+    "V_base": -0.1080229306551642
+   }
+  ]
+ },
+ {
+  "id": "FACHADA-03",
+  "entrada": {
+   "pilares": [
+    {
+     "nome": "P1",
+     "x": 0.0,
+     "altura": 5.74,
+     "b": 0.7,
+     "h": 0.7,
+     "y_base": 0.0,
+     "carga_topo": 14.76,
+     "momento_topo": 0.0,
+     "faixa_vento": 8.49
+    }
+   ],
+   "faixa_vento": 12.13,
+   "pressao_vento": 80.0,
+   "coef_barlavento": 0.7,
+   "coef_sotavento": 0.4,
+   "E": 37000000.0,
+   "a_viga": 0.01,
+   "i_viga": 0.0008333333333333334,
+   "vento_inicio": true,
+   "vento_fim": false
+  },
+  "q_vento": [
+   6.6637368000000015,
+   3.807849600000001
+  ],
+  "casos": {
+   "vento →": [
+    {
+     "nome": "P1",
+     "caso": "vento →",
+     "N": 14.76,
+     "M_base": 7.832303471999999,
+     "M_topo": -1.810761304179664e-16,
+     "V_base": 2.7290256000000004
+    }
+   ],
+   "vento ←": [
+    {
+     "nome": "P1",
+     "caso": "vento ←",
+     "N": 14.76,
+     "M_base": 0.0,
+     "M_topo": 0.0,
+     "V_base": 0.0
+    }
+   ]
+  },
+  "pior": [
+   {
+    "nome": "P1",
+    "caso": "vento →",
+    "N": 14.76,
+    "M_base": 7.832303471999999,
+    "M_topo": -1.810761304179664e-16,
+    "V_base": 2.7290256000000004
+   }
+  ]
+ },
+ {
+  "id": "FACHADA-04",
+  "entrada": {
+   "pilares": [
+    {
+     "nome": "P1",
+     "x": 0.0,
+     "altura": 10.43,
+     "b": 0.3,
+     "h": 0.3,
+     "y_base": 0.0,
+     "carga_topo": 32.68,
+     "momento_topo": 0.0,
+     "faixa_vento": null
+    },
+    {
+     "nome": "P2",
+     "x": 16.37,
+     "altura": 8.42,
+     "b": 0.7,
+     "h": 0.7,
+     "y_base": 0.0,
+     "carga_topo": 10.32,
+     "momento_topo": 0.0,
+     "faixa_vento": 13.57
+    },
+    {
+     "nome": "P3",
+     "x": 32.54,
+     "altura": 6.21,
+     "b": 0.5,
+     "h": 0.6,
+     "y_base": 0.0,
+     "carga_topo": 2.84,
+     "momento_topo": 0.0,
+     "faixa_vento": null
+    }
+   ],
+   "faixa_vento": 20.71,
+   "pressao_vento": 80.0,
+   "coef_barlavento": 0.7,
+   "coef_sotavento": 0.4,
+   "E": 37000000.0,
+   "a_viga": 0.01,
+   "i_viga": 0.0008333333333333334,
+   "vento_inicio": true,
+   "vento_fim": false
+  },
+  "q_vento": [
+   11.3772456,
+   6.5012832000000005
+  ],
+  "casos": {
+   "vento →": [
+    {
+     "nome": "P1",
+     "caso": "vento →",
+     "N": 32.129603081136096,
+     "M_base": 16.328817379365482,
+     "M_topo": 0.0,
+     "V_base": 7.6137109483571885
+    },
+    {
+     "nome": "P2",
+     "caso": "vento →",
+     "N": 10.57275175105985,
+     "M_base": 19.40635644560329,
+     "M_topo": 0.0,
+     "V_base": 2.304792927031271
+    },
+    {
+     "nome": "P3",
+     "caso": "vento →",
+     "N": 3.1376451678040502,
+     "M_base": 13.524094061837648,
+     "M_topo": 0.0,
+     "V_base": 2.177792924611539
+    }
+   ],
+   "vento ←": [
+    {
+     "nome": "P1",
+     "caso": "vento ←",
+     "N": 32.99435903922333,
+     "M_base": -9.343790616310688,
+     "M_topo": 7.243045216718656e-16,
+     "V_base": -4.351942001947333
+    },
+    {
+     "nome": "P2",
+     "caso": "vento ←",
+     "N": 10.175471013425023,
+     "M_base": -11.09440170132889,
+     "M_topo": 0.0,
+     "V_base": -1.3176249051459499
+    },
+    {
+     "nome": "P3",
+     "caso": "vento ←",
+     "N": 2.6701699473516483,
+     "M_base": -7.716562722950699,
+     "M_topo": 0.0,
+     "V_base": -1.2426026929067149
+    }
+   ]
+  },
+  "pior": [
+   {
+    "nome": "P1",
+    "caso": "vento →",
+    "N": 32.129603081136096,
+    "M_base": 16.328817379365482,
+    "M_topo": 0.0,
+    "V_base": 7.6137109483571885
+   },
+   {
+    "nome": "P2",
+    "caso": "vento →",
+    "N": 10.57275175105985,
+    "M_base": 19.40635644560329,
+    "M_topo": 0.0,
+    "V_base": 2.304792927031271
+   },
+   {
+    "nome": "P3",
+    "caso": "vento →",
+    "N": 3.1376451678040502,
+    "M_base": 13.524094061837648,
+    "M_topo": 0.0,
+    "V_base": 2.177792924611539
+   }
+  ]
+ },
+ {
+  "id": "FACHADA-05",
+  "entrada": {
+   "pilares": [
+    {
+     "nome": "P1",
+     "x": 0.0,
+     "altura": 9.84,
+     "b": 0.3,
+     "h": 0.3,
+     "y_base": 0.0,
+     "carga_topo": 10.9,
+     "momento_topo": 0.0,
+     "faixa_vento": null
+    },
+    {
+     "nome": "P2",
+     "x": 16.78,
+     "altura": 8.52,
+     "b": 0.6,
+     "h": 0.6,
+     "y_base": 0.0,
+     "carga_topo": 73.49,
+     "momento_topo": 0.0,
+     "faixa_vento": null
+    },
+    {
+     "nome": "P3",
+     "x": 38.21,
+     "altura": 9.72,
+     "b": 0.7,
+     "h": 0.7,
+     "y_base": 0.0,
+     "carga_topo": 61.56,
+     "momento_topo": 0.0,
+     "faixa_vento": null
+    }
+   ],
+   "faixa_vento": 15.02,
+   "pressao_vento": 80.0,
+   "coef_barlavento": 0.7,
+   "coef_sotavento": 0.4,
+   "E": 37000000.0,
+   "a_viga": 0.01,
+   "i_viga": 0.0008333333333333334,
+   "vento_inicio": false,
+   "vento_fim": true
+  },
+  "q_vento": [
+   8.2513872,
+   4.7150784
+  ],
+  "casos": {
+   "vento →": [
+    {
+     "nome": "P1",
+     "caso": "vento →",
+     "N": 10.902297911399819,
+     "M_base": 0.28743946997228176,
+     "M_topo": 0.0,
+     "V_base": 0.029211328249215636
+    },
+    {
+     "nome": "P2",
+     "caso": "vento →",
+     "N": 73.44572948236976,
+     "M_base": 6.137377439094575,
+     "M_topo": 0.0,
+     "V_base": 0.7203494646824614
+    },
+    {
+     "nome": "P3",
+     "caso": "vento →",
+     "N": 61.601972606230426,
+     "M_base": 15.41931818070411,
+     "M_topo": 0.0,
+     "V_base": 3.922260007068324
+    }
+   ],
+   "vento ←": [
+    {
+     "nome": "P1",
+     "caso": "vento ←",
+     "N": 10.896004825651783,
+     "M_base": -0.4997454632885416,
+     "M_topo": 0.0,
+     "V_base": -0.050787140578103816
+    },
+    {
+     "nome": "P2",
+     "caso": "vento ←",
+     "N": 73.56731524029449,
+     "M_base": -10.723161556198484,
+     "M_topo": 0.0,
+     "V_base": -1.2585870371124972
+    },
+    {
+     "nome": "P3",
+     "caso": "vento ←",
+     "N": 61.48667993405374,
+     "M_base": -27.00671889684738,
+     "M_topo": 1.4486090433437312e-15,
+     "V_base": -6.866312222309402
+    }
+   ]
+  },
+  "pior": [
+   {
+    "nome": "P1",
+    "caso": "vento ←",
+    "N": 10.896004825651783,
+    "M_base": -0.4997454632885416,
+    "M_topo": 0.0,
+    "V_base": -0.050787140578103816
+   },
+   {
+    "nome": "P2",
+    "caso": "vento ←",
+    "N": 73.56731524029449,
+    "M_base": -10.723161556198484,
+    "M_topo": 0.0,
+    "V_base": -1.2585870371124972
+   },
+   {
+    "nome": "P3",
+    "caso": "vento ←",
+    "N": 61.48667993405374,
+    "M_base": -27.00671889684738,
+    "M_topo": 1.4486090433437312e-15,
+    "V_base": -6.866312222309402
+   }
+  ]
+ },
+ {
+  "id": "FACHADA-06",
+  "entrada": {
+   "pilares": [
+    {
+     "nome": "P1",
+     "x": 0.0,
+     "altura": 10.27,
+     "b": 0.5,
+     "h": 0.7,
+     "y_base": 0.0,
+     "carga_topo": 5.95,
+     "momento_topo": 0.0,
+     "faixa_vento": 17.75
+    }
+   ],
+   "faixa_vento": 12.16,
+   "pressao_vento": 80.0,
+   "coef_barlavento": 0.7,
+   "coef_sotavento": 0.4,
+   "E": 37000000.0,
+   "a_viga": 0.01,
+   "i_viga": 0.0008333333333333334,
+   "vento_inicio": true,
+   "vento_fim": false
+  },
+  "q_vento": [
+   6.680217600000001,
+   3.8172672000000007
+  ],
+  "casos": {
+   "vento →": [
+    {
+     "nome": "P1",
+     "caso": "vento →",
+     "N": 5.95,
+     "M_base": 52.4200313,
+     "M_topo": 4.3458271300311935e-15,
+     "V_base": 10.20838
+    }
+   ],
+   "vento ←": [
+    {
+     "nome": "P1",
+     "caso": "vento ←",
+     "N": 5.95,
+     "M_base": 0.0,
+     "M_topo": 0.0,
+     "V_base": 0.0
+    }
+   ]
+  },
+  "pior": [
+   {
+    "nome": "P1",
+    "caso": "vento →",
+    "N": 5.95,
+    "M_base": 52.4200313,
+    "M_topo": 4.3458271300311935e-15,
+    "V_base": 10.20838
+   }
+  ]
+ },
+ {
+  "id": "FACHADA-07",
+  "entrada": {
+   "pilares": [
+    {
+     "nome": "P1",
+     "x": 0.0,
+     "altura": 6.39,
+     "b": 0.5,
+     "h": 0.6,
+     "y_base": 0.0,
+     "carga_topo": 78.18,
+     "momento_topo": 0.0,
+     "faixa_vento": null
+    },
+    {
+     "nome": "P2",
+     "x": 11.33,
+     "altura": 5.6,
+     "b": 0.5,
+     "h": 0.5,
+     "y_base": 0.0,
+     "carga_topo": 19.38,
+     "momento_topo": 0.0,
+     "faixa_vento": null
+    },
+    {
+     "nome": "P3",
+     "x": 20.47,
+     "altura": 10.6,
+     "b": 0.6,
+     "h": 0.6,
+     "y_base": 0.0,
+     "carga_topo": 18.55,
+     "momento_topo": 0.0,
+     "faixa_vento": 14.19
+    },
+    {
+     "nome": "P4",
+     "x": 70.87,
+     "altura": 9.33,
+     "b": 0.4,
+     "h": 0.6,
+     "y_base": 0.0,
+     "carga_topo": 50.33,
+     "momento_topo": 0.0,
+     "faixa_vento": null
+    }
+   ],
+   "faixa_vento": 9.66,
+   "pressao_vento": 80.0,
+   "coef_barlavento": 0.7,
+   "coef_sotavento": 0.4,
+   "E": 37000000.0,
+   "a_viga": 0.01,
+   "i_viga": 0.0008333333333333334,
+   "vento_inicio": true,
+   "vento_fim": true
+  },
+  "q_vento": [
+   5.3068176000000005,
+   3.0324672000000006
+  ],
+  "casos": {
+   "vento →": [
+    {
+     "nome": "P1",
+     "caso": "vento →",
+     "N": 78.15659873618148,
+     "M_base": 8.89968276392585,
+     "M_topo": -7.243045216718656e-16,
+     "V_base": 3.1211188062481776
+    },
+    {
+     "nome": "P2",
+     "caso": "vento →",
+     "N": 19.14960365547967,
+     "M_base": 4.477522682053431,
+     "M_topo": 0.0,
+     "V_base": 0.7995576217952567
+    },
+    {
+     "nome": "P3",
+     "caso": "vento →",
+     "N": 18.822125856970544,
+     "M_base": 2.7922015491907897,
+     "M_topo": 0.0,
+     "V_base": 0.2634152404896974
+    },
+    {
+     "nome": "P4",
+     "caso": "vento →",
+     "N": 50.31167175136831,
+     "M_base": 6.668034668585899,
+     "M_topo": 3.621522608359328e-16,
+     "V_base": 2.1567323314668703
+    }
+   ],
+   "vento ←": [
+    {
+     "nome": "P1",
+     "caso": "vento ←",
+     "N": 78.16313285697662,
+     "M_base": -7.856780550185325,
+     "M_topo": 1.810761304179664e-16,
+     "V_base": -2.217181522094731
+    },
+    {
+     "nome": "P2",
+     "caso": "vento ←",
+     "N": 20.00068672582867,
+     "M_base": -4.826513861530775,
+     "M_topo": -1.4486090433437312e-15,
+     "V_base": -0.8618774752733543
+    },
+    {
+     "nome": "P3",
+     "caso": "vento ←",
+     "N": 17.910732103566552,
+     "M_base": -3.211646560420244,
+     "M_topo": 7.243045216718656e-16,
+     "V_base": -0.3029855245679478
+    },
+    {
+     "nome": "P4",
+     "caso": "vento ←",
+     "N": 50.36544831362816,
+     "M_base": -10.419843626336831,
+     "M_topo": -7.243045216718656e-16,
+     "V_base": -3.6403890780639694
+    }
+   ]
+  },
+  "pior": [
+   {
+    "nome": "P1",
+    "caso": "vento →",
+    "N": 78.15659873618148,
+    "M_base": 8.89968276392585,
+    "M_topo": -7.243045216718656e-16,
+    "V_base": 3.1211188062481776
+   },
+   {
+    "nome": "P2",
+    "caso": "vento ←",
+    "N": 20.00068672582867,
+    "M_base": -4.826513861530775,
+    "M_topo": -1.4486090433437312e-15,
+    "V_base": -0.8618774752733543
+   },
+   {
+    "nome": "P3",
+    "caso": "vento ←",
+    "N": 17.910732103566552,
+    "M_base": -3.211646560420244,
+    "M_topo": 7.243045216718656e-16,
+    "V_base": -0.3029855245679478
+   },
+   {
+    "nome": "P4",
+    "caso": "vento ←",
+    "N": 50.36544831362816,
+    "M_base": -10.419843626336831,
+    "M_topo": -7.243045216718656e-16,
+    "V_base": -3.6403890780639694
    }
   ]
  }

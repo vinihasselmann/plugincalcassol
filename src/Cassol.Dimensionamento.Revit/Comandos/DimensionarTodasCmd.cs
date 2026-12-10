@@ -138,6 +138,7 @@ public class DimensionarTodasCmd : IExternalCommand
         GravarSalvas(vm);   // P1: ao Dimensionar
 
         vm.CriarDimensionamento();
+        vm.Salvas?.AdicionarERestaurar(Persistencia.RastreadorManual.DasLinhas(vm));   // AM4: soluções manuais salvas no projeto
         vm.Gravador = (altL, altT, altI, altR, altJ) =>
         {
             using var tg = new TransactionGroup(doc, NomeGrupo);

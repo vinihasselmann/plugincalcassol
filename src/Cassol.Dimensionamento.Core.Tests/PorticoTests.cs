@@ -16,10 +16,11 @@ public class PorticoTests
     private static EntradaPortico Entrada(JsonNode n) => new()
     {
         Pilares = n["pilares"]!.AsArray().Select(p => new PilarPortico((string)p!["nome"]!, (double)p["x"]!, (double)p["altura"]!,
-            (double)p["b"]!, (double)p["h"]!, (double)p["y_base"]!, (double)p["carga_topo"]!, (double)p["momento_topo"]!)).ToList(),
+            (double)p["b"]!, (double)p["h"]!, (double)p["y_base"]!, (double)p["carga_topo"]!, (double)p["momento_topo"]!, (double?)p["faixa_vento"])).ToList(),
         FaixaVento = (double)n["faixa_vento"]!, PressaoVento = (double)n["pressao_vento"]!,
         CoefBarlavento = (double)n["coef_barlavento"]!, CoefSotavento = (double)n["coef_sotavento"]!,
         E = (double)n["E"]!, AViga = (double)n["a_viga"]!, IViga = (double)n["i_viga"]!,
+        VentoInicio = (bool?)n["vento_inicio"] ?? true, VentoFim = (bool?)n["vento_fim"] ?? true,
     };
 
     private static void Igual(JsonNode esp, EsforcosPilar m, string ctx)

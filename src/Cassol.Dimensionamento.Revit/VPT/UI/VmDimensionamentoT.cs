@@ -54,8 +54,10 @@ public sealed class VmLinhaT : Observavel
 
     public string ProtensaoCurta => _r.Protensao.Split(' ')[0];
     public bool Aplicar { get => _aplicar; set { if (Definir(ref _aplicar, value && PodeAplicar)) Mudou?.Invoke(this, EventArgs.Empty); } }
-    public bool PodeAplicar => _r.Status == StatusLinha.Passa && !Gravada;
-    public string AvisoCurto => (Gravada ? "✓ gravado no modelo · " : "") + AvisoBase;
+    /// <summary>AM1 (docs/22): solução manual que não passa também pode ser gravada (com aviso).</summary>
+    public bool PodeAplicar => (_r.Status == StatusLinha.Passa || ManualNaoPassa) && !Gravada;
+    public bool ManualNaoPassa => EhManual && _resultado is not null && _r.Status == StatusLinha.NaoPassa;
+    public string AvisoCurto => (Gravada ? "✓ gravado no modelo · " : "") + (EhManual ? "MANUAL · " : "") + AvisoBase;
     private string AvisoBase => _r.Status is StatusLinha.NaoPassa && _r.Motivos.Count > 0 ? _r.Motivos[0]
         : _r.Status is StatusLinha.Erro or StatusLinha.NaoPassa ? _r.Mensagem
         : _r.Mensagem.Length > 0 ? _r.Mensagem + (_r.Avisos.Count > 0 ? $" · {_r.Avisos.Count} aviso(s)" : "")
@@ -108,13 +110,41 @@ public sealed class VmLinhaT : Observavel
     {
         _grupo = Marca.GrupoAplicado();
         _resultado = null;
+        Manual.Invalidar();
         Definir(Inicial());
     }
+
+    private ConfigOtimizadorT? _cfg;
 
     public void Definir(ResultadoGrupoT rg, ConfigOtimizadorT cfg)
     {
         _resultado = rg;
+        _cfg = cfg;
         Definir(ResumoResultadoT.De(_grupo, rg, cfg));
+    }
+
+    // --- ajuste manual (docs/22, AM-V2) ---
+    public Cassol.Dimensionamento.Revit.UI.Manual.EstadoManual<ResultadoGrupoT> Manual { get; } = new();
+    public bool EhManual => Manual.Ativo;
+
+    /// <summary>AM4: solução manual lida do projeto — fica pendente até o Dimensionar (que a reavalia).</summary>
+    public void RestaurarManual(Core.Vigas.Manual.SolucaoManual s)
+    {
+        Manual.Entrar(s, null, null);
+        Avisar(string.Empty);
+        Mudou?.Invoke(this, EventArgs.Empty);
+    }
+
+    public void DefinirManual(ResultadoGrupoT rg, Core.Vigas.Manual.SolucaoManual s, ConfigOtimizadorT cfg)
+    {
+        Manual.Entrar(s, _resultado, _cfg);
+        Definir(rg, cfg);
+    }
+
+    public void VoltarAutomatico()
+    {
+        var (auto, cfg) = Manual.Sair();
+        if (auto is not null && cfg is ConfigOtimizadorT c) Definir(auto, c); else Reaplicar();
     }
 
     public void Definir(ResumoResultadoT r)
@@ -165,6 +195,22 @@ public sealed class VmDimensionamentoT : Observavel
         _selecionada = Linhas.FirstOrDefault();
         DimensionarCmd = new Comando(async () => await Dimensionar(), () => !Ocupado);
         CancelarCmd = new Comando(() => _cts?.Cancel(), () => Ocupado);
+        AjustarCmd = new Comando(Ajustar, () => !Ocupado && Selecionada is { Gravada: false } s && s.Grupo.Pronto && !s.Marca.TemErros);
+        VoltarAutoCmd = new Comando(() => { Selecionada?.VoltarAutomatico(); Contar(); }, () => !Ocupado && Selecionada is { EhManual: true, Gravada: false });
+    }
+
+    // --- ajuste manual (docs/22, AM-V2) ---
+    public Comando AjustarCmd { get; }
+    public Comando VoltarAutoCmd { get; }
+
+    private void Ajustar()
+    {
+        if (Selecionada is not { } l) return;
+        var (cfg, erro) = Config.Montar();
+        if (cfg is null) { ProgressoTexto = erro; return; }
+        if (Cassol.Dimensionamento.Revit.UI.Manual.EditorManual.Abrir(new Cassol.Dimensionamento.Revit.UI.Manual.FonteManualT(l, cfg)))
+            ProgressoTexto = $"{l.Rotulo}: solução manual aplicada";
+        Contar();
     }
 
     public Comando DimensionarCmd { get; }
@@ -173,7 +219,7 @@ public sealed class VmDimensionamentoT : Observavel
 
     public List<(VmLinhaT Linha, AlteracaoMarcaT Alteracao)> PlanoAplicar() =>
         Linhas.Where(l => l.Aplicar && l.Resultado is not null)
-              .Select(l => (l, PlanoGravacaoT.Montar(l.Grupo, l.Resultado!)))
+              .Select(l => (l, l.EhManual ? Core.Vigas.Manual.GravacaoManual.PlanoT(l.Grupo, l.Resultado!) : PlanoGravacaoT.Montar(l.Grupo, l.Resultado!)))
               .Where(t => t.Item2 is not null).Select(t => (t.l, t.Item2!)).ToList();
 
     public bool PodeGravar => Gravador is not null && !Ocupado && NAplicar > 0;
@@ -238,6 +284,13 @@ public sealed class VmDimensionamentoT : Observavel
                 var g = l.Grupo;
                 try
                 {
+                    if (l.EhManual)
+                    {
+                        // marca em ajuste manual: reavalia a solução digitada (não otimiza) — docs/22
+                        var (rm, em) = await Task.Run(() => Cassol.Dimensionamento.Revit.UI.Manual.FonteManualT.Reavaliar(l, cfg), tok);
+                        if (rm is not null) l.Definir(rm, cfg); else l.Definir(ResumoResultadoT.DeErro(g, em));
+                        continue;
+                    }
                     // opção desligada ou marca que passa na rodada 1 → exatamente DimensionadorGrupoT.Dimensionar (SemProtensao.cs)
                     var sp = l.Marca.TestarSemProtensao;
                     var rg = await Task.Run(() => Core.Vigas.SemProtensao.SemProtensaoT.DimensionarGrupo(g, cfg, sp), tok);

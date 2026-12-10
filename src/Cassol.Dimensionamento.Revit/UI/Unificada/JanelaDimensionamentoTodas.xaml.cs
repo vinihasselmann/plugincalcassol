@@ -18,6 +18,7 @@ public partial class JanelaDimensionamentoTodas : Window
         Language = XmlLanguage.GetLanguage("pt-BR");
         _vm = vm;
         DataContext = vm;
+        Manual.EditorManual.Dono = this;
         Closing += (_, e) =>
         {
             if (!_vm.Ocupado) return;
@@ -75,7 +76,22 @@ public partial class JanelaDimensionamentoTodas : Window
                           $"canal topo {a.CanalTopo:0.#}, fundo {a.CanalFundo:0.#}, altura do fundo {a.AlturaFundo:0.#} cm)");
             sb.AppendLine();
         }
-        if (MessageBox.Show(this, sb.ToString(), Title, MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes) return;
+        // AM-V3 (docs/22): soluções manuais — as que não passam são gravadas com aviso (AM1)
+        var manuais = plano.L.Select(p => ("L " + p.Linha.Rotulo, p.Linha.EhManual, p.Linha.ManualNaoPassa))
+            .Concat(plano.T.Select(p => ("T " + p.Linha.Rotulo, p.Linha.EhManual, p.Linha.ManualNaoPassa)))
+            .Concat(plano.I.Select(p => ("I " + p.Linha.Rotulo, p.Linha.EhManual, p.Linha.ManualNaoPassa)))
+            .Concat(plano.R.Select(p => ("R " + p.Linha.Rotulo, p.Linha.EhManual, p.Linha.ManualNaoPassa)))
+            .Concat(plano.J.Select(p => ("J " + p.Linha.Rotulo, p.Linha.EhManual, p.Linha.ManualNaoPassa)))
+            .Where(x => x.Item2).ToList();
+        bool algumaNaoPassa = manuais.Any(x => x.Item3);
+        if (manuais.Count > 0)
+        {
+            sb.AppendLine($"\nSolução MANUAL (escolhida pelo projetista): {string.Join(", ", manuais.Select(x => x.Item1))}");
+            if (algumaNaoPassa)
+                sb.AppendLine($"⚠ NÃO PASSA nas verificações e será gravada mesmo assim: {string.Join(", ", manuais.Where(x => x.Item3).Select(x => x.Item1))}");
+        }
+        if (MessageBox.Show(this, sb.ToString(), Title, MessageBoxButton.YesNo,
+                            algumaNaoPassa ? MessageBoxImage.Warning : MessageBoxImage.Question) != MessageBoxResult.Yes) return;
 
         var r = _vm.Gravar(plano);
         if (!r.Ok)

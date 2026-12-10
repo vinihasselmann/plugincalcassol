@@ -12,10 +12,21 @@
    "fz_max": 157.16404,
    "fz_min": 129.3314,
    "m_topo": 0.0,
-   "m_base": 37.47230514236717
+   "m_base": 37.47230514236717,
+   "regra": {
+    "face_min_cm": 55,
+    "dim_max_cm": 70,
+    "passo_cm": 5,
+    "teto_taxa": 200.0
+   }
   },
   "saida": {
    "nome": "P1-50x60",
+   "atual": {
+    "nome": "50x60",
+    "b": 0.5,
+    "h": 0.6
+   },
    "esforcos": [
     [
      -157.16,
@@ -35,18 +46,18 @@
    "tentativas": [
     {
      "secao": {
-      "nome": "50x60",
-      "b": 0.5,
-      "h": 0.6
+      "nome": "55x55",
+      "b": 0.55,
+      "h": 0.55
      },
-     "arma": true,
-     "motivo": "",
+     "arma": false,
+     "motivo": "TAXA 220 > teto 200 kg/m³",
      "fi": 2.0,
-     "nLadoX": 6,
-     "nLadoY": 8,
+     "nLadoX": 7,
+     "nLadoY": 7,
      "nBarras": 24,
      "areaAs": 75.39822368615503,
-     "rho": 0.025132741228718346,
+     "rho": 0.024925032623522327,
      "taxa": 220.0,
      "fsMin": 1.0,
      "obs": "",
@@ -63,8 +74,8 @@
       },
       {
        "fi": 1.6,
-       "obs": "",
-       "area": 76.40353333530378
+       "obs": "Não passa",
+       "area": null
       },
       {
        "fi": 2.0,
@@ -75,6 +86,61 @@
        "fi": 2.5,
        "obs": "",
        "area": 78.53981633974483
+      },
+      {
+       "fi": null,
+       "obs": null,
+       "area": null
+      },
+      {
+       "fi": null,
+       "obs": null,
+       "area": null
+      }
+     ]
+    },
+    {
+     "secao": {
+      "nome": "55x60",
+      "b": 0.55,
+      "h": 0.6
+     },
+     "arma": true,
+     "motivo": "",
+     "fi": 2.0,
+     "nLadoX": 6,
+     "nLadoY": 5,
+     "nBarras": 18,
+     "areaAs": 56.548667764616276,
+     "rho": 0.017135959928671597,
+     "taxa": 160.0,
+     "fsMin": 1.0,
+     "obs": "",
+     "opcoes": [
+      {
+       "fi": 1.0,
+       "obs": "Não passa",
+       "area": null
+      },
+      {
+       "fi": 1.25,
+       "obs": "Não passa",
+       "area": null
+      },
+      {
+       "fi": 1.6,
+       "obs": "",
+       "area": 56.2973403523291
+      },
+      {
+       "fi": 2.0,
+       "obs": "",
+       "area": 56.548667764616276
+      },
+      {
+       "fi": 2.5,
+       "obs": "",
+       "area": 58.90486225480862
       },
       {
        "fi": null,
@@ -104,10 +170,21 @@
    "fz_max": 80.0,
    "fz_min": 50.0,
    "m_topo": 0.0,
-   "m_base": 14.0
+   "m_base": 14.0,
+   "regra": {
+    "face_min_cm": 30,
+    "dim_max_cm": 45,
+    "passo_cm": 5,
+    "teto_taxa": 200.0
+   }
   },
   "saida": {
    "nome": "troca-30x30",
+   "atual": {
+    "nome": "30x30",
+    "b": 0.3,
+    "h": 0.3
+   },
    "esforcos": [
     [
      -80.0,
@@ -182,6 +259,116 @@
     },
     {
      "secao": {
+      "nome": "30x35",
+      "b": 0.3,
+      "h": 0.35
+     },
+     "arma": false,
+     "motivo": "TAXA 210 > teto 200 kg/m³",
+     "fi": 2.0,
+     "nLadoX": 4,
+     "nLadoY": 2,
+     "nBarras": 8,
+     "areaAs": 25.132741228718345,
+     "rho": 0.023935944027350806,
+     "taxa": 210.0,
+     "fsMin": 1.02,
+     "obs": "",
+     "opcoes": [
+      {
+       "fi": 1.0,
+       "obs": "Não passa",
+       "area": null
+      },
+      {
+       "fi": 1.25,
+       "obs": "",
+       "area": 26.998061866787285
+      },
+      {
+       "fi": 1.6,
+       "obs": "",
+       "area": 28.14867017616455
+      },
+      {
+       "fi": 2.0,
+       "obs": "",
+       "area": 25.132741228718345
+      },
+      {
+       "fi": 2.5,
+       "obs": "",
+       "area": 29.45243112740431
+      },
+      {
+       "fi": null,
+       "obs": null,
+       "area": null
+      },
+      {
+       "fi": null,
+       "obs": null,
+       "area": null
+      }
+     ]
+    },
+    {
+     "secao": {
+      "nome": "35x30",
+      "b": 0.35,
+      "h": 0.3
+     },
+     "arma": false,
+     "motivo": "TAXA 260 > teto 200 kg/m³",
+     "fi": 2.0,
+     "nLadoX": 5,
+     "nLadoY": 2,
+     "nBarras": 10,
+     "areaAs": 31.41592653589793,
+     "rho": 0.029919930034188507,
+     "taxa": 260.0,
+     "fsMin": 1.03,
+     "obs": "",
+     "opcoes": [
+      {
+       "fi": 1.0,
+       "obs": "Não passa",
+       "area": null
+      },
+      {
+       "fi": 1.25,
+       "obs": "Não passa",
+       "area": null
+      },
+      {
+       "fi": 1.6,
+       "obs": "",
+       "area": 32.169908772759484
+      },
+      {
+       "fi": 2.0,
+       "obs": "",
+       "area": 31.41592653589793
+      },
+      {
+       "fi": 2.5,
+       "obs": "",
+       "area": 39.269908169872416
+      },
+      {
+       "fi": null,
+       "obs": null,
+       "area": null
+      },
+      {
+       "fi": null,
+       "obs": null,
+       "area": null
+      }
+     ]
+    },
+    {
+     "secao": {
       "nome": "30x40",
       "b": 0.3,
       "h": 0.4
@@ -239,7 +426,7 @@
   }
  },
  {
-  "id": "tracao-40x40",
+  "id": "reduz-40x40",
   "tipo": "pilar",
   "entrada": {
    "secao": {
@@ -251,10 +438,21 @@
    "fz_max": 40.0,
    "fz_min": -6.0,
    "m_topo": 0.0,
-   "m_base": 9.0
+   "m_base": 9.0,
+   "regra": {
+    "face_min_cm": 25,
+    "dim_max_cm": 40,
+    "passo_cm": 5,
+    "teto_taxa": 200.0
+   }
   },
   "saida": {
-   "nome": "tracao-40x40",
+   "nome": "reduz-40x40",
+   "atual": {
+    "nome": "40x40",
+    "b": 0.4,
+    "h": 0.4
+   },
    "esforcos": [
     [
      -40.0,
@@ -274,8 +472,338 @@
    "tentativas": [
     {
      "secao": {
-      "nome": "40x40",
-      "b": 0.4,
+      "nome": "25x25",
+      "b": 0.25,
+      "h": 0.25
+     },
+     "arma": false,
+     "motivo": "Não passa",
+     "fi": null,
+     "nLadoX": null,
+     "nLadoY": null,
+     "nBarras": 0,
+     "areaAs": 0.0,
+     "rho": 0.0,
+     "taxa": null,
+     "fsMin": null,
+     "obs": "",
+     "opcoes": [
+      {
+       "fi": 1.0,
+       "obs": "Não passa",
+       "area": null
+      },
+      {
+       "fi": 1.25,
+       "obs": "Não passa",
+       "area": null
+      },
+      {
+       "fi": 1.6,
+       "obs": "Não passa",
+       "area": null
+      },
+      {
+       "fi": 2.0,
+       "obs": "Não passa",
+       "area": null
+      },
+      {
+       "fi": 2.5,
+       "obs": "Não passa",
+       "area": null
+      },
+      {
+       "fi": null,
+       "obs": null,
+       "area": null
+      },
+      {
+       "fi": null,
+       "obs": null,
+       "area": null
+      }
+     ]
+    },
+    {
+     "secao": {
+      "nome": "25x30",
+      "b": 0.25,
+      "h": 0.3
+     },
+     "arma": false,
+     "motivo": "Não passa",
+     "fi": null,
+     "nLadoX": null,
+     "nLadoY": null,
+     "nBarras": 0,
+     "areaAs": 0.0,
+     "rho": 0.0,
+     "taxa": null,
+     "fsMin": null,
+     "obs": "",
+     "opcoes": [
+      {
+       "fi": 1.0,
+       "obs": "Não passa",
+       "area": null
+      },
+      {
+       "fi": 1.25,
+       "obs": "Não passa",
+       "area": null
+      },
+      {
+       "fi": 1.6,
+       "obs": "Não passa",
+       "area": null
+      },
+      {
+       "fi": 2.0,
+       "obs": "Não passa",
+       "area": null
+      },
+      {
+       "fi": 2.5,
+       "obs": "Não passa",
+       "area": null
+      },
+      {
+       "fi": null,
+       "obs": null,
+       "area": null
+      },
+      {
+       "fi": null,
+       "obs": null,
+       "area": null
+      }
+     ]
+    },
+    {
+     "secao": {
+      "nome": "30x25",
+      "b": 0.3,
+      "h": 0.25
+     },
+     "arma": false,
+     "motivo": "Não passa",
+     "fi": null,
+     "nLadoX": null,
+     "nLadoY": null,
+     "nBarras": 0,
+     "areaAs": 0.0,
+     "rho": 0.0,
+     "taxa": null,
+     "fsMin": null,
+     "obs": "",
+     "opcoes": [
+      {
+       "fi": 1.0,
+       "obs": "Não passa",
+       "area": null
+      },
+      {
+       "fi": 1.25,
+       "obs": "Não passa",
+       "area": null
+      },
+      {
+       "fi": 1.6,
+       "obs": "Não passa",
+       "area": null
+      },
+      {
+       "fi": 2.0,
+       "obs": "Não passa",
+       "area": null
+      },
+      {
+       "fi": 2.5,
+       "obs": "Não passa",
+       "area": null
+      },
+      {
+       "fi": null,
+       "obs": null,
+       "area": null
+      },
+      {
+       "fi": null,
+       "obs": null,
+       "area": null
+      }
+     ]
+    },
+    {
+     "secao": {
+      "nome": "25x35",
+      "b": 0.25,
+      "h": 0.35
+     },
+     "arma": false,
+     "motivo": "TAXA 310 > teto 200 kg/m³",
+     "fi": 2.0,
+     "nLadoX": 2,
+     "nLadoY": 5,
+     "nBarras": 10,
+     "areaAs": 31.41592653589793,
+     "rho": 0.035903916041026204,
+     "taxa": 310.0,
+     "fsMin": 1.0,
+     "obs": "",
+     "opcoes": [
+      {
+       "fi": 1.0,
+       "obs": "Não passa",
+       "area": null
+      },
+      {
+       "fi": 1.25,
+       "obs": "Não passa",
+       "area": null
+      },
+      {
+       "fi": 1.6,
+       "obs": "",
+       "area": 32.169908772759484
+      },
+      {
+       "fi": 2.0,
+       "obs": "",
+       "area": 31.41592653589793
+      },
+      {
+       "fi": 2.5,
+       "obs": "As > As,max",
+       "area": null
+      },
+      {
+       "fi": null,
+       "obs": null,
+       "area": null
+      },
+      {
+       "fi": null,
+       "obs": null,
+       "area": null
+      }
+     ]
+    },
+    {
+     "secao": {
+      "nome": "35x25",
+      "b": 0.35,
+      "h": 0.25
+     },
+     "arma": false,
+     "motivo": "As > As,max; Não passa",
+     "fi": null,
+     "nLadoX": null,
+     "nLadoY": null,
+     "nBarras": 0,
+     "areaAs": 0.0,
+     "rho": 0.0,
+     "taxa": null,
+     "fsMin": null,
+     "obs": "",
+     "opcoes": [
+      {
+       "fi": 1.0,
+       "obs": "Não passa",
+       "area": null
+      },
+      {
+       "fi": 1.25,
+       "obs": "Não passa",
+       "area": null
+      },
+      {
+       "fi": 1.6,
+       "obs": "Não passa",
+       "area": null
+      },
+      {
+       "fi": 2.0,
+       "obs": "As > As,max",
+       "area": null
+      },
+      {
+       "fi": 2.5,
+       "obs": "As > As,max",
+       "area": null
+      },
+      {
+       "fi": null,
+       "obs": null,
+       "area": null
+      },
+      {
+       "fi": null,
+       "obs": null,
+       "area": null
+      }
+     ]
+    },
+    {
+     "secao": {
+      "nome": "30x30",
+      "b": 0.3,
+      "h": 0.3
+     },
+     "arma": false,
+     "motivo": "TAXA 300 > teto 200 kg/m³",
+     "fi": 2.0,
+     "nLadoX": 4,
+     "nLadoY": 3,
+     "nBarras": 10,
+     "areaAs": 31.41592653589793,
+     "rho": 0.03490658503988659,
+     "taxa": 300.0,
+     "fsMin": 1.06,
+     "obs": "",
+     "opcoes": [
+      {
+       "fi": 1.0,
+       "obs": "Não passa",
+       "area": null
+      },
+      {
+       "fi": 1.25,
+       "obs": "Não passa",
+       "area": null
+      },
+      {
+       "fi": 1.6,
+       "obs": "",
+       "area": 32.169908772759484
+      },
+      {
+       "fi": 2.0,
+       "obs": "",
+       "area": 31.41592653589793
+      },
+      {
+       "fi": 2.5,
+       "obs": "As > As,max",
+       "area": null
+      },
+      {
+       "fi": null,
+       "obs": null,
+       "area": null
+      },
+      {
+       "fi": null,
+       "obs": null,
+       "area": null
+      }
+     ]
+    },
+    {
+     "secao": {
+      "nome": "25x40",
+      "b": 0.25,
       "h": 0.4
      },
      "arma": true,
@@ -285,20 +813,20 @@
      "nLadoY": 4,
      "nBarras": 10,
      "areaAs": 20.106192982974676,
-     "rho": 0.012566370614359173,
-     "taxa": 120.0,
-     "fsMin": 1.05,
+     "rho": 0.020106192982974676,
+     "taxa": 180.0,
+     "fsMin": 1.0,
      "obs": "",
      "opcoes": [
       {
        "fi": 1.0,
-       "obs": "",
-       "area": 20.420352248333657
+       "obs": "Não passa",
+       "area": null
       },
       {
        "fi": 1.25,
        "obs": "",
-       "area": 19.634954084936208
+       "area": 22.089323345553233
       },
       {
        "fi": 1.6,
@@ -331,7 +859,7 @@
   }
  },
  {
-  "id": "curv-dupla-40x50",
+  "id": "bw-viga-35",
   "tipo": "pilar",
   "entrada": {
    "secao": {
@@ -343,10 +871,21 @@
    "fz_max": 120.0,
    "fz_min": 90.0,
    "m_topo": -6.0,
-   "m_base": 12.0
+   "m_base": 12.0,
+   "regra": {
+    "face_min_cm": 32,
+    "dim_max_cm": 50,
+    "passo_cm": 5,
+    "teto_taxa": 200.0
+   }
   },
   "saida": {
-   "nome": "curv-dupla-40x50",
+   "nome": "bw-viga-35",
+   "atual": {
+    "nome": "40x50",
+    "b": 0.4,
+    "h": 0.5
+   },
    "esforcos": [
     [
      -120.0,
@@ -366,46 +905,259 @@
    "tentativas": [
     {
      "secao": {
-      "nome": "40x50",
-      "b": 0.4,
-      "h": 0.5
+      "nome": "35x35",
+      "b": 0.35,
+      "h": 0.35
      },
-     "arma": true,
-     "motivo": "",
-     "fi": 1.25,
-     "nLadoX": 3,
-     "nLadoY": 3,
-     "nBarras": 8,
-     "areaAs": 9.817477042468104,
-     "rho": 0.004908738521234052,
-     "taxa": 60.0,
-     "fsMin": 1.32,
-     "obs": "As = As,min",
+     "arma": false,
+     "motivo": "As > As,max; Não passa",
+     "fi": null,
+     "nLadoX": null,
+     "nLadoY": null,
+     "nBarras": 0,
+     "areaAs": 0.0,
+     "rho": 0.0,
+     "taxa": null,
+     "fsMin": null,
+     "obs": "",
      "opcoes": [
       {
        "fi": 1.0,
-       "obs": "As = As,min",
-       "area": 9.42477796076938
+       "obs": "Não passa",
+       "area": null
       },
       {
        "fi": 1.25,
-       "obs": "As = As,min",
-       "area": 9.817477042468104
+       "obs": "Não passa",
+       "area": null
       },
       {
        "fi": 1.6,
-       "obs": "nº min de barras",
-       "area": 12.063715789784807
+       "obs": "Não passa",
+       "area": null
       },
       {
        "fi": 2.0,
-       "obs": "nº min de barras",
-       "area": 18.84955592153876
+       "obs": "As > As,max",
+       "area": null
       },
       {
        "fi": 2.5,
-       "obs": "nº min de barras",
-       "area": 19.634954084936208
+       "obs": "As > As,max",
+       "area": null
+      },
+      {
+       "fi": null,
+       "obs": null,
+       "area": null
+      },
+      {
+       "fi": null,
+       "obs": null,
+       "area": null
+      }
+     ]
+    },
+    {
+     "secao": {
+      "nome": "35x40",
+      "b": 0.35,
+      "h": 0.4
+     },
+     "arma": true,
+     "motivo": "",
+     "fi": 2.0,
+     "nLadoX": 4,
+     "nLadoY": 2,
+     "nBarras": 8,
+     "areaAs": 25.132741228718345,
+     "rho": 0.017951958020513102,
+     "taxa": 160.0,
+     "fsMin": 1.0,
+     "obs": "",
+     "opcoes": [
+      {
+       "fi": 1.0,
+       "obs": "Não passa",
+       "area": null
+      },
+      {
+       "fi": 1.25,
+       "obs": "",
+       "area": 26.998061866787285
+      },
+      {
+       "fi": 1.6,
+       "obs": "",
+       "area": 28.14867017616455
+      },
+      {
+       "fi": 2.0,
+       "obs": "",
+       "area": 25.132741228718345
+      },
+      {
+       "fi": 2.5,
+       "obs": "",
+       "area": 29.45243112740431
+      },
+      {
+       "fi": null,
+       "obs": null,
+       "area": null
+      },
+      {
+       "fi": null,
+       "obs": null,
+       "area": null
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "teto-300",
+  "tipo": "pilar",
+  "entrada": {
+   "secao": {
+    "nome": "50x60",
+    "b": 0.5,
+    "h": 0.6
+   },
+   "altura_tramo": 15.18,
+   "fz_max": 157.16404,
+   "fz_min": 129.3314,
+   "m_topo": 0.0,
+   "m_base": 37.47230514236717,
+   "regra": {
+    "face_min_cm": 50,
+    "dim_max_cm": 55,
+    "passo_cm": 5,
+    "teto_taxa": 300
+   }
+  },
+  "saida": {
+   "nome": "teto-300",
+   "atual": {
+    "nome": "50x60",
+    "b": 0.5,
+    "h": 0.6
+   },
+   "esforcos": [
+    [
+     -157.16,
+     0.0,
+     0.0,
+     37.47,
+     3.75
+    ],
+    [
+     -129.33,
+     0.0,
+     0.0,
+     37.47,
+     3.75
+    ]
+   ],
+   "tentativas": [
+    {
+     "secao": {
+      "nome": "50x50",
+      "b": 0.5,
+      "h": 0.5
+     },
+     "arma": false,
+     "motivo": "As > As,max; Não passa",
+     "fi": null,
+     "nLadoX": null,
+     "nLadoY": null,
+     "nBarras": 0,
+     "areaAs": 0.0,
+     "rho": 0.0,
+     "taxa": null,
+     "fsMin": null,
+     "obs": "",
+     "opcoes": [
+      {
+       "fi": 1.0,
+       "obs": "Não passa",
+       "area": null
+      },
+      {
+       "fi": 1.25,
+       "obs": "Não passa",
+       "area": null
+      },
+      {
+       "fi": 1.6,
+       "obs": "Não passa",
+       "area": null
+      },
+      {
+       "fi": 2.0,
+       "obs": "Não passa",
+       "area": null
+      },
+      {
+       "fi": 2.5,
+       "obs": "As > As,max",
+       "area": null
+      },
+      {
+       "fi": null,
+       "obs": null,
+       "area": null
+      },
+      {
+       "fi": null,
+       "obs": null,
+       "area": null
+      }
+     ]
+    },
+    {
+     "secao": {
+      "nome": "50x55",
+      "b": 0.5,
+      "h": 0.55
+     },
+     "arma": true,
+     "motivo": "",
+     "fi": 2.0,
+     "nLadoX": 8,
+     "nLadoY": 9,
+     "nBarras": 30,
+     "areaAs": 94.24777960769379,
+     "rho": 0.034271919857343194,
+     "taxa": 290.0,
+     "fsMin": 1.0,
+     "obs": "",
+     "opcoes": [
+      {
+       "fi": 1.0,
+       "obs": "Não passa",
+       "area": null
+      },
+      {
+       "fi": 1.25,
+       "obs": "Não passa",
+       "area": null
+      },
+      {
+       "fi": 1.6,
+       "obs": "Não passa",
+       "area": null
+      },
+      {
+       "fi": 2.0,
+       "obs": "",
+       "area": 94.24777960769379
+      },
+      {
+       "fi": 2.5,
+       "obs": "",
+       "area": 98.17477042468104
       },
       {
        "fi": null,
@@ -430,6 +1182,12 @@
     "nome": "50x50",
     "b": 0.5,
     "h": 0.5
+   },
+   "regra": {
+    "face_min_cm": 60,
+    "dim_max_cm": 65,
+    "passo_cm": 5,
+    "teto_taxa": 200.0
    },
    "pilar": {
     "numero": 1,
@@ -492,71 +1250,76 @@
    "iteracoes": 2,
    "secoes": [
     {
-     "nome": "50x60",
-     "b": 0.5,
+     "nome": "60x60",
+     "b": 0.6,
      "h": 0.6
     },
     {
-     "nome": "50x60",
-     "b": 0.5,
+     "nome": "60x60",
+     "b": 0.6,
      "h": 0.6
     },
     {
-     "nome": "50x60",
-     "b": 0.5,
+     "nome": "60x60",
+     "b": 0.6,
      "h": 0.6
     }
    ],
    "fz": [
     [
-     157.16404,
-     129.3314
+     159.66874,
+     131.60840000000002
     ],
     [
-     157.16404,
-     129.3314
+     159.66874,
+     131.60840000000002
     ],
     [
-     157.16404,
-     129.3314
+     159.66874,
+     131.60840000000002
     ]
    ],
    "pilares": [
     {
      "nome": "P1",
+     "atual": {
+      "nome": "60x60",
+      "b": 0.6,
+      "h": 0.6
+     },
      "esforcos": [
       [
-       -157.16,
-       0.0,
-       0.0,
-       37.57,
+       -159.67,
+       -0.0,
+       -0.0,
+       37.62,
        3.76
       ],
       [
-       -129.33,
-       0.0,
-       0.0,
-       37.57,
+       -131.61,
+       -0.0,
+       -0.0,
+       37.62,
        3.76
       ]
      ],
      "tentativas": [
       {
        "secao": {
-        "nome": "50x60",
-        "b": 0.5,
+        "nome": "60x60",
+        "b": 0.6,
         "h": 0.6
        },
        "arma": true,
        "motivo": "",
        "fi": 2.0,
        "nLadoX": 6,
-       "nLadoY": 8,
-       "nBarras": 24,
-       "areaAs": 75.39822368615503,
-       "rho": 0.025132741228718346,
-       "taxa": 220.0,
-       "fsMin": 1.0,
+       "nLadoY": 3,
+       "nBarras": 14,
+       "areaAs": 43.982297150257104,
+       "rho": 0.012217304763960306,
+       "taxa": 120.0,
+       "fsMin": 1.01,
        "obs": "",
        "opcoes": [
         {
@@ -566,23 +1329,23 @@
         },
         {
          "fi": 1.25,
-         "obs": "Não passa",
-         "area": null
+         "obs": "",
+         "area": 44.178646691106465
         },
         {
          "fi": 1.6,
          "obs": "",
-         "area": 76.40353333530378
+         "area": 44.23362456254429
         },
         {
          "fi": 2.0,
          "obs": "",
-         "area": 75.39822368615503
+         "area": 43.982297150257104
         },
         {
          "fi": 2.5,
          "obs": "",
-         "area": 78.53981633974483
+         "area": 49.08738521234052
         },
         {
          "fi": null,
@@ -600,65 +1363,70 @@
     },
     {
      "nome": "P2",
+     "atual": {
+      "nome": "60x60",
+      "b": 0.6,
+      "h": 0.6
+     },
      "esforcos": [
       [
-       -157.16,
+       -159.67,
        -0.0,
        -0.0,
-       22.67,
-       2.27
+       22.64,
+       2.26
       ],
       [
-       -129.33,
+       -131.61,
        -0.0,
        -0.0,
-       22.67,
-       2.27
+       22.64,
+       2.26
       ]
      ],
      "tentativas": [
       {
        "secao": {
-        "nome": "50x60",
-        "b": 0.5,
+        "nome": "60x60",
+        "b": 0.6,
         "h": 0.6
        },
        "arma": true,
        "motivo": "",
        "fi": 2.0,
-       "nLadoX": 5,
-       "nLadoY": 7,
-       "nBarras": 20,
-       "areaAs": 62.83185307179586,
-       "rho": 0.020943951023931952,
-       "taxa": 190.0,
-       "fsMin": 1.03,
+       "nLadoX": 4,
+       "nLadoY": 3,
+       "nBarras": 10,
+       "areaAs": 31.41592653589793,
+       "rho": 0.008726646259971648,
+       "taxa": 90.0,
+       "fsMin": 1.02,
        "obs": "",
        "opcoes": [
         {
          "fi": 1.0,
-         "obs": "Não passa",
-         "area": null
+         "obs": "",
+         "area": 29.845130209103033
         },
         {
          "fi": 1.25,
-         "obs": "Não passa",
-         "area": null
+         "obs": "",
+         "area": 29.45243112740431
         },
         {
          "fi": 1.6,
          "obs": "",
-         "area": 60.318578948924035
+         "area": 32.169908772759484
         },
         {
          "fi": 2.0,
          "obs": "",
-         "area": 62.83185307179586
+         "area": 31.41592653589793
         },
         {
          "fi": 2.5,
-         "obs": "",
-         "area": 68.72233929727673
+         "obs": "nº min de barras",
+         "area": 39.269908169872416
         },
         {
          "fi": null,
@@ -676,39 +1444,44 @@
     },
     {
      "nome": "P3",
+     "atual": {
+      "nome": "60x60",
+      "b": 0.6,
+      "h": 0.6
+     },
      "esforcos": [
       [
-       -157.16,
+       -159.67,
        -0.0,
        -0.0,
-       -37.57,
+       -37.62,
        -3.76
       ],
       [
-       -129.33,
+       -131.61,
        -0.0,
        -0.0,
-       -37.57,
+       -37.62,
        -3.76
       ]
      ],
      "tentativas": [
       {
        "secao": {
-        "nome": "50x60",
-        "b": 0.5,
+        "nome": "60x60",
+        "b": 0.6,
         "h": 0.6
        },
        "arma": true,
        "motivo": "",
        "fi": 2.0,
        "nLadoX": 6,
-       "nLadoY": 8,
-       "nBarras": 24,
-       "areaAs": 75.39822368615503,
-       "rho": 0.025132741228718346,
-       "taxa": 220.0,
-       "fsMin": 1.0,
+       "nLadoY": 3,
+       "nBarras": 14,
+       "areaAs": 43.982297150257104,
+       "rho": 0.012217304763960306,
+       "taxa": 120.0,
+       "fsMin": 1.01,
        "obs": "",
        "opcoes": [
         {
@@ -718,23 +1491,23 @@
         },
         {
          "fi": 1.25,
-         "obs": "Não passa",
-         "area": null
+         "obs": "",
+         "area": 44.178646691106465
         },
         {
          "fi": 1.6,
          "obs": "",
-         "area": 76.40353333530378
+         "area": 44.23362456254429
         },
         {
          "fi": 2.0,
          "obs": "",
-         "area": 75.39822368615503
+         "area": 43.982297150257104
         },
         {
          "fi": 2.5,
          "obs": "",
-         "area": 78.53981633974483
+         "area": 49.08738521234052
         },
         {
          "fi": null,

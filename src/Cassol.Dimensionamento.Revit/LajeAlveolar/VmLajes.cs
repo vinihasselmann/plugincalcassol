@@ -39,7 +39,10 @@ public sealed class VmMarcaLaje : Observavel
         get
         {
             var v = Marca.Pisos.Where(p => p.Medicao.VaoCm is not null).Select(p => p.Medicao.VaoCm!.Value).ToList();
-            return v.Count == 0 ? "—" : Num.Txt(Math.Round(v.Max(), 1));
+            if (v.Count == 0) return "—";
+            var fora = Marca.Pisos.FirstOrDefault(p => p.Medicao.VaoForaDoPadrao);     // 2026-12-10: viga faltando?
+            return Num.Txt(Math.Round(v.Max(), 1)) +
+                   (fora?.Medicao.VaoPredominanteCm is double pd ? $" ⚠ (predominante {Num.Txt(Math.Round(pd))})" : "");
         }
     }
     public string LajeVao => Marca.Pisos.Select(p => p.VaoParametroCm).FirstOrDefault(x => x is not null) is double lv ? Num.Txt(lv) : "—";

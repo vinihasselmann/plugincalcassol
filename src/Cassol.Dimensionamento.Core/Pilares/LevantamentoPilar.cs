@@ -37,6 +37,7 @@ public sealed class EntradaPilar
 {
     public object? Numero = 1.0;              // C1
     public object? Secao;                     // B2 (catálogo SEÇÃO_PILAR)
+    public double? AreaSecao;                 // plugin (RP14): área b·h (m²) no lugar do PROCV de B2 — seção fora da BASES
     public object? Altura;                    // D2 (m)
     public object? TipoCob;                   // B4
     public object? AreaCob;                   // D4 (m²)
@@ -246,7 +247,7 @@ public static class LevantamentoPilar
         // E2 — peso próprio do pilar (− furo do condutor pluvial)
         try
         {
-            var vol = FuncoesExcel.VLookup(p.Secao, b.SecaoPilar, 4);
+            var vol = p.AreaSecao.HasValue ? (object)p.AreaSecao.Value : FuncoesExcel.VLookup(p.Secao, b.SecaoPilar, 4);
             double k5 = z(p.Condutor250), k4 = z(p.Condutor200), k3 = z(p.Condutor150);
             double furo = k5 > 0 ? AreaCondutor250 : (k4 > 0 ? AreaCondutor200 : (k3 > 0 ? AreaCondutor150 : 0.0));
             r["E2"] = ((z(vol) * d2) - (furo * (d2 - 0.7))) * 2.5;

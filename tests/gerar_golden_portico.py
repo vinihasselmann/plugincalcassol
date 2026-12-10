@@ -35,6 +35,16 @@ def casos():
         e = po.EntradaPortico(pil, faixa_vento=round(r.uniform(5, 12), 2), pressao_vento=r.choice([80.0, 60.0, 100.0]),
                               a_viga=r.choice([po.A_VIGA_FTOOL, 0.2, 1.0]))
         cs.append((f"ALEATORIO-{i:02}", e))
+    # RP3 (2026-12-10): só o pilar de fachada recebe vento, com a faixa própria
+    for i in range(8):
+        r = random.Random(900 + i)
+        n = r.randint(1, 4)
+        pil = [po.PilarPortico(f"P{k + 1}", round(k * r.uniform(8, 25), 2), round(r.uniform(5, 14), 2), *r.choice(SECOES),
+                               carga_topo=round(r.uniform(0, 80), 2),
+                               faixa_vento=r.choice([None, round(r.uniform(5, 23), 2)])) for k in range(n)]
+        e = po.EntradaPortico(pil, faixa_vento=round(r.uniform(5, 23), 2), vento_inicio=r.random() < 0.6,
+                              vento_fim=r.random() < 0.6)
+        cs.append((f"FACHADA-{i:02}", e))
     return cs
 
 

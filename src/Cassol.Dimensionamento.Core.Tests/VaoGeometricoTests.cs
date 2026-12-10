@@ -116,4 +116,39 @@ public class VaoGeometricoTests
         Assert.Null(m.VaoCm);
         Assert.NotEmpty(m.Avisos);
     }
+
+    /// <summary>30.360 (2026-12-10): faixa de 960 cm entre duas linhas de vigas + dente de 741 cm na ponta, com a linha central
+    /// interrompida num trecho de 480 cm → o maior trecho atravessa o piso inteiro (≈ 1 700). O vão continua o máximo (RJ2),
+    /// mas vem marcado "fora do padrão" com o trecho e as vigas.</summary>
+    [Fact]
+    public void Viga_faltando_na_linha_central_alerta_fora_do_padrao()
+    {
+        var piso = new[] { new List<P2> { new(0, 0), new(20000, 0), new(20000, 960), new(1500, 960), new(1500, 1701),
+                                          new(500, 1701), new(500, 960), new(0, 960) } };
+        var vigas = new List<PegadaViga>
+        {
+            new(1, new[] { Ret(-100, -20, 20100, 0) }),            // borda de baixo
+            new(2, new[] { Ret(-100, 950, 520, 970) }),            // linha central até x 520
+            new(3, new[] { Ret(1000, 950, 20100, 970) }),          // linha central a partir de x 1000 (vazio 520..1000)
+            new(4, new[] { Ret(400, 1701, 1600, 1721) }),          // borda de cima do dente
+        };
+        var m = VaoGeometrico.Medir(piso, vigas);
+        Assert.Equal(1701, m.VaoCm!.Value, 6);
+        Assert.Equal(950, m.VaoPredominanteCm);
+        Assert.True(m.VaoForaDoPadrao);
+        Assert.Equal((1L, 4L), (m.TrechoMaximo!.VigaInicio, m.TrechoMaximo.VigaFim));
+        Assert.InRange(m.TrechoMaximo.Meio!.Value.X, 520, 1000);       // meio do trecho no vazio da linha central
+        Assert.Equal(850.5, m.TrechoMaximo.Meio!.Value.Y, 6);
+        Assert.InRange(m.LarguraForaDoPadraoCm, 400, 500);
+        Assert.Contains(m.Avisos, a => a.Contains("fora") || a.Contains("faltando"));
+    }
+
+    [Fact]
+    public void Vaos_normais_nao_alertam()
+    {
+        var m = VaoGeometrico.Medir(new[] { Ret(0, 0, 7501.3, 5040) }, Vigas(Eixos, 20, -100, 5140));
+        Assert.False(m.VaoForaDoPadrao);
+        Assert.Equal(780, m.VaoPredominanteCm);
+        Assert.NotNull(m.TrechoMaximo!.Meio);
+    }
 }

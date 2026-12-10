@@ -147,7 +147,16 @@ aprovação do projetista) o novo tipo → relatório/memorial.
   **PI3 ✅** (`engine/pilar_levantamento.py` = REV.09: 40 casos no Excel, 0 dif.; `docs/02-planilha-pilares.md`).
   **PI4a ✅** (`engine/portico.py`: pórtico plano + vento 2 sentidos; PÓRTICO 0X = planilha, P1 37,47 / P2 22,73; dúvidas
   PQ14–PQ16 em docs/21 → RP11–RP13). **PI5 ✅** `Core/Pilares/` (P-Calc 49+7/56 = golden do P-Calc; REV.09 40/40 = Excel;
-  pórtico 25/25; `OtimizadorPilar` = `engine/pilar_otimizador.py`, troca de seção PQ17 a confirmar). 1 464 pytest + 1 687 xUnit. **Próximo: PI6a** (leitura Revit). CL6, JA5, JK2 ✅ no Revit; QC12–QC15 aceitas; SL-d fechada.
+  pórtico 25/25; `OtimizadorPilar` = `engine/pilar_otimizador.py`). **PQ17 → RP14 (2026-12-10)**: sem catálogo, seções de 5 em 5 cm, menor face ≥ 20 e ≥ bw
+  das vigas apoiadas, menor área primeiro (pode reduzir), H fora; **RP15 teto TAXA-CA pilar = 250 kg/m³, editável** (`config/padroes_pilares.json` + `%AppData%…\limites_taxas_pilares.json`). **PI6a código ✅** (botão "Diagnóstico pilares": vista de corte ou
+  pilares selecionados → pilares do pórtico, h no plano, altura livre = PEÇA-Comprimento − PEÇA-Altura Engastamento, faixa de vento,
+  vigas apoiadas; `Core/Pilares/Leitura/`, `Revit/Pilares/`) → 🔶 teste no Revit. `.ftl` adiado. **PI4b código ✅** (Fz pela fonte "plugin":
+  reações das vigas apoiadas + PP, regras da REV.09; o diagnóstico roda pórtico → P-Calc → seção → TAXA; `Core/Pilares/Cargas/`) → 🔶 comparar
+  na obra 30.362 (a REV.09 de referencias/ é dela). **1º teste na 30.360 (P03 25x90) → RP16** (λ ≤ **140** — PQ22 — e proporção ≤ 2, editáveis); cálculo à mão da 30.360 em `referencias/obra-30360/` (PQ20–PQ24: N positivo nos P-Calc à mão = tração, l = altura livre, cobertura sem viga = TEL MET + TER MET, pórtico = linha inteira); **PQ25** seções de 10 em 10, mínimo 30x40, vento só nos pilares de fachada (faixa própria), pilar sem viga = cobertura pela área (REV.09 E4/E5) → 🔶 novo teste. **1 468 pytest + 1 721 xUnit.** **PI6b código ✅** (botão "Dimensionar pilares": janela do pórtico + janela P-Calc, `Revit/Pilares/JanelaPilares|JanelaPCalc|Graficos.cs`; AM-P1/P2 seção manual e arranjo gravados no projeto) → 🔶 teste no Revit; **próximo: PI6c** (gravar TAXA-CA/seção). CL6, JA5, JK2 ✅ no Revit; QC12–QC15 aceitas; SL-d fechada.
+- **▶ Ajuste manual (2026-12-10): docs/22-ajuste-manual.md** — vigas (todas): seção + armadura digitadas, taxas ao vivo; pilares:
+  só a seção (pórtico recalculado, P-Calc arma). Decisões AM1–AM5 (grava com aviso; R3–R7 obrigatórias; L/T/I do catálogo,
+  R/J/U livres; gravado no .rvt + "Voltar ao automático"); fases AM-V0…V4, AM-P1/P2. **AM-V0 ✅** (`Core/Vigas/Manual/`, 1 828 xUnit). **AM-V1/V2 código ✅** (`GrupoManual`, janela "Ajustar seção / armadura…" + "Voltar ao automático" nas 5 abas, `Revit/UI/Manual/`) · **AM-V3 código ✅** (`GravacaoManual`: Aplicar com aviso, "[MANUAL]" no log; solução no .rvt via `RastreadorManual`; memorial) → 🔶 **AM-V4** teste no Revit; hash da trava L atualizado (aprovado). 1 831 xUnit. Depois AM-P1/P2 (pilares, na PI6b). Laje LA01 da 30.360 (vão 1701 = viga
+  faltando no modelo) → alerta "vão fora do padrão" (docs/12).
 - Trabalho em **dois computadores** (empresa e casa), sincronizados por git: registrar TUDO que for feito/decidido
   nos docs (CHANGELOG, docs/0x, CLAUDE.md) — nada pode ficar só na conversa. PC de casa: Excel 16 sim,
   LibreOffice não; `rvt-exemplo/`, `calcvigas-main/`, `CassolPreCalc/` existem só no PC da empresa.

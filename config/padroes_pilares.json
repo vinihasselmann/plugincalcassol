@@ -1,0 +1,14 @@
+{
+  "_descricao": "Padrões dos pilares (fase 3, docs/21). Limites editáveis (o projetista pode mudar e salvar — arquivo do usuário %AppData%\\Cassol\\Dimensionamento\\limites_taxas_pilares.json, que vence este): taxa_ca_max = teto da TAXA-CA em kg/m³ (RP15); lambda_max = esbeltez máxima λ = √12·l/dim nas duas direções, l = altura livre (RP16); proporcao_max = lado maior / lado menor (RP16).",
+  "taxa_ca_max": 250,
+  "lambda_max": 140,
+  "proporcao_max": 2,
+  "cobertura": {
+    "_descricao": "Pilar sem viga apoiada (PQ23: cobertura metálica, TEL MET + TER MET = 25 kgf/m²): a cobertura entra pela área de influência, como a REV.09 (E4 = (peso do tipo + utilidades)/1000 × área; E5 = acidental/1000 × área). tipo_cob = linha da tabela TIPO_COB da BASES (TELHA W 37/53/53E, TERÇA W 37/53, TEL MET + TER MET, TEL FIB + TER MD, TEL FIB CANALETA); vao_tercas e tipo_telha só para as TERÇA W.",
+    "tipo_cob": "TEL MET + TER MET",
+    "utilidades": 80,
+    "acidental": 25,
+    "vao_tercas": 24.45,
+    "tipo_telha": "TELHA FIB 8MM"
+  }
+}

@@ -67,6 +67,11 @@ curvatura, EI secante, diagrama de esforços) e mesmo design, em WPF.
 | PQ10 | .exe, `P1`, `.ftl` e REV.09 podem ir para o git (públicos); excluir no fim do desenvolvimento | código descompilado continua só local |
 | PQ11 | o plugin **busca o arranjo sozinho** e mantém a edição manual | **RP9** dimensionamento automático (menor custo, como o `Dimensiona` do P-Calc) + edição de barras na janela |
 | UI | janela **praticamente idêntica ao P-Calc** (mesmas telas, gráficos e design) | **RP10** WPF espelhando os JFrame do P-Calc |
+| PQ17 (2026-12-10) | sem catálogo: formas de 5 em 5 cm (retangular ou quadrada); pode reduzir; bw mín. 20; face mínima = bw da viga apoiada; H fora | **RP14** candidatas b × h (5 em 5, menor face ≥ max(20, bw vigas), ≤ 100), menor área primeiro, 1ª que arma |
+| PQ18 (2026-12-10) | menor área primeiro dava TAXA alta (P1: 50x55 com 290 kg/m³) → teto de taxa dos pilares; corrigido pelo usuário: **250 kg/m³, editável como nas vigas** | **RP15** "arma" = FS ≥ 1, sem erro **e TAXA-CA ≤ teto** (padrão **250**; `config/padroes_pilares.json` + arquivo do usuário `limites_taxas_pilares.json`) |
+| PQ19 (2026-12-10, teste na obra 30.360) | P03 saiu 25x90 ("pouco esbelto e comprido demais; passa entre 50x50 e 60x60"); vento só nos pilares que recebem vento direto (o P03 está dentro do barracão; só o P02 é de fachada); pilar sem viga recebe a cobertura pela área | **RP16** λ = √12·l/dim ≤ **120** nos 2 sentidos e maior lado ≤ **2 ×** menor (editáveis); **RP3 refinada** vento só nos pilares de fachada, cada um com a faixa própria; cobertura pela área de influência (REV.09 E4/E5) no pilar sem vigas |
+| PQ20–PQ24 (2026-12-10, cálculo à mão da 30.360) | PQ21 l do P-Calc = **altura livre**; PQ22 λ máx. **140**; PQ23 cobertura do pilar sem viga = **TEL MET + TER MET**; PQ24 pórtico = **linha inteira** de pilares | **RP16** λ ≤ 140 (padrão; editável); `cobertura.tipo_cob` = TEL MET + TER MET; leitor pega todos os pilares cortados pelo plano (seleção só define a linha; região de corte não limita; `OpcoesLeituraPortico.LinhaInteira`) |
+| PQ25 (2026-12-10) | seções de **10 em 10** como na planilha (SEÇÃO_PILAR), seção mínima **30x40** — mais rápido | **RP14 revista**: grade 10 em 10, menor face ≥ 30 (e ≥ bw da viga, arredondado para cima ao múltiplo de 10), lado maior ≥ 40, até 100; `RegraSecoes(face 30, passo 10, lado_maior_min 40)`. O golden do otimizador guarda a regra antiga (5 em 5, face 20, sem lado mínimo) em cada caso → idêntico |
 
 ## Plano de ataque (fases PI)
 Mesmo processo das vigas: **código de referência → oráculo → golden → porte C# → Revit**. Aqui o oráculo do dimensionamento é o
@@ -87,7 +92,7 @@ Mesmo processo das vigas: **código de referência → oráculo → golden → p
 
 Ordem: **PI1 → PI2a → PI2b → PI3 → PI4a → PI4b → PI5 → PI6a → PI6b → PI6c**.
 
-## ▶ Onde paramos (2026-12-09, fim do dia — retomar pela PI6a; confirmar PQ17)
+## ▶ Onde paramos (2026-12-10 — PI6a + PI4b código ✅, RP16/fachada/cobertura após o 1º teste (30.360) → novo teste do usuário no Revit (30.360 e 30.362 × REV.09); depois PI6b)
 - Feito: análise da planilha REV.09, do `.ftl` e do P-Calc; descompilação local (`ferramentas/pcalc-local/`, regenerar pelo
   `ferramentas/pcalc/README.md` — **no outro PC precisa refazer**: Java 8 + CFR); leitura do `P1` (`ferramentas/pcalc/ler_*.js`);
   respostas PQ1–PQ13 → RP1–RP10.
@@ -141,12 +146,145 @@ Ordem: **PI1 → PI2a → PI2b → PI3 → PI4a → PI4b → PI5 → PI6a → PI
     dupla 40x50; **pórtico 0X partindo de 50x50 → os 3 pilares vão para 50x60 em 2 iterações**.
   - Testes: **1 460 pytest (+4 pesados com PCALC_LENTO=1) + 1 687 xUnit**, tudo passando.
   - Achado: PC9 (divisão do `Dimensiona` no Python; corrigida para a do Java — docs/02-pcalc §11).
-- **PQ17 (proposta adotada, a confirmar)** — ordem da troca de seção: **nunca reduz**; candidatas = seções **retangulares**
-  da BASES (nome = dimensões; ficam fora as H e a "60x74"), nas duas orientações, com **b ≥ e h ≥ as atuais**, da menor
-  área para a maior (empate: maior h no plano do pórtico). A 1ª em que o P-Calc acha arranjo (FS ≥ 1, ρ ≤ 4 %, sem erro de
-  2ª ordem) vence. Pilares H ficam de fora porque o P-Calc do plugin só tem seção retangular.
+- ~~PQ17 (proposta: nunca reduz, catálogo da BASES)~~ → **respondida pelo usuário (2026-12-10) → RP14**:
+  - **não existe catálogo** de pilares: as formas variam de **5 em 5 cm**, retangulares ou quadradas (20x40, 30x50, 30x30, 40x40…);
+  - **pode reduzir** ("às vezes uma seção menor funciona"); **bw mínimo = 20 cm**;
+  - a **face mínima** vem do **bw da viga que apoia no pilar** (viga L bw 40 → uma face, provavelmente a menor, ≥ 40);
+  - **pilares H ficam fora**.
+  Implementação (`RegraSecoes`/`candidatas`): todas as seções b × h de 5 em 5 cm com a **menor face ≥ max(20, bw das vigas
+  apoiadas)** (arredondado para cima ao múltiplo de 5) e cada dimensão ≤ **100 cm** (limite do plugin, editável), nas duas
+  orientações; da **menor área para a maior** (empate: maior h no plano do pórtico); a 1ª em que o P-Calc acha arranjo (FS ≥ 1,
+  ρ ≤ 4 %, sem erro de 2ª ordem/Nrd) vence. Leitura "≥ bw" (não "= bw") — a confirmar se for o caso. Iteração do pórtico: 1ª rodada
+  livre; da 2ª em diante só cresce (b ≥ e h ≥ a anterior), para terminar. Peso próprio de seção fora da BASES: área b·h
+  (`area_secao` na REV.09 do plugin; a réplica do Excel continua igual). C#: avaliação das candidatas em lotes paralelos
+  (mesmo resultado da ordem sequencial).
+- **PQ18 → RP15 (usuário, 2026-12-10)**: com "menor área primeiro" a taxa subia (P1 50x55 → 290 kg/m³; 40x40 → 25x35 com 310).
+  Resposta: teto de taxa dos pilares — primeiro 200, **corrigido no mesmo dia para 250 kg/m³ e editável como os tetos das
+  vigas**: padrão em `config/padroes_pilares.json` (`taxa_ca_max`), arquivo do usuário `%AppData%\Cassol\Dimensionamento\
+  limites_taxas_pilares.json` vence o padrão (`Core/Pilares/LimitesPilares.cs`; arquivos próprios — `padroes_projeto.json` e
+  `LimitesTaxas` são da trava da VP-L). No "Diagnóstico pilares": link "Alterar a taxa máxima dos pilares" → janela (salvar /
+  restaurar padrão) → recalcula. Seção com TAXA-CA > teto não serve (motivo "TAXA x > teto y") e passa para a próxima candidata.
+  O golden do otimizador foi gerado com teto **200** gravado em cada caso (continua válido; o padrão do código é 250). Golden regenerado (6 casos): P1 → **55x60 TAXA 160** (50x55 com 290 recusada; com teto 300 ficaria
+  50x55); 30x30 → 30x40 (120); 40x40 → 25x40 (180, reduziu); bw 32 → 35x40 (160); pórtico 0X (faixa 60…65) → 3 × 60x60 em 2 rodadas.
+  Testes: **1 465 pytest (+4 pesados) + 1 705 xUnit**.
 - Observação: My = 10 % de Mx **arredondado** (P1: 37,47 → 3,75; no P1 manual foi digitado 3,74).
-- **Próximo: PI6a** (leitura do Revit: pilares cortados por uma vista de corte, seção/orientação, altura livre, faixa de
-  vento) → depois PI4b (cargas do plugin × REV.09) e PI6b (janela P-Calc).
+- **PI6a código ✅ (2026-12-10)** — botão **"Diagnóstico pilares"** (painel Pilares, só leitura):
+  - **plano do pórtico** = vista de corte ativa (plano de corte + região de corte ao longo da vista) **ou** 2+ pilares Cassol
+    selecionados (linha entre os dois mais distantes);
+  - **pilares** = instâncias `CASSOL-PREO-Pilar*` (R e R+PL) cuja seção é atravessada pelo plano, em ordem ao longo do corte;
+  - **seção no plano** (RP13) pela `HandOrientation`: SEÇÃO-Largura fica ao longo da "mão", SEÇÃO-Altura ao longo da face
+    (modelo 30.362: Largura 50 em X, Altura 60 em Y); seção girada fora de ±1° → aviso;
+  - **altura livre** = `PEÇA-Comprimento − PEÇA-Altura Engastamento` (**no modelo 30.362 o engastamento é 140 cm**, não 120 —
+    por isso lido do parâmetro); sem o parâmetro → `Comprimento` do Revit (nível base → superior); por último peça − 120 (aviso);
+  - **faixa de vento** (RP3) = maior distância aos pilares alinhados (±1 m ao longo do corte) dos pórticos vizinhos; LMAX do
+    pórtico = a maior entre os pilares; sem vizinho → aviso (usa 9 m);
+  - **vigas apoiadas** = `CASSOL-PREO-Viga-*` (menos a W) com ponta a ≤ 60 cm da seção em planta e fundo entre a base e o topo
+    do pilar; bw de apoio: L/R/J/U `SEÇÃO-Largura`, T `ALMA-Largura`, I `MESA INFERIOR-Largura` → face mínima (RP14);
+  - mostra os momentos do **vento** no pórtico do plugin (PI4a); **cargas verticais ainda não** (PI4b); pilares lidos ficam
+    selecionados; relatório em %TEMP%.
+  - Core sem Revit: `Core/Pilares/Leitura/LeituraPortico.cs` (`LeitorPortico`, `PlanoCorte`, `ParaPortico`); testes
+    `LeituraPorticoTests.cs`. Revit: `Revit/Pilares/LeitorPilares.cs`, `Comandos/DiagnosticoPilaresCmd.cs`.
+  - **Exportar `.ftl` adiado**: o `.ftl` é a estrutura topológica interna do Ftool (half-edge: ids de vértices/arestas/faces
+    encadeados), não uma lista simples de nós e barras — gerar um arquivo que o Ftool abra sem erro exige mapear esse formato;
+    fica para depois (ou conferência pelo relatório + pórtico desenhado na janela da PI6b).
+  - 🔶 **Teste do usuário**: abrir uma vista de corte de pórtico (ex.: o do PÓRTICO 0X) → "Diagnóstico pilares" → conferir
+    pilares, h no plano, altura livre, faixa e vigas apoiadas.
+- **PI4b código ✅ (2026-12-10)** — fonte **"plugin"** das cargas verticais, no mesmo "Diagnóstico pilares", que agora roda a
+  cadeia inteira (pórtico → P-Calc → troca de seção RP14/RP15 → TAXA), só leitura:
+  - **Fz** (`Core/Pilares/Cargas/CargasPilar.cs`) com as regras da REV.09: peso próprio = E2 (A·h_livre − furo do condutor
+    Ø da família R+PL·(h − 0,7))·2,5; **+ reação de cada viga apoiada** na ponta que chega ao pilar = `ApoiosVigas.PiorReacao`
+    (G1, G2, Q característicos, pior cenário de laje da marca) com as cargas que o plugin usa na viga (**entradas padrão** da
+    leitura — L/T/I/R/J/U; `Revit/Pilares/CargasVigasModelo.cs`); permanente = PP + ΣG1 + ΣG2; Fz máx = total × 1,1;
+    Fz mín = permanente − 0,08 × **área de influência** (meio vão para cada pilar vizinho × meia distância para cada pórtico vizinho).
+  - **RP6** excentricidade: vigas **paralelas ao corte** (±10°) → e = posição da ponta da viga (eixo da LocationCurve) − eixo do
+    pilar, ao longo do corte; M topo = −Σ(G1+G2+Q)·e (anti-horário +) aplicado no pórtico.
+  - `OtimizadorPilar.DimensionarPortico` ganhou a sobrecarga com fonte genérica (Fz e M topo por função da seção); a versão
+    REV.09 passa por ela (teste: mesmo resultado).
+  - **Ainda fora da fonte plugin** (a REV.09 tem): lajes apoiadas direto no pilar, alpendre, escada, arrimos, fechamento
+    lateral, condutor/SPDA; vigas apoiadas em outras vigas só entram se a reação estiver nas cargas pontuais da viga de apoio;
+    entradas editadas/salvas das vigas (P1) — só as padrão.
+  - 🔶 **Comparação (RP5)**: a REV.09 de `referencias/` **é da obra 30.362 (Paletrans)** — P1 50x60 TAXA 230 e P2 50x70 TAXA 200,
+    iguais aos tipos do modelo. Rodar o diagnóstico no corte do pórtico da 30.362 e comparar com a REV.09: P1 Fz máx 157,16 /
+    mín 129,33 tf; P2 198,61 / 142,33 tf; M base 37,47 / 22,73 tf·m (altura 15,18 na planilha × 14,00 livre no modelo atual).
+    O relatório fica em %TEMP% ("Cassol diagnostico pilares - ….txt") — dá para eu ler e comparar.
+- **1º teste no Revit (obra 30.360 Farmaco, 2026-12-10) → PQ19/RP16:** o diagnóstico deu **P03 = 25x90**. Causas: (1) o P03
+  não tem vigas apoiadas → Fz = só o peso próprio (tração no Fz mín); (2) a faixa de vento saiu 22,5 m (só achou pilares
+  alinhados a 22,5 m) e ele recebia vento como se fosse de fachada, mas é **interno**; (3) sem limite de forma, "menor área
+  primeiro" escolheu uma seção alongada. Correções (decisões do usuário):
+  - **RP16** (forma): λ = √12·l_livre/dim ≤ **120** nos dois sentidos e max(b,h) ≤ **2**·min(b,h) — filtros em `candidatas`
+    (`engine/pilar_otimizador.py`, `OtimizadorPilar.cs`; `RegraSecoes.LambdaMax/ProporcaoMax`). Com 12 m livres a menor
+    face passa a ser 35 cm. Editáveis como a taxa: `config/padroes_pilares.json` (`lambda_max`, `proporcao_max`) + arquivo do
+    usuário + janela "Alterar os limites dos pilares" (TAXA-CA, λ, proporção). Goldens: gerados sem esses limites (None em
+    cada caso) → continuam idênticos.
+  - **RP3 refinada** (vento): só os **pilares de fachada** recebem vento = ponta do pórtico sem outro pilar depois dele na
+    mesma linha do modelo (±100 cm do eixo do corte, mesmo fora da seleção/região de corte); cada pilar de fachada usa a
+    **faixa própria** (maior distância aos pilares alinhados dos pórticos vizinhos). `PilarPortico.FaixaVento`,
+    `EntradaPortico.VentoInicio/VentoFim` (padrões = comportamento antigo; golden do pórtico + 8 casos `FACHADA-xx`, 33 no total).
+    Relatório mostra FACHADA/interno e os vizinhos na linha.
+  - **Cobertura pela área** (pilar sem vigas apoiadas): G1 = (peso da cobertura + utilidades)·área, Q = acidental·área — as
+    fórmulas E4/E5 da REV.09 (`CoberturaPilares`), com o bloco `cobertura` de `config/padroes_pilares.json` (TELHA W 53E,
+    utilidades 80, acidental 25, vão terças 24,45, TELHA FIB 8MM). Área de influência pelos vizinhos **na linha do modelo**.
+  - Testes novos: `test_pilar_otimizador.py` (RP16), `test_portico.py` (fachada), `LeituraPorticoTests.Fachada_so_nos_extremos…`,
+    `CargasPilarTests.Pilar_sem_viga_recebe_a_cobertura_pela_area`, `LimitesPilaresTests.Lambda_e_proporcao_editaveis`.
+    **1 468 pytest (+4 pesados) + 1 721 xUnit**.
+- **Cálculo à mão da obra 30.360 (Farmaco) recebido (2026-12-10)** — `referencias/obra-30360/` (P-Calc `P1` e `P3`, `PÓRTICO 0X.ftl`,
+  REV.09). Os arquivos tinham sido salvos por cima dos da 30.362 em `referencias/` (base dos goldens): foram copiados para a
+  subpasta e os originais restaurados pelo git (idem `REAÇÃO - TERÇAS W.xlsx`, recurso do memorial W, e `RenomearElementos.dyn`,
+  que tinham sido apagados). Análise:
+  - **Equivalência**: "P1" da planilha = tipo **P02** do modelo (R-40x60, fachada, PEÇA-Comprimento 1470, Comprimento 1330);
+    "P3" = **P03** (R-40x40, interno, 1320 / 1200). Esses pilares **não têm** `PEÇA-Altura Engastamento` (o leitor cai no
+    `Comprimento` do Revit = altura livre da REV.09).
+  - **REV.09**: P1 = cobertura TEL MET + TER MET 53,43 m² + laje LP20 CP5 SC500 53,43 m² + viga (0,25 m², 11,25 m × 2, reação
+    37,66) + arrimo 11,25 m → Fz máx 132,54 / mín 88,17, M base 7,66. P3 = só cobertura **TEL MET + TER MET 625 m²** (25 kgf/m²
+    + utilidades 80) → Fz máx 94,66 / mín 20,42 (sucção −50), M base 4,01. ⇒ a cobertura padrão do plugin (TELHA W 53E, 196) **não
+    serve** para pilar sem viga Cassol: aí a cobertura é metálica.
+  - **Ftool**: pórtico de **11 pilares a cada 22,5 m** (x 0…225), topo 13,30; pontas R-40x60 (base 0), internos **R-50x50**
+    (base 1,30); mezanino R-40x50 (1,30–8,05) ligado ao P1 por biela a 8,05; vigas de topo metálicas rotuladas; vento **num
+    sentido só, faixa 9 m** (70 % em x = 0 de 1,30 a 13,30; 40 % no P1 em toda a altura). Nosso solver com esse modelo: internos
+    3,91 (P3 à mão 4,01); P1 8,97 (à mão 7,66; entre 5,3 e 10 conforme orientação/mezanino — apoios dos nós do .ftl não
+    decodificados). Sem o mezanino, com faixa 11,25: internos 4,02, P1 27. ⇒ o vento das fachadas se divide por **todos** os
+    pilares da linha (bielas): o pórtico do plugin precisa da linha inteira, não só dos pilares selecionados.
+  - 🔴 **P-Calc à mão com N positivo** (+132,54 e +95,66): no P-Calc compressão é **negativa** (a 30.362 usa −155,08) → os dois
+    foram verificados à **tração**, sem 2ª ordem (FS 1,67 / 1,60). Nosso motor reproduz o arquivo (1,67) e, com compressão:
+    P1 40x60 12Ø25 **FS 0,92** (l 14,70) / 1,11 (l 13,30); P3 40x40 14Ø20 **FS 0,80** (l 13,20) / 0,95 (l 12,00).
+  - **l do P-Calc**: na 30.360 = PEÇA-Comprimento inteiro (1470 / 1320 → λ 127 / 114); na 30.362 = altura da REV.09 (15,18).
+    O plugin usa a altura livre. Com l = peça, o λ ≤ 120 (RP16) recusaria o 40x60 do P1 (λ 127).
+  - **Otimizador do plugin** com os esforços à mão (compressão, teto 250, P1 face ≥ 40 pela viga): P1 l 13,30 → **40x55** 20Ø20
+    TAXA 250; P1 l 14,70 → 45x55 (λ ≤ 120) ou **40x60 22Ø20 TAXA 250** (λ ≤ 140); P3 l 12,00 → **35x50** 20Ø16 TAXA 200 (40x40
+    daria TAXA 270 > 250); P3 l 13,20 → **40x45** 16Ø20 TAXA 240.
+  - **Respostas (usuário, 2026-12-10)**: PQ21 l = **altura livre** (o plugin já usava); PQ22 λ máx. **140** (era 120);
+    PQ23 cobertura padrão do pilar sem viga = **TEL MET + TER MET**; PQ24 pórtico = **linha inteira** de pilares (seleção ou
+    corte só definem a linha). PQ20 (sinal de N nos P-Calc à mão) = alerta à engenharia, sem mudança no plugin (usa compressão
+    negativa). Implementado: `LAMBDA_MAX`/`LambdaMax` 140, `config/padroes_pilares.json`, `CoberturaPilares`, `LinhaInteira`
+    (teste `Linha_inteira_por_padrao_PQ24`). Com λ ≤ 140, 12 m livres → menor candidata 30x30.
+  - **PQ25 (2026-12-10)**: seções de 10 em 10, mínimo 30x40 (51 candidatas com proporção ≤ 2, eram 205). Otimizador com os
+    esforços à mão (altura livre, λ 140, teto 250): P1 (P02) → **40x60** 22Ø16 TAXA 170 (= à mão); P3 (P03) → **30x60** 26Ø16
+    TAXA 250 (40x40 daria TAXA 270; 30x60 tem área menor que 40x50).
+- **Próximo:** novo teste do "Diagnóstico pilares" na 30.360 (P03 deve começar em 35x35, sem vento) e na 30.362 (× REV.09) +
+  decisão da fonte (RP5) → **PI6b** (janela P-Calc) → PI6c (gravação TAXA-CA/seção).
+## PI6b código ✅ (2026-12-10) — janela P-Calc + "Dimensionar pilares" (com AM-P1/AM-P2) → 🔶 teste do usuário no Revit
+- **Botão novo "Dimensionar pilares"** (painel Pilares; `Comandos/DimensionarPilaresCmd.cs`): mesma leitura do Diagnóstico
+  (vista de corte ativa ou 2+ pilares selecionados, cargas fonte "plugin") → **janela do pórtico** (`Pilares/JanelaPilares.cs`):
+  tabela por pilar (modelo, seção, origem auto/MANUAL, Fz máx/mín, M base, arranjo, ρ, TAXA-CA, FS, status, avisos), detalhe
+  (cargas, casos de vento, tentativas do P-Calc), "Dimensionar pórtico" (segundo plano, cancelável), "Limites…".
+- **Seção manual (AM-P1, AM6, AM7)**: lista de 10 em 10 cm (20…100, as duas faces) → "Aplicar seção e recalcular o pórtico".
+  Core: `OtimizadorPilar.DimensionarPortico(..., forcadas:)` + `OtimizadorPilar.Manual` (P-Calc arma na seção escolhida;
+  λ, proporção, face mínima e teto da TAXA = **aviso**; `AvisosSecaoManual`, `ListaManual`). Testes `AM_P1_…` e `AM7_…`.
+- **"Abrir no P-Calc…"** (duplo clique na linha; `Pilares/JanelaPCalc.cs`, RP10): entradas Geometria (hx = b fora do plano,
+  hy = h no plano, vínculo, l), Materiais, Esforços (tabela editável), Armação (nº de barras por lado + Ø + d′ → "Gerar
+  arranjo"; tabela por coordenadas; **Dimensionar (automático)** lista as opções por Ø com a de menor custo — escolha =
+  JFrameSelecAs, RP9), Critérios (todos os do `ConfigPCalc`), 2ª Ordem local (quando calcular, métodos 1–5); **Calcular!** =
+  `MotorPCalc.Verificar`. Saídas: Seção Transversal (desenho), Esforços (Nsd, Msd,x, Msd,y ao longo do pilar, 1ª e 2ª ordem),
+  Resultados (FS por ponto, momento mínimo, ρ, TAXA), N, Mx, My (FCO: curva Mr + pontos Msd + elipse do momento mínimo + FS),
+  N, Mx e N, My (FCN), N, M, 1/r (8 curvas, com e sem γf3) e Avisos. Gráficos próprios em WPF (`Pilares/Graficos.cs`).
+  **"Usar no pilar"**: arranjo escolhido (e, se hx/hy mudaram, a seção — vira seção manual e o pórtico é recalculado). O arranjo
+  manual é verificado com os esforços do pórtico (os editados na janela são só para estudo — aviso) e descartado com aviso se a
+  seção do pilar mudar depois.
+- **AM-P2 — gravado no projeto**: seção manual + arranjo (+ seção do arranjo) por pilar (id do elemento), grupo `pilar:manual`
+  do armazenamento do P1, ao fechar a janela; reaplicado ao abrir.
+- Conferido fora do Revit (programa de teste): caso `P1` (60×60, 16 Ø25) calcula em 0,1 s, todas as abas desenham;
+  dimensionamento automático lista as opções; pórtico sintético de 3 pilares com 1 seção manual restaurada → recalculado e
+  regravado. Faltou: deformação/tensão na seção (GraficoResultadosSec), memória em PDF e unidades kN — fora por ora.
+- **Próximo: PI6c** — gravar TAXA-CA (e a seção, com aprovação — RP8) nos pilares do modelo + log + memorial (REV.09).
 - Dúvidas abertas: nenhuma bloqueante. A confirmar durante PI4a: pilares de alturas diferentes / vários níveis de consolo;
   vigas de cobertura (W/J) como bielas; ponte rolante (aparece no `.ftl`).

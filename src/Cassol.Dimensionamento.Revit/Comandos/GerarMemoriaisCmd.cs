@@ -77,9 +77,13 @@ public class GerarMemoriaisCmd : IExternalCommand
                                                    vmL?.Config.Limites ?? vmT?.Config.Limites ?? vmI?.Config.Limites ?? vmR?.Config.Limites) : null;
                 vm = new VmTodas(vmL, vmT, origem, vmI, vmR, vmJ) { AlturasLModelo = alturasL };
                 vm.Apoios = Apoios.LeitorApoios.Ler(uidoc, mapaL, padroes, cfgT, cfgI, cfgR, rL, rT, rI, rR, avisosLeitura);   // 2026-12-07
-                try { Persistencia.SessoesJanelas.Vigas(doc, vm); }   // W4/P1: memoriais com as entradas salvas no projeto
+                Persistencia.SessaoEntradas? salvas = null;
+                try { salvas = Persistencia.SessoesJanelas.Vigas(doc, vm); }   // W4/P1: memoriais com as entradas salvas no projeto
                 catch (Exception ex) { avisosLeitura.Add($"entradas salvas das vigas não reaplicadas: {ex.Message}"); }
                 vm.CriarDimensionamento();
+                // AM4 (docs/22): marcas com solução manual salva saem no memorial com ela
+                try { salvas?.AdicionarERestaurar(Persistencia.RastreadorManual.DasLinhas(vm)); }
+                catch (Exception ex) { avisosLeitura.Add($"soluções manuais salvas não reaplicadas: {ex.Message}"); }
             }
         }
         catch (Exception ex) { TaskDialog.Show(Titulo, $"Falha na leitura das vigas:\n{ex.Message}"); return Result.Failed; }

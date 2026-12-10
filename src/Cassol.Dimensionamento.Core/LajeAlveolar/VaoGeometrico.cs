@@ -7,7 +7,11 @@ public readonly record struct P2(double X, double Y);
 public sealed record PegadaViga(long Id, IReadOnlyList<IReadOnlyList<P2>> Poligonos);
 
 /// <summary>Um comprimento de peça: trecho livre entre duas vigas numa linha de varredura (cm, no sistema girado).</summary>
-public sealed record TrechoVao(double Comprimento, double Y, long VigaInicio, long VigaFim);
+public sealed record TrechoVao(double Comprimento, double Y, long VigaInicio, long VigaFim)
+{
+    /// <summary>Ponto médio do trecho no sistema do modelo (cm, sem girar) — para localizar o trecho no Revit.</summary>
+    public P2? Meio { get; init; }
+}
 
 /// <summary>Resultado da medição do vão de um piso.</summary>
 public sealed class MedicaoVao
@@ -27,6 +31,18 @@ public sealed class MedicaoVao
     /// <summary>Vigas usadas como apoio (alinhadas com a direção dominante) / vigas descartadas (outra direção).</summary>
     public int VigasApoio { get; init; }
     public int VigasOutraDirecao { get; init; }
+    /// <summary>Comprimento de peça mais frequente (cm; o que aparece em mais linhas). Null = nada medido.</summary>
+    public double? VaoPredominanteCm { get; init; }
+    /// <summary>Um trecho com o vão máximo (onde ele está e entre quais vigas).</summary>
+    public TrechoVao? TrechoMaximo { get; init; }
+    /// <summary>
+    /// Vão máximo fora do padrão (2026-12-10, 30.360): bem maior que o predominante (&gt; FatorForaDoPadrao ×) e só numa
+    /// faixa estreita do piso (&lt; FracaoForaDoPadrao das linhas) — típico de viga de apoio faltando no modelo. Só alerta:
+    /// o vão de cálculo continua o máximo (RJ2).
+    /// </summary>
+    public bool VaoForaDoPadrao { get; init; }
+    /// <summary>Largura (cm) da faixa do piso com trechos fora do padrão (nº de linhas × passo).</summary>
+    public double LarguraForaDoPadraoCm { get; init; }
     public required IReadOnlyList<string> Avisos { get; init; }
 }
 
@@ -50,6 +66,10 @@ public static class VaoGeometrico
 
     /// <summary>Um comprimento só vale se o mesmo par de vigas o repete em pelo menos isto de linhas (3 × 25 = 75 cm).</summary>
     public const int MinLinhasPadrao = 3;
+
+    /// <summary>Vão máximo &gt; isto × o predominante, em menos de FracaoForaDoPadrao das linhas → alerta "fora do padrão".</summary>
+    public const double FatorForaDoPadrao = 1.3;
+    public const double FracaoForaDoPadrao = 0.2;
 
     /// <summary>Medição vazia com um aviso (piso que não dá para medir — ex.: inclinado).</summary>
     public static MedicaoVao SemMedicao(string aviso) => Vazio(0, new List<string> { aviso });
@@ -89,6 +109,7 @@ public static class VaoGeometrico
         // 2. gira para o vão ficar em x
         double t = -dirVao * Math.PI / 180, ct = Math.Cos(t), st = Math.Sin(t);
         P2 R(P2 p) => new(p.X * ct - p.Y * st, p.X * st + p.Y * ct);
+        P2 Volta(double x, double y) => new(x * ct + y * st, -x * st + y * ct);      // inversa de R
         var piso = loops.Select(l => l.Select(R).ToList()).ToList();
         var vg = apoio.Select(v => (v.Id, Pols: v.Poligonos.Select(pl => pl.Select(R).ToList()).ToList())).ToList();
 
@@ -112,7 +133,7 @@ public static class VaoGeometrico
                 {
                     if (e - s < TrechoMinimoCm) continue;
                     // 4. só trechos entre duas vigas diferentes
-                    if (vi is long i0 && vf is long i1 && i0 != i1) trechos.Add(new TrechoVao(e - s, y, i0, i1));
+                    if (vi is long i0 && vf is long i1 && i0 != i1) trechos.Add(new TrechoVao(e - s, y, i0, i1) { Meio = Volta((s + e) / 2, y) });
                     else ignorados++;
                 }
         }
@@ -127,9 +148,26 @@ public static class VaoGeometrico
         if (validos.Count == 0) avisos.Add("nenhum trecho com viga nas duas pontas");
         if (isolados > 0) avisos.Add($"{isolados} trecho(s) isolado(s) descartado(s) (linha passando onde as vigas são interrompidas)");
         if (dirs.Count > apoio.Count) avisos.Add($"{dirs.Count - apoio.Count} viga(s) em outra direção não contam como apoio");
+
+        // vão fora do padrão: máximo bem maior que o predominante e só numa faixa estreita (viga faltando no modelo?)
+        double? vaoMax = validos.Count > 0 ? validos.Max(x => x.Comprimento) : null;
+        // trecho representativo: a linha do meio da faixa com o vão máximo (± 1 cm)
+        var faixaMax = vaoMax is double vx ? validos.Where(x => x.Comprimento >= vx - 1).OrderBy(x => x.Y).ToList() : new List<TrechoVao>();
+        TrechoVao? tMax = faixaMax.Count > 0 ? faixaMax[faixaMax.Count / 2] : null;
+        double? predominante = hist.Count > 0 ? hist.OrderByDescending(h => h.N).ThenByDescending(h => h.Cm).First().Cm : null;
+        bool fora = false; double larguraFora = 0;
+        if (vaoMax is double vm && predominante is double pd && vm > FatorForaDoPadrao * pd)
+        {
+            int nFora = validos.Count(x => x.Comprimento > FatorForaDoPadrao * pd);
+            fora = nFora < FracaoForaDoPadrao * validos.Count;
+            larguraFora = nFora * passoCm;
+            if (fora)
+                avisos.Add($"vão máximo {Math.Round(vm)} cm só numa faixa de ≈ {Math.Round(larguraFora)} cm de largura — o vão predominante é " +
+                           $"{Math.Round(pd)} cm: provável viga de apoio faltando no modelo; conferir (ou digitar o vão)");
+        }
         return new MedicaoVao
         {
-            VaoCm = validos.Count > 0 ? validos.Max(x => x.Comprimento) : null,
+            VaoCm = vaoMax, VaoPredominanteCm = predominante, TrechoMaximo = tMax, VaoForaDoPadrao = fora, LarguraForaDoPadraoCm = larguraFora,
             DirecaoGraus = dirVao, Histograma = hist, Trechos = validos, Linhas = linhas, TrechosIgnorados = ignorados,
             TrechosIsolados = isolados, VigasApoio = apoio.Count, VigasOutraDirecao = dirs.Count - apoio.Count, Avisos = avisos,
         };

@@ -195,6 +195,12 @@
 
             <GridSplitter Grid.Row="1" HorizontalAlignment="Stretch" Background="Transparent"/>
             <DockPanel Grid.Row="2">
+                <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,4,0,2">
+                    <Button Style="{StaticResource Botao}" Content="Ajustar seção / armadura…" Command="{Binding AjustarCmd}" Margin="0,0,6,0"
+                            ToolTip="Escolher outra seção e digitar cordoalhas/barras; as taxas recalculam na hora (docs/22)"/>
+                    <Button Style="{StaticResource Botao}" Content="Voltar ao automático" Command="{Binding VoltarAutoCmd}"
+                            ToolTip="Descarta a solução manual da marca selecionada"/>
+                </StackPanel>
                 <u:BarraPecas x:Name="Pecas" DockPanel.Dock="Top"/>
                 <TextBox Text="{Binding Selecionada.Detalhe, Mode=OneWay}" IsReadOnly="True" FontFamily="Consolas"
                          FontSize="11.5" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto" TextWrapping="NoWrap"

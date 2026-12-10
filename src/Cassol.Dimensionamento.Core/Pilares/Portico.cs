@@ -266,7 +266,8 @@ public sealed record PilarPortico(
     double H,                   // m — dimensão no plano do pórtico (RP13: seção real)
     double YBase = 0.0,
     double CargaTopo = 0.0,     // tf, vertical para baixo
-    double MomentoTopo = 0.0);  // tf·m, excentricidade das vigas do plano (RP6), anti-horário +
+    double MomentoTopo = 0.0,   // tf·m, excentricidade das vigas do plano (RP6), anti-horário +
+    double? FaixaVento = null); // m — faixa própria do pilar (RP3, 2026-12-10); null = a do pórtico
 
 public sealed class EntradaPortico
 {
@@ -283,6 +284,17 @@ public sealed class EntradaPortico
     public double E = EC50;
     public double AViga = AVigaFtool;
     public double IViga = IVigaFtool;
+    /// <summary>1º pilar (menor x) é de fachada — recebe vento (RP3, 2026-12-10).</summary>
+    public bool VentoInicio = true;
+    /// <summary>Último pilar é de fachada.</summary>
+    public bool VentoFim = true;
+
+    /// <summary>Cópia com outros pilares (mesmos parâmetros de vento e material).</summary>
+    public EntradaPortico ComPilares(List<PilarPortico> pilares) => new()
+    {
+        Pilares = pilares, FaixaVento = FaixaVento, PressaoVento = PressaoVento, CoefBarlavento = CoefBarlavento,
+        CoefSotavento = CoefSotavento, E = E, AViga = AViga, IViga = IViga, VentoInicio = VentoInicio, VentoFim = VentoFim,
+    };
 
     /// <summary>O `referencias/PÓRTICO 0X.ftl`: 3 pilares R-50x50 de 15,18 m em x = 0 / 24,46 / 48,92.</summary>
     public static EntradaPortico Portico0X() => new()
@@ -332,10 +344,14 @@ public static class PorticoCassol
                 barras.Add(new BarraPortico(2 * ordem[i] + 1, 2 * ordem[i + 1] + 1, e.E, e.AViga, e.IViga, true, true, "viga"));
             if (ordem.Count >= 1)
             {
+                // só o pilar de fachada recebe vento, com a faixa dele (RP3, 2026-12-10); padrão = comportamento antigo
+                double QBase(int k) => e.PressaoVento * G / 1000.0 * (e.Pilares[k].FaixaVento ?? e.FaixaVento);
                 int primeiro = sentido > 0 ? ordem[0] : ordem[^1];
                 int ultimo = sentido > 0 ? ordem[^1] : ordem[0];
-                cb.Add(new CargaBarra(primeiro, Qx: sentido * qBar));
-                if (ultimo != primeiro) cb.Add(new CargaBarra(ultimo, Qx: sentido * qSot));
+                bool expP = sentido > 0 ? e.VentoInicio : e.VentoFim;
+                bool expU = sentido > 0 ? e.VentoFim : e.VentoInicio;
+                if (expP) cb.Add(new CargaBarra(primeiro, Qx: sentido * (QBase(primeiro) * e.CoefBarlavento)));
+                if (ultimo != primeiro && expU) cb.Add(new CargaBarra(ultimo, Qx: sentido * (QBase(ultimo) * e.CoefSotavento)));
             }
             res.QVento = (qBar, qSot);
             var r = SolverPortico.Resolver(nos, barras, cn, cb);

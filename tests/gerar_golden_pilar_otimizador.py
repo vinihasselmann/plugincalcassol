@@ -46,26 +46,37 @@ def _res_secao(t):
 
 
 def _res_pilar(r):
-    return {"nome": r.nome, "esforcos": r.esforcos, "tentativas": [_res_secao(t) for t in r.tentativas]}
+    return {"nome": r.nome, "atual": _sec(r.atual), "esforcos": r.esforcos,
+            "tentativas": [_res_secao(t) for t in r.tentativas]}
+
+
+def _regra(r):
+    return {"face_min_cm": r.face_min_cm, "dim_max_cm": r.dim_max_cm, "passo_cm": r.passo_cm, "teto_taxa": r.teto_taxa,
+            "lambda_max": r.lambda_max, "proporcao_max": r.proporcao_max, "lado_maior_min_cm": r.lado_maior_min_cm}
 
 
 def casos_pilar():
+    """RP14: a faixa (face mín. = bw da viga, dim. máx.) fica estreita para o golden não levar horas em Python."""
+    def R(face, dmax, teto_taxa=200.0):          # golden gerado com teto 200 e sem RP16 (gravados em cada caso)
+        return o.RegraSecoes(face, dmax, 5, teto_taxa=teto_taxa, lambda_max=None, proporcao_max=None, lado_maior_min_cm=None)
     return [
-        ("P1-50x60", o.SecaoPilar("50x60", 0.5, 0.6), 15.18, (157.16404, 129.3314, 0.0, 37.47230514236717)),
-        ("troca-30x30", o.SecaoPilar("30x30", 0.3, 0.3), 6.0, (80.0, 50.0, 0.0, 14.0)),
-        ("tracao-40x40", o.SecaoPilar("40x40", 0.4, 0.4), 8.0, (40.0, -6.0, 0.0, 9.0)),
-        ("curv-dupla-40x50", o.SecaoPilar("40x50", 0.4, 0.5), 7.0, (120.0, 90.0, -6.0, 12.0)),
+        ("P1-50x60", o.secao(50, 60), 15.18, (157.16404, 129.3314, 0.0, 37.47230514236717), R(55, 70)),
+        ("troca-30x30", o.secao(30, 30), 6.0, (80.0, 50.0, 0.0, 14.0), R(30, 45)),
+        ("reduz-40x40", o.secao(40, 40), 8.0, (40.0, -6.0, 0.0, 9.0), R(25, 40)),
+        ("bw-viga-35", o.secao(40, 50), 7.0, (120.0, 90.0, -6.0, 12.0), R(20, 50).com_bw(32)),
+        ("teto-300", o.secao(50, 60), 15.18, (157.16404, 129.3314, 0.0, 37.47230514236717), R(50, 55, teto_taxa=300)),
     ]
 
 
 def main():
     out = []
-    for cid, sec, l, (fmax, fmin, mt, mb) in casos_pilar():
+    for cid, sec, l, (fmax, fmin, mt, mb), regra in casos_pilar():
         t0 = time.time()
         esf = o.esforcos_pcalc(fmax, fmin, mt, mb)
-        r = o.otimizar_pilar(cid, sec, l, esf)
+        r = o.otimizar_pilar(cid, sec, l, esf, regra=regra)
         out.append({"id": cid, "tipo": "pilar", "entrada": {"secao": _sec(sec), "altura_tramo": l, "fz_max": fmax,
-                                                            "fz_min": fmin, "m_topo": mt, "m_base": mb},
+                                                            "fz_min": fmin, "m_topo": mt, "m_base": mb,
+                                                            "regra": _regra(regra)},
                     "saida": _res_pilar(r)})
         f = r.final
         print(f"{cid}: {len(r.tentativas)} seções, final {f.secao.nome if f else '—'} "
@@ -77,10 +88,12 @@ def main():
     pilar, obra = _lev_golden(0)
     lev, ob = _entradas(pilar, obra)
     ent = po.portico_0x()
-    pilares = [o.PilarDoPortico(o.SecaoPilar("50x50", 0.5, 0.5), lev) for _ in ent.pilares]
+    regra = o.RegraSecoes(60, 65, 5, teto_taxa=200.0, lambda_max=None, proporcao_max=None, lado_maior_min_cm=None)
+    pilares = [o.PilarDoPortico(o.secao(50, 50), lev, regra) for _ in ent.pilares]
     r = o.dimensionar_portico(ent, pilares, ob)
     out.append({"id": "PORTICO-0X", "tipo": "portico",
-                "entrada": {"secao_inicial": _sec(pilares[0].secao), "pilar": pilar, "obra": obra},
+                "entrada": {"secao_inicial": _sec(pilares[0].secao), "regra": _regra(regra), "pilar": pilar,
+                            "obra": obra},
                 "saida": {"iteracoes": r.iteracoes, "secoes": [_sec(s) for s in r.secoes], "fz": r.fz,
                           "pilares": [_res_pilar(p) for p in r.pilares]}})
     print(f"PORTICO-0X: {r.iteracoes} iterações, seções {[s.nome + f' {s.b}x{s.h}' for s in r.secoes]} "

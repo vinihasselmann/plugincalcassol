@@ -145,6 +145,37 @@ public class App : IExternalApplication
         };
         painelLajes.AddItem(diagLajes);
 
+        // Pilares (fase 3, docs/21-plano-pilares.md) — PI6a: diagnóstico do pórtico (só leitura)
+        var painelPilares = aplicacao.GetRibbonPanels(NomeAba).FirstOrDefault(p => p.Name == "Pilares")
+                            ?? aplicacao.CreateRibbonPanel(NomeAba, "Pilares");
+        var diagPilares = new PushButtonData(
+            "Cassol.DiagnosticoPilares",
+            "Diagnóstico\npilares",
+            typeof(App).Assembly.Location,
+            typeof(DiagnosticoPilaresCmd).FullName)
+        {
+            ToolTip = "Lê o pórtico de uma vista de corte (ou de 2+ pilares selecionados): pilares cortados, seção no plano, altura livre " +
+                      "(peça − engastamento), faixa de vento até os pórticos vizinhos, vigas apoiadas (bw mínimo da face) e momentos do vento. Só leitura.",
+            LongDescription = "Abra a vista de corte que atravessa o pórtico antes de clicar. Os pilares lidos ficam selecionados; relatório em %TEMP%.",
+            LargeImage = Icones.Para("diagnostico-pilares", 32, "P"),
+            Image = Icones.Para("diagnostico-pilares", 16, "P"),
+        };
+        painelPilares.AddItem(diagPilares);
+        var dimPilares = new PushButtonData(
+            "Cassol.DimensionarPilares",
+            "Dimensionar\npilares",
+            typeof(App).Assembly.Location,
+            typeof(DimensionarPilaresCmd).FullName)
+        {
+            ToolTip = "Pórtico de uma vista de corte (ou de 2+ pilares selecionados): pórtico → P-Calc → seção por pilar. Seção manual " +
+                      "(o pórtico é recalculado) e \"Abrir no P-Calc…\" para verificar, dimensionar e escolher o arranjo.",
+            LongDescription = "Abra a vista de corte do pórtico antes de clicar. As escolhas manuais ficam gravadas no projeto. " +
+                              "Gravar TAXA-CA/seção nos pilares: próxima etapa (PI6c).",
+            LargeImage = Icones.Para("dimensionar-pilares", 32, "P"),
+            Image = Icones.Para("dimensionar-pilares", 16, "P"),
+        };
+        painelPilares.AddItem(dimPilares);
+
         // Memoriais (etapa 8, docs/15-memoriais.md) — também há "Exportar memorial" nas janelas de vigas e lajes
         var painelMem = aplicacao.GetRibbonPanels(NomeAba).FirstOrDefault(p => p.Name == "Memoriais")
                         ?? aplicacao.CreateRibbonPanel(NomeAba, "Memoriais");

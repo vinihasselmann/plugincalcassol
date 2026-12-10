@@ -124,3 +124,19 @@ def test_golden_portico_reproduz():
         for k, p in enumerate(c["pior"]):
             assert r.pior[k].M_base == pytest.approx(p["M_base"], rel=1e-12, abs=1e-12), c["id"]
             assert r.pior[k].N == pytest.approx(p["N"], rel=1e-12, abs=1e-12), c["id"]
+
+
+def test_vento_so_no_pilar_de_fachada_com_faixa_propria():
+    """RP3 (2026-12-10): pilar interno (sem fachada) não recebe vento; o de fachada usa a faixa dele."""
+    pil = [po.PilarPortico("P03", 0.0, 12.0, 0.5, 0.5), po.PilarPortico("P02", 22.5, 13.3, 0.4, 0.6, faixa_vento=11.25)]
+    e = po.EntradaPortico(pil, faixa_vento=22.5, vento_inicio=False, vento_fim=True)
+    nos, barras, cn, cb, _ = po._modelo(e, +1)
+    assert [c.barra for c in cb] == [1]                                   # → : só o sotavento (P02)
+    assert abs(cb[0].qx - 80 * po.G / 1000 * 11.25 * 0.4) < 1e-12
+    nos, barras, cn, cb, _ = po._modelo(e, -1)
+    assert [c.barra for c in cb] == [1]                                   # ← : P02 é barlavento
+    assert abs(cb[0].qx + 80 * po.G / 1000 * 11.25 * 0.7) < 1e-12
+    # padrão (os dois de fachada, sem faixa própria) = comportamento antigo
+    e2 = po.EntradaPortico([po.PilarPortico("A", 0, 10, .5, .5), po.PilarPortico("B", 20, 10, .5, .5)], faixa_vento=9.0)
+    _, _, _, cb2, q = po._modelo(e2, +1)
+    assert [c.barra for c in cb2] == [0, 1] and cb2[0].qx == q[0] and cb2[1].qx == q[1]

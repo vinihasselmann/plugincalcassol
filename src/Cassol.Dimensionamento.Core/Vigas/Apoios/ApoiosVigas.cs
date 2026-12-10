@@ -1,5 +1,6 @@
 using System.Globalization;
 using Cassol.Dimensionamento.Core.Vigas.VPI;
+using Cassol.Dimensionamento.Core.Vigas.VPJ;
 using Cassol.Dimensionamento.Core.Vigas.VPL;
 using Cassol.Dimensionamento.Core.Vigas.VPR;
 using Cassol.Dimensionamento.Core.Vigas.VPT;
@@ -141,6 +142,13 @@ public static class ApoiosVigas
     {
         var c = MotorVPI.Calcular(e, completo: true).Celulas!;
         return new CargasViga(c["C112"], c["C113"] + c["C114"], c["C116"], e.Vao, e.Pontuais.Select(p => (p.X, p.G1, p.G2, p.Q)).ToList());
+    }
+
+    /// <summary>J/U (cópia da L — PI4b, reação no pilar): g1, g2, q.</summary>
+    public static CargasViga Cargas(EntradaVPJ e)
+    {
+        var v = MotorVPJ.Calcular(e).Valores;
+        return new CargasViga(v["g1"], v["g2"], v["q"], e.Vao, e.Pontuais.Select(p => (p.X, p.G1, p.G2, p.Q)).ToList());
     }
 
     /// <summary>Cargas sem lançar exceção (entrada incompleta → null).</summary>

@@ -148,6 +148,27 @@ Decisões da J7b:
 7. Marca = maior vão entre os pisos dela. Diferente de `LAJE-Vão` → aviso e (com aprovação) gravar o novo valor.
 Esperado no mercado: 780 (bate com a cota e com o `LAJE-Vão`).
 
+### Vão fora do padrão (2026-12-10, obra 30.360 — LA01 deu vão 1701)
+- **Causa (modelo):** o piso LA01-LP20 é a faixa de baixo (eixos y −22510 / −21550 → peça ≈ 960, apoiada 20 cm no assento de cada L) + um dente de 7,41 m só na ponta
+  esquerda (x ≈ 9,78–19,53 m) até a borda y −20809. Na linha central (y −21550) **não há viga entre x = 978 e 1498**
+  (peças 6661848 termina em 978, 6661899 começa em 1498). Nessa faixa de ~5 m o piso só tem apoio na L85 V05 da borda de baixo
+  (6662610) e na R85 V03 da borda de cima (6742251) → trecho de ≈ 1700 cm (largura inteira do piso). As vigas transversais
+  L75 V01 6663291 (x 978) e L65 V04 (x 1498) só cobrem a metade de cima e estão na outra direção (não contam como apoio — o
+  algoritmo usa uma direção por piso). Reproduzido com o `VaoGeometrico` (1674 com as **caixas** das vigas; 1701 no corte real).
+- **Atenção (usuário, 2026-12-10: "o vão é 9,60 = 9,20 + 20 de apoio na mesa de cada lado"):** o 920 foi da reprodução com as
+  caixas (L com 40 cm inteiros), **não do plugin**. No corte real (meio da LP) a L aparece só com a alma, do eixo para fora
+  (como no 30.352: L–L = 800 entre eixos) — provado pelo próprio 1701: ele começa exatamente na borda do piso (−22510); com a
+  pegada de 40 seria 1681. Logo o plugin já mede peça = até a face da alma = **960** (940 só se a L central estivesse com o
+  assento virado para o outro lado). Sugestão do usuário para o caso geral: tirar a cota de apoio do **perímetro real do
+  piso** (quanto o piso avança sobre a viga da borda) — fica para se o 960 não aparecer no teste (somaria em dobro se já está).
+- **Regra mantida (RJ2):** vão = maior trecho. **Novo alerta:** se o máximo > **1,3 ×** o vão predominante (comprimento com
+  mais linhas) **e** aparece em < **20 %** das linhas → `MedicaoVao.VaoForaDoPadrao`, com o trecho (`TrechoMaximo`, linha do
+  meio da faixa, `Meio` em coordenadas do modelo), vigas das pontas (nome + id) e largura da faixa. Aparece no detalhe da marca
+  ("provável viga de apoio faltando… corrija o modelo ou digite o vão") e na coluna do vão medido (`⚠ (predominante 920)`).
+  Testes `VaoGeometricoTests` (caso 30.360 sintético + mercado sem alerta).
+- **Ação no modelo:** conferir/criar a viga na linha y −21550 entre x 9,78 e 14,98 m (ou o vão real desse trecho) e redimensionar;
+  enquanto isso, digitar o vão na janela.
+
 ## Dúvidas abertas (J0, rodada 2)
 - J13 Concretagem de alvéolos (bloco B36:C42): a planilha usa 5 alvéolos (E42 = ×5) e área 0,0965 m² (E39). O número de
   alvéolos e a área dependem da LP? O que vai em `ALVEOLO-Quantidade` e `ALVEOLO-Tipo de Alveolo Preenchido`? Há limite de

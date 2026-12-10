@@ -38,6 +38,17 @@ public sealed class PisoLP
             .GroupBy(x => x).OrderByDescending(g => g.Count()).Take(2).Select(g => $"{g.Key} ×{g.Count()}");
         return string.Join("; ", pares);
     }
+
+    /// <summary>Alerta do vão fora do padrão (2026-12-10): onde está o trecho máximo e entre quais vigas.</summary>
+    public string DescreverForaDoPadrao()
+    {
+        var md = Medicao; var t = md.TrechoMaximo!;
+        string N(long id) => (NomesVigas.TryGetValue(id, out var n) ? n : "?") + $" (id {id})";
+        string onde = t.Meio is P2 m ? $", perto de x = {m.X / 100:0.00} m, y = {m.Y / 100:0.00} m (coord. internas)" : "";
+        return $"piso {Id}: vão máximo {Math.Round(t.Comprimento)} cm entre {N(t.VigaInicio)} e {N(t.VigaFim)}{onde}, só numa faixa de " +
+               $"≈ {Math.Round(md.LarguraForaDoPadraoCm)} cm — o vão predominante é {Math.Round(md.VaoPredominanteCm ?? 0)} cm. " +
+               "Provável viga de apoio faltando no modelo: corrija o modelo ou digite o vão na janela.";
+    }
 }
 
 /// <summary>Marca de tipo de laje: pisos + resultado do otimizador (null = não dimensionável).</summary>
@@ -108,6 +119,8 @@ public static class LeitorLajes
             if (tipos.Count > 1) avisos.Add("pisos da mesma marca com LP/sobrecarga/capa diferentes — vale o 1º; conferir a marca");
             var vaos = lista.Where(p => p.Medicao.VaoCm is not null).Select(p => p.Medicao.VaoCm!.Value / 100).ToList();
             var p0 = lista[0];
+            foreach (var pf in lista.Where(p => p.Medicao.VaoForaDoPadrao && p.Medicao.TrechoMaximo is not null))
+                avisos.Add(pf.DescreverForaDoPadrao());
             if (vaos.Count == 0) avisos.Add("nenhum vão medido (sem vigas de apoio na altura da laje)");
             else if (p0.Sc is null || p0.CapaCm is null) avisos.Add("sobrecarga ou capa não lidas");
             else res = OtimizadorLP.DimensionarMarca(g.Key, p0.Lp, p0.Sc.Value, p0.CapaCm.Value, vaos,

@@ -1,5 +1,78 @@
 # Changelog
 
+## 2026-12-10 (PI6b — janela P-Calc e "Dimensionar pilares"; AM-P1/AM-P2)
+- Botão "Dimensionar pilares": janela do pórtico (resultado por pilar, seção manual de 10 em 10 com o pórtico recalculado,
+  limites), "Abrir no P-Calc…" (entradas, Calcular!, dimensionamento automático com escolha da opção, seção, esforços,
+  resultados, diagramas FCO/FCN/N-M-1/r, avisos); escolhas manuais gravadas no projeto.
+- Core: `DimensionarPortico(..., forcadas:)`, `OtimizadorPilar.Manual`/`AvisosSecaoManual`/`ListaManual` + 2 testes.
+  Docs: docs/21 §PI6b, docs/22 §AM-P1/AM-P2.
+
+## 2026-12-10 (AM-V3 — gravação, persistência e memorial da solução manual, docs/22)
+- `GravacaoManual`: Aplicar de solução manual (também a que não passa — AM1, com aviso na confirmação); seção no plano/log com
+  "[MANUAL]" / "[MANUAL — NÃO PASSA]"; `PlanoGravacao*` intocados.
+- Solução manual gravada no .rvt (grupo `manual:<tipologia>` do P1, `RastreadorManual`) e reaplicada ao reabrir e no
+  "Gerar memoriais".
+- Trava da L: hash de `Revit/UI/VmDimensionamento.cs` atualizado **com aprovação do usuário** (2026-12-10; só UI/integração).
+  1 831 xUnit.
+
+## 2026-12-10 (AM-V1/AM-V2 — ajuste manual das vigas na janela, docs/22)
+- `Core/Vigas/Manual/GrupoManual.cs`: listas de seção (L/T/I do catálogo, R/J/U livres) e avaliação da solução manual em todos
+  os cenários da marca (pior caso = mais exigente).
+- `Revit/UI/Manual/` (janela "Ajustar seção / armadura…", recálculo ao vivo, adaptadores por tipologia) + botões "Ajustar…" /
+  "Voltar ao automático" nas abas L, T, I, R, J; "MANUAL" na coluna de aviso; Dimensionar reavalia a marca manual sem otimizar.
+- Trava da L: `Revit/UI/VmDimensionamento.cs` alterado (só UI) — hash pendente de aprovação. AM-V3 (gravar no .rvt, Aplicar
+  de solução que não passa, memorial) a seguir.
+
+## 2026-12-10 (AM-V0 — avaliação manual das vigas, docs/22)
+- AM6 (seção manual do pilar: lista de 10 em 10) e AM7 (λ/proporção no manual = aviso) respondidas.
+- `Core/Vigas/Manual/` (ArmaduraManual, AvaliacaoManual, RegrasDetalhamento, ManualVPL/VPT/VPI/VPR/VPJ): seção + armadura
+  digitadas → motor da tipologia → passa/motivos/taxas; regras R3–R5 obrigatórias (= lista do otimizador). Nenhum arquivo das
+  tipologias alterado. `AjusteManualTests` (105; solução de todos os goldens de otimizador digitada = mesmo resultado). 1 828 xUnit.
+
+## 2026-12-10 (plano do ajuste manual — docs/22)
+- Respostas AM1–AM5 (grava com aviso; regras de detalhamento obrigatórias; L/T/I do catálogo, R/J/U livres; escolha gravada
+  no .rvt + "Voltar ao automático"; pilar: pórtico recalculado). Fases AM-V0…V4 (vigas) e AM-P1/P2 (pilares, na PI6b).
+- Laje 30.360: o "920" da análise foi da reprodução com as caixas das vigas; o corte real dá a peça até a face da alma (≈ 960,
+  como o usuário espera) — conferir no teste (docs/12 §Vão fora do padrão).
+
+## 2026-12-10 (laje LA01 da 30.360 com vão 1701 → alerta "vão fora do padrão")
+- Causa: falta viga na linha central (y −21550) entre x 9,78 e 14,98 m, num dente do piso → trecho da borda de baixo à de cima
+  (≈ 1700). Detalhes e ação no modelo: docs/12 §Vão fora do padrão.
+- `VaoGeometrico`: `VaoPredominanteCm`, `TrechoMaximo` (com `Meio` no sistema do modelo), `VaoForaDoPadrao` (> 1,3 × predominante
+  em < 20 % das linhas) + aviso; leitor/janela das lajes mostram vigas, posição e `⚠`. Vão de cálculo inalterado (RJ2).
+
+## 2026-12-10 (análise do cálculo à mão da obra 30.360)
+- Arquivos da 30.360 em `referencias/obra-30360/` (estavam por cima dos da 30.362; originais e os 2 arquivos apagados restaurados).
+- Achados (docs/21 §Onde paramos): P-Calc à mão com N positivo (tração) → com compressão P1 FS 0,92 e P3 FS 0,80; l do P-Calc =
+  peça inteira; cobertura metálica no pilar sem viga; Ftool com a linha inteira de 11 pilares. Dúvidas PQ20–PQ24.
+- Respostas: l = altura livre; **λ máx. 140**; cobertura do pilar sem viga = **TEL MET + TER MET**; pórtico = **linha inteira**
+  de pilares (seleção/corte só definem a linha). Código e testes atualizados.
+- **PQ25**: seções dos pilares de **10 em 10 cm** (como a SEÇÃO_PILAR da planilha), mínimo **30x40**; golden com a regra antiga gravada.
+
+## 2026-12-10 (1º teste do Diagnóstico pilares na 30.360 → RP16, vento só na fachada, cobertura pela área)
+- P03 saía 25x90 (sem vigas → Fz só peso próprio; vento de fachada num pilar interno; sem limite de forma).
+- **RP16**: λ ≤ 120 nos 2 sentidos e proporção ≤ 2 nas candidatas (Python + C#), editáveis em `config/padroes_pilares.json`,
+  arquivo do usuário e na janela "Alterar os limites dos pilares".
+- **RP3 refinada**: vento só nos pilares de fachada (ponta sem pilar depois na linha do modelo), faixa própria por pilar
+  (`PilarPortico.FaixaVento`, `EntradaPortico.VentoInicio/VentoFim`; golden do pórtico + 8 casos FACHADA, antigos idênticos).
+- Pilar sem viga apoiada recebe a cobertura pela área de influência (REV.09 E4/E5, bloco `cobertura` da config).
+- Detalhes: docs/21 §Onde paramos. **1 468 pytest (+4 pesados) + 1 721 xUnit**.
+
+## 2026-12-10 (PQ17 respondida → RP14; PI6a — leitura do pórtico no Revit)
+- **RP14** (troca de seção): não há catálogo de pilares — formas de 5 em 5 cm, retangulares ou quadradas, menor face ≥ 20 cm e
+  ≥ bw das vigas que apoiam no pilar; da menor área para a maior, a 1ª que arma vence (**pode reduzir**). H fora.
+  `engine/pilar_otimizador.py` (`RegraSecoes`, `candidatas`), `OtimizadorPilar.cs` (+ avaliação em lotes paralelos, mesmo
+  resultado); REV.09 ganha `area_secao`/`AreaSecao` (peso próprio de seção fora da BASES; parity com o Excel intacta).
+  Pórtico: 1ª rodada livre, depois só cresce. **RP15**: teto de TAXA-CA dos pilares, padrão **250 kg/m³**, editável como nas vigas (`config/padroes_pilares.json` + arquivo do usuário `limites_taxas_pilares.json`; link no diagnóstico). Golden `pilar_otimizador_casos.json` regenerado; `tests/test_pilar_otimizador.py`.
+- **PI6a (código)**: `Core/Pilares/Leitura/LeituraPortico.cs` (pilares cortados pelo plano, seção no plano pela orientação,
+  altura livre = PEÇA-Comprimento − PEÇA-Altura Engastamento, faixa de vento até os pórticos vizinhos, vigas apoiadas → bw) +
+  `Revit/Pilares/LeitorPilares.cs` + botão **"Diagnóstico pilares"** (painel Pilares; vista de corte ativa ou 2+ pilares
+  selecionados; só leitura). `LeituraPorticoTests.cs`. Exportar `.ftl`: adiado (formato topológico do Ftool).
+- **PI4b (código)**: fonte "plugin" das cargas verticais — `Core/Pilares/Cargas/CargasPilar.cs` (peso próprio E2, reações das
+  vigas apoiadas pelo `ApoiosVigas` + J/U, Fz máx/mín como a REV.09, área de influência para a sucção, excentricidade RP6),
+  `Revit/Pilares/CargasVigasModelo.cs`; `DimensionarPortico` com fonte genérica. O diagnóstico roda pórtico → P-Calc → seção →
+  TAXA. A REV.09 de `referencias/` é da obra 30.362 — comparação no Revit pendente. `CargasPilarTests.cs`.
+
 ## 2026-12-09 (PI5 — pilares em C#)
 - `Core/Pilares/PCalc/`: porte do P-Calc (verificação + dimensionamento automático) — 49 verificações e 7 dimensionamentos
   iguais ao golden do próprio P-Calc. `Core/Pilares/LevantamentoPilar.cs` (REV.09, 40 casos = Excel; `pilar_bases.json`

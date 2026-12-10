@@ -1,0 +1,120 @@
+<!-- Ajuste manual da solução de uma marca (docs/22, AM-V2): seção + armadura digitadas, recálculo ao vivo. -->
+<Window x:Class="Cassol.Dimensionamento.Revit.UI.Manual.JanelaAjusteManual"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Cassol — Ajustar seção / armadura"
+        Width="640" SizeToContent="Height" MinHeight="420" ResizeMode="CanResizeWithGrip"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
+        FontFamily="Segoe UI" FontSize="12" Background="#F4F5F7">
+    <Window.Resources>
+        <BooleanToVisibilityConverter x:Key="BoolVis"/>
+        <Style x:Key="Rot" TargetType="TextBlock">
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="Margin" Value="0,0,6,0"/>
+            <Setter Property="Foreground" Value="#444"/>
+        </Style>
+        <Style x:Key="Num" TargetType="TextBox">
+            <Setter Property="Width" Value="56"/>
+            <Setter Property="Padding" Value="3,2"/>
+            <Setter Property="HorizontalContentAlignment" Value="Right"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+        <Style x:Key="Botao" TargetType="Button">
+            <Setter Property="Height" Value="28"/>
+            <Setter Property="MinWidth" Value="110"/>
+            <Setter Property="Padding" Value="10,0"/>
+            <Setter Property="Margin" Value="8,0,0,0"/>
+        </Style>
+    </Window.Resources>
+
+    <DockPanel Margin="12">
+        <TextBlock DockPanel.Dock="Top" Text="{Binding Titulo}" FontSize="14" FontWeight="SemiBold" Margin="0,0,0,10"/>
+
+        <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,12,0,0">
+            <Button Style="{StaticResource Botao}" Content="Usar esta solução" Command="{Binding AceitarCmd}" IsDefault="True"
+                    ToolTip="Substitui o resultado da marca por esta solução (MANUAL). Se não passar, grava com aviso."/>
+            <Button Style="{StaticResource Botao}" Content="Cancelar" IsCancel="True"/>
+        </StackPanel>
+
+        <StackPanel>
+            <!-- seção -->
+            <GroupBox Header="Seção" Padding="8,6">
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal" Visibility="{Binding SecaoCatalogo, Converter={StaticResource BoolVis}}">
+                        <TextBlock Style="{StaticResource Rot}" Text="Catálogo"/>
+                        <ComboBox Width="260" ItemsSource="{Binding Secoes}" SelectedItem="{Binding Secao}"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Visibility="{Binding SecaoLivre, Converter={StaticResource BoolVis}}">
+                        <TextBlock Style="{StaticResource Rot}" Text="bw (cm)"/>
+                        <TextBox Style="{StaticResource Num}" Margin="0,0,16,0" Text="{Binding Bw, UpdateSourceTrigger=PropertyChanged, Delay=300}"/>
+                        <TextBlock Style="{StaticResource Rot}" Text="{Binding RotuloH}"/>
+                        <TextBox Style="{StaticResource Num}" Text="{Binding H, UpdateSourceTrigger=PropertyChanged, Delay=300}"/>
+                    </StackPanel>
+                    <TextBlock Text="{Binding Limites}" Foreground="#666" Margin="0,6,0,0"/>
+                </StackPanel>
+            </GroupBox>
+
+            <!-- armadura inferior -->
+            <GroupBox Header="Armadura inferior (cordoalhas Ø12,7)" Padding="8,6" Margin="0,8,0,0">
+                <StackPanel>
+                    <Grid Margin="0,0,0,4">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="80"/><ColumnDefinition Width="110"/><ColumnDefinition Width="90"/><ColumnDefinition Width="100"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="Camada" Foreground="#666"/>
+                        <TextBlock Grid.Column="1" Text="Cordoalhas" Foreground="#666"/>
+                        <TextBlock Grid.Column="2" Text="Barras" Foreground="#666"/>
+                        <TextBlock Grid.Column="3" Text="Ø barras (mm)" Foreground="#666"/>
+                    </Grid>
+                    <ItemsControl ItemsSource="{Binding Camadas}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Grid Margin="0,2">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="80"/><ColumnDefinition Width="110"/><ColumnDefinition Width="90"/><ColumnDefinition Width="100"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock VerticalAlignment="Center" Text="{Binding Numero}"/>
+                                    <TextBox Grid.Column="1" Style="{StaticResource Num}" HorizontalAlignment="Left"
+                                             Text="{Binding Cord, UpdateSourceTrigger=PropertyChanged, Delay=300}"/>
+                                    <TextBox Grid.Column="2" Style="{StaticResource Num}" HorizontalAlignment="Left"
+                                             Text="{Binding Barras, UpdateSourceTrigger=PropertyChanged, Delay=300}"/>
+                                    <ComboBox Grid.Column="3" Width="70" HorizontalAlignment="Left" ItemsSource="{Binding Phis}" SelectedItem="{Binding Phi}"/>
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <TextBlock Text="{Binding Superior}" Foreground="#666" Margin="0,6,0,0" TextWrapping="Wrap"/>
+                    <TextBlock Foreground="#666" Margin="0,2,0,0" TextWrapping="Wrap"
+                               Text="Regras obrigatórias (R3–R5): limite de peças por camada; camada seguinte só com a anterior completa; nunca 1 cordoalha nem 1 barra; barras em número par; camada 1 com ≥ 2 barras."/>
+                </StackPanel>
+            </GroupBox>
+
+            <!-- resultado -->
+            <GroupBox Header="Resultado" Padding="8,6" Margin="0,8,0,0">
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="{Binding Status}" FontWeight="Bold" FontSize="13" Margin="0,0,20,0">
+                            <TextBlock.Style>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="Foreground" Value="#B02418"/>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding Passa}" Value="True"><Setter Property="Foreground" Value="#2E7D32"/></DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+                        <TextBlock Style="{StaticResource Rot}" Text="Taxa CA (kg/m³)"/>
+                        <TextBlock Text="{Binding TaxaCA}" FontWeight="SemiBold" Margin="0,0,16,0" VerticalAlignment="Center"/>
+                        <TextBlock Style="{StaticResource Rot}" Text="Taxa CP (kg/m³)"/>
+                        <TextBlock Text="{Binding TaxaCP}" FontWeight="SemiBold" Margin="0,0,16,0" VerticalAlignment="Center"/>
+                        <TextBlock Style="{StaticResource Rot}" Text="MRU/Msd"/>
+                        <TextBlock Text="{Binding MruMsd}" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                    </StackPanel>
+                    <TextBlock Text="{Binding Erros}" Foreground="#B02418" TextWrapping="Wrap" Margin="0,6,0,0"/>
+                    <TextBlock Text="{Binding Motivos}" Foreground="#B02418" TextWrapping="Wrap" Margin="0,4,0,0"/>
+                    <TextBlock Text="{Binding Texto}" Foreground="#444" TextWrapping="Wrap" Margin="0,4,0,0"/>
+                </StackPanel>
+            </GroupBox>
+        </StackPanel>
+    </DockPanel>
+</Window>

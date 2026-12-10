@@ -234,6 +234,7 @@ class PilarPortico:
     y_base: float = 0.0
     carga_topo: float = 0.0       # tf, vertical para baixo (reações das vigas, cobertura…)
     momento_topo: float = 0.0     # tf·m, excentricidade das vigas do plano (RP6), anti-horário +
+    faixa_vento: Optional[float] = None   # m — faixa própria do pilar (RP3, 2026-12-10); None = a do pórtico
 
 
 @dataclass
@@ -246,6 +247,8 @@ class EntradaPortico:
     E: float = E_C50                      # kN/m²
     a_viga: float = A_VIGA_FTOOL          # m² — vigas rotuladas (biela): seção do .ftl
     i_viga: float = I_VIGA_FTOOL
+    vento_inicio: bool = True             # 1º pilar (menor x) é de fachada (recebe vento) — RP3, 2026-12-10
+    vento_fim: bool = True                # último pilar é de fachada
 
 
 @dataclass
@@ -266,14 +269,20 @@ class ResultadoCassol:
 
 
 def _modelo(e: EntradaPortico, sentido: int):
-    """sentido +1: vento da esquerda para a direita (0,7 no 1º pilar, 0,4 no último); −1: o contrário."""
+    """sentido +1: vento da esquerda para a direita (0,7 no 1º pilar, 0,4 no último); −1: o contrário. Só recebe vento o
+    pilar de fachada (`vento_inicio`/`vento_fim`), com a sua faixa (`faixa_vento` do pilar, senão a do pórtico)."""
     nos: List[No] = []
     barras: List[Barra] = []
     cn: List[CargaNo] = []
     cb: List[CargaBarra] = []
-    q_base = e.pressao_vento * G / 1000.0 * e.faixa_vento          # kN/m (80 kgf/m² × 9,81/1000 × faixa)
-    q_bar = q_base * e.coef_barlavento
-    q_sot = q_base * e.coef_sotavento
+
+    def q_base(k):                                                  # kN/m (80 kgf/m² × 9,81/1000 × faixa)
+        f = e.pilares[k].faixa_vento
+        return e.pressao_vento * G / 1000.0 * (e.faixa_vento if f is None else f)
+
+    q_base_portico = e.pressao_vento * G / 1000.0 * e.faixa_vento
+    q_bar = q_base_portico * e.coef_barlavento
+    q_sot = q_base_portico * e.coef_sotavento
     ordem = sorted(range(len(e.pilares)), key=lambda k: e.pilares[k].x)
     for k, p in enumerate(e.pilares):
         nos.append(No(p.x, p.y_base, (True, True, True)))
@@ -286,10 +295,14 @@ def _modelo(e: EntradaPortico, sentido: int):
     for a, b in zip(ordem, ordem[1:]):
         barras.append(Barra(2 * a + 1, 2 * b + 1, e.E, e.a_viga, e.i_viga, True, True, nome="viga"))
     if len(ordem) >= 1:
-        primeiro, ultimo = (ordem[0], ordem[-1]) if sentido > 0 else (ordem[-1], ordem[0])
-        cb.append(CargaBarra(primeiro, qx=sentido * q_bar))
-        if ultimo != primeiro:
-            cb.append(CargaBarra(ultimo, qx=sentido * q_sot))
+        if sentido > 0:
+            (primeiro, exp_p), (ultimo, exp_u) = (ordem[0], e.vento_inicio), (ordem[-1], e.vento_fim)
+        else:
+            (primeiro, exp_p), (ultimo, exp_u) = (ordem[-1], e.vento_fim), (ordem[0], e.vento_inicio)
+        if exp_p:
+            cb.append(CargaBarra(primeiro, qx=sentido * (q_base(primeiro) * e.coef_barlavento)))
+        if ultimo != primeiro and exp_u:
+            cb.append(CargaBarra(ultimo, qx=sentido * (q_base(ultimo) * e.coef_sotavento)))
     return nos, barras, cn, cb, (q_bar, q_sot)
 
 

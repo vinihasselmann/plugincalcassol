@@ -13,11 +13,16 @@ public class OtimizadorPilarTests
 
     private static SecaoPilar Sec(JsonNode n) => new((string)n["nome"]!, (double)n["b"]!, (double)n["h"]!);
 
+    private static RegraSecoes Regra(JsonNode n) =>
+        new((double)n["face_min_cm"]!, (int)n["dim_max_cm"]!, (int)n["passo_cm"]!, (double)n["teto_taxa"]!,
+            (double?)n["lambda_max"], (double?)n["proporcao_max"], (double?)n["lado_maior_min_cm"]);   // ausentes no golden = sem limite (como foi gerado)
+
     private static object Sec(SecaoPilar s) => new Dictionary<string, object?> { ["nome"] = s.Nome, ["b"] = s.B, ["h"] = s.H };
 
     private static object Pilar(ResultadoPilar r) => new Dictionary<string, object?>
     {
         ["nome"] = r.Nome,
+        ["atual"] = Sec(r.Atual),
         ["esforcos"] = r.Esforcos,
         ["tentativas"] = r.Tentativas.Select(t => new Dictionary<string, object?>
         {
@@ -56,14 +61,17 @@ public class OtimizadorPilarTests
         if ((string)c["tipo"]! == "pilar")
         {
             var esf = OtimizadorPilar.EsforcosPCalc((double)e["fz_max"]!, (double)e["fz_min"]!, (double)e["m_topo"]!, (double)e["m_base"]!);
-            var r = OtimizadorPilar.Otimizar(id, Sec(e["secao"]!), (double)e["altura_tramo"]!, esf);
+            var r = OtimizadorPilar.Otimizar(id, Sec(e["secao"]!), (double)e["altura_tramo"]!, esf, regra: Regra(e["regra"]!));
             Comparar(c["saida"], Pilar(r), id);
+            // em paralelo (lotes de 4) o resultado é o mesmo
+            var rp4 = OtimizadorPilar.Otimizar(id, Sec(e["secao"]!), (double)e["altura_tramo"]!, esf, regra: Regra(e["regra"]!), paralelo: 4);
+            Comparar(c["saida"], Pilar(rp4), id + "(paralelo)");
             return;
         }
         var (lev, obra) = LevantamentoPilarTests.Entradas(e);
         var ent = EntradaPortico.Portico0X();
-        var pilares = ent.Pilares.Select(_ => new PilarDoPortico(Sec(e["secao_inicial"]!), lev)).ToList();
-        var rp = OtimizadorPilar.DimensionarPortico(ent, pilares, obra);
+        var pilares = ent.Pilares.Select(_ => new PilarDoPortico(Sec(e["secao_inicial"]!), lev, Regra(e["regra"]!))).ToList();
+        var rp = OtimizadorPilar.DimensionarPortico(ent, pilares, obra, paralelo: 4);
         var meu = new Dictionary<string, object?>
         {
             ["iteracoes"] = rp.Iteracoes,
@@ -75,6 +83,42 @@ public class OtimizadorPilarTests
     }
 
     [Fact]
+    public void AM_P1_secao_manual_fica_e_o_portico_e_recalculado_com_ela()
+    {
+        var ent = EntradaPortico.Portico0X();
+        int n = ent.Pilares.Count;
+        var ini = Enumerable.Repeat(OtimizadorPilar.Secao(50, 60), n).ToList();
+        var regras = Enumerable.Repeat<RegraSecoes?>(new RegraSecoes(), n).ToList();
+        (double, double) Fz(int k, SecaoPilar s) => (157.16, 129.33);
+        var auto = OtimizadorPilar.DimensionarPortico(ent, ini, regras, Fz, paralelo: 4);
+        var forcadas = new SecaoPilar?[n];
+        forcadas[0] = OtimizadorPilar.Secao(70, 70);
+        var man = OtimizadorPilar.DimensionarPortico(ent, ini, regras, Fz, paralelo: 4, forcadas: forcadas);
+        Assert.Equal("70x70", man.Secoes[0].Nome);
+        Assert.True(man.Pilares[0].Manual);
+        var t = Assert.Single(man.Pilares[0].Tentativas);
+        Assert.True(t.Arma);
+        Assert.False(auto.Pilares[0].Manual);
+        // a rigidez do pilar mudou → o pórtico (momentos) muda
+        Assert.NotEqual(auto.Portico.Pior[0].MBase, man.Portico.Pior[0].MBase);
+    }
+
+    [Fact]
+    public void AM7_secao_manual_fora_das_regras_so_avisa()
+    {
+        var av = OtimizadorPilar.AvisosSecaoManual(OtimizadorPilar.Secao(20, 60), new RegraSecoes(), 12.0);
+        Assert.Contains(av, a => a.StartsWith("menor face 20"));
+        Assert.Contains(av, a => a.StartsWith("proporção 3"));
+        Assert.Contains(av, a => a.StartsWith("λ "));
+        Assert.Empty(OtimizadorPilar.AvisosSecaoManual(OtimizadorPilar.Secao(50, 50), new RegraSecoes(), 5.0));
+        var r = OtimizadorPilar.Manual("P", OtimizadorPilar.Secao(30, 40), 5.0,
+            OtimizadorPilar.EsforcosPCalc(157.16, 129.33, 0, 37.47), regra: new RegraSecoes(TetoTaxa: 1));
+        Assert.True(r.Final is not null || r.Tentativas[0].Motivo.Length > 0);
+        if (r.Final is not null) Assert.Contains(r.Avisos, a => a.Contains("acima do teto"));
+        Assert.Equal(81, OtimizadorPilar.ListaManual().Count);   // 20…100 de 10 em 10, as duas faces = 9 × 9
+    }
+
+    [Fact]
     public void Esforcos_como_digitados_no_PCalc()
     {
         var esf = OtimizadorPilar.EsforcosPCalc(157.16404, 129.3314, 0.0, 37.47230514236717);
@@ -83,13 +127,63 @@ public class OtimizadorPilarTests
     }
 
     [Fact]
-    public void Candidatas_nunca_reduzem()
+    public void Candidatas_de_10_em_10_pela_area()
     {
-        var atual = new SecaoPilar("50x60", 0.5, 0.6);
-        var c = OtimizadorPilar.Candidatas(atual);
-        Assert.Equal(atual, c[0]);
-        Assert.All(c, s => Assert.True(s.B >= 0.5 - 1e-9 && s.H >= 0.6 - 1e-9));
-        Assert.Equal("50x70", c[1].Nome);
-        Assert.DoesNotContain(c, s => s.Nome.StartsWith("H") || s.Nome == "60x74");
+        // PQ25: de 10 em 10 como a SEÇÃO_PILAR da planilha, seção mínima 30x40
+        Assert.Equal(new[] { "50x50", "50x60", "60x50", "60x60" },
+            OtimizadorPilar.Candidatas(new RegraSecoes(50, 60)).Select(s => s.Nome).ToArray());
+        var semLimite = new RegraSecoes(LambdaMax: null, ProporcaoMax: null);
+        Assert.Equal(63, OtimizadorPilar.Candidatas(semLimite).Count);           // 30…100 cm, as duas orientações, sem 30x30
+        Assert.Equal("30x40", OtimizadorPilar.Candidatas(semLimite)[0].Nome);
+        Assert.Equal(51, OtimizadorPilar.Candidatas().Count);                    // RP16: proporção ≤ 2
+        // regra antiga (golden): 5 em 5, sem lado mínimo
+        Assert.Equal(new[] { "50x50", "50x55", "55x50", "50x60", "60x50", "55x55", "55x60", "60x55", "60x60" },
+            OtimizadorPilar.Candidatas(new RegraSecoes(50, 60, 5, LadoMaiorMinCm: null)).Select(s => s.Nome).ToArray());
+    }
+
+    [Fact]
+    public void Face_minima_pelo_bw_da_viga()
+    {
+        Assert.Equal(new[] { "30x40", "40x30", "40x40" },
+            OtimizadorPilar.Candidatas(new RegraSecoes(20, 45).ComBw(22)).Select(s => s.Nome).ToArray());
+        var c = OtimizadorPilar.Candidatas(new RegraSecoes(20, 45).ComBw(32));
+        Assert.Equal("40x40", c[0].Nome);                                // 32 → próximo múltiplo de 10
+        Assert.All(c, s => Assert.True(Math.Min(s.B, s.H) >= 0.4 - 1e-9));
+        var bw40 = OtimizadorPilar.Candidatas(new RegraSecoes().ComBw(40));
+        Assert.Equal("40x40", bw40[0].Nome);
+        Assert.Equal(15, new RegraSecoes(15).ComBw(10).FaceMinCm);      // regra guarda o maior; o piso de 20 vale na grade
+        Assert.Equal("20x40", OtimizadorPilar.Candidatas(new RegraSecoes(15))[0].Nome);   // piso 20; lado maior ≥ 40
+    }
+
+    [Fact]
+    public void Minimo_das_iteracoes_so_cresce()
+    {
+        var c = OtimizadorPilar.Candidatas(new RegraSecoes(30, 60), OtimizadorPilar.Secao(40, 50));
+        Assert.Equal("40x50", c[0].Nome);
+        Assert.All(c, s => Assert.True(s.B >= 0.4 - 1e-9 && s.H >= 0.5 - 1e-9));
+    }
+
+    [Fact]
+    public void Levantamento_usa_area_da_secao_fora_da_BASES()
+    {
+        var (lev, obra) = LevantamentoPilarTests.Entradas(Casos.First(x => (string)x!["tipo"]! == "portico")!["entrada"]!);
+        var a = LevantamentoPilar.Calcular(OtimizadorPilar.ComSecao(lev, OtimizadorPilar.Secao(50, 60)), obra);
+        var b = LevantamentoPilar.Calcular(lev.ComSecao("50x60"), obra);   // 50x60 existe na BASES: mesmo peso
+        Assert.Equal(b.FzMax, a.FzMax, 12);
+        var c = LevantamentoPilar.Calcular(OtimizadorPilar.ComSecao(lev, OtimizadorPilar.Secao(45, 55)), obra);
+        Assert.True(c.FzMax < a.FzMax && c.FzMax > 0);
+    }
+
+    [Fact]
+    public void RP16_esbeltez_e_proporcao()
+    {
+        Assert.Equal(166.27687752661222, OtimizadorPilar.Esbeltez(25, 12.0), 9);
+        var c = OtimizadorPilar.Candidatas(new RegraSecoes(), null, 12.0);       // P03 da 30.360: 12 m livres
+        Assert.Equal("30x40", c[0].Nome);                                     // √12·1200/140 = 29,7
+        Assert.All(c, s => Assert.True(Math.Max(s.B, s.H) <= 2 * Math.Min(s.B, s.H) + 1e-9));
+        Assert.All(c, s => Assert.True(OtimizadorPilar.Esbeltez(Math.Min(s.B, s.H) * 100, 12.0) <= 140 + 1e-9));
+        Assert.DoesNotContain(c, s => s.Nome == "25x90" || s.Nome == "30x70");
+        Assert.Contains(c, s => s.Nome == "30x60");
+        Assert.Equal("40x40", OtimizadorPilar.Candidatas(new RegraSecoes().ComBw(40), null, 6.75)[0].Nome);
     }
 }

@@ -132,6 +132,7 @@ class Obra:              # DADOS DA OBRA
 class EntradaPilar:      # aba P1…P25
     numero: object = 1                       # C1
     secao: Optional[str] = None              # B2 (catálogo SEÇÃO_PILAR)
+    area_secao: Optional[float] = None       # plugin (RP14): área b·h (m²) no lugar do PROCV de B2 — seção fora da BASES
     altura: object = None                    # D2 (m)
     tipo_cob: Optional[str] = None           # B4
     area_cob: object = None                  # D4 (m²)
@@ -212,7 +213,7 @@ def calcular(p: EntradaPilar, obra: Obra) -> dict:
     d2 = _z(p.altura)
     # E2 — peso próprio do pilar (− furo do condutor pluvial)
     try:
-        vol = vlookup(p.secao, BASES["SECAO_PILAR"], 4)
+        vol = p.area_secao if p.area_secao is not None else vlookup(p.secao, BASES["SECAO_PILAR"], 4)
         k5, k4, k3 = _z(p.condutor250), _z(p.condutor200), _z(p.condutor150)
         furo = CONDUTOR_AREA[250] if k5 > 0 else (CONDUTOR_AREA[200] if k4 > 0 else (CONDUTOR_AREA[150] if k3 > 0 else 0.0))
         r["E2"] = ((_z(vol) * d2) - (furo * (d2 - 0.7))) * 2.5

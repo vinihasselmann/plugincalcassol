@@ -164,6 +164,14 @@ public sealed class SessaoEntradas : Observavel
 
     public void Add(IRastreador r) => _r.Add(r);
 
+    /// <summary>Inclui depois da restauração geral (ex.: soluções manuais, que dependem das linhas do dimensionamento) e
+    /// restaura só esses — as entradas já mexidas na janela não voltam ao salvo.</summary>
+    public void AdicionarERestaurar(IEnumerable<IRastreador> novos)
+    {
+        foreach (var r in novos) { _r.Add(r); r.Restaurar(_salvo, _avisos); }
+        Atualizar();
+    }
+
     /// <summary>Reaplica o salvo: obra → configurações → marcas (ordem de inclusão).</summary>
     public void Restaurar()
     {
