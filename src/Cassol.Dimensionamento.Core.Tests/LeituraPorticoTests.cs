@@ -38,12 +38,12 @@ public class LeituraPorticoTests
     public void Secao_no_plano_pela_orientacao()
     {
         var rx = LeitorPortico.Ler(CorteX, Malha(), Array.Empty<VigaModelo>());
-        Assert.All(rx.Pilares, p => { Assert.Equal(50, p.HCm); Assert.Equal(60, p.BCm); Assert.Empty(p.Avisos); });
+        Assert.All(rx.Pilares, p => { Assert.Equal(50, p.HCm); Assert.Equal(60, p.BCm); Assert.Empty(p.Avisos); Assert.True(p.LarguraNoPlano); });
         Assert.Equal("60x50", rx.Pilares[0].Secao.Nome);
         // corte ao longo de Y (x = 2446): a Altura (60) fica no plano
         var ry = LeitorPortico.Ler(new PlanoCorte(2446, -100, 0, 1), Malha(), Array.Empty<VigaModelo>());
         Assert.Equal(3, ry.Pilares.Count);
-        Assert.All(ry.Pilares, p => { Assert.Equal(60, p.HCm); Assert.Equal(50, p.BCm); });
+        Assert.All(ry.Pilares, p => { Assert.Equal(60, p.HCm); Assert.Equal(50, p.BCm); Assert.False(p.LarguraNoPlano); });
         // pilar girado 90° (mão = Y) no corte X: a Altura vai para o plano
         var girado = new List<PilarModelo> { P(1, 0, 0, 0, 1), P(2, 1000, 0, 0, -1) };
         var rg = LeitorPortico.Ler(new PlanoCorte(0, 0, 1, 0), girado, Array.Empty<VigaModelo>());

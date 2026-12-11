@@ -170,7 +170,8 @@ public class App : IExternalApplication
             ToolTip = "Pórtico de uma vista de corte (ou de 2+ pilares selecionados): pórtico → P-Calc → seção por pilar. Seção manual " +
                       "(o pórtico é recalculado) e \"Abrir no P-Calc…\" para verificar, dimensionar e escolher o arranjo.",
             LongDescription = "Abra a vista de corte do pórtico antes de clicar. As escolhas manuais ficam gravadas no projeto. " +
-                              "Gravar TAXA-CA/seção nos pilares: próxima etapa (PI6c).",
+                              "\"Aplicar no modelo…\" grava a TAXA-CA no tipo e, se a seção mudou, troca os pilares do pórtico para R-{Largura}x{Altura}cm-{marca}. " +
+                              "\"Exportar memorial…\" gera a planilha REV.09 preenchida (uma aba por pilar) + o resultado do P-Calc.",
             LargeImage = Icones.Para("dimensionar-pilares", 32, "P"),
             Image = Icones.Para("dimensionar-pilares", 16, "P"),
         };

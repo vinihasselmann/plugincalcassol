@@ -106,9 +106,14 @@ public static class LeitorPilares
                         ?? RevitParametros.Numero(fi, "SEÇÃO-Largura", null, "tipo") ?? 0;
             XYZ a = c.GetEndPoint(0), b = c.GetEndPoint(1);
             double zFundo = RevitParametros.PesParaCm(bb.Min.Z);          // fundo da viga (apoio)
+            // PI4c: seção (m²) = volume / comprimento da peça; comprimento = PEÇA-Comprimento (senão a linha de locação)
+            double compM = (RevitParametros.Numero(fi, "PEÇA-Comprimento") ?? RevitParametros.PesParaCm(c.Length)) / 100.0;
+            var pv = fi.get_Parameter(BuiltInParameter.HOST_VOLUME_COMPUTED);
+            double? secao = pv is { HasValue: true } && compM > 0
+                ? UnitUtils.ConvertFromInternalUnits(pv.AsDouble(), UnitTypeId.CubicMeters) / compM : null;
             lista.Add(new VigaModelo(fi.Id.Value, fam, fi.Symbol?.Name ?? "", MarcaTipo(fi), bw,
                 RevitParametros.PesParaCm(a.X), RevitParametros.PesParaCm(a.Y), zFundo,
-                RevitParametros.PesParaCm(b.X), RevitParametros.PesParaCm(b.Y), zFundo));
+                RevitParametros.PesParaCm(b.X), RevitParametros.PesParaCm(b.Y), zFundo, secao, compM));
         }
         return lista;
     }

@@ -4,8 +4,11 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
 using System.Windows.Media;
+using Cassol.Dimensionamento.Core.Memorial;
 using Cassol.Dimensionamento.Core.Persistencia;
 using Cassol.Dimensionamento.Core.Pilares;
+using Cassol.Dimensionamento.Core.Pilares.Cargas;
+using Cassol.Dimensionamento.Core.Pilares.Escrita;
 using Cassol.Dimensionamento.Core.Pilares.PCalc;
 using Cassol.Dimensionamento.Revit.UI;
 
@@ -15,7 +18,7 @@ namespace Cassol.Dimensionamento.Revit.Pilares;
 /// PI6b — janela "Dimensionar pilares" de um pórtico: todos os pilares do corte (pórtico → P-Calc → seção, como no
 /// Diagnóstico), seção MANUAL por pilar (AM-P1/AM6: lista de 10 em 10; o pórtico é recalculado com ela; λ/proporção/teto =
 /// aviso — AM7) e "Abrir no P-Calc…" (janela no estilo do P-Calc: verificar, dimensionar, escolher o arranjo — RP9/RP10).
-/// As escolhas manuais ficam gravadas no projeto (AM-P2). Gravar TAXA-CA/seção no modelo = PI6c.
+/// As escolhas manuais ficam gravadas no projeto (AM-P2). "Aplicar no modelo…" grava TAXA-CA/seção (PI6c, com confirmação).
 /// </summary>
 public sealed class JanelaPilares : Window
 {
@@ -38,6 +41,14 @@ public sealed class JanelaPilares : Window
 
     public IReadOnlyList<LinhaPilar> Linhas => _linhas;
 
+    /// <summary>PI6c: estado dos tipos no modelo (lido na hora de aplicar) e a gravação (transação no Revit).</summary>
+    public Func<IReadOnlyDictionary<string, TipoPilarModelo>>? TiposModelo { get; set; }
+    public Func<PlanoPilares, ResultadoGravacaoPilares>? Gravador { get; set; }
+    /// <summary>PI6d: nome da obra e caminho do .rvt (pasta padrão do memorial).</summary>
+    public string Obra { get; set; } = "";
+    public string CaminhoModelo { get; set; } = "";
+    private bool _gravado;
+
     public JanelaPilares(PorticoPilares portico, LimitesPilares limites, DocEntradasSalvas salvas, List<string> avisosRestauracao)
     {
         _p = portico; _limites = limites;
@@ -49,9 +60,15 @@ public sealed class JanelaPilares : Window
 
         for (int k = 0; k < portico.Leitura.Pilares.Count; k++)
         {
-            var l = new LinhaPilar { K = k, Pilar = portico.Leitura.Pilares[k] };
-            if (salvas.Marca(LinhaPilar.GrupoSalvo, l.Id.ToString(CultureInfo.InvariantCulture)) is { } o && l.Restaurar(o) is { Length: > 0 } av)
+            var l = new LinhaPilar { K = k, Pilar = portico.Leitura.Pilares[k], CargasAuto = portico.Cargas.Rev09[k] };
+            string chave = l.Id.ToString(CultureInfo.InvariantCulture);
+            if (salvas.Marca(LinhaPilar.GrupoSalvo, chave) is { } o && l.Restaurar(o) is { Length: > 0 } av)
                 avisosRestauracao.Add(av);
+            if (salvas.Marca(LinhaPilar.GrupoCargas, chave) is { } oc)
+            {
+                try { l.CargasEditadas = CargasRev09.DeJson(oc); }
+                catch (Exception ex) { avisosRestauracao.Add($"{l.Nome}: cargas editadas salvas ilegíveis ({ex.Message}) — usadas as automáticas"); }
+            }
             _linhas.Add(l);
         }
 
@@ -65,6 +82,8 @@ public sealed class JanelaPilares : Window
         _cancelar.Click += (_, _) => _cts?.Cancel();
         barra.Children.Add(_cancelar);
         barra.Children.Add(Botao("Limites…", async () => await Limites()));
+        barra.Children.Add(Botao("Aplicar no modelo…", () => { Aplicar(); return Task.CompletedTask; }, negrito: true));
+        barra.Children.Add(Botao("Exportar memorial…", async () => await ExportarMemorial()));
         topo.Children.Add(barra);
         DockPanel.SetDock(topo, Dock.Top);
         raiz.Children.Add(topo);
@@ -88,12 +107,14 @@ public sealed class JanelaPilares : Window
         lado.Children.Add(Botao("Aplicar seção e recalcular o pórtico", async () => await AplicarSecao(), largura: true));
         lado.Children.Add(Botao("Abrir no P-Calc…", async () => await AbrirPCalc(), largura: true, negrito: true));
         lado.Children.Add(Botao("Voltar ao automático", async () => await VoltarAuto(), largura: true));
+        lado.Children.Add(Botao("Cargas do pilar (REV.09)…", async () => await EditarCargas(), largura: true, negrito: true));
         lado.Children.Add(new TextBlock
         {
             TextWrapping = TextWrapping.Wrap, Foreground = Brushes.DimGray, Margin = new Thickness(0, 10, 0, 0),
             Text = "Seção manual: o pórtico é recalculado com ela e o P-Calc arma nela (λ, proporção e teto da TAXA viram só aviso). " +
                    "No P-Calc dá para escolher outro arranjo (ou outra seção) e \"Usar no pilar\". As escolhas ficam gravadas no projeto. " +
-                   "Gravar TAXA-CA e a seção nos pilares do modelo: próxima etapa (PI6c).",
+                   "\"Aplicar no modelo…\" grava a TAXA-CA no tipo e, se a seção mudou, troca os pilares do pórtico para o tipo " +
+                   "R-{Largura}x{Altura}cm-{marca} (um Ctrl+Z desfaz).",
         });
         DockPanel.SetDock(lado, Dock.Right);
         raiz.Children.Add(lado);
@@ -115,7 +136,7 @@ public sealed class JanelaPilares : Window
             _grade.Columns.Add(c);
         }
         Col("Pilar", nameof(LinhaPilar.Nome), 150); Col("Modelo", nameof(LinhaPilar.Modelo), 70); Col("Seção", nameof(LinhaPilar.Secao), 70);
-        Col("Origem", nameof(LinhaPilar.Origem), 140); Col("Fz máx / mín (tf)", nameof(LinhaPilar.FzTexto), 115);
+        Col("Origem", nameof(LinhaPilar.Origem), 140); Col("Cargas", nameof(LinhaPilar.CargasTexto), 135); Col("Fz máx / mín (tf)", nameof(LinhaPilar.FzTexto), 115);
         Col("M base (tf·m)", nameof(LinhaPilar.MBase), 90); Col("Arranjo", nameof(LinhaPilar.Arranjo), 90);
         Col("ρ %", nameof(LinhaPilar.RhoTexto), 55); Col("TAXA-CA", nameof(LinhaPilar.TaxaTexto), 65); Col("FS", nameof(LinhaPilar.FsTexto), 50);
         Col("Status", nameof(LinhaPilar.Status), 80);
@@ -162,7 +183,7 @@ public sealed class JanelaPilares : Window
         if (r.VentoFim && r.Pilares.Count > 1) fach.Add(r.Pilares[^1].Nome);
         var av = _p.Avisos.Concat(r.Avisos).Concat(extra ?? Enumerable.Empty<string>()).ToList();
         _cab.Text = $"{r.Pilares.Count} pilar(es) · limites: {_limites.Texto()} · vento (80 kgf/m², 0,7/0,4, 2 sentidos) só nos de fachada: " +
-                    $"{(fach.Count == 0 ? "nenhum" : string.Join(", ", fach))} · cargas = reações das vigas (entradas padrão) + peso próprio" +
+                    $"{(fach.Count == 0 ? "nenhum" : string.Join(", ", fach))} · cargas = REV.09 montada do modelo (cobertura e lajes pela área, vigas com peso + Vsd; editável em \"Cargas do pilar\")" +
                     (av.Count > 0 ? "\n" + string.Join("\n", av.Take(6).Select(a => "! " + a)) + (av.Count > 6 ? $"\n… e mais {av.Count - 6} (no detalhe)" : "") : "");
     }
 
@@ -194,11 +215,12 @@ public sealed class JanelaPilares : Window
         var tok = _cts.Token;
         var t0 = DateTime.Now;
         var forcadas = _linhas.Select(l => l.SecaoManual).ToList();
+        var cargas = _linhas.Select(l => l.CargasEfetivas).ToList();
         var lim = _limites;
         try
         {
             _status.Text = "dimensionando o pórtico…";
-            var res = await Task.Run(() => _p.Dimensionar(lim, forcadas, m => Dispatcher.BeginInvoke(() => _status.Text = m), tok), tok);
+            var res = await Task.Run(() => _p.Dimensionar(lim, forcadas, cargas, m => Dispatcher.BeginInvoke(() => _status.Text = m), tok), tok);
             _rp = res.Portico;
             for (int k = 0; k < _linhas.Count; k++)
                 _linhas[k].Definir(res.Pilares[k], res.Fz[k], (res.Portico.Pior[k].MTopo, res.Portico.Pior[k].MBase));
@@ -320,9 +342,151 @@ public sealed class JanelaPilares : Window
         await Dimensionar();
     }
 
-    /// <summary>AM-P2: escolhas manuais para gravar no projeto (null = remover).</summary>
+    // ------------------------------------------------------------------ PI6c: gravar no modelo
+    public static PilarGravar ParaGravar(LinhaPilar l)
+    {
+        var pm = l.Pilar.Pilar;
+        var s = l.SecaoFinal;
+        return new PilarGravar
+        {
+            Id = pm.Id, Nome = l.Nome, Familia = pm.Familia, TipoAtual = pm.Tipo, Marca = pm.Marca,
+            LarguraCm = pm.LarguraCm, AlturaCm = pm.AlturaCm, LarguraNoPlano = l.Pilar.LarguraNoPlano,
+            CondutorMm = pm.DiametroCondutorCm * 10,
+            BFinalCm = s is null ? null : Math.Round(s.B * 100, 2), HFinalCm = s is null ? null : Math.Round(s.H * 100, 2),
+            Taxa = l.Taxa, Passa = l.Passa, Manual = l.Manual,
+        };
+    }
+
+    private void Aplicar()
+    {
+        if (Gravador is null || TiposModelo is null) return;
+        if (_gravado) { MessageBox.Show(this, "Este pórtico já foi gravado. Feche e rode \"Dimensionar pilares\" de novo para outra gravação.", Title); return; }
+        if (_linhas.All(l => l.Resultado is null)) { MessageBox.Show(this, "Dimensione o pórtico antes.", Title); return; }
+        var plano = PlanoGravacaoPilares.Montar(_linhas.Select(ParaGravar), TiposModelo());
+        if (plano.Alteracoes.Count == 0)
+        {
+            MessageBox.Show(this, "Nada a gravar:\n" + string.Join("\n", plano.Fora), Title);
+            return;
+        }
+        var sb = new System.Text.StringBuilder();
+        sb.AppendLine($"Gravar no modelo {plano.Alteracoes.Count} tipo(s) de pilar? (um Ctrl+Z desfaz tudo)\n");
+        foreach (var a in plano.Alteracoes)
+        {
+            sb.Append($"• {a.Marca} ({a.Instancias.Count} pilar(es): {string.Join(", ", a.Pilares)}): TAXA-CA {a.TaxaCA:0}" +
+                      (a.TaxaAntes is double t ? $" (era {t:0})" : "") + (a.TaxaCA != a.TaxaCalculada ? $" — calculada {a.TaxaCalculada:0}" : ""));
+            if (a.TrocaSecao) sb.Append($"\n     seção {a.SecaoAntes} → {a.SecaoDepois} (Largura x Altura): tipo {a.TipoDestino}");
+            if (a.NaoPassa) sb.Append("\n     ⚠ MANUAL que NÃO PASSA");
+            foreach (var av in a.Avisos) sb.Append($"\n     ! {av}");
+            sb.AppendLine();
+        }
+        if (plano.Fora.Count > 0) sb.AppendLine("\nFora da gravação:\n" + string.Join("\n", plano.Fora.Select(x => "• " + x)));
+        bool alerta = plano.Alteracoes.Any(a => a.NaoPassa);
+        if (MessageBox.Show(this, sb.ToString(), Title, MessageBoxButton.YesNo, alerta ? MessageBoxImage.Warning : MessageBoxImage.Question)
+            != MessageBoxResult.Yes) return;
+
+        ResultadoGravacaoPilares r;
+        try { r = Gravador(plano); }
+        catch (Exception ex) { MessageBox.Show(this, $"Falha ao gravar:\n{ex.Message}", Title, MessageBoxButton.OK, MessageBoxImage.Error); return; }
+        if (!r.Ok)
+        {
+            MessageBox.Show(this, $"Nada foi gravado (tudo desfeito):\n{r.Erro}", Title, MessageBoxButton.OK, MessageBoxImage.Error);
+            return;
+        }
+        _gravado = true;
+        _status.Text = $"gravado: {r.Tipos} tipo(s), {r.TiposCriados} criado(s), {r.InstanciasTrocadas} pilar(es) trocado(s) de tipo";
+        MessageBox.Show(this, $"Gravado: {r.Tipos} tipo(s) · {r.TiposCriados} tipo(s) criado(s) · {r.InstanciasTrocadas} pilar(es) trocado(s) de tipo." +
+                              (r.Log.Length > 0 ? $"\n\nLog: {r.Log}" : "") +
+                              (r.Avisos.Count > 0 ? "\n\nAvisos:\n" + string.Join("\n", r.Avisos.Select(x => "• " + x)) : ""), Title);
+    }
+
+    // ------------------------------------------------------------------ PI6d: memorial (REV.09 preenchida)
+    private async Task ExportarMemorial()
+    {
+        if (_linhas.All(l => l.Resultado is null && l.SecaoManual is null)) { MessageBox.Show(this, "Dimensione o pórtico antes.", Title); return; }
+        var fora = new List<string>();
+        var pilares = new List<PilarMemorial>();
+        foreach (var l in _linhas)
+        {
+            if (l.SecaoFinal is not { } s) { fora.Add($"{l.Nome}: sem seção ({l.Status})"); continue; }
+            pilares.Add(new PilarMemorial
+            {
+                Nome = l.Nome, Id = l.Id, Pilar = l.Pilar, Secao = s, Cargas = l.CargasEfetivas, CargasEditadas = l.CargasEditadas is not null,
+                MTopo = l.M?.MTopo ?? 0.0, MBase = l.M?.MBase ?? 0.0, Rho = l.Rho, Arranjo = l.Arranjo, AsCm2 = l.AreaAs, Fs = l.Fs,
+                Status = l.Status, Origem = l.Origem,
+                Avisos = (l.Resultado?.Avisos ?? new()).Concat(l.AvisosManuais).Concat(l.Pilar.Avisos).ToList(),
+                Detalhe = l.Detalhe(_p, _rp).Split('\n').Select(x => x.TrimEnd('\r')).Where(x => x.Trim().Length > 0).ToList(),
+            });
+        }
+        if (pilares.Count == 0) { MessageBox.Show(this, "Nenhum pilar com seção para o memorial.", Title); return; }
+
+        string pasta0 = string.IsNullOrEmpty(CaminhoModelo)
+            ? Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments) : System.IO.Path.GetDirectoryName(CaminhoModelo)!;
+        var dlg = new Microsoft.Win32.SaveFileDialog
+        {
+            Title = "Memorial dos pilares (REV.09 preenchida)", Filter = "Planilha Excel (*.xlsx)|*.xlsx",
+            InitialDirectory = pasta0, FileName = MemorialPilares.NomeArquivo(_p.Descricao, 1, 1),
+        };
+        if (dlg.ShowDialog(this) != true) return;
+
+        var info = new InfoPortico(Obra, _p.Descricao, App.Versao, DateTime.Now);
+        Cursor = System.Windows.Input.Cursors.Wait;
+        IsEnabled = false;
+        List<string> gravados;
+        List<string> obs;
+        try
+        {
+            (gravados, obs) = await Task.Run(() =>
+            {
+                var arqs = MemorialPilares.Montar(pilares);
+                var nomes = new List<string>();
+                string dir = System.IO.Path.GetDirectoryName(dlg.FileName)!, base_ = System.IO.Path.GetFileNameWithoutExtension(dlg.FileName);
+                for (int i = 0; i < arqs.Count; i++)
+                {
+                    string c = arqs.Count == 1 ? dlg.FileName : System.IO.Path.Combine(dir, $"{base_} ({i + 1} de {arqs.Count}).xlsx");
+                    System.IO.File.WriteAllBytes(c, MemorialPilares.Gerar(arqs[i], info, arqs.Count));
+                    nomes.Add(c);
+                }
+                return (nomes, arqs.SelectMany(a => a.Observacoes).ToList());
+            });
+        }
+        catch (Exception ex)
+        {
+            MessageBox.Show(this, $"Falha ao gerar o memorial (arquivo aberto no Excel?):\n{ex.Message}", Title, MessageBoxButton.OK, MessageBoxImage.Error);
+            return;
+        }
+        finally { IsEnabled = true; Cursor = null; }
+
+        var msg = $"Memorial gerado ({pilares.Count} pilar(es)):\n" + string.Join("\n", gravados) +
+                  "\n\nAbra no Excel: as fórmulas recalculam ao abrir. Resultado do P-Calc na aba \"Plugin\"." +
+                  (fora.Count > 0 ? "\n\nFora do memorial:\n• " + string.Join("\n• ", fora) : "") +
+                  (obs.Count > 0 ? "\n\nObservações:\n• " + string.Join("\n• ", obs.Take(10)) : "") + "\n\nAbrir agora?";
+        if (MessageBox.Show(this, msg, Title, MessageBoxButton.YesNo, MessageBoxImage.Information) == MessageBoxResult.Yes)
+            try { System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(gravados[0]) { UseShellExecute = true }); } catch { /* sem Excel */ }
+    }
+
+    /// <summary>AM-P2: escolhas manuais e cargas editadas (PI4c) para gravar no projeto (null = remover).</summary>
     public void Coletar(DocEntradasSalvas d)
     {
-        foreach (var l in _linhas) d.DefinirMarca(LinhaPilar.GrupoSalvo, l.Id.ToString(CultureInfo.InvariantCulture), l.ParaJson());
+        foreach (var l in _linhas)
+        {
+            string chave = l.Id.ToString(CultureInfo.InvariantCulture);
+            d.DefinirMarca(LinhaPilar.GrupoSalvo, chave, l.ParaJson());
+            d.DefinirMarca(LinhaPilar.GrupoCargas, chave, l.CargasEditadas?.ParaJson());
+        }
+    }
+
+    /// <summary>PI4c: "Cargas do pilar (REV.09)…" — edita as entradas da REV.09 do pilar e recalcula o pórtico.</summary>
+    private async Task EditarCargas()
+    {
+        if (_ocupado || Sel is not { } l) return;
+        var s = l.SecaoFinal ?? l.Pilar.Secao;
+        string ctx = $"{l.Nome} · {l.Pilar.Pilar.Familia} : {l.Pilar.Pilar.Tipo} · altura livre {(l.Pilar.AlturaLivreCm ?? 0) / 100:0.00} m · prévia com a seção {s.Nome}. " +
+                     "Valores automáticos lidos do modelo (cobertura e lajes pela área de influência; vigas com o Vsd). " +
+                     "Editar aqui vale só para este pilar e fica gravado no projeto.";
+        var j = new JanelaCargasPilar(l.Nome, l.CargasEfetivas, c => _p.Fz(l.K, c, s), ctx) { Owner = this };
+        if (j.ShowDialog() != true) return;
+        l.CargasEditadas = j.Resultado;
+        l.Atualizar();
+        await Dimensionar();
     }
 }

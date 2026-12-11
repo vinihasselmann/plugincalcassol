@@ -62,3 +62,7 @@ Memoriais gerados pelo C# para os casos dos goldens, recalculados no Excel (`tes
   (o mecanismo de remover o `xl/calcChain.xml` continua no código, sem uso).
 - Nome: `VIGA XX - VPJ {bw}X{maior lado}.xlsx`; aba Plugin "Viga J (calha, planilha VP-J)", coluna Laje = "LajeE / LajeD · SC-G1/G2/Q".
 - Aceite: 40 casos do golden `vpj_casos.json` (11 com peso digitado) recalculados no Excel 16 → **1 160 células, 0 diferenças**.
+
+## Pilares (PI6d, 2026-12-11)
+- Memorial dos pilares = planilha REV.09 preenchida por pórtico (botão "Exportar memorial…" da janela "Dimensionar pilares").
+  Detalhes, regras de preenchimento e aceite no Excel (108 valores, 0 dif.): docs/21-plano-pilares.md §PI6d.

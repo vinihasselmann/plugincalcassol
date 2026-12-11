@@ -55,10 +55,13 @@ public class DiagnosticoPilaresCmd : IExternalCommand
         var avisosCargas = new List<string>();
         double tLeitura = cron.Elapsed.TotalSeconds;
 
-        // PI4b: cargas verticais pela fonte "plugin"
-        var cargas = CargasVigasModelo.Ler(uidoc, avisosCargas);
-        var fzs = CargasPilar.Montar(r, id => cargas.TryGetValue(id, out var c)
-            ? ($"{c.Tipologia} {c.Marca}", c.Cenarios) : null, avisosCargas, ConfigPilares.Cobertura(avisosCargas));
+        // PI4c (RP5 = opção A): REV.09 de cada pilar montada do modelo; excentricidade (RP6) pelas reações das vigas
+        var cargasP = CargasPorticoModelo.Ler(uidoc, r, pilares, vigas, avisosCargas);
+        var salvasDiag = Persistencia.ArmazenamentoEntradas.Ler(doc);
+        var rev = Enumerable.Range(0, r.Pilares.Count).Select(k =>
+            salvasDiag.Marca(LinhaPilar.GrupoCargas, r.Pilares[k].Pilar.Id.ToString(CultureInfo.InvariantCulture)) is { } oc
+                ? CargasRev09.DeJson(oc) ?? cargasP.Rev09[k] : cargasP.Rev09[k]).ToList();
+        var fzs = cargasP.Excentricidade;
         double tCargas = cron.Elapsed.TotalSeconds - tLeitura;
 
         while (true)
@@ -76,8 +79,8 @@ public class DiagnosticoPilaresCmd : IExternalCommand
                 {
                     dim = OtimizadorPilar.DimensionarPortico(r.ParaPortico(faixa), r.Pilares.Select(p => p.Secao).ToList(),
                         r.Pilares.Select(p => (RegraSecoes?)limites.Aplicar(p.Regra())).ToList(),
-                        (k, s) => { var f = CargasPilar.ComSecao(fzs[k], r.Pilares[k], s); return (f.FzMax, f.FzMin); },
-                        (k, s) => fzs[k].MomentoTopo, paralelo: Math.Max(1, Environment.ProcessorCount));
+                        (k, s) => { var f = CargasRev09Modelo.Calcular(rev[k], r.Pilares[k], s); return (f.FzMax, f.FzMin); },
+                        (k, s) => fzs[k].MomentoTopo, paralelo: Math.Max(1, Environment.ProcessorCount), grupos: PorticoPilares.Grupos(r));
                 }
                 catch (Exception ex)
                 {
@@ -104,15 +107,15 @@ public class DiagnosticoPilaresCmd : IExternalCommand
             if (dim is not null) det.AppendLine($"Pórtico ↔ seções: {dim.Iteracoes} rodada(s).");
             foreach (var av in r.Avisos.Concat(avisosCargas).Concat(avisosConfig)) det.AppendLine($"! {av}");
             if (erro.Length > 0) det.AppendLine($"! dimensionamento não feito: {erro}");
-            det.AppendLine("Cargas verticais = fonte \"plugin\" (reações das vigas com as entradas PADRÃO da leitura + peso próprio; " +
-                           "Fz máx = total × 1,1; Fz mín = permanente − 0,08 × área de influência) — comparar com a REV.09 (PI4b).");
+            det.AppendLine("Cargas verticais = REV.09 montada do modelo (PI4c): cobertura e lajes pela área de influência, vigas apoiadas " +
+                           "(peso + Vsd), peso próprio; Fz máx = total × 1,1; Fz mín = permanente + sucção. Editáveis em \"Dimensionar pilares\".");
             det.AppendLine();
 
             for (int k = 0; k < r.Pilares.Count; k++)
             {
                 var p = r.Pilares[k];
                 var secaoFinal = dim?.Secoes[k] ?? p.Secao;
-                var fz = CargasPilar.ComSecao(fzs[k], p, secaoFinal);
+                var fz = CargasRev09Modelo.Calcular(rev[k], p, secaoFinal);
                 var rpil = dim?.Pilares[k];
                 var fin = rpil?.Final;
                 string res = rpil is null ? "—" : fin is null ? "NÃO ARMA em nenhuma seção" :
@@ -132,13 +135,9 @@ public class DiagnosticoPilaresCmd : IExternalCommand
                                ((k == 0 && r.VentoInicio) || (k == r.Pilares.Count - 1 && r.VentoFim) ? " · FACHADA (recebe vento)" : " · interno (sem vento)"));
                 det.AppendLine($"   vigas apoiadas: {(p.Vigas.Count == 0 ? "nenhuma" : string.Join("; ", p.Vigas.Select(v => $"{v.Marca} ({v.Familia.Replace(LeitorPilares.PrefixoVigas, "")}, bw {F(v.BwCm, "0.#")})")))}" +
                                $" → face mín. {F(Math.Max(20, p.BwVigasCm), "0.#")} cm");
-                det.AppendLine($"   CARGAS (características, tf) — seção {secaoFinal.Nome}: peso próprio {F(fz.PesoProprio, "0.###")}");
-                foreach (var c in fz.Cargas)
-                    det.AppendLine($"      {c.Origem}: G1 {F(c.G1, "0.###")} · G2 {F(c.G2, "0.###")} · Q {F(c.Q, "0.###")}" +
-                                   (c.ExcentricidadeM != 0 ? $" · e {F(c.ExcentricidadeM, "0.###")} m" : ""));
-                det.AppendLine($"      permanente {F(fz.Permanente, "0.###")} · acidental {F(fz.Acidental, "0.###")} · total {F(fz.Total, "0.###")} · " +
-                               $"área de influência {F(fz.AreaCoberturaM2, "0.##")} m² → sucção {F(fz.Succao, "0.###")}");
-                det.AppendLine($"      Fz máx {F(fz.FzMax, "0.###")} · Fz mín {F(fz.FzMin, "0.###")} · M topo excentricidade {F(fz.MomentoTopo, "0.###")} tf·m");
+                det.AppendLine($"   CARGAS (características, tf) — seção {secaoFinal.Nome}:");
+                foreach (var linha in CargasRev09Modelo.Texto(rev[k], fz)) det.AppendLine("      " + linha);
+                det.AppendLine($"      M topo excentricidade {F(fzs[k].MomentoTopo, "0.###")} tf·m");
                 if (rp is not null)
                     foreach (var caso in rp.Casos)
                     {
@@ -168,7 +167,7 @@ public class DiagnosticoPilaresCmd : IExternalCommand
                 MainContent = resumo.ToString() +
                               (r.Avisos.Count + avisosCargas.Count > 0 ? "\n" + string.Join("\n", r.Avisos.Concat(avisosCargas).Take(8).Select(a => "! " + a)) : "") +
                               (erro.Length > 0 ? $"\n! {erro}" : "") +
-                              "\n\nCargas = reações das vigas com as entradas padrão (fonte \"plugin\"); compare com a REV.09.",
+                              "\n\nCargas = REV.09 montada do modelo (cobertura/lajes pela área, vigas com peso + Vsd).",
                 ExpandedContent = det.ToString(),
                 FooterText = arq.Length > 0 ? $"Relatório: {arq}" : "",
             };

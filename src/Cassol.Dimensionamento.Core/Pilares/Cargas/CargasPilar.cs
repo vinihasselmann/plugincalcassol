@@ -89,16 +89,38 @@ public static class CargasPilar
                 }
                 f.Cargas.Add(new CargaNoPilar(cv.Rotulo, r.G1, r.G2, r.Q, Excentricidade(l.Plano, p.Pilar, v, ini)));
             }
-            // pilar sem viga: a cobertura chega direto nele → pela área de influência, como a REV.09 (E4/E5) — usuário 2026-12-10
-            if (p.Vigas.Count == 0 && cobertura is not null && f.AreaCoberturaM2 > 0)
+            // cobertura direto no pilar → pela área de influência, como a REV.09 (E4/E5) — usuário 2026-12-10. Vale para o pilar que
+            // chega à cobertura (topo no nível dos mais altos do pórtico) sem viga apoiada no topo — também quando ele apoia vigas
+            // mais abaixo (mezanino): 30.360, P02 50x60 com as vigas do mezanino a 8 m e a cobertura metálica a 13,30 m (2026-12-11).
+            if (cobertura is not null && f.AreaCoberturaM2 > 0 && ChegaNaCobertura(l, k) && !VigaNoTopo(p))
             {
                 var (g, q) = cobertura.Cargas(f.AreaCoberturaM2);
-                f.Cargas.Add(new CargaNoPilar($"cobertura {cobertura.TipoCob} × {f.AreaCoberturaM2:0.##} m² (sem viga)", g, 0, q));
+                string rot = p.Vigas.Count == 0 ? "sem viga" : "sem viga no topo";
+                f.Cargas.Add(new CargaNoPilar($"cobertura {cobertura.TipoCob} × {f.AreaCoberturaM2:0.##} m² ({rot})", g, 0, q));
             }
             saida.Add(f);
         }
         return saida;
     }
+
+    /// <summary>Folga (cm) para "viga no topo" e "chega na cobertura".</summary>
+    public const double ToleranciaTopoCm = 150.0;
+
+    /// <summary>Cota do topo do pilar (cm): locação + altura livre.</summary>
+    public static double? Topo(PilarNoPortico p) => p.AlturaLivreCm is double h ? p.Pilar.ZBase + h : null;
+
+    /// <summary>O pilar chega à cobertura: topo a menos de <see cref="ToleranciaTopoCm"/> do topo mais alto do pórtico.</summary>
+    public static bool ChegaNaCobertura(LeituraPortico l, int k)
+    {
+        var topos = l.Pilares.Select(Topo).Where(t => t is not null).Select(t => t!.Value).ToList();
+        if (Topo(l.Pilares[k]) is not double t || topos.Count == 0) return true;
+        return t >= topos.Max() - ToleranciaTopoCm;
+    }
+
+    /// <summary>Alguma viga apoiada no topo do pilar (fundo da viga a menos de <see cref="ToleranciaTopoCm"/> do topo) — a
+    /// cobertura chega por ela.</summary>
+    public static bool VigaNoTopo(PilarNoPortico p) =>
+        Topo(p) is double t && p.Vigas.Any(v => Math.Min(v.Zi, v.Zf) >= t - ToleranciaTopoCm);
 
     /// <summary>Cópia com o peso próprio da seção <paramref name="s"/> (altura livre do pilar; furo do condutor, se houver).</summary>
     public static FzPilar ComSecao(FzPilar f, PilarNoPortico p, SecaoPilar s) => new()

@@ -24,7 +24,9 @@ public sealed record PilarModelo(
 public sealed record VigaModelo(
     long Id, string Familia, string Tipo, string Marca,
     double BwCm,                         // largura de apoio (L/R/J/U: SEÇÃO-Largura; T: ALMA-Largura; I: MESA INFERIOR-Largura)
-    double Xi, double Yi, double Zi, double Xf, double Yf, double Zf);   // cm — linha de locação
+    double Xi, double Yi, double Zi, double Xf, double Yf, double Zf,   // cm — linha de locação
+    double? SecaoM2 = null,              // área da seção (m²) — volume / comprimento (PI4c, REV.09 VIGAS.SEÇÃO)
+    double? ComprimentoM = null);        // PEÇA-Comprimento (m) — REV.09 B19
 
 /// <summary>Plano do corte: origem, direção do corte (direita da vista) e normal (direção da vista), em cm / unitários.</summary>
 public sealed record PlanoCorte(double OrigemX, double OrigemY, double DirX, double DirY,
@@ -69,6 +71,7 @@ public sealed class PilarNoPortico
     public double PosicaoCm;              // ao longo do corte, a partir do 1º pilar
     public double BCm;                    // fora do plano (hx do P-Calc)
     public double HCm;                    // no plano do pórtico (RP13; hy do P-Calc)
+    public bool LarguraNoPlano;           // SEÇÃO-Largura é a dimensão no plano (h)? (PI6c: volta da seção b×h para Largura/Altura)
     public double? AlturaLivreCm;         // tramo
     public string OrigemAltura = "";      // de onde veio a altura livre
     public double? FaixaVentoCm;          // maior distância aos pórticos vizinhos (RP3)
@@ -132,7 +135,7 @@ public static class LeitorPortico
         double cosTol = Math.Cos(o.ToleranciaAnguloGraus * Math.PI / 180.0);
         double sinTol = Math.Sin(o.ToleranciaAnguloGraus * Math.PI / 180.0);
 
-        var cortados = new List<(PilarModelo P, double S, double B, double H, string? Aviso)>();
+        var cortados = new List<(PilarModelo P, double S, double B, double H, string? Aviso, bool LNoPlano)>();
         foreach (var p in todos)
         {
             bool selecionado = somente != null && somente.Contains(p.Id);
@@ -152,7 +155,7 @@ public static class LeitorPortico
             if (!selecionado && Math.Abs(d) > b / 2.0 + 1e-6) continue;                     // o corte não atravessa a seção
             if (somente == null && !o.LinhaInteira && plano.XMin is double xmin && s < xmin - h / 2.0) continue;
             if (somente == null && !o.LinhaInteira && plano.XMax is double xmax && s > xmax + h / 2.0) continue;
-            cortados.Add((p, s, b, h, aviso));
+            cortados.Add((p, s, b, h, aviso, cosMao >= Math.Sqrt(0.5)));
         }
         cortados.Sort((a, c) => a.S.CompareTo(c.S));
         if (cortados.Count == 0) { res.Avisos.Add("Nenhum pilar Cassol cortado pelo plano."); return res; }
@@ -160,9 +163,9 @@ public static class LeitorPortico
         double s0 = cortados[0].S;
 
         var nomes = new Dictionary<string, int>();
-        foreach (var (p, s, b, h, aviso) in cortados)
+        foreach (var (p, s, b, h, aviso, lNoPlano) in cortados)
         {
-            var pp = new PilarNoPortico { Pilar = p, PosicaoCm = s - s0, BCm = b, HCm = h };
+            var pp = new PilarNoPortico { Pilar = p, PosicaoCm = s - s0, BCm = b, HCm = h, LarguraNoPlano = lNoPlano };
             string marca = string.IsNullOrWhiteSpace(p.Marca) ? "P?" : p.Marca.Trim();
             nomes[marca] = nomes.GetValueOrDefault(marca) + 1;
             pp.Nome = $"{marca}#{nomes[marca]}";
@@ -170,17 +173,9 @@ public static class LeitorPortico
             if (string.IsNullOrWhiteSpace(p.Marca)) pp.Avisos.Add("pilar sem Marca de tipo");
 
             // altura livre (tramo) = peça − engastamento (docs/21 §Família)
-            if (p.ComprimentoPecaCm is double cp && p.EngastamentoCm is double eng)
-            { pp.AlturaLivreCm = cp - eng; pp.OrigemAltura = "PEÇA-Comprimento − PEÇA-Altura Engastamento"; }
-            else if (p.ComprimentoCm is double c)
-            { pp.AlturaLivreCm = c; pp.OrigemAltura = "Comprimento (nível base → superior)"; }
-            else if (p.ComprimentoPecaCm is double cp2)
-            {
-                pp.AlturaLivreCm = cp2 - o.EngastamentoPadraoCm;
-                pp.OrigemAltura = $"PEÇA-Comprimento − {o.EngastamentoPadraoCm:0} (padrão)";
-                pp.Avisos.Add($"sem PEÇA-Altura Engastamento — usado {o.EngastamentoPadraoCm:0} cm");
-            }
-            else pp.Avisos.Add("altura livre não encontrada (sem PEÇA-Comprimento nem Comprimento)");
+            var (alt, origemAlt, avisoAlt) = AlturaLivre(p, o);
+            pp.AlturaLivreCm = alt; pp.OrigemAltura = origemAlt;
+            if (avisoAlt is not null) pp.Avisos.Add(avisoAlt);
             if (pp.AlturaLivreCm is double al && al <= 0) { pp.Avisos.Add($"altura livre {al:0.#} cm ≤ 0"); pp.AlturaLivreCm = null; }
 
             // faixa de vento: pilares alinhados (mesma posição ao longo do corte) nos pórticos vizinhos
@@ -227,6 +222,20 @@ public static class LeitorPortico
             res.Pilares.Add(pp);
         }
         return res;
+    }
+
+    /// <summary>Altura livre (tramo, cm) do pilar: PEÇA-Comprimento − PEÇA-Altura Engastamento; senão o Comprimento do Revit; senão
+    /// PEÇA-Comprimento − engastamento padrão (aviso).</summary>
+    public static (double? Cm, string Origem, string? Aviso) AlturaLivre(PilarModelo p, OpcoesLeituraPortico? opcoes = null)
+    {
+        var o = opcoes ?? new OpcoesLeituraPortico();
+        if (p.ComprimentoPecaCm is double cp && p.EngastamentoCm is double eng)
+            return (cp - eng, "PEÇA-Comprimento − PEÇA-Altura Engastamento", null);
+        if (p.ComprimentoCm is double c) return (c, "Comprimento (nível base → superior)", null);
+        if (p.ComprimentoPecaCm is double cp2)
+            return (cp2 - o.EngastamentoPadraoCm, $"PEÇA-Comprimento − {o.EngastamentoPadraoCm:0} (padrão)",
+                    $"sem PEÇA-Altura Engastamento — usado {o.EngastamentoPadraoCm:0} cm");
+        return (null, "", "altura livre não encontrada (sem PEÇA-Comprimento nem Comprimento)");
     }
 
     /// <summary>Distância em planta de um ponto à seção retangular do pilar (0 dentro).</summary>

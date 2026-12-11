@@ -207,6 +207,29 @@ public sealed class PlanilhaXlsx : IDisposable
         c.Add(new XElement(Ns + "is", new XElement(Ns + "t", new XAttribute(XNamespace.Xml + "space", "preserve"), valor)));
     }
 
+    /// <summary>Esvazia a célula (valor ou fórmula), mantendo o estilo. Célula inexistente → nada.</summary>
+    public void Apagar(string aba, string celula)
+    {
+        if (TrocarTexto(aba, celula, "", null)) return;
+        if (Celula(SheetData(aba), celula, criar: false) is { } c) Limpar(c);
+    }
+
+    /// <summary>PI6d: muda o intervalo de uma tabela do Excel (ListObject) pelo nome — ex. "SEÇÃO_PILAR" → "H1:K60" — para as
+    /// linhas acrescentadas entrarem nas referências estruturadas (PROCV(…; SEÇÃO_PILAR[]; …)).</summary>
+    public void RedimensionarTabela(string nome, string novoRef)
+    {
+        foreach (var e in _zip.Entries.Where(e => e.FullName.StartsWith("xl/tables/", StringComparison.Ordinal) &&
+                                                   e.FullName.EndsWith(".xml", StringComparison.Ordinal)).ToList())
+        {
+            var d = Parte(e.FullName);
+            if ((string?)d.Root!.Attribute("name") != nome) continue;
+            d.Root.SetAttributeValue("ref", novoRef);
+            d.Root.Element(Ns + "autoFilter")?.SetAttributeValue("ref", novoRef);
+            return;
+        }
+        throw new InvalidOperationException($"xlsx sem a tabela \"{nome}\"");
+    }
+
     /// <summary>Valor guardado na célula (número como texto invariante; texto inline ou compartilhado); null se vazia.</summary>
     public string? Ler(string aba, string celula)
     {

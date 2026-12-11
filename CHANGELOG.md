@@ -1,5 +1,34 @@
 # Changelog
 
+## 2026-12-11 (PI6d — memorial dos pilares = REV.09 preenchida)
+- "Exportar memorial…" na janela "Dimensionar pilares": planilha REV.09 com uma aba por pilar do pórtico, DADOS DA OBRA comum,
+  RESUMO!J = ρ do P-Calc, seções fora do catálogo na tabela SEÇÃO_PILAR, aba "Plugin" com o resultado do P-Calc.
+  `Core/Memorial/MemorialPilares.cs` (+ `PlanilhaXlsx.Apagar/RedimensionarTabela`), testes `MemorialPilaresTests`;
+  aceite no Excel 16 (`tests/validar_memorial_pilares.py`): 108 valores, 0 diferenças.
+
+## 2026-12-11 (pilares — Vsd das vigas pelo dimensionamento das vigas)
+- `Revit/Pilares/CargasVigasModelo.cs`: reações/Vsd das vigas apoiadas com as **entradas gravadas no projeto** pelo
+  "Dimensionar vigas" (mesmas telas de entrada, `SessoesJanelas.Vigas` + `GrupoAplicado`), não mais as padrão da leitura;
+  viga sem entradas salvas marcada "(entr. padrão)" na janela de cargas do pilar.
+
+## 2026-12-11 (PI4c — Fz dos pilares pela REV.09 montada do modelo, RP5 = A)
+- `CargasRev09Modelo`: cobertura (chave "considerar" + utilidades em itens), lajes por nível (área de influência recortada
+  pelo piso), vigas apoiadas (seção, comprimento, Vsd) → motor da REV.09. Janela "Cargas do pilar (REV.09)…" editável e
+  gravada no projeto; Diagnóstico e Dimensionar pilares na mesma fonte. Testes `CargasRev09Tests`.
+
+## 2026-12-11 (pilares — 2º teste na 30.360)
+- Mesma marca de tipo = mesma seção no pórtico (`OtimizadorPilar.Unificar`, `grupos:`); cobertura pela área também no pilar
+  que chega à cobertura e apoia vigas só abaixo do topo (mezanino). Diferença plugin × REV.09 documentada em docs/21
+  (PQ26 fonte das cargas, PQ27 "REAÇÕES VG"/área do P3).
+
+## 2026-12-11 (PI6c — gravar TAXA-CA e seção dos pilares)
+- "Aplicar no modelo…" na janela "Dimensionar pilares" (com confirmação; Ctrl+Z desfaz): TAXA-CA no **tipo**; seção nova →
+  tipo `R-{Largura}x{Altura}cm[ Ø{d}mm]-{marca}` (duplicado ou reaproveitado), só os pilares do pórtico trocam de tipo;
+  tipo com peças fora do pórtico não tem a TAXA-CA reduzida (aviso); manual que não passa grava com aviso; log
+  `… - Cassol pilares.csv`.
+- Core: `Pilares/Escrita/PlanoGravacaoPilares.cs` (+ 8 testes), `PilarNoPortico.LarguraNoPlano`. Revit: `Pilares/GravadorPilares.cs`.
+  Memorial dos pilares (REV.09) fica para a PI6d.
+
 ## 2026-12-10 (PI6b — janela P-Calc e "Dimensionar pilares"; AM-P1/AM-P2)
 - Botão "Dimensionar pilares": janela do pórtico (resultado por pilar, seção manual de 10 em 10 com o pórtico recalculado,
   limites), "Abrir no P-Calc…" (entradas, Calcular!, dimensionamento automático com escolha da opção, seção, esforços,

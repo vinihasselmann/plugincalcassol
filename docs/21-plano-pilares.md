@@ -193,7 +193,7 @@ Ordem: **PI1 → PI2a → PI2b → PI3 → PI4a → PI4b → PI5 → PI6a → PI
   cadeia inteira (pórtico → P-Calc → troca de seção RP14/RP15 → TAXA), só leitura:
   - **Fz** (`Core/Pilares/Cargas/CargasPilar.cs`) com as regras da REV.09: peso próprio = E2 (A·h_livre − furo do condutor
     Ø da família R+PL·(h − 0,7))·2,5; **+ reação de cada viga apoiada** na ponta que chega ao pilar = `ApoiosVigas.PiorReacao`
-    (G1, G2, Q característicos, pior cenário de laje da marca) com as cargas que o plugin usa na viga (**entradas padrão** da
+    (G1, G2, Q característicos, pior cenário de laje da marca) com as cargas que o plugin usa na viga (**entradas do "Dimensionar vigas"**, salvas no projeto — PI4c; antes padrão da
     leitura — L/T/I/R/J/U; `Revit/Pilares/CargasVigasModelo.cs`); permanente = PP + ΣG1 + ΣG2; Fz máx = total × 1,1;
     Fz mín = permanente − 0,08 × **área de influência** (meio vão para cada pilar vizinho × meia distância para cada pórtico vizinho).
   - **RP6** excentricidade: vigas **paralelas ao corte** (±10°) → e = posição da ponta da viga (eixo da LocationCurve) − eixo do
@@ -286,5 +286,114 @@ Ordem: **PI1 → PI2a → PI2b → PI3 → PI4a → PI4b → PI5 → PI6a → PI
   dimensionamento automático lista as opções; pórtico sintético de 3 pilares com 1 seção manual restaurada → recalculado e
   regravado. Faltou: deformação/tensão na seção (GraficoResultadosSec), memória em PDF e unidades kN — fora por ora.
 - **Próximo: PI6c** — gravar TAXA-CA (e a seção, com aprovação — RP8) nos pilares do modelo + log + memorial (REV.09).
+## PI6c código ✅ (2026-12-11) — gravar TAXA-CA e seção nos pilares → 🔶 teste do usuário no Revit
+- **"Aplicar no modelo…"** na janela "Dimensionar pilares" (confirmação com a lista do que muda; TransactionGroup
+  "Cassol - Dimensionamento de pilares" — um Ctrl+Z desfaz; qualquer erro desfaz tudo). Uma gravação por abertura da janela
+  (depois de gravar, os tipos lidos ficam velhos → fechar e rodar de novo).
+- Conferido no modelo 30.360: **TAXA-CA é parâmetro de TIPO** (compartilhado, kg/m³), como SEÇÃO-Largura/SEÇÃO-Altura; tipos
+  `R-50x60cm-P02` (Marca de tipo P02).
+- Regras (`Core/Pilares/Escrita/PlanoGravacaoPilares.cs`, testes `PlanoGravacaoPilaresTests`):
+  - pilares agrupados pelo **tipo atual** e pela **seção final** (volta de b × h para SEÇÃO-Largura × SEÇÃO-Altura pela
+    orientação lida — `PilarNoPortico.LarguraNoPlano`); TAXA-CA do tipo = a **maior** dos pilares dele;
+  - seção igual → só a TAXA-CA no tipo atual; seção diferente (RP8) → tipo **`R-{Largura}x{Altura}cm[ Ø{d}mm]-{marca}`**
+    (padrão do Renumerar, D2/D11), duplicado do atual ou reaproveitado se já existe, mesma Marca de tipo; **só os pilares do
+    pórtico** trocam de tipo (os outros ficam no tipo antigo — aviso; renumerar depois);
+  - **proposta PI6c-a (a confirmar):** o tipo de destino tem peças **fora do pórtico** (não verificadas agora) → a TAXA-CA
+    **não diminui** (grava max(atual, calculada), com aviso "rode os outros pórticos"); só reduz quando todas as peças do tipo
+    estão no pórtico;
+  - só pilares que **PASSAM**; seção/arranjo **MANUAL** que não passa = gravado com aviso (AM1); automático que não passa / não
+    arma = fora, listado na confirmação.
+- Log CSV ao lado do .rvt: **`… - Cassol pilares.csv`** (pórtico, pilares, ids, tipo antes/depois, criado, seção antes/depois,
+  TAXA-CA antes/gravada/calculada, origem automático/MANUAL, avisos).
+- Revit: `Pilares/GravadorPilares.cs` (`TiposModelo` = nº de peças e TAXA-CA por tipo), ligado em `DimensionarPilaresCmd`.
+- **PI6d — memorial dos pilares**: feito em 2026-12-11 pela opção (a) — ver §PI6d abaixo. (Texto original:) a REV.09 preenchida pede as entradas da planilha (áreas de cobertura/laje,
+  vigas por pavimento, arrimos…), que a fonte "plugin" não tem na mesma forma (cargas = reações das vigas). A definir com o
+  usuário: (a) REV.09 preenchida só com o que o plugin tem (peso próprio + vigas na tabela de vigas + cobertura pela área) ou
+  (b) memória própria (texto/Excel) do pórtico + P-Calc por pilar. Junto com a decisão da fonte (RP5).
+## 2º teste na 30.360 (2026-12-11) — Fz subdimensionado → correções + decisão RP5 pendente (PQ26/PQ27)
+- Usuário (tabela à mão): P01 50x60 Fz mín 90,2 / máx 134,7 · P02 40x50 79,2 / 116,5 · P03 40x40 20,4 / 94,7. Plugin:
+  50x60 → 40x40 com 64,1/34,3; mesma marca com seções diferentes (50x60 e 40x40); 40x40 78,0/17,5.
+- **Corrigido (código ✅)**:
+  - **mesma marca de tipo = mesma seção** no pórtico (regra do usuário): `OtimizadorPilar.Unificar` + `DimensionarPortico(...,
+    grupos:)` — Largura = a maior do grupo, Altura = a maior (em termos do modelo), a rodada seguinte parte dela até todos
+    armarem; manual entra no máximo e não muda. Grupo = família + Marca de tipo (`PorticoPilares.Grupos`). Testes
+    `Mesma_marca_mesma_secao_*`. (Só no C#; o oráculo Python não tem grupos — goldens sem grupo, idênticos.)
+  - **cobertura pela área também no pilar que apoia vigas abaixo do topo** (mezanino): vale para todo pilar que chega à
+    cobertura (topo a ≤ 150 cm do mais alto do pórtico) sem viga apoiada no topo (fundo a ≤ 150 cm do topo). Antes só pilar sem
+    viga. Teste `Cobertura_tambem_no_pilar_com_viga_de_mezanino`.
+- **O que ainda separa o plugin da REV.09** (comparado com a REV.09 da 30.360 em referencias/obra-30360, P1 = 132,5/88,2):
+  | parcela | REV.09 (P1) | plugin (P02#2) |
+  |---|---|---|
+  | peso próprio | 7,98 (40x60) | 6,65 (40x50) |
+  | cobertura | 53,43 m² → 5,61 + 1,34 | 41,8 m² → 4,39 + 1,05 (agora) |
+  | laje | **por área** 53,43 m² LP20 SC500 → 23,51 + 26,72 | dentro das reações das vigas |
+  | vigas | **peso inteiro** 0,25·11,25·2,5 × 2 = 14,06 **+ "REAÇÕES VG" 37,66** = 51,72 | reações V05 + V01 (G1+G2+Q) = 59,3 (laje incluída) |
+  | arrimo | 3,62 | — (não modelado) |
+  | **total** | 120,5 → Fz máx 132,5 | 65,9 + 5,4 → Fz máx ≈ 78 |
+  Diferença principal: REV.09 = laje pela área + peso inteiro das vigas + "REAÇÕES VG"; plugin = reação de cálculo das vigas
+  com as **entradas padrão** (SC da laje padrão, não a real). P03: área 505 m² (22,5 × 22,45 pelo modelo) × 625 m² na REV.09.
+- **PQ26 → RP5 decidida (usuário, 2026-12-11): opção A** — o plugin monta a REV.09 a partir do modelo.
+- **PQ27 respondida**: "REAÇÕES VG" = **Vsd** da tabela da viga dimensionada que apoia no pilar; P3: **505 m² do modelo está
+  certo** (625 era erro da tabela à mão); a tabela do usuário ainda tinha a área de cobertura errada (não corrigida).
+- **Pedido novo (usuário, 2026-12-11)**: chave **"considerar cobertura"** por pilar, com as cargas editáveis (fiação, rede de
+  sprinkler, forro…), marcando/desmarcando caso a caso.
+
+## PI4c código ✅ (2026-12-11) — REV.09 de cada pilar montada do modelo (RP5 = A) → 🔶 teste do usuário (30.360)
+- `Core/Pilares/Cargas/CargasRev09.cs` (`CargasRev09Modelo`; testes `CargasRev09Tests`):
+  - **cobertura**: `Considerar` (padrão = chega à cobertura e não tem viga apoiada no topo), tipo (TIPO_COB), **área de
+    influência = metade da distância aos pilares vizinhos que chegam à cobertura** (mesma linha × pórticos vizinhos),
+    **utilidades em itens** (soma → DADOS DA OBRA P2), acidental; desmarcada → a carga sai, a **sucção da área continua** no
+    Fz mín (pilar que chega à cobertura; a REV.09 liga a sucção a D4 — ajuste fora do motor, `FzRev09.SuccaoExtra`);
+  - **lajes por nível**: pisos LP (mesmo filtro do "Dimensionar lajes") com fundo entre base + 50 cm e topo do pilar; área =
+    retângulo de influência no nível (vizinhos que chegam ao nível) **recortado pelo contorno do piso** (Sutherland–Hodgman;
+    maior laço do esboço); agrupadas por nível/LP/capa/SC; LP → chave DADOS_LAJE ("LP20" → "LP 20 "), capa arredondada
+    (aviso); até 6 linhas (acima junta as iguais);
+  - **vigas apoiadas**: uma linha por viga — seção (m²) = volume ÷ PEÇA-Comprimento, comprimento, repetição 1, **reação = Vsd**
+    = maior reação de cálculo 1,3·G1 + 1,4·(G2+Q) entre pontas e cenários (`CargasRev09Modelo.Vsd`); acima de 10 vigas, as
+    excedentes numa linha;
+  - peso próprio pela área b·h e altura livre, condutor Ø da família R+PL; tudo pelo motor da REV.09 (`LevantamentoPilar`).
+    Teste: entradas do P1 da 30.360 (sem o arrimo) = H2/H3 da planilha.
+- Momento de excentricidade no topo (RP6) continua pelas reações das vigas (`CargasPortico.Excentricidade`).
+- Revit: `Pilares/LajesPilares.cs` (pisos LP + contorno), `Pilares/CargasPorticoModelo.cs`, `LeitorPilares.Vigas` (seção e
+  comprimento), **janela "Cargas do pilar (REV.09)…"** (`Pilares/JanelaCargasPilar.cs`: chave da cobertura, tipo, área,
+  utilidades em itens, acidental, área da sucção; lajes e vigas editáveis; prévia do Fz; "Voltar ao automático"); coluna
+  "Cargas" (auto / EDITADAS); cargas editadas gravadas no projeto (grupo `pilar:cargas`); "Diagnóstico pilares" também na
+  REV.09 (com as editadas salvas).
+- **Vsd = dimensionamento das vigas (usuário 2026-12-11)**: `CargasVigasModelo` monta as mesmas telas de entrada do
+  "Dimensionar vigas" (L/T/I/R/J/U, sem mostrar), **reaplica as entradas gravadas no projeto (P1)** e usa o grupo com as
+  entradas aplicadas de cada marca (`GrupoAplicado`) → Vsd = 1,3·G1 + 1,4·(G2+Q), pior ponta/cenário. Viga sem entradas
+  salvas aparece na janela de cargas como "(entr. padrão)". A seção é a **modelada** (seção manual/otimizada só depois do
+  Aplicar das vigas). Também vale para as reações da excentricidade (RP6).
+- **Limites conhecidos**: arrimo, escada, alpendre e fechamento lateral da REV.09 ainda não lidos do modelo (podem entrar como
+  viga/laje editada); pilares vizinhos não alinhados (±100 cm) não contam para a área.
 - Dúvidas abertas: nenhuma bloqueante. A confirmar durante PI4a: pilares de alturas diferentes / vários níveis de consolo;
   vigas de cobertura (W/J) como bielas; ponte rolante (aparece no `.ftl`).
+
+## PI6d código ✅ (2026-12-11) — memorial dos pilares = REV.09 preenchida → 🔶 teste do usuário no Revit
+- Decisão (usuário mandou rodar a PI6d com a recomendação): **opção (a)** — com a PI4c o Fz já sai da REV.09 montada do modelo,
+  então o memorial é a **própria planilha `PILARES - LEVANTAMENTO DE ESFORÇOS REV.09`** preenchida (modelo embutido no Core,
+  `modelo_pilares.xlsx` = `referencias/…REV.09.xlsx`; todas as entradas são reescritas/apagadas, nada da obra de referência sobra).
+- **Um arquivo por pórtico**: abas P1…Pn = pilares do pórtico, na ordem da janela (C1 = nome do pilar); abas que sobram ficam
+  vazias (RESUMO!J = 0). Mais de 25 pilares, ou mais de 26 lajes/seções de viga distintas → `… (1 de 2).xlsx`, `(2 de 2)`.
+- **DADOS DA OBRA** comum: tabela LAJES = uma linha por (LP, capa, SC) distinta; tabela VIGAS = uma linha por seção distinta
+  (as abas apontam para o nº da linha); P2/P8/P11/P12 = a cobertura do 1º pilar que a considera; utilidades em itens em O3:P7
+  (informativo — a soma está em P2; mais de 5 itens → o 5º junta os demais). Arrimos vazios.
+- **Utilidades/acidental diferentes por pilar** → valor digitado em **B5/D5** da aba (no lugar da fórmula que aponta para a
+  obra; calcChain removida — o Excel refaz). **Cobertura não considerada com sucção mantida** → B4 vazio, D4 = área da sucção,
+  D5 = 0: E4 = E5 = 0 e H5 = −D4·0,08 = a sucção extra do plugin (Fz mín idêntico).
+- **Seção fora do catálogo** (RP14: grade de 5/10 cm) → linha nova na tabela **SEÇÃO_PILAR** (aba BASES, oculta) a partir da
+  linha 44, tabela esticada (`PlanilhaXlsx.RedimensionarTabela`) — o PROCV de B2 acha a seção.
+- RESUMO!J = ρ do P-Calc (arranjo aprovado; 0 = não arma) → RESUMO!D = TAXA. H11 = altura livre, H12/H13 = Mk topo/base do pórtico.
+- Aba **"Plugin"**: tabela por pilar (aba, pilar, id, seção modelo/final, origem auto/MANUAL, altura, cargas auto/EDITADAS,
+  Fz máx/mín, Mk, arranjo, As, ρ, TAXA-CA, FS, resultado, avisos) + ATENÇÃO (B5/D5 digitados, sucção, seções novas, diferença
+  planilha × plugin se houver) + o detalhe de cada pilar (texto da janela: cargas REV.09, P-Calc, tentativas de seção).
+- **Conferência no próprio plugin**: `MemorialPilares.Montar` recalcula cada aba com o motor da REV.09 (entradas escritas, volume
+  pelo PROCV) e compara com o Fz do plugin — diferença vira observação na aba Plugin.
+- **Aceite no Excel 16**: `tests/validar_memorial_pilares.py` (gerar com `CASSOL_MEMORIAL_PILARES=<pasta>` +
+  `dotnet test --filter MemorialPilaresTests`) — 8 arquivos (pórtico de teste + 7 sorteados, até 8 pilares, seções fora do
+  catálogo, condutores, sucção, utilidades/acidental diferentes) → **108 valores (H7, H8, TAXA), 0 diferenças**.
+- Revit: botão **"Exportar memorial…"** na janela "Dimensionar pilares" (salvar como; padrão
+  `PILARES - LEVANTAMENTO DE ESFORÇOS - {pórtico}.xlsx` na pasta do .rvt; pilar sem seção fica fora, listado). Não entra no
+  "Gerar memoriais" (precisa do pórtico/corte e do dimensionamento da janela).
+- Core: `Memorial/MemorialPilares.cs`, `PlanilhaXlsx.Apagar/RedimensionarTabela`; testes `MemorialPilaresTests` (4).
+- Pendente PI6c-a (pergunta ao usuário, sem bloqueio): TAXA-CA de tipo com peças fora do pórtico nunca reduz — mantido.

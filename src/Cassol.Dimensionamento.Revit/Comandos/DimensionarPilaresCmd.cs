@@ -14,7 +14,7 @@ namespace Cassol.Dimensionamento.Revit.Comandos;
 /// PI6b (docs/21) + AM-P1/AM-P2 (docs/22) — "Dimensionar pilares": lê o pórtico (vista de corte ativa ou 2+ pilares
 /// selecionados, como o Diagnóstico), as cargas das vigas (fonte "plugin") e abre a janela do pórtico: resultado por pilar,
 /// seção manual (pórtico recalculado), "Abrir no P-Calc…" (janela no estilo do P-Calc). As escolhas manuais são gravadas
-/// no projeto ao fechar (Extensible Storage do P1). TAXA-CA/seção nos pilares do modelo: PI6c.
+/// no projeto ao fechar (Extensible Storage do P1). "Aplicar no modelo…" grava TAXA-CA/seção (PI6c — GravadorPilares).
 /// </summary>
 [Transaction(TransactionMode.Manual)]
 public class DimensionarPilaresCmd : IExternalCommand
@@ -43,16 +43,19 @@ public class DimensionarPilaresCmd : IExternalCommand
         if (r.Pilares.Count == 0) { TaskDialog.Show(Titulo, $"{origem.Descricao}: nenhum pilar Cassol cortado pelo plano."); return Result.Cancelled; }
 
         var avisos = new List<string>();
-        var cargas = CargasVigasModelo.Ler(uidoc, avisos);
-        var fzs = CargasPilar.Montar(r, id => cargas.TryGetValue(id, out var c) ? ($"{c.Tipologia} {c.Marca}", c.Cenarios) : null,
-                                     avisos, ConfigPilares.Cobertura(avisos));
+        var cargas = CargasPorticoModelo.Ler(uidoc, r, pilares, vigas, avisos);     // PI4c: REV.09 montada do modelo
         var limites = ConfigPilares.Carregar(avisos);
-        var portico = new PorticoPilares(r, fzs, r.FaixaVentoM ?? new EntradaPortico().FaixaVento, origem.Descricao, avisos);
+        var portico = new PorticoPilares(r, cargas, r.FaixaVentoM ?? new EntradaPortico().FaixaVento, origem.Descricao, avisos);
         try { uidoc.Selection.SetElementIds(r.Pilares.Select(p => new ElementId(p.Pilar.Id)).ToList()); } catch { /* conveniência */ }
 
         var salvas = ArmazenamentoEntradas.Ler(doc);
         var avRest = new List<string>();
-        var j = new JanelaPilares(portico, limites, salvas, avRest);
+        var j = new JanelaPilares(portico, limites, salvas, avRest)
+        {
+            TiposModelo = () => GravadorPilares.TiposModelo(doc),          // PI6c
+            Gravador = plano => GravadorPilares.Gravar(doc, plano, origem.Descricao),
+            Obra = doc.Title, CaminhoModelo = doc.PathName,                 // PI6d (memorial)
+        };
         new WindowInteropHelper(j).Owner = uiapp.MainWindowHandle;
         j.ShowDialog();
 

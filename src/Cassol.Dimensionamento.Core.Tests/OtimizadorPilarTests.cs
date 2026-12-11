@@ -104,6 +104,41 @@ public class OtimizadorPilarTests
     }
 
     [Fact]
+    public void Mesma_marca_mesma_secao_unificar()
+    {
+        // em termos do modelo (Largura, Altura): o 2º tem a Largura no plano (gira) → 40x60 (b×h) = Largura 60, Altura 40
+        var s = new[] { OtimizadorPilar.Secao(50, 60), OtimizadorPilar.Secao(40, 60), OtimizadorPilar.Secao(30, 30) };
+        var g = new GrupoSecao?[] { new("P02", false), new("P02", true), null };
+        var u = OtimizadorPilar.Unificar(s, g);
+        // Largura = max(50, 60) = 60, Altura = max(60, 40) = 60
+        Assert.Equal("60x60", u[0].Nome);
+        Assert.Equal("60x60", u[1].Nome);
+        Assert.Equal("30x30", u[2].Nome);
+        // seção forçada (manual) não muda, mas entra no máximo
+        var f = new SecaoPilar?[] { null, OtimizadorPilar.Secao(40, 70), null };
+        var uf = OtimizadorPilar.Unificar(new[] { s[0], f[1]!, s[2] }, g, f);
+        Assert.Equal("70x60", uf[0].Nome);      // forçado 40x70 girado = Largura 70, Altura 40 → Largura max(50, 70), Altura max(60, 40)
+        Assert.Equal("40x70", uf[1].Nome);
+    }
+
+    [Fact]
+    public void Mesma_marca_mesma_secao_no_portico()
+    {
+        // usuário 2026-12-11: pilares da mesma marca de tipo não podem sair com seções diferentes
+        var ent = EntradaPortico.Portico0X();
+        int n = ent.Pilares.Count;
+        var ini = Enumerable.Repeat(OtimizadorPilar.Secao(50, 60), n).ToList();
+        var regras = Enumerable.Repeat<RegraSecoes?>(new RegraSecoes(30, 100, 10), n).ToList();
+        (double, double) Fz(int k, SecaoPilar s) => k == 0 ? (157.16, 129.33) : (40.0, 20.0);
+        var livre = OtimizadorPilar.DimensionarPortico(ent, ini, regras, Fz, paralelo: 4);
+        Assert.NotEqual(livre.Secoes[0].Nome, livre.Secoes[1].Nome);       // sem grupo: saem diferentes
+        var grupos = Enumerable.Repeat<GrupoSecao?>(new GrupoSecao("P02", false), n).ToList();
+        var r = OtimizadorPilar.DimensionarPortico(ent, ini, regras, Fz, paralelo: 4, grupos: grupos);
+        Assert.All(r.Secoes, x => Assert.Equal(r.Secoes[0].Nome, x.Nome));
+        Assert.All(r.Pilares, p => { Assert.True(p.Final is not null); Assert.Equal(r.Secoes[0].Nome, p.Final!.Secao.Nome); });
+    }
+
+    [Fact]
     public void AM7_secao_manual_fora_das_regras_so_avisa()
     {
         var av = OtimizadorPilar.AvisosSecaoManual(OtimizadorPilar.Secao(20, 60), new RegraSecoes(), 12.0);

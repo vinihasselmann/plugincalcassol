@@ -69,6 +69,9 @@ public sealed class ResultadoDimPortico
     public ResultadoPorticoCassol Portico = null!;
 }
 
+/// <summary>Grupo de seção única (marca de tipo) e se o pilar tem a SEÇÃO-Largura no plano do pórtico (b ↔ h trocados).</summary>
+public sealed record GrupoSecao(string Chave, bool Gira);
+
 public static class OtimizadorPilar
 {
     public const double FracaoMy = 0.10; // RP2
@@ -262,6 +265,27 @@ public static class OtimizadorPilar
         return c;
     }
 
+    /// <summary>Mesma seção por grupo (marca de tipo): Largura = a maior do grupo, Altura = a maior (em termos do modelo; o pilar
+    /// "girado" tem a Largura no plano do pórtico). Seções forçadas (manuais) entram no máximo e não mudam.</summary>
+    public static List<SecaoPilar> Unificar(IReadOnlyList<SecaoPilar> secoes, IReadOnlyList<GrupoSecao?> grupos,
+                                            IReadOnlyList<SecaoPilar?>? forcadas = null)
+    {
+        var saida = secoes.ToList();
+        static (double L, double A) Modelo(SecaoPilar s, bool gira) => gira ? (s.H, s.B) : (s.B, s.H);
+        foreach (var g in Enumerable.Range(0, secoes.Count).Where(k => grupos[k] is not null)
+                     .GroupBy(k => grupos[k]!.Chave).Where(g => g.Count() > 1))
+        {
+            double lm = g.Max(k => Modelo(secoes[k], grupos[k]!.Gira).L), am = g.Max(k => Modelo(secoes[k], grupos[k]!.Gira).A);
+            foreach (int k in g)
+            {
+                if (forcadas?[k] is not null) continue;
+                int l = (int)Math.Round(lm * 100), a = (int)Math.Round(am * 100);
+                saida[k] = grupos[k]!.Gira ? Secao(a, l) : Secao(l, a);
+            }
+        }
+        return saida;
+    }
+
     /// <summary>Pórtico (momentos) + REV.09 (Fz) + P-Calc por pilar, até as seções pararem de mudar.
     /// entrada.Pilares[k] e pilares[k] são o mesmo pilar; altura do tramo = entrada.Pilares[k].Altura. 1ª rodada: escolha
     /// livre (RP14, pode reduzir); da 2ª em diante a seção só cresce (b ≥ e h ≥ a anterior) — garante que termina.</summary>
@@ -283,7 +307,8 @@ public static class OtimizadorPilar
     public static ResultadoDimPortico DimensionarPortico(EntradaPortico entrada, IReadOnlyList<SecaoPilar> secoesIniciais,
         IReadOnlyList<RegraSecoes?> regras, Func<int, SecaoPilar, (double FzMax, double FzMin)> fz,
         Func<int, SecaoPilar, double>? momentoTopo = null, ConfigPCalc? config = null, int maxIter = 10, int paralelo = 1,
-        CancellationToken cancelar = default, Action<string>? progresso = null, IReadOnlyList<SecaoPilar?>? forcadas = null)
+        CancellationToken cancelar = default, Action<string>? progresso = null, IReadOnlyList<SecaoPilar?>? forcadas = null,
+        IReadOnlyList<GrupoSecao?>? grupos = null)
     {
         var secoes = secoesIniciais.Select((s, k) => forcadas?[k] ?? s).ToList();
         for (int it = 1; it <= maxIter; it++)
@@ -310,8 +335,10 @@ public static class OtimizadorPilar
                 res.Pilares.Add(r);
                 novas.Add(forcadas?[k] ?? r.Final?.Secao ?? secoes[k]);
             }
+            // usuário 2026-12-11: pilares da MESMA marca de tipo têm a mesma seção → a maior (Largura e Altura do modelo) do grupo;
+            // só termina quando cada pilar arma na seção do grupo (a rodada seguinte parte dela: b ≥ e h ≥)
             if (novas.SequenceEqual(secoes)) return res;
-            secoes = novas;
+            secoes = grupos is null ? novas : Unificar(novas, grupos, forcadas);
         }
         throw new InvalidOperationException($"Pórtico: seções não estabilizaram em {maxIter} iterações.");
     }

@@ -78,6 +78,28 @@ public class CargasPilarTests
     }
 
     [Fact]
+    public void Cobertura_tambem_no_pilar_com_viga_de_mezanino()
+    {
+        // 30.360 (2026-12-11): P02 apoia as vigas do mezanino a 8 m e vai até a cobertura metálica → cobertura pela área também
+        var todos = new[] { 0.0, 900, 1800 }.SelectMany((y, j) => new[] { 0.0, 2446, 4892 }.Select((x, i) => P(10 * j + i, x, y))).ToList();
+        var mezanino = new VigaModelo(1, "CASSOL-PREO-Viga-L", "t", "V1", 40, 2446, 940, 680, 2446, 1760, 680);
+        var noTopo = new VigaModelo(2, "CASSOL-PREO-Viga-L", "t", "V2", 40, 4892, 940, 1325, 4892, 1760, 1325);
+        var l = LeitorPortico.Ler(new PlanoCorte(-100, 900, 1, 0), todos, new[] { mezanino, noTopo });
+        Assert.Single(l.Pilares[1].Vigas);
+        Assert.Single(l.Pilares[2].Vigas);
+        var f = CargasPilar.Montar(l, _ => null, new List<string>(), new CoberturaPilares());
+        Assert.Contains(f[0].Cargas, c => c.Origem.Contains("(sem viga)"));
+        Assert.Contains(f[1].Cargas, c => c.Origem.Contains("sem viga no topo"));        // viga a 6,8 m, topo a 14 m
+        Assert.Empty(f[2].Cargas);                                                      // viga no topo: a cobertura vem por ela
+
+        // pilar só do mezanino (topo bem abaixo dos outros) não recebe a cobertura
+        var baixo = todos.Select(p => p.Id == 11 ? p with { ComprimentoPecaCm = 815, ComprimentoCm = 675 } : p).ToList();
+        var lb = LeitorPortico.Ler(new PlanoCorte(-100, 900, 1, 0), baixo, Array.Empty<VigaModelo>());
+        Assert.False(CargasPilar.ChegaNaCobertura(lb, 1));
+        Assert.Empty(CargasPilar.Montar(lb, _ => null, new List<string>(), new CoberturaPilares())[1].Cargas);
+    }
+
+    [Fact]
     public void Portico_com_fonte_generica_igual_a_REV09()
     {
         // a sobrecarga genérica com Fz da REV.09 reproduz a de sempre (pórtico 0X, faixa de seções curta)
